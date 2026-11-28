@@ -1,0 +1,72 @@
+let CFG={};
+try{CFG=JSON.parse(document.getElementById("board-config").textContent)}catch(e){}
+// 바로 시작하기(BETA): 주소의 설정으로 바꿈. 프로필 그림이 빠져 있으면(기본 그림) 이 파일의 기본 그림을 씀. _로 시작하는 키는 받지 않음
+const WEB=!!BOARD_WEB,WEB_BAD=!!(BOARD_WEB&&BOARD_WEB._bad);
+if(WEB&&!WEB_BAD){const img=CFG.avatarImg;CFG={};for(const k in BOARD_WEB)if(k[0]!=="_")CFG[k]=BOARD_WEB[k];if(!("avatarImg" in CFG))CFG.avatarImg=img;}
+// 2.0 전에 받은 파일에는 skin 설정이 없음 → 크리스마스 이벤트는 이런 예전 파일(업데이트한 판)에만 씌움
+const OLD_FILE=!Object.prototype.hasOwnProperty.call(CFG,"skin");
+const DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",theme:{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"},opacity:100,grad:true,currency:"원",unit:2000,spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],
+  meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:true,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6},skin:""};
+for(const k in DEF){ if(CFG[k]===undefined) CFG[k]=DEF[k]; else if(DEF[k]&&typeof DEF[k]==="object"&&!Array.isArray(DEF[k])) CFG[k]=Object.assign({},DEF[k],CFG[k]); }
+const PREVIEW=!!CFG._preview;
+
+const BD=JSON.parse(document.getElementById("board-data").textContent); // 직업·스킨 목록(맨 위 board-data)
+const GROUPS_ALL=BD.groups;
+const JOBS=GROUPS_ALL.flatMap(g=>g[1]);
+const EX0=(CFG.banned||[]).filter(j=>JOBS.includes(j));
+const LK0=[...new Set(Array.isArray(CFG.liked)?CFG.liked:[])].filter(j=>JOBS.includes(j)&&!EX0.includes(j));
+// 설정 페이지 미리보기: 아직 고른 직업이 없으면 어디에 나오는지 보이도록 예시 이름을 넣음(저장 파일에는 없음)
+const DEMO_EX=!!(CFG._preview&&CFG._demo&&CFG._demoEx!==false&&!EX0.length&&!LK0.length),DEMO_LK=DEMO_EX; // 투표 불가·선호 중 하나라도 고르면 예시는 모두 사라짐(설정 페이지가 "처음 설정으로" 전까지 다시 안 띄움)
+const EX=DEMO_EX?["투표 불가 직업","투표 불가 직업"]:EX0, LK=DEMO_LK?["선호 직업","선호 직업"]:LK0;
+const LKROW=DEMO_LK?["에반","카데나"]:LK; // 순위 줄의 하트(미리보기 예시는 예시 표가 있는 직업 두 개)
+// 표 금액이 다른 직업: 첫 그룹은 spJobs·spUnit, 나머지 그룹은 spMore. 한 직업이 여러 그룹에 있으면 앞 그룹
+const SPG=[],SP_U={};
+[{jobs:CFG.spJobs,unit:CFG.spUnit},...(Array.isArray(CFG.spMore)?CFG.spMore:[])].forEach(g=>{
+  const unit=Math.max(1,+(g&&g.unit)||1),jobs=[...new Set(g&&Array.isArray(g.jobs)?g.jobs:[])].filter(j=>JOBS.includes(j)&&!EX.includes(j)&&!SP_U[j]);
+  jobs.forEach(j=>SP_U[j]=unit); if(jobs.length) SPG.push({jobs,unit});});
+const GROUPS=GROUPS_ALL.map(([g,l])=>[g,l.filter(j=>!EX.includes(j))]).filter(g=>g[1].length);
+const SHORT=BD.short;
+// 판에 줄여 쓰는 이름 (표시 설정 "직업 이름 줄여 쓰기"). 편집창 버튼·추첨용 텍스트는 SHORT만 씀
+const ABBR=BD.abbr;
+const full=j=>SHORT[j]||j;
+const disp=j=>(curShow("abbr")&&ABBR[j])||full(j);
+const CUR=CFG.currency||"원";
+const UNIT=Math.max(1,+CFG.unit||1), MU=Math.max(1,+CFG.meso.unit||1);
+const MESO=!!CFG.meso.on, RR=!!CFG.reroll.on, RRN=Math.min(3,Math.max(1,+CFG.reroll.n||3));
+const unitOf=j=>SP_U[j]||UNIT;
+// 리롤 칸: 추첨 모드에서는 항상, 투표 중에는 "판에 리롤 표시"를 켰을 때만
+const rrShow=()=>RR&&(S.draw||curShow("reroll"));
+const isSp=j=>unitOf(j)!==UNIT;
+const short=n=>n%1000?fmt(n):n>=10000?fmt(n/10000)+"만":fmt(n/1000)+"천";
+
+// theme
+function setTheme(t){t=t||{};const r=document.documentElement.style;
+  const rgb=h=>{h=(h||"").replace("#","");if(h.length===3)h=h.split("").map(c=>c+c).join("");const n=parseInt(h,16);return isNaN(n)?null:[n>>16&255,n>>8&255,n&255]};
+  const set=(k,h)=>{const c=rgb(h);if(!c)return;r.setProperty("--"+k,h);r.setProperty("--"+k+"-rgb",c.join(","));return c};
+  const a=set("acc",t.acc); set("hi",t.hi); const pc=set("pt",t.pt); set("bg",t.bg);
+  if(pc){const L=(.2126*pc[0]+.7152*pc[1]+.0722*pc[2])/255; r.setProperty("--on-pt",L>.5?"#14121f":"#fff");}
+  if(a){r.setProperty("--acc2",`rgb(${a.map(x=>Math.round(x*.85)).join(",")})`);
+    const L=(.2126*a[0]+.7152*a[1]+.0722*a[2])/255; r.setProperty("--on-acc",L>.62?"#14121f":"#fff");}
+}
+setTheme(CFG.theme);
+
+// 판 바탕 진하기 (0 = 완전 투명, 100 = 불투명)
+const OP=(v=>Number.isFinite(v)?Math.min(100,Math.max(0,v)):100)(+CFG.opacity);
+const setOp=v=>{document.documentElement.style.setProperty("--bg-a",v/100);document.getElementById("board").classList.toggle("see",v<90);};
+document.getElementById("board").classList.toggle("solid",CFG.grad===false);
+
+const KEY="mapleJobRouletteBoard.v1";
+let S={data:{},meso:{},log:[],rr:[false,false,false]};
+if(!PREVIEW){try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}}
+// 추첨 모드: 편집창 맨 위 "집계 완료 · 추첨 시작"을 누르면 켜짐(리롤 칸이 판에 나오고 눌러서 사용 처리). 예전 파일에서 이미 쓴 리롤이 있으면 켜진 상태로 이어감
+if(!Array.isArray(S.rr)) S.rr=[false,false,false];
+if(typeof S.draw!=="boolean") S.draw=S.rr.some(Boolean);
+const save=()=>{if(PREVIEW)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// 편집창에서 바꾼 투명도·투표 불가 표시. 설정 페이지에서 그 값을 바꿔 새로 저장하면(base가 달라지면) 새 파일 값을 씀
+if(S.op&&S.op.base!==OP) delete S.op;
+if(!S.show||typeof S.show!=="object") S.show={};
+for(const k of ["banned","banPage","liked","reroll","total","credit","abbr","fx"]) if(S.show[k]&&S.show[k].base!==!!CFG.show[k]) delete S.show[k];
+const curOp=()=>S.op&&Number.isFinite(S.op.v)?Math.min(100,Math.max(0,S.op.v)):OP;
+const curShow=k=>S.show[k]?!!S.show[k].v:!!CFG.show[k];
+const banPage=()=>EX.length>0&&curShow("banPage");
+setOp(curOp());

@@ -1,0 +1,116 @@
+// 금액 입력: −/+ 는 고른 직업의 표 금액(메소는 1표 억) 단위, 꾹 누르면 점점 빨라짐
+let kind="c";
+const stepOf=()=>kind==="m"?MU:picked?unitOf(picked):UNIT;
+function renderAmt(){
+  $("kindRow").classList.toggle("hide",!MESO); $("kindC").textContent=CUR;
+  document.querySelectorAll("#kindRow button").forEach(b=>b.classList.toggle("on",b.dataset.k===kind));
+  $("addCustom").textContent=kind==="m"?"메소 추가":"금액 추가"; $("addCustom").classList.toggle("y",kind==="m");
+  $("amt").placeholder=kind==="m"?"억 단위":"금액";
+  $("amtTip").textContent=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?"억 메소":CUR}${picked?` (${full(picked)} 1표)`:""} · 꾹 누르면 빨라져요`;
+}
+function bump(dir,n){const u=stepOf(),v=+$("amt").value||0,k=dir>0?Math.floor(v/u)+n:Math.ceil(v/u)-n; $("amt").value=Math.max(0,k*u)||"";}
+let holdT=null;const holdEnd=()=>{clearTimeout(holdT);holdT=null;};
+function holdStart(dir){holdEnd();let i=0;const tick=()=>{bump(dir,i<8?1:i<20?5:10);holdT=setTimeout(tick,i++?120:400);};tick();}
+[["amtDec",-1],["amtInc",1]].forEach(([id,dir])=>{const b=$(id);
+  b.onpointerdown=e=>{if(e.button)return;e.preventDefault();holdStart(dir);};
+  b.onpointerup=b.onpointerleave=b.onpointercancel=holdEnd; b.oncontextmenu=e=>e.preventDefault();
+  b.onclick=e=>{if(!e.detail)bump(dir,1);};});
+window.addEventListener("pointerup",holdEnd);window.addEventListener("blur",holdEnd);
+$("kindRow").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||b.dataset.k===kind)return;kind=b.dataset.k;$("amt").value="";renderAmt();};
+$("addCustom").onclick=()=>{if(!need())return;add(picked,$("amt").value,false,kind);$("amt").value="";};
+$("amt").onkeydown=e=>{if(e.key==="Enter")$("addCustom").click();};
+$("jg").onclick=e=>{const b=e.target.closest("[data-pick]");if(!b)return;picked=b.dataset.pick;render();};
+$("jlist").onclick=e=>{const b=e.target.closest("button");if(!b)return;const j=b.dataset.j;
+  if(b.dataset.del){if(S.data[j])S.log.push([j,-S.data[j],"c"]);if(S.meso[j])S.log.push([j,-S.meso[j],"m"]);delete S.data[j];delete S.meso[j];save();render();}
+  else add(j,+b.dataset.a,true);};
+$("rrEdit").onclick=e=>{const b=e.target.closest("[data-rr]");if(!b)return;const i=+b.dataset.rr;S.rr[i]=!S.rr[i];
+  if(S.rr[i])toast(`리롤 ${i+1}회 사용!`);save();render();};
+$("rr").onclick=e=>{if(!S.draw)return;const c=e.target.closest(".rr>div");if(!c)return;const i=[...$("rr").children].indexOf(c);if(i<0)return;
+  S.rr[i]=!S.rr[i];toast(S.rr[i]?`리롤 ${i+1}회 사용!`:`리롤 ${i+1}회 취소`);save();popI=S.rr[i]?i:-1;render();popI=-1;};
+$("drawBtn").onclick=e=>{S.draw=!S.draw;e.target.blur();if(S.draw){S.rr=[false,false,false];S.rrAmt=0;document.body.classList.remove("edit");toast("집계 완료 · 추첨 시작!");}save();render();if(S.draw)pinShow();else pinHide();};
+// 투표 중: 줄의 −/+ 로 1표(그 직업의 표 금액)
+$("list").onclick=e=>{if(e.target.closest("[data-open]")){document.body.classList.add("edit");fitEditor();return;}const b=e.target.closest("[data-hj]");if(!b){if(!e.target.closest("button"))goPage(1);return;}if(S.draw)return;const j=b.dataset.hj,d=+b.dataset.hd;
+  if(d>0)add(j,unitOf(j));else{if(!(S.data[j]>0))return toast(`${disp(j)}는 뺄 ${CUR} 표가 없어요`,1);add(j,-Math.min(unitOf(j),S.data[j]),true);toast(`${disp(j)} −1표`);}};
+// 마우스가 판 위에 있으면 페이지 넘김을 멈춤(누르려는 줄이 넘어가지 않게)
+let overBoard=false,frozenR={};
+// 마우스가 올라간 줄을 기억해 다시 그려도 −/+ 가 바로 보이게(연달아 눌러도 놓치지 않게)
+const setHov=j=>{if(j===hovJ)return;hovJ=j;document.querySelectorAll("#list .row").forEach(r=>r.classList.toggle("hv",r.dataset.j===j));};
+$("list").addEventListener("mouseover",e=>{const r=e.target.closest(".row");if(r)setHov(r.dataset.j);});
+$("list").addEventListener("mouseleave",()=>setHov(null));
+$("board").addEventListener("mouseenter",()=>{overBoard=true;const a=sorted();frozen={};frozenR={};a.forEach((x,i)=>{frozen[x[0]]=i;frozenR[x[0]]=rankOf(a,i);});});
+$("board").addEventListener("mouseleave",()=>{overBoard=false;frozen=null;frozenR={};render();restartTimer();});
+// 판을 클릭하거나 휠을 굴리면 바로 다음(이전) 페이지. 마우스가 판 위에 있는 동안은 자동 넘김이 멈춰 있음
+function goPage(d,to){const P=pages();if(P<2)return;page=to!==undefined?to:(page+d+P)%P;render();restartTimer();}
+$("pager").onclick=e=>{const dots=[...$("pager").querySelectorAll("i")],i=dots.indexOf(e.target.closest("i"));goPage(1,i>=0?i:undefined);};
+let wheelT=0;
+$("board").addEventListener("wheel",e=>{if(pages()<2||!$("pinPop").classList.contains("hide")||!$("updPop").classList.contains("hide")||!e.deltaY)return;e.preventDefault();
+  const now=Date.now();if(now-wheelT<300)return;wheelT=now;goPage(e.deltaY>0?1:-1);},{passive:false});
+// 리롤 모금 한 번에 더하는 금액 = 보통의 최소 후원 단위 (원·치즈 1천, 별풍선 10개, 그 밖은 1표 금액)
+const RR_STEP=CUR==="별풍선"?10:(CUR==="원"||CUR==="치즈")?1000:UNIT;
+// 추첨 모드: 리롤 금액 모으기. 다음 회차 금액이 차면 자동으로 사용 처리(남는 금액은 다음 회차로)
+function rrBump(dir,n){const nextI=S.rr.slice(0,RRN).indexOf(false);if(!S.draw||nextI<0)return false;
+  S.rrAmt=Math.max(0,(+S.rrAmt||0)+dir*n*RR_STEP);const cost=+CFG.reroll.costs[nextI]||0;let done=-1;
+  if(dir>0&&cost>0&&S.rrAmt>=cost){S.rr[nextI]=true;S.rrAmt-=cost;done=nextI;if(S.rr.slice(0,RRN).indexOf(false)<0)S.rrAmt=0;toast(`리롤 ${nextI+1}회 금액 다 모였어요! 사용 처리`);}
+  save();popI=done;render();popI=-1;return done<0;}
+let rrHold=null;const rrHoldEnd=()=>{clearTimeout(rrHold);rrHold=null;};
+document.querySelectorAll("[data-ra]").forEach(b=>{const dir=+b.dataset.ra;
+  b.onpointerdown=e=>{if(e.button)return;e.preventDefault();rrHoldEnd();let i=0;const tick=()=>{if(!rrBump(dir,i<8?1:i<20?5:10))return;rrHold=setTimeout(tick,i++?120:400);};tick();};
+  b.onpointerup=b.onpointerleave=b.onpointercancel=rrHoldEnd;b.oncontextmenu=e=>e.preventDefault();});
+window.addEventListener("pointerup",rrHoldEnd);
+$("undo").onclick=()=>{const l=S.log.pop();if(!l)return;const box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)-l[1];if(box[l[0]]<=0)delete box[l[0]];save();render();};
+const ICO=p=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const PIN_COPY=ICO('<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5V4.5A1.5 1.5 0 0 1 4.5 3H13.5A1.5 1.5 0 0 1 15 4.5V5"/>')+"복사하기";
+const PIN_OK=ICO('<path d="M4 12.5l5.5 5.5L20 7"/>')+"복사됨";
+$("pinCopy").innerHTML=PIN_COPY;
+$("amtClr").innerHTML=ICO('<path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2L3.5 8.300"/><path d="M3.5 3.5v4.800h4.800"/>').replace('width="14" height="14"','width="16" height="16"');
+$("amtClr").onclick=()=>{$("amt").value="";};
+let pt;const pinMsg=h=>{$("pinCopy").innerHTML=h;clearTimeout(pt);pt=setTimeout(()=>$("pinCopy").innerHTML=PIN_COPY,2400);};
+$("pinTxt").onfocus=e=>e.target.select();
+const pinNote=(h,bad)=>{$("pinMsg").innerHTML=h;$("pinMsg").classList.toggle("bad",!!bad);};
+// 누른 순간(같은 클릭 안)에 복사해야 OBS·브라우저가 막지 않음
+async function pinCopy(){const t=pinText(),i=$("pinTxt");i.value=t;
+  if(!t){pinNote("1표 이상 받은 직업이 없어 복사할 내용이 없어요.",1);return;}
+  i.focus();i.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+  if(!ok){try{await navigator.clipboard.writeText(t);ok=true}catch(e){}}
+  if(ok){i.blur();pinMsg(PIN_OK);pinNote("추첨(핀볼)용 텍스트가 복사되었습니다.<br>핀볼 사이트에 붙여넣기(Ctrl+V) 해주세요.");}
+  else{i.focus();i.select();pinMsg("Ctrl+C 누르기");pinNote("자동 복사가 안 됐어요. 글자가 선택된 상태에서 Ctrl+C를 눌러 주세요.",1);}}
+const pinShow=()=>{$("pinPop").classList.remove("hide");pinCopy();};
+const pinHide=()=>{$("pinPop").classList.add("hide");};
+$("pinCopy").onclick=pinCopy;$("pinClose").onclick=pinHide;$("pinOpen").onclick=()=>{document.body.classList.remove("edit");pinShow();};
+$("pinPop").onclick=e=>{if(e.target===$("pinPop"))pinHide();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pinPop").classList.contains("hide"))pinHide();});
+let armed=false;
+$("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="한 번 더 누르면 초기화";setTimeout(()=>{armed=false;$("reset").textContent="투표 전체 초기화"},3000);return;}
+  S.data={};S.meso={};S.log=[];S.rr=[false,false,false];S.rrAmt=0;S.draw=false;armed=false;$("reset").textContent="투표 전체 초기화";save();render();};
+["sTop","sSec","sScale"].forEach(id=>$(id).onchange=()=>{
+  S.top=Math.max(2,Math.round(+$("sTop").value/2)*2||10);S.sec=Math.max(2,+$("sSec").value||6);S.scale=Math.min(2.5,Math.max(.5,+$("sScale").value||1));
+  page=0;restartTimer();save();render();});
+// 움직이는 동안만 편집창을 비치게 해서 판이 보이게
+let opT;$("sOp").oninput=e=>{const v=+e.target.value;S.op={v,base:OP};setOp(v);$("sOpV").textContent=v+"%";save();
+  $("editor").classList.add("peek");clearTimeout(opT);opT=setTimeout(()=>$("editor").classList.remove("peek"),900);};
+$("sOp").onchange=e=>e.target.blur();
+[["sBanned","banned"],["sBanPage","banPage"],["sLiked","liked"],["sRrShow","reroll"],["sTotal","total"],["sCredit","credit"],["sAbbr","abbr"],["sFx","fx"]].forEach(([id,k])=>$(id).onchange=e=>{S.show[k]={v:e.target.checked,base:!!CFG.show[k]};e.target.blur();page=0;restartTimer();save();if(k==="fx")applySkin();render();});
+$("sSkin").innerHTML=Object.entries(SKINS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join("");
+$("sSkin").onchange=e=>{S.skin={v:e.target.value,base:CFG.skin||""};delete S.theme;e.target.blur();$("evTip").classList.add("hide");applySkin();save();render();};
+$("sCols").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;const c=b.dataset.col;
+  if(c==="skin")delete S.theme;else S.theme={t:{...PRESETS[+c][1]},base:themeBase()};applySkin();save();render();};
+$("evLine").onclick=e=>{if(!e.target.closest("#evOff"))return;showTab("look");$("evTip").classList.remove("hide");const s=$("sSkin");s.focus();s.classList.add("blink");setTimeout(()=>s.classList.remove("blink"),1400);};
+[["sTitle","title"],["sSub","sub"]].forEach(([id,k])=>{$(id).oninput=e=>{S[k]={v:e.target.value,base:CFG[k]};render();clearTimeout(window.__tSave);window.__tSave=setTimeout(save,400);};$(id).onkeydown=e=>{if(e.key==="Enter")e.target.blur();};});
+// 편집창 탭: 열 때마다 후원 입력부터
+// 새로 생긴 탭(화면·꾸미기)에는 한 번 열어 볼 때까지 NEW 표시
+const NEW_TABS=["view","look"];
+function markNewTabs(){const seen=S.tabSeen||{};document.querySelectorAll("#etabs button").forEach(b=>{const on=NEW_TABS.includes(b.dataset.tab)&&!seen[b.dataset.tab];let n=b.querySelector(".nw");if(on&&!n){n=document.createElement("span");n.className="nw";n.textContent="NEW";b.appendChild(n);}if(!on&&n)n.remove();});}
+function showTab(t){if(NEW_TABS.includes(t)&&!(S.tabSeen&&S.tabSeen[t])){S.tabSeen={...(S.tabSeen||{}),[t]:1};save();}markNewTabs();document.querySelectorAll("#etabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));document.querySelectorAll(".editor .tab").forEach(d=>d.classList.toggle("hide",d.dataset.tab!==t));$("editor").scrollTop=0;}
+$("etabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab);};
+markNewTabs();
+const toggle=()=>{if(document.body.classList.toggle("edit"))showTab("in");fitEditor();};
+$("gear").onclick=toggle;$("closeEd").onclick=toggle;
+$("bReload").onclick=()=>$("reload").onclick();$("edReload").onclick=()=>$("reload").onclick();
+// 판 새로 고침: 덮어쓴 설정 파일을 다시 읽음(표는 OBS 안에 저장돼 그대로)
+$("reload").onclick=()=>{save();try{sessionStorage.setItem("mjrb.reloaded","1")}catch(e){}(typeof HOST!=="undefined"?HOST:window).location.reload();};
+let RELOADED=false;try{if(sessionStorage.getItem("mjrb.reloaded")){sessionStorage.removeItem("mjrb.reloaded");RELOADED=true;setTimeout(()=>{if(RELOADED){RELOADED=false;toast("새로 고침 완료 · 표는 그대로예요");}},3000);}}catch(e){}
+document.addEventListener("keydown",e=>{if(/^(e|E|ㄷ)$/.test(e.key)&&!/INPUT|SELECT/.test(document.activeElement.tagName))toggle();});
+if(PREVIEW&&CFG._demo){const d=[["아란",6],["에반",4],["엔젤릭버스터",3],["카데나",3],["아델",2],["아크메이지(썬,콜)",2],["칼리",1]].filter(([j])=>JOBS.includes(j)&&!EX.includes(j));
+  d.forEach(([j,v])=>S.data[j]=v*unitOf(j)); if(MESO&&d[1])S.meso[d[1][0]]=2*MU; }
+render();restartTimer();setInterval(renderDday,60000);
+if(!PREVIEW&&evActive()&&S.evSeen!==EVENT.id){S.evSeen=EVENT.id;save();setTimeout(()=>toast("크리스마스 이벤트 스킨 · 편집창 꾸미기에서 끌 수 있어요"),1200);}

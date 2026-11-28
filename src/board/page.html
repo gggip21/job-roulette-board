@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>메이플 직업 룰렛 현황판</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<!--
+  메이플 직업 룰렛 현황판 (OBS 브라우저 소스용)
+  설정은 아래 board-config 안에 들어 있습니다. 직접 고치기보다 설정 페이지에서 새 파일을 만드는 걸 추천합니다.
+-->
+<script id="board-config" type="application/json"><!--#include config.json--></script>
+<!-- 직업·줄임 이름·스킨 목록: 여기 한 곳에만 있음. 설정 페이지(index.html)도 이 파일을 받아 여기서 읽음 -->
+<script id="board-data" type="application/json"><!--#include data.json--></script>
+<script>
+<!--#include loader.js-->
+</script>
+<style>
+<!--#include css/base.css-->
+<!--#include css/skins.css-->
+<!--#include css/editor.css-->
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h6M16 18h4"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="13" cy="18" r="2.2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3.5l3 3-3 3M4 11V9.5a3 3 0 0 1 3-3h13M7 20.5l-3-3 3-3M20 13v1.5a3 3 0 0 1-3 3H4"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol></defs></svg>
+<div class="wrap" id="wrap">
+  <div class="board" id="board">
+    <div class="fx" id="fx"></div><div class="deco" id="deco"></div>
+    <div class="head">
+      <div class="ava"><div id="ava"></div></div>
+      <div class="ttl"><div class="s" id="sub"></div><h1 id="title"></h1></div>
+      <div class="rrBig hide" id="rrBig"><small>리롤</small><b id="rrLeft"></b><small>회 남음</small></div>
+      <div class="hbtns"><button class="hbtn" id="bReload" data-tip="판 새로 고침: 설정 페이지에서 받은 파일로 덮어썼다면 누르세요. 바로 적용되고 표는 그대로예요." aria-label="판 새로 고침"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></button><button class="gear hbtn" id="gear" data-tip="편집창 열기·닫기 (E)" aria-label="편집"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></button></div>
+    </div>
+    <div class="rule" id="rule"></div>
+    <div class="list" id="list"></div>
+    <div class="pager" id="pager"></div>
+    <div id="rrBox"><div class="sec">리롤</div><div class="rrAdd" id="rrAdd"><span id="rrAddV"></span><span class="pm2"><button data-ra="-1" aria-label="리롤 금액 빼기">−</button><button data-ra="1" aria-label="리롤 금액 더하기">+</button></span></div><div class="rr" id="rr"></div></div>
+    <div class="foot">
+      <div class="tot"><small>총 득표</small><b id="votes">0표</b></div>
+      <div class="dd" id="dday"><small id="ddayD"></small><b id="ddayN"></b></div>
+      <div class="sum" id="sum"></div>
+    </div>
+    <div id="lkBox"><div class="sec">선호 직업</div><div class="ban lk" id="liked"></div></div>
+    <div id="exBox"><div class="sec">투표 불가 직업</div><div class="ban" id="excl"></div></div>
+    <div class="credit" id="credit">Maple Job Roulette Board</div>
+    <div class="toast" id="toast"></div>
+    <div class="pinPop updPop hide" id="updPop" role="dialog" aria-modal="true"><div class="pbox" id="updBox"></div></div>
+    <div class="pinPop hide" id="pinPop" role="dialog" aria-modal="true" aria-labelledby="pinT">
+      <div class="pbox">
+        <h3 id="pinT"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> 추첨(핀볼)용 텍스트</h3>
+        <div class="pmsg" id="pinMsg"></div>
+        <div class="line"><input id="pinTxt" readonly style="flex:2"><button class="btn g" id="pinCopy"></button></div>
+        <button class="btn s pclose" id="pinClose">닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="editor" id="editor">
+  <div class="ehead"><b>현황판 편집</b><span class="ehb"><button id="edReload" data-tip="판 새로 고침: 설정 페이지에서 받은 파일로 덮어썼다면 누르세요. 바로 적용되고 표는 그대로예요."><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg> 새로 고침</button><button id="closeEd">닫기 (E)</button></span></div>
+  <div class="upd hide" id="upd"></div>
+  <div class="draw"><button class="btn y" id="drawBtn"></button><button class="btn g hide" id="pinOpen">추첨(핀볼)용 텍스트 다시 보기</button><div class="amtTip" id="drawTip"></div></div>
+  <div class="evLine hide" id="evLine"></div>
+  <div class="etabs" id="etabs"><button data-tab="in" class="on">후원 입력</button><button data-tab="view">화면</button><button data-tab="look">꾸미기</button></div>
+  <div class="tab" data-tab="in">
+  <div class="picked">선택한 직업: <b id="pickedName">없음</b> <em id="pickedUnit"></em></div>
+  <div class="jg" id="jg"></div>
+  <div class="line"><span class="cur" id="curLbl">원</span>
+    <button class="btn" data-v="1">+1표</button><button class="btn" data-v="5">+5표</button><button class="btn" data-v="10">+10표</button></div>
+  <div class="line" id="mesoRow"><span class="cur m">메소</span>
+    <button class="btn y" data-mv="1">+1표</button><button class="btn y" data-mv="5">+5표</button><button class="btn y" data-mv="10">+10표</button></div>
+  <div class="line seg" id="kindRow"><button data-k="c" id="kindC"></button><button data-k="m">메소 (억)</button></div>
+  <div class="line amt"><input id="amt" type="number" min="0"><div class="pm"><button class="btn s st" id="amtDec" aria-label="금액 줄이기">−</button><button class="btn s st" id="amtInc" aria-label="금액 늘리기">+</button></div><button class="btn s ic" id="amtClr" title="금액 지우기" aria-label="금액 지우기"></button><button class="btn" id="addCustom"></button></div>
+  <div class="amtTip" id="amtTip"></div>
+  <div class="jlist" id="jlist"></div>
+  <div id="rrEdBox"><hr><h3><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg> 리롤 사용 처리</h3><div class="amtTip">판의 리롤 칸을 눌러도 같아요. 다시 누르면 취소돼요.</div><div class="line" id="rrEdit"></div></div>
+  <hr>
+  <div class="line"><button class="btn s" id="undo"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg> 마지막 입력 취소</button><button class="btn red" id="reset">투표 전체 초기화</button></div>
+  <div class="tip">• OBS 소스 우클릭 → <b>상호작용</b>에서 조작. <b>E</b> 키로 편집창 열기/닫기.<br>
+    • 직업 버튼을 누른 뒤 +표 버튼을 누르면 그 직업의 표 금액만큼 들어가요.<br>
+    • 데이터는 OBS 안에 저장돼 방송을 껐다 켜도 유지돼요.</div>
+  </div>
+  <div class="tab hide" data-tab="view">
+  <div class="line"><label for="sTitle" class="lb">제목</label><input id="sTitle" maxlength="30"></div>
+  <div class="line"><label for="sSub" class="lb">부제</label><input id="sSub" maxlength="40" placeholder="비우면 숨김"></div>
+  <div class="line"><label>한 페이지 개수</label><input id="sTop" type="number" min="2" max="40" step="2"><label>넘김 간격(초)</label><input id="sSec" type="number" min="2" max="60"></div>
+  <div class="line"><label>크기 배율</label><input id="sScale" type="number" step="0.1" min="0.5" max="2.5" style="flex:2.4"></div>
+  <div class="amtTip">배율을 올리면 판과 이 편집창이 같이 커져요.</div>
+  <div class="line op"><label for="sOp">배경 투명도</label><small>투명</small><input id="sOp" type="range" min="0" max="100" step="5"><small>진하게</small><b id="sOpV"></b></div>
+  <div class="line chk" id="sBanBox"><span>투표 불가 직업</span><label><input id="sBanned" type="checkbox">판 아래에 표시</label><label><input id="sBanPage" type="checkbox">페이지 표시</label></div>
+  <div class="line chk" id="sRrBox"><span>리롤</span><label><input id="sRrShow" type="checkbox">투표 중에도 판에 표시</label></div>
+  <div class="line chk" id="sLkBox"><span>선호 직업</span><label><input id="sLiked" type="checkbox">판 아래에 표시</label></div>
+  <div class="line chk"><span>그 외</span><label><input id="sTotal" type="checkbox">총 후원 금액</label><label><input id="sCredit" type="checkbox">제작 표시</label></div>
+  <div class="line chk"><span>직업 이름</span><label title="데슬·엔버·나로처럼 판에 줄여서 보여요 (편집창 버튼·추첨용 텍스트는 그대로)"><input id="sAbbr" type="checkbox">판에 줄여 쓰기 <small style="color:var(--sub);font-weight:700">(글씨가 더 커져요)</small></label></div>
+  <div class="amtTip" id="sizeTip"></div>
+  <div class="line"><button class="btn s hide" id="liveBack"></button></div>
+  <div class="line"><button class="btn s" id="reload"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg> 판 새로 고침 (새로 받은 설정 파일 적용)</button></div>
+  <div class="tip">• 표가 많아 페이지가 여러 개면 판을 클릭하거나 마우스 휠로 바로 넘길 수 있어요. 마우스가 판 위에 있는 동안은 자동 넘김이 멈춰요.<br>
+    • 단위·표 금액·투표 불가 직업 같은 설정은 설정 페이지에서 새 파일을 만들어 바꿔요. 같은 이름으로 덮어쓴 뒤 <b>판 새로 고침</b>을 누르면 방송 중에도 바로 바뀌고, 표는 그대로 남아요.<br>
+    • 버전 <b id="verNow"></b> · 새 버전이 나오면 판 위에 업데이트 창이 떠요. <b>지금 업데이트</b>를 누르면 파일을 다시 받지 않아도 바뀌고, 표와 설정은 그대로예요.</div>
+  </div>
+  <div class="tab hide" data-tab="look">
+  <div class="amtTip hide" id="evTip"><b>크리스마스 이벤트 스킨</b>을 끄려면 아래 스킨을 <b>기본</b>(또는 다른 스킨)으로 바꾸세요.</div>
+  <div class="line"><label for="sSkin" class="lb">스킨</label><select id="sSkin" style="flex:1"></select></div>
+  <div class="line" id="sColBox" style="align-items:flex-start"><label class="lb" style="padding-top:6px">색</label><div class="cols" id="sCols"></div></div>
+  <div class="amtTip hide" id="sColLock">이 스킨은 색이 정해져 있어요. 색을 바꾸려면 스킨을 <b>기본</b>으로 고르세요.</div>
+  <div class="line chk"><span>움직이는 장식</span><label><input id="sFx" type="checkbox">눈·꽃잎·별·전구 깜빡임</label></div>
+  <div class="tip">• 스킨마다 색이 정해져 있어요. 색은 <b>기본</b> 스킨에서만 바꿀 수 있어요.<br>
+    • 여기서 바꾼 꾸미기·제목은 이 OBS에 기억돼요. 설정 페이지에서 바꿔 새 파일로 덮어쓰면 새 파일 설정이 우선이에요.</div>
+  </div>
+</div>
+
+<script>
+<!--#include js/setup.js-->
+<!--#include js/skins.js-->
+<!--#include js/board.js-->
+<!--#include js/editor.js-->
+<!--#include js/update.js-->
+</script>
+</body>
+</html>
