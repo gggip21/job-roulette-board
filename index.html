@@ -142,6 +142,21 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .save .b{justify-content:center;font-size:17px;padding:14px}
 .obs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.5}.obs b{color:var(--hi);font-size:16px}.obs small{display:block;color:var(--sub);font-size:12px}
 .save .two{display:flex;gap:8px}.save .two>*{flex:1;justify-content:center}
+/* 받기 / 바로 시작하기(BETA): 버튼에 마우스를 올리면 장단점 */
+.tipw{position:relative;display:flex;flex-direction:column}
+.save .b.web{background:transparent;color:var(--txt);border:2px solid var(--pt);padding:12px;flex-wrap:wrap;column-gap:6px;row-gap:0}.save .b.web .i{color:var(--pt)}.b.web:hover{background:rgba(143,211,255,.08)}
+.b.web small{flex-basis:100%;text-align:center;font-size:12px;font-weight:700;color:var(--sub)}
+.beta{font-style:normal;font-size:11px;font-weight:900;letter-spacing:.6px;line-height:1;color:#0e1a24;background:var(--pt);border-radius:999px;padding:4px 7px 3px}
+.tipb{position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);width:262px;background:#231f33;border:1px solid #3b3652;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:500;line-height:1.55;color:var(--txt);box-shadow:0 12px 32px rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none;z-index:30;word-break:keep-all}
+.tipw:hover .tipb,.tipw:has(:focus-visible) .tipb{opacity:1;visibility:visible}
+.tipb>b{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:14px}
+.tipb ul{margin:0;padding:0;list-style:none}.tipb li{display:flex;gap:7px}.tipb li:before{flex:none;width:10px;font-weight:900}.tipb .pro li:before{content:"+";color:var(--pt)}.tipb .con{margin-top:6px}.tipb .con li{color:#cfcadf}.tipb .con li:before{content:"\2212";color:var(--red)}
+@media(max-width:1000px){.tipb{right:0;left:0;top:calc(100% + 8px);transform:none;width:auto}}
+.webbox{background:var(--card);border:1px solid var(--pt);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.55}
+.webbox .wh{display:flex;align-items:center;gap:7px;font-weight:900;font-size:15px;margin:0 0 8px}.webbox .wh .i{color:var(--pt)}.webbox .wh button{margin-left:auto;font:inherit;font-size:12px;font-weight:700;color:var(--sub);background:none;border:0;cursor:pointer}
+.webbox .line{display:flex;gap:6px}.webbox input{flex:1;min-width:0;font:inherit;font-size:12px;color:var(--txt);background:#14121c;border:1px solid #3b3652;border-radius:8px;padding:7px 9px}
+.webbox ol{margin:10px 0 0;padding-left:20px}.webbox li{margin:2px 0}.webbox li b{color:var(--hi)}.webbox .hint{margin:8px 0 0}
+.webbox .chg{display:none;margin:6px 0 0;font-size:12px;font-weight:700;color:var(--pt)}.webbox.changed .chg{display:block}
 .note{font-size:12.5px;color:var(--sub);line-height:1.6}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
 .steps .card{position:relative;padding-top:44px}
@@ -236,7 +251,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5V4.5A1.5 1.5 0 0 1 4.5 3H13.5A1.5 1.5 0 0 1 15 4.5V5"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h6M16 18h4"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="13" cy="18" r="2.2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 19.5h16"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 17.2V6.5A2.5 2.5 0 0 1 7.5 4H19v16H7.8A2.8 2.8 0 0 1 5 17.2a2.8 2.8 0 0 1 2.8-2.7H19"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5 19.5 8 8.5 19zM13.5 7l3.5 3.5"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7.5" ry="3"/><path d="M4.5 7v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V7M4.5 12v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3.5l3 3-3 3M4 11V9.5a3 3 0 0 1 3-3h13M7 20.5l-3-3 3-3M20 13v1.5a3 3 0 0 1-3 3H4"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M12 16v4M8 20h8"/></symbol><symbol id="i-size" viewBox="0 0 24 24"><path d="M9 4H4v5M15 20h5v-5M4 4l6 6M20 20l-6-6"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2L3.5 8.3M3.5 3.5v4.8h4.8"/></symbol><symbol id="i-meso" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 15.5V8.8l3.7 4.3 3.7-4.3v6.7"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5V4.5A1.5 1.5 0 0 1 4.5 3H13.5A1.5 1.5 0 0 1 15 4.5V5"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h6M16 18h4"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="13" cy="18" r="2.2"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 19.5h16"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 17.2V6.5A2.5 2.5 0 0 1 7.5 4H19v16H7.8A2.8 2.8 0 0 1 5 17.2a2.8 2.8 0 0 1 2.8-2.7H19"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5 19.5 8 8.5 19zM13.5 7l3.5 3.5"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7.5" ry="3"/><path d="M4.5 7v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V7M4.5 12v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3.5l3 3-3 3M4 11V9.5a3 3 0 0 1 3-3h13M7 20.5l-3-3 3-3M20 13v1.5a3 3 0 0 1-3 3H4"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M12 16v4M8 20h8"/></symbol><symbol id="i-size" viewBox="0 0 24 24"><path d="M9 4H4v5M15 20h5v-5M4 4l6 6M20 20l-6-6"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2L3.5 8.3M3.5 3.5v4.8h4.8"/></symbol><symbol id="i-meso" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 15.5V8.8l3.7 4.3 3.7-4.3v6.7"/></symbol></defs></svg>
 <section class="promo hide" id="promo"><div class="in">
   <a class="pb aw hide" id="pbAw" target="_blank" rel="noopener">
     <video class="vid" data-src="assets/banner-aran.mp4" data-poster="assets/banner-aran-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
@@ -401,7 +416,20 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
        <div class="follow"><div class="stick">
         <div class="save">
           <div class="obs"><svg class="i" aria-hidden="true"><use href="#i-size"/></svg> <span class="pn">OBS</span> 소스 크기 <b class="obsSize"></b><small>지금 설정에 맞춘 크기예요. 설정을 바꾸면 <span class="pn">OBS</span> 소스 속성의 높이도 이 숫자로 맞춰 주세요.</small></div>
-          <button class="b" id="saveBtn"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>내 현황판 파일 저장</button>
+          <div class="tipw"><button class="b" id="saveBtn"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>내 현황판 파일 저장</button>
+            <div class="tipb" role="tooltip"><b>파일로 받기</b><ul class="pro"><li>인터넷이 끊겨도 떠요</li><li>지금까지 쌓은 표가 그대로예요</li></ul><ul class="con"><li>압축 풀기와 파일 연결이 필요해요</li><li>새 버전은 판의 업데이트 버튼으로 받아요</li></ul></div></div>
+          <div class="tipw"><button class="b web" id="webBtn"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>바로 시작하기 <em class="beta">BETA</em><small>파일 없이 주소만 <span class="pn">OBS</span>에 붙여 넣어요</small></button>
+            <div class="tipb" role="tooltip"><b>바로 시작하기 <em class="beta">BETA</em></b><ul class="pro"><li>받을 파일 없이 주소만 붙여 넣어요</li><li>열 때마다 항상 최신 버전이에요</li></ul><ul class="con"><li>처음 열 때 인터넷이 필요해요</li><li>파일로 쌓은 표는 넘어오지 않아요</li><li>아직 시험 중인 기능이에요</li></ul></div></div>
+          <div class="webbox hide" id="webBox">
+            <div class="wh"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>바로 시작하기 <em class="beta">BETA</em><button id="webX">닫기</button></div>
+            <div class="line"><input id="webUrl" readonly aria-label="현황판 주소"><button class="b s sm" id="webCopy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>복사</button></div>
+            <p class="chg">설정이 바뀌어서 주소도 바뀌었어요. 다시 복사해 주세요.</p>
+            <ol><li><span class="pn">OBS</span>에서 소스 추가 → <b>브라우저</b>를 골라요.</li>
+              <li><span class="po"><b>로컬 파일 체크는 끄고</b> </span><b>URL</b> 칸에 복사한 주소를 붙여 넣어요.</li>
+              <li>너비·높이는 <b class="obsSize"></b>으로 맞춰요.</li>
+              <li>설정을 바꾸면 주소가 바뀌어요. 소스 속성의 URL만 새 주소로 바꾸면 <b>표는 그대로</b>예요.</li></ol>
+            <p class="hint">파일로 쓰던 판의 표는 여기로 넘어오지 않아요. 이미 파일로 방송 중이라면 베타 동안은 파일을 계속 쓰는 걸 추천해요.</p>
+          </div>
           <div class="two"><label class="b s sm" style="cursor:pointer" title="예전에 받은 현황판 파일의 설정을 불러와 이어서 고쳐요(득표수는 방송 프로그램 안에 있어 불러오지 않아요)"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>파일 설정 불러오기<input type="file" id="loadFile" accept=".html,text/html" hidden></label>
             <button class="b s sm" id="resetBtn"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg>처음 설정으로</button></div>
         </div>
@@ -558,6 +586,7 @@ showSize();
 // 미리보기 예시 직업: 한 번이라도 직업을 고르면 "처음 설정으로" 전까지 다시 안 띄움
 const DEMO_KEY="mjrb.demoOff";let demoOff=false;try{demoOff=!!localStorage.getItem(DEMO_KEY)}catch(e){}
 let rt; function refresh(){ try{localStorage.setItem(KEY,JSON.stringify(F))}catch(e){}
+  if(window.webShown)setWeb(true);
   if(!demoOff&&(F.banned.length||(F.liked||[]).length)){demoOff=true;try{localStorage.setItem(DEMO_KEY,"1")}catch(e){}}
   clearTimeout(rt); rt=setTimeout(()=>{ if(!TEMPLATE) return; $("pv").srcdoc=build({...F,_preview:true,_demo:true,_demoEx:!demoOff}).replace("<body>",'<body style="background:transparent">'); },200); }
 const upd=(fn,refill)=>{fn();if(refill)fill();refresh();};
@@ -629,8 +658,19 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")$("ver").open=false;
 $("top").onchange=e=>upd(()=>F.page.top=+e.target.value);
 $("sec").onchange=e=>upd(()=>F.page.sec=Math.min(60,Math.max(2,+e.target.value||6)),true);
 
+// 파일·주소에 넣을 설정 (화면용 값은 빼고, 표 금액 그룹 정리)
+const outCfg=()=>{const cfg=JSON.parse(JSON.stringify(F)); delete cfg._spOpen; const used=spG().map(g=>({...g,jobs:g.jobs.filter(x=>!F.banned.includes(x))})).filter(g=>g.jobs.length);cfg.spJobs=used.length?used[0].jobs:[];cfg.spUnit=used.length?used[0].unit:F.spUnit;cfg.spMore=used.slice(1); cfg.reroll.costs=cfg.reroll.costs.slice(0,3);return cfg;};
+// 바로 시작하기(BETA): 설정을 주소의 # 뒤에 넣음(# 뒤는 서버로 가지 않음). 기본 프로필 그림은 현황판에 들어 있어서 뺌
+const b64u=t=>{const u=new TextEncoder().encode(t);let b="";for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");};
+const webUrl=()=>{const c=outCfg();if(c.avatarImg===LEAF)delete c.avatarImg;const u=new URL("roulette-board.html",location.href);u.search="";u.hash="";return u.href+"#c="+b64u(JSON.stringify(c));};
+const webCopy=()=>{const v=$("webUrl").value,done=ok=>{$("webBox").classList.remove("changed");toast(ok?`주소를 복사했어요 · ${document.body.classList.contains("fs")?"프릭샷":"OBS"} 브라우저 소스 URL에 붙여 넣으세요`:"주소 칸을 눌러 Ctrl+C로 복사해 주세요",ok?3200:3000);};
+  const old=()=>{const i=$("webUrl");i.focus();i.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}done(ok);};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(v).then(()=>done(true),old);else old();};
+var webShown=false;const setWeb=changed=>{const v=webUrl();if($("webUrl").value&&$("webUrl").value!==v&&changed)$("webBox").classList.add("changed");$("webUrl").value=v;};
+$("webBtn").onclick=()=>{webShown=true;$("webBox").classList.remove("hide");setWeb(false);webCopy();};
+$("webCopy").onclick=webCopy;$("webUrl").onclick=e=>e.target.select();$("webX").onclick=()=>{webShown=false;$("webBox").classList.add("hide");};
 $("saveBtn").onclick=async()=>{ if(!TEMPLATE) return toast("파일을 아직 불러오는 중이에요");
-  const cfg=JSON.parse(JSON.stringify(F)); delete cfg._spOpen; const used=spG().map(g=>({...g,jobs:g.jobs.filter(x=>!F.banned.includes(x))})).filter(g=>g.jobs.length);cfg.spJobs=used.length?used[0].jobs:[];cfg.spUnit=used.length?used[0].unit:F.spUnit;cfg.spMore=used.slice(1); cfg.reroll.costs=cfg.reroll.costs.slice(0,3);
+  const cfg=outCfg();
   const blob=new Blob([build(cfg)],{type:"text/html"});
   // 크롬·엣지·웨일: 저장 위치를 직접 골라 OBS에 넣은 기존 파일에 바로 덮어쓰기(다운로드 폴더에 "(1)" 붙은 새 파일이 생기지 않게)
   if(window.showSaveFilePicker){try{const h=await showSaveFilePicker({id:"mjrb",suggestedName:"roulette-board.html",types:[{description:"현황판 파일",accept:{"text/html":[".html"]}}]});
