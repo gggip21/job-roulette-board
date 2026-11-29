@@ -100,8 +100,7 @@ function render(flash){
   $("rrEdBox").classList.toggle("hide",!RR||!S.draw);
   $("pinOpen").classList.toggle("hide",!S.draw);
   $("drawBtn").textContent=S.draw?"추첨 모드 끝내기":"집계 완료 · 추첨 시작"; $("drawBtn").classList.toggle("y",!S.draw); $("drawBtn").classList.toggle("s",S.draw);
-  $("drawTip").innerHTML=S.draw?(RR?"추첨 모드예요. 리롤 후원이 오면 <b>판의 리롤 칸</b>을 누르세요. 다시 누르면 취소돼요.":"추첨 모드예요. 판에 <b>집계 완료</b>가 보여요."):
-    "투표를 다 받은 뒤 누르세요. 판에 <b>집계 완료</b>가 뜨고"+(RR?", 리롤 칸이 나와요(모든 회차 미사용으로 시작). 리롤은 판의 칸을 눌러 사용 처리해요.":" 투표가 끝났음을 알려요.");
+  $("drawTip").innerHTML=S.draw?(RR?"리롤 후원이 오면 판의 리롤 칸을 누르세요.":""):"투표를 다 받은 뒤 누르세요.";$("drawTip").classList.toggle("hide",!$("drawTip").innerHTML);
   $("rrEdit").innerHTML=rrA.map((u,i)=>`<button class="btn ${u?"g":"s"}" data-rr="${i}">${i+1}회 ${u?"사용됨":"미사용"}</button>`).join("");
   $("sTop").value=top;$("sSec").value=opt("sec");$("sScale").value=opt("scale");$("sOp").value=curOp();$("sOpV").textContent=curOp()+"%";
   $("sBanBox").classList.toggle("hide",!EX.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");$("sAbbr").checked=curShow("abbr");$("sFx").checked=curShow("fx");document.querySelectorAll("#sSkin [data-sk]").forEach(b=>{const on=b.dataset.sk===curSkin();b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});

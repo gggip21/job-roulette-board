@@ -36,7 +36,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.3.0",BOARD_BUILD=8;
+var BOARD_VER="2.3.0",BOARD_BUILD=9;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -609,6 +609,9 @@ body.edit .editor{display:block}
 #amt{flex:1;text-align:right;appearance:textfield;-moz-appearance:textfield}#amt::-webkit-inner-spin-button,#amt::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .amtTip{font-size:11px;color:var(--sub);margin:-2px 0 8px}.amtTip b{color:var(--txt)}.amtTip em{font-style:normal;color:#ff8b96;font-weight:700}
 .chk span{flex:none;color:var(--sub);font-weight:700;margin-right:6px}.chk label{flex:none;display:inline-flex;align-items:center;gap:5px;color:var(--txt);cursor:pointer;padding:5px 4px}.editor .chk input{width:17px;height:17px;padding:0;margin:0;accent-color:var(--acc);cursor:pointer}
+/* 체크 칸: 하나씩 칸 모양, 켜진 칸은 주황 테두리 (가시성) */
+.editor .chk{flex-wrap:wrap;row-gap:6px}.editor .chk label{border:1px solid #3d3a5a;background:#2a2844;border-radius:8px;padding:6px 10px;font-weight:700;transition:border-color .15s,background .15s}
+.editor .chk label:hover{border-color:#5a5680}.editor .chk label:has(input:checked){border-color:var(--acc);background:rgba(var(--acc-rgb),.16)}
 .op label,.op small{flex:none}.op small{font-size:11px;color:var(--sub)}.op #sOp{flex:1;min-width:0;padding:0;accent-color:var(--acc);cursor:pointer}.op b{flex:0 0 42px;text-align:right;font-size:13px}
 #pinCopy{display:inline-flex;align-items:center;justify-content:center;gap:5px}#pinCopy svg{flex:none}
 /* 집계 완료를 누르면 뜨는 추첨용 복사 창 */
@@ -622,7 +625,7 @@ body.edit .editor{display:block}
 .draw #pinOpen{margin-top:7px;font-size:13px;padding:8px 6px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .draw{margin:0 0 12px;padding:10px;border:1px solid rgba(var(--hi-rgb),.5);border-radius:12px;background:rgba(var(--hi-rgb),.07)}
-.draw .btn{width:100%;padding:10px 6px;font-size:14px}.draw .amtTip{margin:7px 0 0}
+.draw .btn{width:100%;padding:10px 6px;font-size:14px}.draw .amtTip{margin:7px 0 0;text-align:center}
 /* 후원 입력: 직업 버튼 아래의 선택한 직업·+표·금액 입력 묶음은 편집창 아래쪽에 붙어 있음(직업 버튼만 스크롤). 편집창이 낮으면(작은 소스) 붙이지 않음: 직업 버튼 칸이 없어짐 */
 .inBar{position:static;margin:8px 0 0}.editor.stick .inBar{position:sticky;bottom:-14px;z-index:2;margin:8px -14px 0;padding:10px 14px 6px;background:#1d1b2a;border-top:1px solid var(--line);box-shadow:0 -10px 18px -8px rgba(0,0,0,.55)}
 /* −표 줄: 왼쪽 고른 직업(1표 금액), 오른쪽 −1·−5·−10표, 맨 오른쪽 마지막 입력 취소(아이콘) */
@@ -733,7 +736,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
   <div class="etabs" id="etabs"><button data-tab="in" class="on">후원 입력</button><button data-tab="view">화면</button><button data-tab="look">꾸미기</button></div>
   <div class="tab" data-tab="in">
   <div class="jg" id="jg"></div>
-  <div id="rrEdBox"><hr><h3><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg> 리롤 사용 처리</h3><div class="amtTip">판의 리롤 칸을 눌러도 같아요. 다시 누르면 취소돼요.</div><div class="line" id="rrEdit"></div></div>
+  <div id="rrEdBox"><hr><h3><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg> 리롤 사용 처리</h3><div class="line" id="rrEdit"></div></div>
   <div class="inBar" id="inBar">
     <div class="line pkMove hide" id="pkMove"><span class="pkL">스트리머 픽 <b id="pkLeft"></b> 남음</span><button class="btn s" data-pm="1">+1표 넣기</button><button class="btn s" data-pm="5">+5</button><button class="btn s" data-pm="all">전부</button></div>
     <div class="line dec"><span class="pk" id="pk"></span><button class="btn s" data-dv="1">−1표</button><button class="btn s" data-dv="5">−5표</button><button class="btn s" data-dv="10">−10표</button><button class="btn s ud" id="undo" data-tip="마지막 입력 취소" aria-label="마지막 입력 취소"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button></div>
@@ -752,29 +755,24 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
   <div class="line"><label for="sSub" class="lb">부제</label><input id="sSub" maxlength="40" placeholder="비우면 숨김"></div>
   <div class="line"><label>한 페이지 개수</label><input id="sTop" type="number" min="2" max="40" step="2"><label>넘김 간격(초)</label><input id="sSec" type="number" min="2" max="60"></div>
   <div class="line sc"><label>크기 배율</label><button class="btn s st" id="scDec" aria-label="배율 줄이기">−</button><input id="sScale" type="number" step="0.1" min="0.5" max="2.5"><button class="btn s st" id="scInc" aria-label="배율 키우기">+</button></div>
-  <div class="amtTip">배율을 바꾸면 판과 이 편집창이 같이 커지거나 작아져요. <b>OBS 소스 크기도 아래 숫자로 다시 맞춰 주세요.</b></div>
   <div class="line op"><label for="sOp">배경 투명도</label><small>투명</small><input id="sOp" type="range" min="0" max="100" step="5"><small>진하게</small><b id="sOpV"></b></div>
   <div class="line chk" id="sBanBox"><span>투표 불가 직업</span><label><input id="sBanned" type="checkbox">판 아래에 표시</label><label><input id="sBanPage" type="checkbox">페이지 표시</label></div>
   <div class="line chk" id="sRrBox"><span>리롤</span><label><input id="sRrShow" type="checkbox">투표 중에도 판에 표시</label></div>
   <div class="line chk" id="sLkBox"><span>선호 직업</span><label><input id="sLiked" type="checkbox">판 아래에 표시</label></div>
   <div class="line chk"><span>그 외</span><label><input id="sTotal" type="checkbox">총 후원 금액</label><label><input id="sCredit" type="checkbox">제작 표시</label></div>
-  <div class="line chk"><span>직업 이름</span><label title="데슬·엔버·나로처럼 판에 줄여서 보여요 (편집창 버튼·추첨용 텍스트는 그대로)"><input id="sAbbr" type="checkbox">판에 줄여 쓰기 <small style="color:var(--sub);font-weight:700">(글씨가 더 커져요)</small></label></div>
+  <div class="line chk"><span>직업 이름</span><label title="데슬·엔버·나로처럼 판에 줄여서 보여요 (편집창 버튼·추첨용 텍스트는 그대로)"><input id="sAbbr" type="checkbox">판에 줄여 쓰기</label></div>
   <div class="amtTip" id="sizeTip"></div>
   <div class="line"><button class="btn s hide" id="liveBack"></button></div>
-  <div class="line"><button class="btn s" id="reload"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg> 판 새로 고침 (새로 받은 설정 파일 적용)</button></div>
-  <div class="tip">• 표가 많아 페이지가 여러 개면 판을 클릭하거나 마우스 휠로 바로 넘길 수 있어요. 마우스가 판 위에 있는 동안은 자동 넘김이 멈춰요.<br>
-    • 단위·표 금액·투표 불가 직업 같은 설정은 설정 페이지에서 새 파일을 만들어 바꿔요. 같은 이름으로 덮어쓴 뒤 <b>판 새로 고침</b>을 누르면 방송 중에도 바로 바뀌고, 표는 그대로 남아요.<br>
-    • 버전 <b id="verNow"></b> · 새 버전이 나오면 판 위에 업데이트 창이 떠요. <b>지금 업데이트</b>를 누르면 파일을 다시 받지 않아도 바뀌고, 표와 설정은 그대로예요.</div>
+  <div class="line"><button class="btn s" id="reload"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg> 판 새로 고침</button></div>
+  <div class="tip">버전 <b id="verNow"></b></div>
   </div>
   <div class="tab hide" data-tab="look">
   <div class="amtTip hide" id="evTip"><b>크리스마스 이벤트 스킨</b>을 끄려면 아래 스킨을 <b>기본</b>(또는 다른 스킨)으로 바꾸세요.</div>
   <div class="line" style="align-items:flex-start"><span class="lb" style="padding-top:6px">스킨</span><div class="skins" id="sSkin" role="radiogroup" aria-label="스킨"></div></div>
   <div class="line" id="sColBox" style="align-items:flex-start"><label class="lb" style="padding-top:6px">색</label><div class="cols" id="sCols"></div></div>
-  <div class="line chk" id="sGradBox"><span>줄·테두리</span><label><input id="sGrad" type="checkbox">그라데이션 <small>(끄면 단색)</small></label></div>
-  <div class="amtTip hide" id="sColLock">이 스킨은 색이 정해져 있어요. 색을 바꾸려면 스킨을 <b>기본</b>으로 고르세요.</div>
+  <div class="line chk" id="sGradBox"><span>줄·테두리</span><label><input id="sGrad" type="checkbox">그라데이션</label></div>
+  <div class="amtTip hide" id="sColLock">이 스킨은 색이 정해져 있어요.</div>
   <div class="line chk"><span>움직이는 장식</span><label><input id="sFx" type="checkbox">눈·꽃잎·별·전구 깜빡임</label></div>
-  <div class="tip">• 스킨마다 색이 정해져 있어요. 색은 <b>기본</b> 스킨에서만 바꿀 수 있어요.<br>
-    • 여기서 바꾼 꾸미기·제목은 이 OBS에 기억돼요. 설정 페이지에서 바꿔 새 파일로 덮어쓰면 새 파일 설정이 우선이에요.</div>
   </div>
 </div>
 
@@ -1018,8 +1016,7 @@ function render(flash){
   $("rrEdBox").classList.toggle("hide",!RR||!S.draw);
   $("pinOpen").classList.toggle("hide",!S.draw);
   $("drawBtn").textContent=S.draw?"추첨 모드 끝내기":"집계 완료 · 추첨 시작"; $("drawBtn").classList.toggle("y",!S.draw); $("drawBtn").classList.toggle("s",S.draw);
-  $("drawTip").innerHTML=S.draw?(RR?"추첨 모드예요. 리롤 후원이 오면 <b>판의 리롤 칸</b>을 누르세요. 다시 누르면 취소돼요.":"추첨 모드예요. 판에 <b>집계 완료</b>가 보여요."):
-    "투표를 다 받은 뒤 누르세요. 판에 <b>집계 완료</b>가 뜨고"+(RR?", 리롤 칸이 나와요(모든 회차 미사용으로 시작). 리롤은 판의 칸을 눌러 사용 처리해요.":" 투표가 끝났음을 알려요.");
+  $("drawTip").innerHTML=S.draw?(RR?"리롤 후원이 오면 판의 리롤 칸을 누르세요.":""):"투표를 다 받은 뒤 누르세요.";$("drawTip").classList.toggle("hide",!$("drawTip").innerHTML);
   $("rrEdit").innerHTML=rrA.map((u,i)=>`<button class="btn ${u?"g":"s"}" data-rr="${i}">${i+1}회 ${u?"사용됨":"미사용"}</button>`).join("");
   $("sTop").value=top;$("sSec").value=opt("sec");$("sScale").value=opt("scale");$("sOp").value=curOp();$("sOpV").textContent=curOp()+"%";
   $("sBanBox").classList.toggle("hide",!EX.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");$("sAbbr").checked=curShow("abbr");$("sFx").checked=curShow("fx");document.querySelectorAll("#sSkin [data-sk]").forEach(b=>{const on=b.dataset.sk===curSkin();b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});

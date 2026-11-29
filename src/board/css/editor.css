@@ -31,6 +31,9 @@ body.edit .editor{display:block}
 #amt{flex:1;text-align:right;appearance:textfield;-moz-appearance:textfield}#amt::-webkit-inner-spin-button,#amt::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .amtTip{font-size:11px;color:var(--sub);margin:-2px 0 8px}.amtTip b{color:var(--txt)}.amtTip em{font-style:normal;color:#ff8b96;font-weight:700}
 .chk span{flex:none;color:var(--sub);font-weight:700;margin-right:6px}.chk label{flex:none;display:inline-flex;align-items:center;gap:5px;color:var(--txt);cursor:pointer;padding:5px 4px}.editor .chk input{width:17px;height:17px;padding:0;margin:0;accent-color:var(--acc);cursor:pointer}
+/* 체크 칸: 하나씩 칸 모양, 켜진 칸은 주황 테두리 (가시성) */
+.editor .chk{flex-wrap:wrap;row-gap:6px}.editor .chk label{border:1px solid #3d3a5a;background:#2a2844;border-radius:8px;padding:6px 10px;font-weight:700;transition:border-color .15s,background .15s}
+.editor .chk label:hover{border-color:#5a5680}.editor .chk label:has(input:checked){border-color:var(--acc);background:rgba(var(--acc-rgb),.16)}
 .op label,.op small{flex:none}.op small{font-size:11px;color:var(--sub)}.op #sOp{flex:1;min-width:0;padding:0;accent-color:var(--acc);cursor:pointer}.op b{flex:0 0 42px;text-align:right;font-size:13px}
 #pinCopy{display:inline-flex;align-items:center;justify-content:center;gap:5px}#pinCopy svg{flex:none}
 /* 집계 완료를 누르면 뜨는 추첨용 복사 창 */
@@ -44,7 +47,7 @@ body.edit .editor{display:block}
 .draw #pinOpen{margin-top:7px;font-size:13px;padding:8px 6px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .draw{margin:0 0 12px;padding:10px;border:1px solid rgba(var(--hi-rgb),.5);border-radius:12px;background:rgba(var(--hi-rgb),.07)}
-.draw .btn{width:100%;padding:10px 6px;font-size:14px}.draw .amtTip{margin:7px 0 0}
+.draw .btn{width:100%;padding:10px 6px;font-size:14px}.draw .amtTip{margin:7px 0 0;text-align:center}
 /* 후원 입력: 직업 버튼 아래의 선택한 직업·+표·금액 입력 묶음은 편집창 아래쪽에 붙어 있음(직업 버튼만 스크롤). 편집창이 낮으면(작은 소스) 붙이지 않음: 직업 버튼 칸이 없어짐 */
 .inBar{position:static;margin:8px 0 0}.editor.stick .inBar{position:sticky;bottom:-14px;z-index:2;margin:8px -14px 0;padding:10px 14px 6px;background:#1d1b2a;border-top:1px solid var(--line);box-shadow:0 -10px 18px -8px rgba(0,0,0,.55)}
 /* −표 줄: 왼쪽 고른 직업(1표 금액), 오른쪽 −1·−5·−10표, 맨 오른쪽 마지막 입력 취소(아이콘) */
