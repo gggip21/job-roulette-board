@@ -160,8 +160,8 @@ function fitEditor(){const e=$("editor"),k=edScale();if(!(innerWidth>40&&innerHe
 // 권장 크기: 편집창이 판 오른쪽에 제 크기(1.3배)로 뜨는 너비, 높이 800 이상이면 입력 묶음이 아래에 붙음
 const recSize=z=>({w:Math.ceil((sideX()+ED_W*edScale()+8)/10)*10,h:Math.max(z.h,800)});
 function renderSize(){const z=needSize(),r=recSize(z),bad=!PREVIEW&&(innerWidth<z.w||innerHeight<z.h),wide=innerWidth>=wideW();
-  $("sizeTip").innerHTML=`OBS 소스 크기: <b>너비 ${r.w} · 높이 ${r.h}</b> (지금 설정·배율 기준, 편집창이 판 오른쪽에 떠요)`+
-    (bad?`<br><em>지금은 ${innerWidth}×${innerHeight}라 잘릴 수 있어요</em>`:"");}
+  $("sizeTip").innerHTML=`OBS 소스 크기 <b>너비 ${r.w} · 높이 ${r.h}</b>`+
+    (bad?` <em>지금 ${innerWidth}×${innerHeight}라 잘려요</em>`:"");}
 const need=()=>{if(!picked){toast("먼저 직업을 눌러주세요",1);return false}return true};
 document.querySelectorAll(".editor [data-v]").forEach(b=>b.onclick=()=>{if(need())add(picked,+b.dataset.v*unitOf(picked));});
 document.querySelectorAll(".editor [data-mv]").forEach(b=>b.onclick=()=>{if(need())add(picked,+b.dataset.mv*MU,false,"m");});
