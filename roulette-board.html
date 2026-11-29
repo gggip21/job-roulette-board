@@ -36,7 +36,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.2.0",BOARD_BUILD=4;
+var BOARD_VER="2.2.0",BOARD_BUILD=5;
 /* 바로 시작하기(BETA): 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -766,6 +766,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
   <div class="amtTip hide" id="evTip"><b>크리스마스 이벤트 스킨</b>을 끄려면 아래 스킨을 <b>기본</b>(또는 다른 스킨)으로 바꾸세요.</div>
   <div class="line" style="align-items:flex-start"><span class="lb" style="padding-top:6px">스킨</span><div class="skins" id="sSkin" role="radiogroup" aria-label="스킨"></div></div>
   <div class="line" id="sColBox" style="align-items:flex-start"><label class="lb" style="padding-top:6px">색</label><div class="cols" id="sCols"></div></div>
+  <div class="line chk" id="sGradBox"><span>줄·테두리</span><label><input id="sGrad" type="checkbox">그라데이션 <small>(끄면 단색)</small></label></div>
   <div class="amtTip hide" id="sColLock">이 스킨은 색이 정해져 있어요. 색을 바꾸려면 스킨을 <b>기본</b>으로 고르세요.</div>
   <div class="line chk"><span>움직이는 장식</span><label><input id="sFx" type="checkbox">눈·꽃잎·별·전구 깜빡임</label></div>
   <div class="tip">• 스킨마다 색이 정해져 있어요. 색은 <b>기본</b> 스킨에서만 바꿀 수 있어요.<br>
@@ -846,6 +847,11 @@ const curOp=()=>S.op&&Number.isFinite(S.op.v)?Math.min(100,Math.max(0,S.op.v)):O
 const curShow=k=>S.show[k]?!!S.show[k].v:!!CFG.show[k];
 const banPage=()=>EX.length>0&&curShow("banPage");
 setOp(curOp());
+// 줄·테두리 그라데이션(설정 grad, 끄면 단색): 편집창 꾸미기에서 바꾼 값 S.grad. 설정 페이지에서 바꿔 새로 저장하면(base가 달라지면) 새 파일 값
+const GRAD=CFG.grad!==false;if(S.grad&&S.grad.base!==GRAD) delete S.grad;
+const curGrad=()=>S.grad?!!S.grad.v:GRAD;
+const setGrad=()=>document.getElementById("board").classList.toggle("solid",!curGrad());
+setGrad();
 // ===== 스킨 (목록·색·글꼴·움직이는 장식은 맨 위 board-data, 장식 그림은 skinDeco, 모양은 .sk-이름 CSS) =====
 const SKINS=BD.skins;
 const FXN={snow:24,petal:14,leaf:12,bubble:14,star:30,spark:14};
@@ -1010,7 +1016,7 @@ function render(flash){
   $("sTop").value=top;$("sSec").value=opt("sec");$("sScale").value=opt("scale");$("sOp").value=curOp();$("sOpV").textContent=curOp()+"%";
   $("sBanBox").classList.toggle("hide",!EX.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");$("sAbbr").checked=curShow("abbr");$("sFx").checked=curShow("fx");document.querySelectorAll("#sSkin [data-sk]").forEach(b=>{const on=b.dataset.sk===curSkin();b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});
   if(document.activeElement!==$("sTitle"))$("sTitle").value=curTitle();if(document.activeElement!==$("sSub"))$("sSub").value=curSub();
-  {const lk=curSkin()!==""&&!evActive();$("sColBox").classList.toggle("hide",lk);$("sColLock").classList.toggle("hide",!lk);const cur=JSON.stringify(S.theme&&S.theme.t?S.theme.t:null);$("sCols").innerHTML=`<button class="sk${cur==="null"?" on":""}" data-col="skin">파일 색</button>`+PRESETS.map(([n,t],i)=>`<button data-col="${i}" title="${n}" class="${JSON.stringify(t)===cur?"on":""}" style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></button>`).join("");}
+  {const lk=curSkin()!==""&&!evActive();$("sColBox").classList.toggle("hide",lk);$("sGradBox").classList.toggle("hide",lk);$("sGrad").checked=curGrad();$("sColLock").classList.toggle("hide",!lk);const cur=JSON.stringify(S.theme&&S.theme.t?S.theme.t:null);$("sCols").innerHTML=`<button class="sk${cur==="null"?" on":""}" data-col="skin">파일 색</button>`+PRESETS.map(([n,t],i)=>`<button data-col="${i}" title="${n}" class="${JSON.stringify(t)===cur?"on":""}" style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></button>`).join("");}
   $("evLine").classList.toggle("hide",!evActive());$("evLine").innerHTML=`<span>${EVENT.n} 스킨 적용 중</span><button id="evOff">끄기</button>`;$("list").classList.toggle("flip",pages()>1);
   fitRows(); renderSize(); fitEditor();
 }
@@ -1061,9 +1067,11 @@ function edPlace(x,y){const e=$("editor"),r=e.getBoundingClientRect(),w=r.width|
   h.addEventListener("pointerup",end);h.addEventListener("pointercancel",end);
   h.addEventListener("dblclick",e=>{if(e.target.closest("button")||!document.body.classList.contains("wide"))return;delete S.edPos;save();fitEditor();});
 })();
-function renderSize(){const z=needSize(),bad=!PREVIEW&&(innerWidth<z.w||innerHeight<z.h);
-  $("sizeTip").innerHTML=`OBS 소스 크기: <b>너비 ${z.w} · 높이 ${z.h}</b>`+(bad?` <em>지금은 ${innerWidth}×${innerHeight}라 잘릴 수 있어요</em>`:" (지금 설정·배율 기준)")+
-    (innerWidth<wideW()?`<br>너비를 <b>${wideW()}</b> 이상으로 넉넉하게 잡으면 판이 가운데에 오고, 편집창을 판 옆으로 끌어서 옮길 수 있어요.`:"<br>넓은 소스라 편집창을 판 옆으로 끌어서 옮길 수 있어요. 머리줄을 두 번 누르면 처음 자리로 가요.");}
+// 권장 크기: 판이 가운데, 편집창은 옆(너비 wideW, 높이 800 이상이면 입력 묶음이 아래에 붙음)
+const recSize=z=>({w:wideW(),h:Math.max(z.h,800)});
+function renderSize(){const z=needSize(),r=recSize(z),bad=!PREVIEW&&(innerWidth<z.w||innerHeight<z.h),wide=innerWidth>=wideW();
+  $("sizeTip").innerHTML=`OBS 소스 크기 (지금 설정·배율 기준)<br>권장 <b>너비 ${r.w} · 높이 ${r.h}</b> · 판이 가운데, 편집창은 옆에<br>최소 <b>너비 ${z.w} · 높이 ${z.h}</b> · 편집창이 판 위에`+
+    (bad?`<br><em>지금은 ${innerWidth}×${innerHeight}라 잘릴 수 있어요</em>`:wide?"<br>지금은 넓은 소스라 편집창을 끌어서 옮길 수 있어요. 머리줄을 두 번 누르면 처음 자리로 가요.":"");}
 const need=()=>{if(!picked){toast("먼저 직업을 눌러주세요",1);return false}return true};
 document.querySelectorAll(".editor [data-v]").forEach(b=>b.onclick=()=>{if(need())add(picked,+b.dataset.v*unitOf(picked));});
 document.querySelectorAll(".editor [data-mv]").forEach(b=>b.onclick=()=>{if(need())add(picked,+b.dataset.mv*MU,false,"m");});
@@ -1164,6 +1172,7 @@ let opT;$("sOp").oninput=e=>{const v=+e.target.value;S.op={v,base:OP};setOp(v);$
 $("sOp").onchange=e=>e.target.blur();
 [["sBanned","banned"],["sBanPage","banPage"],["sLiked","liked"],["sRrShow","reroll"],["sTotal","total"],["sCredit","credit"],["sAbbr","abbr"],["sFx","fx"]].forEach(([id,k])=>$(id).onchange=e=>{S.show[k]={v:e.target.checked,base:!!CFG.show[k]};e.target.blur();page=0;restartTimer();save();if(k==="fx")applySkin();render();});
 $("sSkin").innerHTML=Object.entries(SKINS).map(([k,v])=>`<button type="button" role="radio" data-sk="${k}"><i style="background:${(v.t||CFG.theme||{}).acc||"#ff8a1f"}"></i><span>${v.n}</span></button>`).join("");
+$("sGrad").onchange=e=>{S.grad={v:e.target.checked,base:GRAD};e.target.blur();setGrad();save();};
 $("sSkin").onclick=e=>{const b=e.target.closest("[data-sk]");if(!b)return;S.skin={v:b.dataset.sk,base:CFG.skin||""};delete S.theme;b.blur();$("evTip").classList.add("hide");applySkin();save();render();};
 $("sCols").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;const c=b.dataset.col;
   if(c==="skin")delete S.theme;else S.theme={t:{...PRESETS[+c][1]},base:themeBase()};applySkin();save();render();};

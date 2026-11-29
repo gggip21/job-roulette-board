@@ -143,7 +143,10 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .pv iframe{display:block;width:460px;height:var(--pvh,740px);border:0;background:transparent;margin:0 auto}
 .save{display:flex;flex-direction:column;gap:8px}.notes .note{margin:0 0 8px}.notes .note:last-child{margin:0}
 .save .b{justify-content:center;font-size:17px;padding:14px}
-.obs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.5}.obs b{color:var(--hi);font-size:16px}.obs small{display:block;color:var(--sub);font-size:12px}.obs small b{font-size:inherit}.obs .wideTip{margin-top:4px}
+.obs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.5}.obs b{color:var(--hi);font-size:16px}.obs small{display:block;color:var(--sub);font-size:12px}.obs small b{font-size:inherit}
+.obs .oh{margin:0 0 6px}.obs .sz{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:3px 0}.obs .sz small{display:inline;flex-basis:auto}
+.obs .tg2{flex:none;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;color:var(--sub);border:1px solid var(--line)}.obs .tg2.rec{color:#1a1206;background:var(--hi);border-color:var(--hi)}
+.obs .ft{margin-top:6px}
 .save .two{display:flex;gap:8px}.save .two>*{flex:1;justify-content:center}
 /* 받기 / 바로 시작하기(BETA): 버튼에 마우스를 올리면 장단점 */
 .tipw{position:relative;display:flex;flex-direction:column}
@@ -278,20 +281,20 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
     <div class="v2box" id="v2box">
       <div class="v2l">
         <div class="v2t"><b class="v2b">2.0 업데이트</b><strong>스킨 12종</strong></div>
-        <p>생각보다 훨씬 많은 분들이 써 주셔서 정말 감사해요. 방송마다 다른 판을 쓸 수 있도록 스킨을 처음부터 새로 만들었어요. 크리스마스·겨울 눈·레트로 픽셀부터 종이·유리까지, 글꼴과 막대 모양, 후원 효과까지 스킨마다 달라요. 이미 쓰고 있던 판은 업데이트하면 크리스마스 이벤트 장식이 씌워져요.</p>
+        <p>크리스마스부터 종이·유리까지, 글꼴·막대 모양·후원 효과가 스킨마다 달라요.</p>
         <div class="v2btn"><a class="b sm" href="#skins" id="v2skins">스킨 구경하기</a><button type="button" class="b s sm" id="v2howBtn" aria-expanded="false">업데이트 방법</button>
         <details class="ver hide" id="ver"><summary><b id="verV"></b><span id="verT"></span><small id="verD"></small><span class="mo">업데이트 내역</span></summary>
-      <div class="log"><p class="how"><b>이미 쓰고 있다면:</b> 아래 <b>파일 설정 불러오기</b>로 지금 쓰는 파일을 고르고 <b>내 현황판 파일 저장</b>으로 같은 파일에 덮어쓴 뒤, 현황판 편집창(E)에서 <b>판 새로 고침</b>을 누르세요. 표는 그대로 남아요. v1.6부터는 현황판에 뜨는 업데이트 창의 <b>지금 업데이트</b> 버튼 하나로 바뀌어요.</p><div id="verLog"></div></div></details>
+      <div class="log"><p class="how">판에 뜨는 업데이트 창에서 <b>지금 업데이트</b>를 누르면 돼요. 표와 설정은 그대로예요.</p><div id="verLog"></div></div></details>
         </div>
         <div class="v2how hide" id="v2how"><b>이미 쓰고 계신가요?</b>
-          <p><em>v1.6 이상</em> 다음 방송 때 판 위에 뜨는 업데이트 창에서 <b>지금 업데이트</b>를 누르면 끝이에요. 표와 설정은 그대로예요.</p>
-          <p><em>v1.5 이하</em> 아래 <b>파일 설정 불러오기</b>로 지금 쓰는 파일을 고르고 → <b>내 현황판 파일 저장</b>으로 같은 파일에 덮어쓰기 → 현황판 편집창(E)에서 <b>판 새로 고침</b>. 한 번만 하면 다음부터는 버튼 하나로 업데이트돼요.</p>
-          <p class="v2s">내 버전은 현황판 편집창(E) 화면 탭 맨 아래에서 볼 수 있어요. 버전이 안 보이면 v1.5 이하예요.</p></div>
+          <p><em>v1.6 이상</em> 판에 뜨는 업데이트 창에서 <b>지금 업데이트</b>. 표와 설정은 그대로예요.</p>
+          <p><em>v1.5 이하</em> <b>파일 설정 불러오기</b> → <b>내 현황판 파일 저장</b>으로 덮어쓰기 → 편집창(E) <b>판 새로 고침</b>. 한 번만 하면 돼요.</p>
+          <p class="v2s">버전은 편집창(E) 화면 탭 맨 아래에 있어요. 안 보이면 v1.5 이하예요.</p></div>
       </div>
       <a class="v2r" href="#skins" aria-label="스킨 구경하기"><i></i></a>
     </div>
     <h1>메이플 <span>직업 룰렛</span> 현황판<em class="new2">NEW 2.0</em></h1>
-    <p class="lead">시청자가 후원하며 고른 직업의 표와 확률을 방송 화면에 실시간으로 보여주는 현황판이에요. 내 방송에 맞게 설정하고, 파일 하나를 OBS나 프릭샷에 넣으면 끝.</p>
+    <p class="lead">후원으로 고른 직업의 표와 확률을 방송 화면에 실시간으로 보여줘요. 설정하고, 파일 하나를 OBS나 프릭샷에 넣으면 끝.</p>
     <div class="cta">
       <a class="b" href="#setup"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg>내 방송에 맞게 설정하고 다운받기</a>
       <a class="b s" href="download/job-roulette-board.zip" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>기본 설정 그대로 받기 (.zip)</a>
@@ -307,9 +310,9 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
     <h2>내 현황판 설정</h2>
     <div class="progRow"><span>방송 프로그램</span><div class="seg2 progSw"><button type="button" data-p="obs"><img class="pImg" src="img/prog-obs.png" alt="">OBS를 사용해요</button><button type="button" data-p="fs"><img class="pImg" src="img/prog-fs.png" alt="">프릭샷을 사용해요</button></div></div>
     <ol class="flowbar"><li><b>1</b><span>설정하고 <em>파일 저장</em></span></li><li><b>2</b><span><span class="pn">OBS</span>에 <em>브라우저 소스</em>로 추가</span></li><li><b>3</b><span class="po">후원 오면 소스 우클릭 → <em>상호작용</em> 창에서 <em>E</em></span><span class="pf">후원 오면 소스 더블클릭 → <em>상호작용</em> 버튼 → <em>E</em></span></li><li><b>4</b><span><em>집계 완료</em> → 핀볼에 붙여넣기</span></li><li class="more"><a href="#how">자세한 사용법 ↓</a></li></ol>
-    <p class="desc">왼쪽에서 고치면 오른쪽 미리보기에 바로 반영돼요. 다 고쳤으면 <b>내 현황판 파일 저장</b>을 누르세요. 설정은 이 브라우저에 자동 저장돼요.</p>
-    <p class="keep"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><span><b>처음 설정을 잘못해도 괜찮아요.</b> 다시 설정해서 받은 html 파일을 기존 파일에 덮어씌우면 득표수는 그대로 유지돼요.<small>단, 표 금액을 바꾸면 쌓인 금액 기준으로 표 수가 다시 계산돼요.</small></span></p>
-    <p class="keep tagkey"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg><span><em class="ed" style="margin:0 6px 0 0"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em>태그가 붙은 칸은 받은 뒤에도 <span class="po"><b>OBS</b> 소스 우클릭 → 상호작용 창에서 <b>E</b>를 눌러 편집창에서</span><span class="pf"><b>프릭샷</b> 소스 더블클릭 → 속성 창 <b>상호작용</b>에서 <b>E</b>를 눌러 편집창에서</span> 바로 바꿀 수 있어요.<small>태그가 없는 칸은 여기서 다시 설정해 받은 파일을 같은 파일에 덮어쓰면 바뀌어요. 표는 그대로예요.</small></span></p>
+    <p class="desc">고치면 미리보기에 바로 보여요. 설정은 이 브라우저에 자동 저장돼요.</p>
+    <p class="keep"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><span><b>잘못 설정해도 괜찮아요.</b> 다시 받은 파일로 덮어써도 표는 그대로예요.</span></p>
+    <p class="keep tagkey"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg><span><em class="ed" style="margin:0 6px 0 0"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em>붙은 칸은 받은 뒤에도 편집창(E)에서 바로 바꿀 수 있어요.</span></p>
     <div class="grid">
       <div class="form">
         <div class="card">
@@ -321,15 +324,15 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
               <label class="b s sm" style="cursor:pointer">이미지 선택<input type="file" id="avatarFile" accept="image/*" hidden></label>
               <button class="b s sm" id="avatarDel">이미지 빼기</button>
               <span class="ava-txt hide" id="avaTxtBox">대신 보일 글자<input type="text" id="avatarText" maxlength="2" style="width:56px" title="이미지가 없을 때 보일 글자 (1~2자)"></span></div></div>
-          <p class="hint">동그라미나 <b>이미지 선택</b>을 눌러 사진을 고르세요. 정사각형으로 잘려 파일 안에 들어가요. 이미지를 빼면 직접 적은 글자(1~2자)가 대신 보여요.</p>
+          <p class="hint">사진은 정사각형으로 잘려 들어가요. 빼면 적은 글자(1~2자)가 보여요.</p>
         </div>
 
         <div class="card">
-          <h3><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg>테마</h3>
-          <div class="skinsLbl">스킨<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></div>
+          <h3><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg>테마<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></h3>
+          <div class="skinsLbl">스킨</div>
           <div class="skins" id="skins"></div>
-          <p class="hint" style="margin:0 0 14px">판 구성은 그대로, 꾸밈과 색이 바뀌어요. 스킨마다 색이 정해져 있고, 색을 직접 고르려면 <b>기본</b>을 쓰세요.<span id="evHint"><br><b style="color:#ffd166">크리스마스 이벤트:</b> 2.0 전에 받은 판을 업데이트하면 색은 그대로 두고 크리스마스 장식이 씌워져요. 원하지 않으면 편집창(E) 꾸미기 탭에서 스킨을 바꾸면 돼요.</span></p>
-          <div id="colorBox"><div class="skinsLbl">색<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></div>
+          <p class="hint" style="margin:0 0 14px">스킨마다 색이 정해져 있어요. 색을 고르려면 <b>기본</b>을 쓰세요.<span id="evHint"><br><b style="color:#ffd166">크리스마스 이벤트:</b> 2.0 전 판은 업데이트하면 크리스마스 장식이 씌워져요. 편집창(E) 꾸미기에서 바꿀 수 있어요.</span></p>
+          <div id="colorBox"><div class="skinsLbl">색</div>
           <div class="sw" id="presets"></div>
           <div class="colors">
             <label><input type="color" id="c_acc"> 메인</label>
@@ -350,11 +353,11 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
           <label class="tg"><input type="checkbox" id="showLiked"> <span>판 아래에 선호 직업 표시</span></label>
           <label class="tg"><input type="checkbox" id="showCredit"> 오른쪽 아래 작은 제작 표시 (Maple Job Roulette Board)</label>
           <label class="tg"><input type="checkbox" id="showFx"> <span>스킨의 움직이는 장식 <small style="color:var(--sub)">(눈·꽃잎·단풍·별·전구 깜빡임)</small></span></label>
-          <label class="tg"><input type="checkbox" id="showAbbr"> <span>직업 이름 줄여 쓰기 <small style="color:var(--sub)">(데슬·엔버·나로처럼 짧아진 만큼 판 글씨가 커져요. 추첨용 텍스트는 원래 이름)</small></span></label>
+          <label class="tg"><input type="checkbox" id="showAbbr"> <span>직업 이름 줄여 쓰기 <small style="color:var(--sub)">(데슬·엔버·나로)</small></span></label>
           <div class="row" style="margin-top:10px"><label class="k">한 페이지 개수</label><select id="top" style="max-width:120px"><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option></select></div>
           <div class="row"><label class="k">넘김 간격</label><input type="number" id="sec" min="2" max="60" style="max-width:120px"> 초</div>
           <div class="row"><label class="k" for="opacity">배경 투명도</label><span class="hint" style="margin:0">투명</span><input type="range" id="opacity" min="0" max="100" step="5" style="flex:1;min-width:120px;accent-color:var(--acc)"><span class="hint" style="margin:0">진하게</span><b id="opacityV" style="width:46px;text-align:right"></b></div>
-          <p class="hint">표를 받은 직업이 한 페이지보다 많으면 자동으로 다음 페이지로 넘어가요. 크기는 <span class="pn">OBS</span>에서 조절해요.<br>이 칸의 설정은 다시 받지 않아도 현황판 편집창(E)에서 바로 바꿀 수 있어요.</p>
+          <p class="hint">한 페이지보다 많으면 자동으로 넘어가요.</p>
         </div>
 
         <div class="card">
@@ -368,9 +371,9 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
           <div class="sub-opts" id="spOpts">
             <div class="gtabs" id="spTabs"></div>
             <div class="row"><label class="k">이 그룹 1표</label><input class="f" type="number" id="spUnit" min="1" style="max-width:160px"><span class="curE"></span><button type="button" class="b s sm" id="spDel">그룹 삭제</button></div>
-            <p class="hint">금액이 같은 직업끼리 한 그룹으로 묶어요. 다른 그룹에 있는 직업을 누르면 이 그룹으로 옮겨져요.</p>
+            <p class="hint">금액이 같은 직업끼리 묶어요.</p>
             <div class="jobs sp" id="spJobs"></div>
-            <p class="hint">고른 직업은 현황판에 금액 배지가 붙고, +1표 버튼도 이 금액으로 들어가요.</p>
+            <p class="hint">고른 직업은 판에 금액 배지가 붙어요.</p>
           </div>
           <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
           <label class="tg"><input type="checkbox" id="mesoOn"> <svg class="i" aria-hidden="true"><use href="#i-meso"/></svg>메소 후원도 표로 받기</label>
@@ -394,7 +397,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
             <div class="row"><label class="k">횟수</label><select id="rrN" style="max-width:120px"><option value="1">1회</option><option value="2">2회</option><option value="3">3회</option></select></div>
             <div id="rrCosts"></div>
             <label class="tg" style="margin-top:8px"><input type="checkbox" id="rrShowE"> <span>투표 중에도 판에 리롤 표시 <small style="color:var(--sub)">(끄면 집계 완료 뒤에만 나와요)</small><em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></span></label>
-            <p class="hint">위를 끄면 리롤은 처음엔 판에 안 보여요. 투표를 다 받은 뒤 편집창(E) 맨 위 <b>집계 완료 · 추첨 시작</b>을 누르면 판에 리롤 칸이 나오고 모든 회차가 미사용으로 시작해요. 리롤 후원이 오면 <b>판의 리롤 칸을 눌러</b> 사용 처리해요. 이 설정은 받은 뒤 편집창(E) "화면"에서도 바꿀 수 있어요.</p>
+            <p class="hint">끄면 편집창(E) <b>집계 완료 · 추첨 시작</b>을 누른 뒤에 리롤 칸이 나와요. 리롤 후원이 오면 <b>판의 리롤 칸을 눌러</b> 사용 처리해요.</p>
           </div>
         </div>
 
@@ -409,8 +412,8 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 
         <div class="card notes">
           <h3><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>저장할 때 알아 둘 것</h3>
-          <p class="note">저장되는 파일 이름은 <b>roulette-board.html</b>이에요. 설정을 바꿀 때는 저장 창에서 <b><span class="pn">OBS</span>에 넣어 둔 그 파일을 골라 덮어쓰세요.</b> 그다음 <span class="pn">OBS</span> 상호작용 창에서 <b>E → 판 새로 고침</b>을 누르면 방송 중에도 바로 바뀌고, 쌓인 표도 그대로예요. 소스를 다시 넣을 필요는 없어요.</p>
-          <p class="note">다운로드 폴더에 <b>roulette-board (1).html</b>처럼 새 파일이 생겼다면 <span class="po">OBS는</span><span class="pf">프릭샷은</span> 아직 예전 파일을 보고 있어요. 그 파일 이름을 원래대로 바꿔 기존 파일에 덮어쓰세요.</p>
+          <p class="note">설정을 바꿀 때는 <b><span class="pn">OBS</span>에 넣어 둔 roulette-board.html에 덮어쓰고</b> 편집창(E) <b>판 새로 고침</b>. 방송 중에도 되고 표는 그대로예요.</p>
+          <p class="note"><b>roulette-board (1).html</b>처럼 새 이름으로 저장됐다면 이름을 원래대로 바꿔 덮어쓰세요.</p>
         </div>
 
       </div>
@@ -418,7 +421,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
       <div class="side">
        <div class="follow"><div class="stick">
         <div class="save">
-          <div class="obs"><svg class="i" aria-hidden="true"><use href="#i-size"/></svg> <span class="pn">OBS</span> 소스 크기 <b class="obsSize"></b><small>지금 설정에 맞춘 크기예요. 설정을 바꾸면 <span class="pn">OBS</span> 소스 속성의 높이도 이 숫자로 맞춰 주세요.</small><small class="wideTip">소스 너비를 <b class="obsWide"></b> 이상으로 넉넉하게 잡으면 판이 가운데에 오고, 편집창(E)을 판 옆으로 끌어서 옮길 수 있어 편해요.</small></div>
+          <div class="obs"><div class="oh"><svg class="i" aria-hidden="true"><use href="#i-size"/></svg> <span class="pn">OBS</span> 소스 크기</div><div class="sz"><span class="tg2 rec">권장</span><b class="obsRec"></b><small>판이 가운데, 편집창(E)은 판 옆에 끌어서 옮겨요</small></div><div class="sz"><span class="tg2">최소</span><b class="obsSize"></b><small>편집창이 판 위에 떠요</small></div><small class="ft">설정을 바꾸면 높이도 다시 맞춰요.</small></div>
           <div class="tipw"><button class="b" id="saveBtn"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>내 현황판 파일 저장</button>
             <div class="tipb" role="tooltip"><b>파일로 받기</b><ul class="pro"><li>지금까지 쌓은 표가 그대로예요</li></ul><ul class="con"><li>새 버전은 판의 업데이트 버튼으로 받아요</li></ul></div></div>
           <div class="tipw"><button class="b web" id="webBtn"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>바로 시작하기 <em class="beta">BETA</em><small>파일 없이 주소만 <span class="pn">OBS</span>에 붙여 넣어요</small></button>
@@ -429,9 +432,9 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
             <p class="chg">설정이 바뀌어서 주소도 바뀌었어요. 다시 복사해 주세요.</p>
             <ol><li><span class="pn">OBS</span>에서 소스 추가 → <b>브라우저</b>를 골라요.</li>
               <li><span class="po"><b>로컬 파일 체크는 끄고</b> </span><b>URL</b> 칸에 복사한 주소를 붙여 넣어요.</li>
-              <li>너비·높이는 <b class="obsSize"></b>으로 맞춰요.</li>
+              <li>크기는 권장 <b class="obsRec"></b>(최소 <b class="obsSize"></b>)으로 맞춰요.</li>
               <li>설정을 바꾸면 주소가 바뀌어요. 소스 속성의 URL만 새 주소로 바꾸면 <b>표는 그대로</b>예요.</li></ol>
-            <p class="hint">파일로 쓰던 판의 표는 여기로 넘어오지 않아요. 이미 파일로 방송 중이라면 베타 동안은 파일을 계속 쓰는 걸 추천해요.</p>
+            <p class="hint">파일 판의 표는 넘어오지 않아요. 파일로 방송 중이면 그대로 쓰셔도 돼요.</p>
           </div>
           <div class="two"><label class="b s sm" style="cursor:pointer" title="예전에 받은 현황판 파일의 설정을 불러와 이어서 고쳐요(득표수는 방송 프로그램 안에 있어 불러오지 않아요)"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>파일 설정 불러오기<input type="file" id="loadFile" accept=".html,text/html" hidden></label>
             <button class="b s sm" id="resetBtn"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg>처음 설정으로</button></div>
@@ -451,7 +454,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
     <div class="progRow"><span>방송 프로그램</span><div class="seg2 progSw"><button type="button" data-p="obs"><img class="pImg" src="img/prog-obs.png" alt="">OBS를 사용해요</button><button type="button" data-p="fs"><img class="pImg" src="img/prog-fs.png" alt="">프릭샷을 사용해요</button></div></div>
     <div class="steps">
       <div class="card"><h3>파일 저장</h3><p>위에서 설정하고 <b>내 현황판 파일 저장</b>. 파일은 지우지 않을 폴더(예: 문서\방송)에 두세요.</p></div>
-      <div class="card"><h3><span><span class="pn">OBS</span>에 추가</span></h3><p><span class="po">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 체크 후 파일 선택.</span><span class="pf">장면 소스 리스트 + → <b>브라우저</b> 추가 → 속성 창에서 <b>로컬 파일</b> 체크 후 파일 선택.</span> 크기는 <b class="obsSize"></b>.</p></div>
+      <div class="card"><h3><span><span class="pn">OBS</span>에 추가</span></h3><p><span class="po">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 체크 후 파일 선택.</span><span class="pf">장면 소스 리스트 + → <b>브라우저</b> 추가 → 속성 창에서 <b>로컬 파일</b> 체크 후 파일 선택.</span> 크기는 권장 <b class="obsRec"></b>, 최소 <b class="obsSize"></b>.</p></div>
       <div class="card"><h3>후원 입력</h3><p><span class="po">소스 우클릭 → <b>상호작용</b></span><span class="pf">소스 더블클릭 → 속성 창 맨 위 <b>상호작용</b></span> → <b>E</b> 키로 편집창. 직업 버튼 누르고 +1표. 입력 끝나면 E로 닫기.</p></div>
       <div class="card"><h3>핀볼 추첨</h3><p>종료 후 편집창에서 <b>집계 완료</b>를 누르면 자동으로 복사돼요. 핀볼 추첨 사이트에 붙여넣으면 직업과 표 수가 그대로 들어가요.</p></div>
     </div>
@@ -461,11 +464,11 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 <section class="faq">
   <div class="in">
     <h2>자주 묻는 질문</h2>
-    <details><summary>후원이 자동으로 집계되나요?</summary><p>아직은 아니에요. 후원이 오면 <span class="pn">OBS</span> 상호작용 창에서 직접 입력해요. 직업 버튼과 +1표 버튼이라 한 건에 몇 초면 돼요. 많이 써 주시면 자동 집계도 개발해 볼 생각이에요.</p></details>
-    <details><summary>새로 받았는데 방송 화면이 안 바뀌어요</summary><p>① 받은 파일이 <b>roulette-board (1).html</b>처럼 다른 이름으로 저장되지 않았는지 보세요. <span class="pn">OBS</span>에 넣은 파일과 같은 위치·같은 이름으로 덮어써야 해요. ② 덮어쓴 뒤 <span class="pn">OBS</span> 상호작용 창에서 <b>E → 판 새로 고침</b>을 누르세요. 방송 중에도 되고 표는 그대로예요. 그래도 안 바뀌면 <span class="po">OBS를</span><span class="pf">프릭샷을</span> 껐다 켜세요(표는 남아요). 소스를 지우고 다시 넣을 필요는 없어요.</p></details>
-    <details><summary>설정을 바꾸면 쌓인 표가 사라지나요?</summary><p>새로 저장한 파일로 같은 이름 그대로 덮어쓰면 표는 남아요. 표 금액을 바꾸면 쌓인 금액 기준으로 표 수가 다시 계산돼요. 브라우저 소스 속성의 "캐시 새로 고침"은 표를 지울 수 있으니 누르지 마세요.</p></details>
-    <details><summary>편집창이 방송에 보이나요?</summary><p>네, 편집창도 현황판의 일부라 열려 있는 동안 시청자 화면에도 보여요. 입력이 끝나면 E 키로 바로 닫아 주세요.</p></details>
-    <details><summary>새 직업이 나오면요?</summary><p>이 페이지가 업데이트되면 다시 설정·저장해서 덮어쓰면 돼요. "파일 설정 불러오기"로 예전 설정을 그대로 가져올 수 있어요.</p></details>
+    <details><summary>후원이 자동으로 집계되나요?</summary><p>아직은 아니에요. 편집창(E)에서 직업 버튼과 +1표로 한 건에 몇 초면 돼요.</p></details>
+    <details><summary>새로 받았는데 방송 화면이 안 바뀌어요</summary><p>① <b>roulette-board (1).html</b>처럼 다른 이름으로 저장되지 않았는지 보고, 같은 이름으로 덮어쓰세요. ② 편집창(E) <b>판 새로 고침</b>. 그래도 안 되면 <span class="po">OBS를</span><span class="pf">프릭샷을</span> 껐다 켜세요(표는 남아요).</p></details>
+    <details><summary>설정을 바꾸면 쌓인 표가 사라지나요?</summary><p>같은 이름으로 덮어쓰면 표는 남아요. 표 금액을 바꾸면 표 수가 다시 계산돼요. 소스 속성의 "캐시 새로 고침"은 표를 지울 수 있으니 누르지 마세요.</p></details>
+    <details><summary>편집창이 방송에 보이나요?</summary><p>네, 열려 있는 동안 보여요. 입력이 끝나면 E로 닫아 주세요.</p></details>
+    <details><summary>새 직업이 나오면요?</summary><p>판의 업데이트 창에서 <b>지금 업데이트</b>를 누르면 돼요.</p></details>
   </div>
 </section>
 
@@ -578,8 +581,8 @@ $("pv").onload=async()=>{try{const w=$("pv").contentWindow;if(!w.needSize)return
 // 미리보기 칸 높이 = 판 높이에 맞춤(저장 버튼과 함께 화면 안에 들어오도록)
 let PVH=680; // 기본을 넉넉히, 판이 길어지면 늘고 짧아져도 줄이지 않음
 function showSize(){document.querySelector(".pv").style.setProperty("--pvh",PVH+"px");document.querySelectorAll(".obsSize").forEach(e=>e.textContent=`너비 ${SIZE.w} · 높이 ${SIZE.h}`);
-  // 편집창을 판 옆에 둘 수 있는 너비 (현황판 wideW()와 같은 계산: 판 + 양옆에 편집창 460 + 여백)
-  document.querySelectorAll(".obsWide").forEach(e=>e.textContent=Math.ceil((SIZE.w+2*(460+32))/10)*10);}
+  // 권장 = 편집창을 판 옆에 둘 수 있는 크기 (현황판 recSize()와 같은 계산: 너비 = 판 + 양옆에 편집창 460 + 여백, 높이 800 이상)
+  document.querySelectorAll(".obsRec").forEach(e=>e.textContent=`너비 ${Math.ceil((SIZE.w+2*(460+32))/10)*10} · 높이 ${Math.max(SIZE.h,800)}`);}
 showSize();
 // 미리보기 예시 직업: 한 번이라도 직업을 고르면 "처음 설정으로" 전까지 다시 안 띄움
 const DEMO_KEY="mjrb.demoOff";let demoOff=false;try{demoOff=!!localStorage.getItem(DEMO_KEY)}catch(e){}

@@ -104,7 +104,7 @@ function render(flash){
   $("sTop").value=top;$("sSec").value=opt("sec");$("sScale").value=opt("scale");$("sOp").value=curOp();$("sOpV").textContent=curOp()+"%";
   $("sBanBox").classList.toggle("hide",!EX.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");$("sAbbr").checked=curShow("abbr");$("sFx").checked=curShow("fx");document.querySelectorAll("#sSkin [data-sk]").forEach(b=>{const on=b.dataset.sk===curSkin();b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});
   if(document.activeElement!==$("sTitle"))$("sTitle").value=curTitle();if(document.activeElement!==$("sSub"))$("sSub").value=curSub();
-  {const lk=curSkin()!==""&&!evActive();$("sColBox").classList.toggle("hide",lk);$("sColLock").classList.toggle("hide",!lk);const cur=JSON.stringify(S.theme&&S.theme.t?S.theme.t:null);$("sCols").innerHTML=`<button class="sk${cur==="null"?" on":""}" data-col="skin">파일 색</button>`+PRESETS.map(([n,t],i)=>`<button data-col="${i}" title="${n}" class="${JSON.stringify(t)===cur?"on":""}" style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></button>`).join("");}
+  {const lk=curSkin()!==""&&!evActive();$("sColBox").classList.toggle("hide",lk);$("sGradBox").classList.toggle("hide",lk);$("sGrad").checked=curGrad();$("sColLock").classList.toggle("hide",!lk);const cur=JSON.stringify(S.theme&&S.theme.t?S.theme.t:null);$("sCols").innerHTML=`<button class="sk${cur==="null"?" on":""}" data-col="skin">파일 색</button>`+PRESETS.map(([n,t],i)=>`<button data-col="${i}" title="${n}" class="${JSON.stringify(t)===cur?"on":""}" style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></button>`).join("");}
   $("evLine").classList.toggle("hide",!evActive());$("evLine").innerHTML=`<span>${EVENT.n} 스킨 적용 중</span><button id="evOff">끄기</button>`;$("list").classList.toggle("flip",pages()>1);
   fitRows(); renderSize(); fitEditor();
 }
@@ -155,9 +155,11 @@ function edPlace(x,y){const e=$("editor"),r=e.getBoundingClientRect(),w=r.width|
   h.addEventListener("pointerup",end);h.addEventListener("pointercancel",end);
   h.addEventListener("dblclick",e=>{if(e.target.closest("button")||!document.body.classList.contains("wide"))return;delete S.edPos;save();fitEditor();});
 })();
-function renderSize(){const z=needSize(),bad=!PREVIEW&&(innerWidth<z.w||innerHeight<z.h);
-  $("sizeTip").innerHTML=`OBS 소스 크기: <b>너비 ${z.w} · 높이 ${z.h}</b>`+(bad?` <em>지금은 ${innerWidth}×${innerHeight}라 잘릴 수 있어요</em>`:" (지금 설정·배율 기준)")+
-    (innerWidth<wideW()?`<br>너비를 <b>${wideW()}</b> 이상으로 넉넉하게 잡으면 판이 가운데에 오고, 편집창을 판 옆으로 끌어서 옮길 수 있어요.`:"<br>넓은 소스라 편집창을 판 옆으로 끌어서 옮길 수 있어요. 머리줄을 두 번 누르면 처음 자리로 가요.");}
+// 권장 크기: 판이 가운데, 편집창은 옆(너비 wideW, 높이 800 이상이면 입력 묶음이 아래에 붙음)
+const recSize=z=>({w:wideW(),h:Math.max(z.h,800)});
+function renderSize(){const z=needSize(),r=recSize(z),bad=!PREVIEW&&(innerWidth<z.w||innerHeight<z.h),wide=innerWidth>=wideW();
+  $("sizeTip").innerHTML=`OBS 소스 크기 (지금 설정·배율 기준)<br>권장 <b>너비 ${r.w} · 높이 ${r.h}</b> · 판이 가운데, 편집창은 옆에<br>최소 <b>너비 ${z.w} · 높이 ${z.h}</b> · 편집창이 판 위에`+
+    (bad?`<br><em>지금은 ${innerWidth}×${innerHeight}라 잘릴 수 있어요</em>`:wide?"<br>지금은 넓은 소스라 편집창을 끌어서 옮길 수 있어요. 머리줄을 두 번 누르면 처음 자리로 가요.":"");}
 const need=()=>{if(!picked){toast("먼저 직업을 눌러주세요",1);return false}return true};
 document.querySelectorAll(".editor [data-v]").forEach(b=>b.onclick=()=>{if(need())add(picked,+b.dataset.v*unitOf(picked));});
 document.querySelectorAll(".editor [data-mv]").forEach(b=>b.onclick=()=>{if(need())add(picked,+b.dataset.mv*MU,false,"m");});

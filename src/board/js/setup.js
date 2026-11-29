@@ -70,3 +70,8 @@ const curOp=()=>S.op&&Number.isFinite(S.op.v)?Math.min(100,Math.max(0,S.op.v)):O
 const curShow=k=>S.show[k]?!!S.show[k].v:!!CFG.show[k];
 const banPage=()=>EX.length>0&&curShow("banPage");
 setOp(curOp());
+// 줄·테두리 그라데이션(설정 grad, 끄면 단색): 편집창 꾸미기에서 바꾼 값 S.grad. 설정 페이지에서 바꿔 새로 저장하면(base가 달라지면) 새 파일 값
+const GRAD=CFG.grad!==false;if(S.grad&&S.grad.base!==GRAD) delete S.grad;
+const curGrad=()=>S.grad?!!S.grad.v:GRAD;
+const setGrad=()=>document.getElementById("board").classList.toggle("solid",!curGrad());
+setGrad();

@@ -95,6 +95,7 @@ let opT;$("sOp").oninput=e=>{const v=+e.target.value;S.op={v,base:OP};setOp(v);$
 $("sOp").onchange=e=>e.target.blur();
 [["sBanned","banned"],["sBanPage","banPage"],["sLiked","liked"],["sRrShow","reroll"],["sTotal","total"],["sCredit","credit"],["sAbbr","abbr"],["sFx","fx"]].forEach(([id,k])=>$(id).onchange=e=>{S.show[k]={v:e.target.checked,base:!!CFG.show[k]};e.target.blur();page=0;restartTimer();save();if(k==="fx")applySkin();render();});
 $("sSkin").innerHTML=Object.entries(SKINS).map(([k,v])=>`<button type="button" role="radio" data-sk="${k}"><i style="background:${(v.t||CFG.theme||{}).acc||"#ff8a1f"}"></i><span>${v.n}</span></button>`).join("");
+$("sGrad").onchange=e=>{S.grad={v:e.target.checked,base:GRAD};e.target.blur();setGrad();save();};
 $("sSkin").onclick=e=>{const b=e.target.closest("[data-sk]");if(!b)return;S.skin={v:b.dataset.sk,base:CFG.skin||""};delete S.theme;b.blur();$("evTip").classList.add("hide");applySkin();save();render();};
 $("sCols").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;const c=b.dataset.col;
   if(c==="skin")delete S.theme;else S.theme={t:{...PRESETS[+c][1]},base:themeBase()};applySkin();save();render();};
