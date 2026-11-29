@@ -144,9 +144,6 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .save{display:flex;flex-direction:column;gap:8px}.notes .note{margin:0 0 8px}.notes .note:last-child{margin:0}
 .save .b{justify-content:center;font-size:17px;padding:14px}
 .obs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.5}.obs b{color:var(--hi);font-size:16px}.obs small{display:block;color:var(--sub);font-size:12px}.obs small b{font-size:inherit}
-.obs .oh{margin:0 0 6px}.obs .sz{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:3px 0}.obs .sz small{display:inline;flex-basis:auto}
-.obs .tg2{flex:none;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;color:var(--sub);border:1px solid var(--line)}.obs .tg2.rec{color:#1a1206;background:var(--hi);border-color:var(--hi)}
-.obs .ft{margin-top:6px}
 .save .two{display:flex;gap:8px}.save .two>*{flex:1;justify-content:center}
 /* 받기 / 바로 시작하기(BETA): 버튼에 마우스를 올리면 장단점 */
 .tipw{position:relative;display:flex;flex-direction:column}
@@ -421,7 +418,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
       <div class="side">
        <div class="follow"><div class="stick">
         <div class="save">
-          <div class="obs"><div class="oh"><svg class="i" aria-hidden="true"><use href="#i-size"/></svg> <span class="pn">OBS</span> 소스 크기</div><div class="sz"><span class="tg2 rec">권장</span><b class="obsRec"></b><small>판이 가운데, 편집창(E)은 판 옆에 끌어서 옮겨요</small></div><div class="sz"><span class="tg2">최소</span><b class="obsSize"></b><small>편집창이 판 위에 떠요</small></div><small class="ft">설정을 바꾸면 높이도 다시 맞춰요.</small></div>
+          <div class="obs"><svg class="i" aria-hidden="true"><use href="#i-size"/></svg> <span class="pn">OBS</span> 소스 크기 <b class="obsRec"></b><small>편집창(E)이 판 오른쪽에 떠서 판을 안 가려요. 설정을 바꾸면 높이도 다시 맞춰요.</small></div>
           <div class="tipw"><button class="b" id="saveBtn"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>내 현황판 파일 저장</button>
             <div class="tipb" role="tooltip"><b>파일로 받기</b><ul class="pro"><li>지금까지 쌓은 표가 그대로예요</li></ul><ul class="con"><li>새 버전은 판의 업데이트 버튼으로 받아요</li></ul></div></div>
           <div class="tipw"><button class="b web" id="webBtn"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>바로 시작하기 <em class="beta">BETA</em><small>파일 없이 주소만 <span class="pn">OBS</span>에 붙여 넣어요</small></button>
@@ -432,7 +429,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
             <p class="chg">설정이 바뀌어서 주소도 바뀌었어요. 다시 복사해 주세요.</p>
             <ol><li><span class="pn">OBS</span>에서 소스 추가 → <b>브라우저</b>를 골라요.</li>
               <li><span class="po"><b>로컬 파일 체크는 끄고</b> </span><b>URL</b> 칸에 복사한 주소를 붙여 넣어요.</li>
-              <li>크기는 권장 <b class="obsRec"></b>(최소 <b class="obsSize"></b>)으로 맞춰요.</li>
+              <li>크기는 <b class="obsRec"></b>으로 맞춰요.</li>
               <li>설정을 바꾸면 주소가 바뀌어요. 소스 속성의 URL만 새 주소로 바꾸면 <b>표는 그대로</b>예요.</li></ol>
             <p class="hint">파일 판의 표는 넘어오지 않아요. 파일로 방송 중이면 그대로 쓰셔도 돼요.</p>
           </div>
@@ -454,7 +451,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
     <div class="progRow"><span>방송 프로그램</span><div class="seg2 progSw"><button type="button" data-p="obs"><img class="pImg" src="img/prog-obs.png" alt="">OBS를 사용해요</button><button type="button" data-p="fs"><img class="pImg" src="img/prog-fs.png" alt="">프릭샷을 사용해요</button></div></div>
     <div class="steps">
       <div class="card"><h3>파일 저장</h3><p>위에서 설정하고 <b>내 현황판 파일 저장</b>. 파일은 지우지 않을 폴더(예: 문서\방송)에 두세요.</p></div>
-      <div class="card"><h3><span><span class="pn">OBS</span>에 추가</span></h3><p><span class="po">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 체크 후 파일 선택.</span><span class="pf">장면 소스 리스트 + → <b>브라우저</b> 추가 → 속성 창에서 <b>로컬 파일</b> 체크 후 파일 선택.</span> 크기는 권장 <b class="obsRec"></b>, 최소 <b class="obsSize"></b>.</p></div>
+      <div class="card"><h3><span><span class="pn">OBS</span>에 추가</span></h3><p><span class="po">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 체크 후 파일 선택.</span><span class="pf">장면 소스 리스트 + → <b>브라우저</b> 추가 → 속성 창에서 <b>로컬 파일</b> 체크 후 파일 선택.</span> 크기는 <b class="obsRec"></b>.</p></div>
       <div class="card"><h3>후원 입력</h3><p><span class="po">소스 우클릭 → <b>상호작용</b></span><span class="pf">소스 더블클릭 → 속성 창 맨 위 <b>상호작용</b></span> → <b>E</b> 키로 편집창. 직업 버튼 누르고 +1표. 입력 끝나면 E로 닫기.</p></div>
       <div class="card"><h3>핀볼 추첨</h3><p>종료 후 편집창에서 <b>집계 완료</b>를 누르면 자동으로 복사돼요. 핀볼 추첨 사이트에 붙여넣으면 직업과 표 수가 그대로 들어가요.</p></div>
     </div>
@@ -581,8 +578,8 @@ $("pv").onload=async()=>{try{const w=$("pv").contentWindow;if(!w.needSize)return
 // 미리보기 칸 높이 = 판 높이에 맞춤(저장 버튼과 함께 화면 안에 들어오도록)
 let PVH=680; // 기본을 넉넉히, 판이 길어지면 늘고 짧아져도 줄이지 않음
 function showSize(){document.querySelector(".pv").style.setProperty("--pvh",PVH+"px");document.querySelectorAll(".obsSize").forEach(e=>e.textContent=`너비 ${SIZE.w} · 높이 ${SIZE.h}`);
-  // 권장 = 편집창을 판 옆에 둘 수 있는 크기 (현황판 recSize()와 같은 계산: 너비 = 판 + 양옆에 편집창 460 + 여백, 높이 800 이상)
-  document.querySelectorAll(".obsRec").forEach(e=>e.textContent=`너비 ${Math.ceil((SIZE.w+2*(460+32))/10)*10} · 높이 ${Math.max(SIZE.h,800)}`);}
+  // 권장 = 편집창이 판 오른쪽에 뜨는 크기 (현황판 recSize()와 같은 계산: 너비 = 판 440 + 틈 8 + 편집창 460×1.3 + 8, 높이 800 이상)
+  document.querySelectorAll(".obsRec").forEach(e=>e.textContent=`너비 ${Math.ceil((SIZE.w-20+8+460*1.3+8)/10)*10} · 높이 ${Math.max(SIZE.h,800)}`);}
 showSize();
 // 미리보기 예시 직업: 한 번이라도 직업을 고르면 "처음 설정으로" 전까지 다시 안 띄움
 const DEMO_KEY="mjrb.demoOff";let demoOff=false;try{demoOff=!!localStorage.getItem(DEMO_KEY)}catch(e){}

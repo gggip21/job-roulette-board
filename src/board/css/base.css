@@ -70,6 +70,9 @@ body{overflow:hidden}
 .row.two .val{flex-direction:column-reverse;align-items:flex-end;gap:1px}.list .row.two .val .c{font-size:12px}
 .val .p{font-family:'Black Han Sans';font-size:18px;color:var(--hi)}
 .val .c{font-size:15px;color:var(--txt);font-weight:900}
+/* 줄 나누기(fitRows): 이름 칸 고정 폭(--nmw), 득표·확률은 남는 폭에 꽉 차는 크기(--vc 표, --vp 확률) */
+.list.fit .row{grid-template-columns:19px var(--nmw) minmax(0,1fr)}:where(.board[class*=" sk-"]) .list.fit .row{grid-template-columns:26px var(--nmw) minmax(0,1fr)}
+.list.fit .val{min-width:0}.list.fit .val .c{font-size:var(--vc)!important}.list.fit .val .p{font-size:var(--vp)!important}
 .row.flash{animation:flash 1s}
 /* 투표 중: 줄에 마우스를 올리면 표 수 양옆에 −/+ (1표). 확률은 잠시 숨김 */
 .val .hbw{display:none;flex:none;gap:1px;align-self:center}.val .hbw .hb:first-child{border-radius:7px 0 0 7px}.val .hbw .hb:last-child{border-radius:0 7px 7px 0}

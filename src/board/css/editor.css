@@ -7,15 +7,7 @@
 .ehb{display:flex;gap:6px}.ehb button{position:relative;display:inline-flex;align-items:center;gap:4px}.ehb .i{width:15px;height:15px}
 .ehead button{border:0;background:#37344f;color:var(--txt);border-radius:8px;padding:5px 10px;font-weight:900;cursor:pointer}
 body.edit .editor{display:block}
-/* 넓은 소스: 편집창을 판 옆에 띄우고 머리줄(손잡이)을 끌어서 옮김. 한 번 옮기기 전까지 "끌어서 옮겨요" 안내 */
-.ehead{gap:8px}.ehead .ehb{margin-left:auto}.grip,.mvHint{display:none}
-body.wide .ehead{cursor:grab;user-select:none;touch-action:none}body.wide.edDrag .ehead{cursor:grabbing}
-body.wide .grip{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:28px;margin:-4px -4px -4px -6px;border-radius:7px;color:#8c88a8;transition:color .15s,background .15s}
-body.wide .grip .i{width:18px;height:18px}body.wide .ehead:hover .grip,body.edDrag .grip{color:var(--acc);background:#2a2844}
-body.wide .mvHint{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:900;white-space:nowrap;color:var(--on-acc);background:var(--acc);border-radius:999px;padding:3px 8px 3px 6px;animation:mvNudge 1.8s ease-in-out infinite}
-body.wide .mvHint .i{width:13px;height:13px;stroke-width:2.4}body.wide.edMoved .mvHint{display:none}
-@keyframes mvNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
-body.edDrag .editor{box-shadow:0 18px 44px rgba(0,0,0,.7),0 0 0 2px var(--acc)}
+.ehead{gap:8px}.ehead .ehb{margin-left:auto}
 .editor.peek{opacity:.22}
 .editor h3{margin:2px 0 8px;font-size:15px;font-weight:900;color:var(--acc)}
 .editor select{font:inherit;font-size:14px;font-weight:700;padding:7px 9px;background:#2a2844;color:var(--txt);border:1px solid #3d3a5a;border-radius:8px;min-width:0;cursor:pointer}.editor select option{background:#2a2844;color:var(--txt)}

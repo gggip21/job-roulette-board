@@ -110,14 +110,26 @@ function render(flash){
 }
 // 이름이 잘리지 않게: 이름 글자 줄이기 → 이 페이지 표·퍼센트 글자를 조금 줄이기 → 그래도 안 되는 줄만 두 줄
 function fitRows(){
+  // 줄 나누기(D57): 직업 이름 칸 = 한글 3글자 폭으로 고정, 남는 폭은 득표·확률 칸. 득표·확률 글씨는 "99표 99.9%"(표가 더 많으면 그 수)가
+  // 그 칸에 꽉 차는 크기로 모든 줄이 똑같이 씀. 3글자보다 긴 이름은 이름 칸 안에서 글씨만 줄어듦(끝까지 안 맞으면 …)
   const L=$("list"),rows=[...L.querySelectorAll(".row")],nm=r=>r.querySelector(".name"),cut=r=>{const n=nm(r),g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().width>n.getBoundingClientRect().width-.3;};
-  // 줄여 쓰기를 켜면 이름이 짧아진 만큼 글자를 키움(넘치면 한 줄에 맞을 때까지 줄임)
   const FSK={paper:1.22,halloween:1.22,sakura:1.14,newyear:1.06,snow:1.04,night:1.04,summer:1.06},mul=FSK[curSkin()]||1;
-  const big=Math.round(20*mul*2)/2, /* 줄여 쓰기와 상관없이 20px에서 시작, 긴 이름만 맞을 때까지 줄어듦 */fit=(r,min)=>{const n=nm(r);n.style.fontSize=big+"px";for(let f=big-.5;cut(r)&&f>=min;f-=.5)n.style.fontSize=f+"px";return !cut(r);};
-  L.classList.remove("sm"); L.classList.toggle("ab",curShow("abbr")); rows.forEach(r=>r.classList.remove("two"));
-  if(rows.map(r=>fit(r,13)).every(Boolean)) return;
-  L.classList.add("sm");
-  rows.forEach(r=>{if(!fit(r,11)){r.classList.add("two");fit(r,11);}});
+  const big=Math.round(20*mul*2)/2;
+  L.classList.remove("sm","fit");L.classList.toggle("ab",curShow("abbr"));rows.forEach(r=>r.classList.remove("two"));
+  if(!rows.length)return;
+  // 이름 칸: 한글 3글자(스킨 글꼴·기본 크기) 폭, 줄 안쪽 폭의 45%까지
+  const r0=rows[0],n0=nm(r0),pr=document.createElement("span");pr.textContent="가나다";pr.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font-size:${big}px`;
+  n0.appendChild(pr);const w3=pr.getBoundingClientRect().width;pr.remove();
+  const inner=r0.clientWidth-parseFloat(getComputedStyle(r0).paddingLeft)-parseFloat(getComputedStyle(r0).paddingRight);
+  L.style.setProperty("--nmw",Math.ceil(Math.min(w3+2,inner*.45))+"px");L.classList.add("fit");
+  // 득표·확률: 가장 긴 경우(999표 또는 지금 가장 큰 표 수, 99.9%)가 칸에 꽉 차는 배율. 줄 높이에 맞게 위쪽 제한
+  const v0=r0.querySelector(".val"),most=Math.max(99,...rows.map(r=>parseInt((r.querySelector(".val .c")?.textContent||"").replace(/[^\d]/g,""))||0));
+  const pv=document.createElement("div");pv.className="val";pv.style.cssText="position:absolute;visibility:hidden;left:0;top:0;--vc:15px;--vp:18px";pv.innerHTML=`<span class="c">${fmt(most)}표</span><span class="p">99.9%</span>`;
+  r0.appendChild(pv);const W0=pv.getBoundingClientRect().width;pv.remove();
+  const avail=v0.getBoundingClientRect().width,rh=r0.clientHeight,k=Math.max(.6,Math.min(avail/W0,(rh-8)/18/1.15));
+  L.style.setProperty("--vc",(15*k).toFixed(1)+"px");L.style.setProperty("--vp",(18*k).toFixed(1)+"px");
+  // 이름: 기본 크기에서 시작해 이름 칸에 맞을 때까지 줄임
+  rows.forEach(r=>{const n=nm(r);n.style.fontSize=big+"px";for(let f=big-.5;cut(r)&&f>=10;f-=.5)n.style.fontSize=f+"px";});
 }
 // 지금 설정에서 필요한 OBS 소스 크기 (표가 아주 많아져 아래쪽이 두 줄이 되는 경우까지 포함)
 function needSize(){
@@ -132,34 +144,22 @@ function needSize(){
   return {w:up(460),h:up(Math.max(500,H+30))};
 }
 // 편집창 크기: 기본 1.3배, 판 크기 배율을 올리면 같이 커짐. 창(소스) 안에 맞게 너비·높이를 나눠 잡음
-// 넓은 소스(너비 wideW() 이상 = 판 양옆에 편집창이 들어감): 판을 가운데 위에 두고, 편집창은 판 옆에 띄워 머리줄을 끌어서 옮김. 위치는 S.edPos (D56)
-const ED_BASE=1.3,ED_W=460,ED_GAP=16;
-const wideW=()=>Math.ceil((460*opt("scale")+2*(ED_W+2*ED_GAP))/10)*10;
-function fitEditor(){const e=$("editor"),k=Math.max(ED_BASE,ED_BASE*opt("scale"));if(!(innerWidth>40&&innerHeight>40))return; // 창 크기를 아직 모르면 다음 기회에
-  const wide=!PREVIEW&&innerWidth>=wideW(),bw=440*opt("scale"),L=wide?Math.floor((innerWidth-bw)/2):0;
-  document.body.classList.toggle("wide",wide);document.body.classList.toggle("edMoved",!!S.edMoved);$("wrap").style.marginLeft=wide?L+"px":"";
+// 넓은 소스(너비 wideW() 이상 = 판 오른쪽에 편집창이 들어감): 판은 왼쪽 위 그대로, 편집창은 판 오른쪽에 고정 (D58)
+const ED_BASE=1.3,ED_W=460,ED_GAP=8;
+const sideX=()=>Math.round(440*opt("scale"))+ED_GAP;           // 판(바깥 여백 포함) 오른쪽 끝 + 틈
+const edScale=()=>Math.max(ED_BASE,ED_BASE*opt("scale"));
+const wideW=()=>Math.ceil((sideX()+ED_W+8)/10)*10;              // 편집창 1배가 들어가는 너비(이보다 좁으면 예전처럼 판 위에 뜸)
+function fitEditor(){const e=$("editor"),k=edScale();if(!(innerWidth>40&&innerHeight>40))return; // 창 크기를 아직 모르면 다음 기회에
+  const wide=!PREVIEW&&innerWidth>=wideW();document.body.classList.toggle("wide",wide);
   e.style.boxSizing="border-box";e.style.transformOrigin="0 0";e.style.right=e.style.bottom="auto";
   if(!wide){e.style.transform=`scale(${k})`;e.style.left=e.style.top="";e.style.width=Math.min(460,(innerWidth-16)/k)+"px";e.style.height=Math.max(120,(innerHeight-16)/k)+"px";e.classList.toggle("stick",(innerHeight-16)/k>=560);return;}
-  const kw=Math.min(k,(L-2*ED_GAP)/ED_W);e.style.transform=`scale(${kw})`;e.style.width=ED_W+"px";e.style.height=Math.max(120,(innerHeight-16)/kw)+"px";
-  edPlace(S.edPos?S.edPos.x:L+bw+ED_GAP,S.edPos?S.edPos.y:8);e.classList.toggle("stick",(innerHeight-16)/kw>=560);}
-// 편집창을 창 안에서만 움직이게
-function edPlace(x,y){const e=$("editor"),r=e.getBoundingClientRect(),w=r.width||ED_W,h=r.height||0;
-  x=Math.round(Math.min(Math.max(8,x),innerWidth-w-8));y=Math.round(Math.min(Math.max(8,y),Math.max(8,innerHeight-h-8)));e.style.left=x+"px";e.style.top=y+"px";}
-// 머리줄(버튼 말고)을 끌면 옮김, 두 번 누르면 처음 자리(판 오른쪽)
-(function(){const h=$("ehead");let d=null;
-  h.addEventListener("pointerdown",e=>{if(e.button||!document.body.classList.contains("wide")||e.target.closest("button"))return;
-    const r=$("editor").getBoundingClientRect();d={dx:e.clientX-r.left,dy:e.clientY-r.top,x:e.clientX,y:e.clientY,mv:false};h.setPointerCapture(e.pointerId);document.body.classList.add("edDrag");e.preventDefault();});
-  h.addEventListener("pointermove",e=>{if(!d)return;if(Math.abs(e.clientX-d.x)+Math.abs(e.clientY-d.y)>3)d.mv=true;if(d.mv)edPlace(e.clientX-d.dx,e.clientY-d.dy);});
-  const end=()=>{if(!d)return;const mv=d.mv;d=null;document.body.classList.remove("edDrag");if(!mv)return;
-    const e=$("editor");S.edPos={x:parseFloat(e.style.left),y:parseFloat(e.style.top)};S.edMoved=1;document.body.classList.add("edMoved");save();};
-  h.addEventListener("pointerup",end);h.addEventListener("pointercancel",end);
-  h.addEventListener("dblclick",e=>{if(e.target.closest("button")||!document.body.classList.contains("wide"))return;delete S.edPos;save();fitEditor();});
-})();
-// 권장 크기: 판이 가운데, 편집창은 옆(너비 wideW, 높이 800 이상이면 입력 묶음이 아래에 붙음)
-const recSize=z=>({w:wideW(),h:Math.max(z.h,800)});
+  const x=sideX(),kw=Math.min(k,(innerWidth-x-8)/ED_W);e.style.transform=`scale(${kw})`;e.style.width=ED_W+"px";e.style.height=Math.max(120,(innerHeight-16)/kw)+"px";
+  e.style.left=x+"px";e.style.top="8px";e.classList.toggle("stick",(innerHeight-16)/kw>=560);}
+// 권장 크기: 편집창이 판 오른쪽에 제 크기(1.3배)로 뜨는 너비, 높이 800 이상이면 입력 묶음이 아래에 붙음
+const recSize=z=>({w:Math.ceil((sideX()+ED_W*edScale()+8)/10)*10,h:Math.max(z.h,800)});
 function renderSize(){const z=needSize(),r=recSize(z),bad=!PREVIEW&&(innerWidth<z.w||innerHeight<z.h),wide=innerWidth>=wideW();
-  $("sizeTip").innerHTML=`OBS 소스 크기 (지금 설정·배율 기준)<br>권장 <b>너비 ${r.w} · 높이 ${r.h}</b> · 판이 가운데, 편집창은 옆에<br>최소 <b>너비 ${z.w} · 높이 ${z.h}</b> · 편집창이 판 위에`+
-    (bad?`<br><em>지금은 ${innerWidth}×${innerHeight}라 잘릴 수 있어요</em>`:wide?"<br>지금은 넓은 소스라 편집창을 끌어서 옮길 수 있어요. 머리줄을 두 번 누르면 처음 자리로 가요.":"");}
+  $("sizeTip").innerHTML=`OBS 소스 크기: <b>너비 ${r.w} · 높이 ${r.h}</b> (지금 설정·배율 기준, 편집창이 판 오른쪽에 떠요)`+
+    (bad?`<br><em>지금은 ${innerWidth}×${innerHeight}라 잘릴 수 있어요</em>`:"");}
 const need=()=>{if(!picked){toast("먼저 직업을 눌러주세요",1);return false}return true};
 document.querySelectorAll(".editor [data-v]").forEach(b=>b.onclick=()=>{if(need())add(picked,+b.dataset.v*unitOf(picked));});
 document.querySelectorAll(".editor [data-mv]").forEach(b=>b.onclick=()=>{if(need())add(picked,+b.dataset.mv*MU,false,"m");});

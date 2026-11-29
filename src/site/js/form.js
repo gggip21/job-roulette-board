@@ -44,8 +44,8 @@ $("pv").onload=async()=>{try{const w=$("pv").contentWindow;if(!w.needSize)return
 // 미리보기 칸 높이 = 판 높이에 맞춤(저장 버튼과 함께 화면 안에 들어오도록)
 let PVH=680; // 기본을 넉넉히, 판이 길어지면 늘고 짧아져도 줄이지 않음
 function showSize(){document.querySelector(".pv").style.setProperty("--pvh",PVH+"px");document.querySelectorAll(".obsSize").forEach(e=>e.textContent=`너비 ${SIZE.w} · 높이 ${SIZE.h}`);
-  // 권장 = 편집창을 판 옆에 둘 수 있는 크기 (현황판 recSize()와 같은 계산: 너비 = 판 + 양옆에 편집창 460 + 여백, 높이 800 이상)
-  document.querySelectorAll(".obsRec").forEach(e=>e.textContent=`너비 ${Math.ceil((SIZE.w+2*(460+32))/10)*10} · 높이 ${Math.max(SIZE.h,800)}`);}
+  // 권장 = 편집창이 판 오른쪽에 뜨는 크기 (현황판 recSize()와 같은 계산: 너비 = 판 440 + 틈 8 + 편집창 460×1.3 + 8, 높이 800 이상)
+  document.querySelectorAll(".obsRec").forEach(e=>e.textContent=`너비 ${Math.ceil((SIZE.w-20+8+460*1.3+8)/10)*10} · 높이 ${Math.max(SIZE.h,800)}`);}
 showSize();
 // 미리보기 예시 직업: 한 번이라도 직업을 고르면 "처음 설정으로" 전까지 다시 안 띄움
 const DEMO_KEY="mjrb.demoOff";let demoOff=false;try{demoOff=!!localStorage.getItem(DEMO_KEY)}catch(e){}

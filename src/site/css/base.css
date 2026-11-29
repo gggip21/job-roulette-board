@@ -126,9 +126,6 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .save{display:flex;flex-direction:column;gap:8px}.notes .note{margin:0 0 8px}.notes .note:last-child{margin:0}
 .save .b{justify-content:center;font-size:17px;padding:14px}
 .obs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.5}.obs b{color:var(--hi);font-size:16px}.obs small{display:block;color:var(--sub);font-size:12px}.obs small b{font-size:inherit}
-.obs .oh{margin:0 0 6px}.obs .sz{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin:3px 0}.obs .sz small{display:inline;flex-basis:auto}
-.obs .tg2{flex:none;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;color:var(--sub);border:1px solid var(--line)}.obs .tg2.rec{color:#1a1206;background:var(--hi);border-color:var(--hi)}
-.obs .ft{margin-top:6px}
 .save .two{display:flex;gap:8px}.save .two>*{flex:1;justify-content:center}
 /* 받기 / 바로 시작하기(BETA): 버튼에 마우스를 올리면 장단점 */
 .tipw{position:relative;display:flex;flex-direction:column}
