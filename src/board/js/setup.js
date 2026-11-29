@@ -1,6 +1,6 @@
 let CFG={};
 try{CFG=JSON.parse(document.getElementById("board-config").textContent)}catch(e){}
-// 바로 시작하기(BETA): 주소의 설정으로 바꿈. 프로필 그림이 빠져 있으면(기본 그림) 이 파일의 기본 그림을 씀. _로 시작하는 키는 받지 않음
+// 바로 시작하기: 주소의 설정으로 바꿈. 프로필 그림이 빠져 있으면(기본 그림) 이 파일의 기본 그림을 씀. _로 시작하는 키는 받지 않음
 const WEB=!!BOARD_WEB,WEB_BAD=!!(BOARD_WEB&&BOARD_WEB._bad);
 if(WEB&&!WEB_BAD){const img=CFG.avatarImg;CFG={};for(const k in BOARD_WEB)if(k[0]!=="_")CFG[k]=BOARD_WEB[k];if(!("avatarImg" in CFG))CFG.avatarImg=img;}
 // 2.0 전에 받은 파일에는 skin 설정이 없음 → 크리스마스 이벤트는 이런 예전 파일(업데이트한 판)에만 씌움
@@ -28,7 +28,9 @@ const GROUPS=GROUPS_ALL.map(([g,l])=>[g,l.filter(j=>!EX.includes(j))]).filter(g=
 const SHORT=BD.short;
 // 판에 줄여 쓰는 이름 (표시 설정 "직업 이름 줄여 쓰기"). 편집창 버튼·추첨용 텍스트는 SHORT만 씀
 const ABBR=BD.abbr;
-const full=j=>SHORT[j]||j;
+// 스트리머 픽: "스트리머가 원하는 직업 n표" 후원을 모아 두는 칸. 표와 같은 저장(S.data·S.meso)의 특별 키, 순위·확률·추첨에는 안 들어감 (D60)
+const PICK="__pick";
+const full=j=>j===PICK?"스트리머 픽":SHORT[j]||j;
 const disp=j=>(curShow("abbr")&&ABBR[j])||full(j);
 const CUR=CFG.currency||"원";
 const UNIT=Math.max(1,+CFG.unit||1), MU=Math.max(1,+CFG.meso.unit||1);

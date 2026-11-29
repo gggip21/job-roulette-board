@@ -52,7 +52,7 @@
         </div>
         <div class="v2how hide" id="v2how"><b>이미 쓰고 계신가요?</b>
           <p><em>v1.6 이상</em> 판에 뜨는 업데이트 창에서 <b>지금 업데이트</b>. 표와 설정은 그대로예요.</p>
-          <p><em>v1.5 이하</em> <b>파일 설정 불러오기</b> → <b>내 현황판 파일 저장</b>으로 덮어쓰기 → 편집창(E) <b>판 새로 고침</b>. 한 번만 하면 돼요.</p>
+          <p><em>v1.5 이하</em> <b>파일 설정 불러오기</b> → <b>파일 저장</b>으로 덮어쓰기 → 편집창(E) <b>판 새로 고침</b>. 한 번만 하면 돼요.</p>
           <p class="v2s">버전은 편집창(E) 화면 탭 맨 아래에 있어요. 안 보이면 v1.5 이하예요.</p></div>
       </div>
       <a class="v2r" href="#skins" aria-label="스킨 구경하기"><i></i></a>
@@ -73,10 +73,24 @@
   <div class="in">
     <h2>내 현황판 설정</h2>
     <div class="progRow"><span>방송 프로그램</span><div class="seg2 progSw"><button type="button" data-p="obs"><img class="pImg" src="img/prog-obs.png" alt="">OBS를 사용해요</button><button type="button" data-p="fs"><img class="pImg" src="img/prog-fs.png" alt="">프릭샷을 사용해요</button></div></div>
-    <ol class="flowbar"><li><b>1</b><span>설정하고 <em>파일 저장</em></span></li><li><b>2</b><span><span class="pn">OBS</span>에 <em>브라우저 소스</em>로 추가</span></li><li><b>3</b><span class="po">후원 오면 소스 우클릭 → <em>상호작용</em> 창에서 <em>E</em></span><span class="pf">후원 오면 소스 더블클릭 → <em>상호작용</em> 버튼 → <em>E</em></span></li><li><b>4</b><span><em>집계 완료</em> → 핀볼에 붙여넣기</span></li><li class="more"><a href="#how">자세한 사용법 ↓</a></li></ol>
-    <p class="desc">고치면 미리보기에 바로 보여요. 설정은 이 브라우저에 자동 저장돼요.</p>
-    <p class="keep"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><span><b>잘못 설정해도 괜찮아요.</b> 다시 받은 파일로 덮어써도 표는 그대로예요.</span></p>
-    <p class="keep tagkey"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg><span><em class="ed" style="margin:0 6px 0 0"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em>붙은 칸은 받은 뒤에도 편집창(E)에서 바로 바꿀 수 있어요.</span></p>
+    <div class="howRow"><span>시작 방법</span><div class="seg2 howSw"><button type="button" data-m="web">바로 시작하기</button><button type="button" data-m="file">파일 저장</button></div><a class="pdf" href="GUIDE.pdf" target="_blank">자세한 화면 설명 (PDF)</a></div>
+    <div class="hm" data-m="web">
+    <div class="steps wide">
+      <div class="card"><h3>주소 복사</h3><p>아래에서 설정하고 <b>바로 시작하기</b>로 주소 복사.</p><div class="cshot"><figure><a href="img/guide-site-web.webp" target="_blank"><img src="img/guide-site-web.webp" alt="설정 페이지의 바로 시작하기 버튼" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3><span><span class="pn">OBS</span>에 추가</span></h3><p><span class="po">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 끄고 URL에 주소.</span><span class="pf">소스 + → <b>브라우저</b> → URL에 주소.</span> 크기 <b class="obsRec"></b>.</p><div class="cshot po"><figure class="nar"><a href="img/guide-obs-add.webp" target="_blank"><img src="img/guide-obs-add.webp" alt="OBS 소스 추가 메뉴에서 브라우저 고르기" loading="lazy"></a></figure><figure><a href="img/guide-obs-url.webp" target="_blank"><img src="img/guide-obs-url.webp" alt="브라우저 소스 속성: 로컬 파일 끄고 URL에 주소, 너비 1060 높이 800" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3>후원 입력</h3><p><span class="po">소스 우클릭 → <b>상호작용</b></span><span class="pf">소스 더블클릭 → <b>상호작용</b></span> → <b>E</b>. 직업 누르고 +1표.</p><div class="cshot po"><figure><a href="img/guide-obs-interact.webp" target="_blank"><img src="img/guide-obs-interact.webp" alt="OBS 소스 우클릭 메뉴의 상호작용" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3>핀볼 추첨</h3><p>편집창 <b>집계 완료</b> → 핀볼 사이트에 붙여넣기.</p><div class="cshot"><figure><a href="img/guide-board-draw.webp" target="_blank"><img src="img/guide-board-draw.webp" alt="편집창 맨 위 집계 완료 · 추첨 시작 버튼" loading="lazy"></a></figure><figure><a href="img/guide-board-pin.webp" target="_blank"><img src="img/guide-board-pin.webp" alt="추첨(핀볼)용 텍스트 복사 창" loading="lazy"></a></figure></div></div>
+    </div>
+    </div>
+    <div class="hm hide" data-m="file">
+    <div class="steps wide">
+      <div class="card"><h3>파일 저장</h3><p>아래에서 설정하고 <b>파일 저장</b>. 지우지 않을 폴더에 두세요.</p><div class="cshot"><figure><a href="img/guide-site-file.webp" target="_blank"><img src="img/guide-site-file.webp" alt="설정 페이지의 파일 저장 버튼" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3><span><span class="pn">OBS</span>에 추가</span></h3><p><span class="po">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 체크 후 파일 선택.</span><span class="pf">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 체크 후 파일 선택.</span> 크기 <b class="obsRec"></b>.</p><div class="cshot po"><figure class="nar"><a href="img/guide-obs-add.webp" target="_blank"><img src="img/guide-obs-add.webp" alt="OBS 소스 추가 메뉴에서 브라우저 고르기" loading="lazy"></a></figure><figure><a href="img/guide-obs-file.webp" target="_blank"><img src="img/guide-obs-file.webp" alt="브라우저 소스 속성: 로컬 파일 체크 후 파일 선택" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3>후원 입력</h3><p><span class="po">소스 우클릭 → <b>상호작용</b></span><span class="pf">소스 더블클릭 → <b>상호작용</b></span> → <b>E</b>. 직업 누르고 +1표.</p><div class="cshot po"><figure><a href="img/guide-obs-interact.webp" target="_blank"><img src="img/guide-obs-interact.webp" alt="OBS 소스 우클릭 메뉴의 상호작용" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3>핀볼 추첨</h3><p>편집창 <b>집계 완료</b> → 핀볼 사이트에 붙여넣기.</p><div class="cshot"><figure><a href="img/guide-board-draw.webp" target="_blank"><img src="img/guide-board-draw.webp" alt="편집창 맨 위 집계 완료 · 추첨 시작 버튼" loading="lazy"></a></figure><figure><a href="img/guide-board-pin.webp" target="_blank"><img src="img/guide-board-pin.webp" alt="추첨(핀볼)용 텍스트 복사 창" loading="lazy"></a></figure></div></div>
+    </div>
+    </div>
+    <p class="warn"><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg><span><span class="pn">OBS</span> 소스 속성의 <b>캐시 새로 고침</b>은 누르지 마세요. 쌓인 표가 지워질 수 있어요.</span></p>
     <div class="grid">
       <div class="form">
         <div class="card">
@@ -88,14 +102,12 @@
               <label class="b s sm" style="cursor:pointer">이미지 선택<input type="file" id="avatarFile" accept="image/*" hidden></label>
               <button class="b s sm" id="avatarDel">이미지 빼기</button>
               <span class="ava-txt hide" id="avaTxtBox">대신 보일 글자<input type="text" id="avatarText" maxlength="2" style="width:56px" title="이미지가 없을 때 보일 글자 (1~2자)"></span></div></div>
-          <p class="hint">사진은 정사각형으로 잘려 들어가요. 빼면 적은 글자(1~2자)가 보여요.</p>
         </div>
 
         <div class="card">
           <h3><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg>테마<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></h3>
           <div class="skinsLbl">스킨</div>
           <div class="skins" id="skins"></div>
-          <p class="hint" style="margin:0 0 14px">스킨마다 색이 정해져 있어요. 색을 고르려면 <b>기본</b>을 쓰세요.<span id="evHint"><br><b style="color:#ffd166">크리스마스 이벤트:</b> 2.0 전 판은 업데이트하면 크리스마스 장식이 씌워져요. 편집창(E) 꾸미기에서 바꿀 수 있어요.</span></p>
           <div id="colorBox"><div class="skinsLbl">색</div>
           <div class="sw" id="presets"></div>
           <div class="colors">
@@ -106,18 +118,18 @@
           </div>
           <p class="hint">메인: 1위 줄·버튼·디데이 / 강조: 확률·부제 / 포인트: 리롤 사용 표시 / 배경: 판 바탕</p>
           <div class="row" style="margin:10px 0 0"><label class="k">줄·테두리 색</label><div class="seg2" id="grad"><button type="button" data-g="1">그라데이션</button><button type="button" data-g="0">단색</button></div></div></div>
-          <p class="hint hide" id="colorLock" style="margin:0">이 스킨은 색이 정해져 있어요. 색을 직접 고르려면 스킨을 <b>기본</b>으로 바꾸세요.</p>
+          <p class="hint hide" id="colorLock" style="margin:0">이 스킨은 색이 정해져 있어요.</p>
         </div>
 
         <div class="card">
           <h3><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg>표시<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></h3>
           <label class="tg"><input type="checkbox" id="showTotal"> 총 후원 금액 표시</label>
           <label class="tg"><input type="checkbox" id="showBanned"> <span>판 아래에 투표 불가 직업 표시</span></label>
-          <label class="tg"><input type="checkbox" id="showBanPage"> <span>투표 불가 직업 페이지 표시 <small style="color:var(--sub)">(<span id="secE"></span>초 간격으로 넘어가며 보여요)</small></span></label>
+          <label class="tg"><input type="checkbox" id="showBanPage"> <span>투표 불가 직업 페이지 표시 <small style="color:var(--sub)">(<span id="secE"></span>초 간격으로 넘어가는 페이지에 투표 불가 페이지가 추가돼요)</small></span></label>
           <label class="tg"><input type="checkbox" id="showLiked"> <span>판 아래에 선호 직업 표시</span></label>
           <label class="tg"><input type="checkbox" id="showCredit"> 오른쪽 아래 작은 제작 표시 (Maple Job Roulette Board)</label>
           <label class="tg"><input type="checkbox" id="showFx"> <span>스킨의 움직이는 장식 <small style="color:var(--sub)">(눈·꽃잎·단풍·별·전구 깜빡임)</small></span></label>
-          <label class="tg"><input type="checkbox" id="showAbbr"> <span>직업 이름 줄여 쓰기 <small style="color:var(--sub)">(데슬·엔버·나로)</small></span></label>
+          <label class="tg"><input type="checkbox" id="showAbbr"> <span>직업 이름 줄여 쓰기 <small style="color:var(--sub)">(데슬·엔버·나로 등)</small></span></label>
           <div class="row" style="margin-top:10px"><label class="k">한 페이지 개수</label><select id="top" style="max-width:120px"><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option></select></div>
           <div class="row"><label class="k">넘김 간격</label><input type="number" id="sec" min="2" max="60" style="max-width:120px"> 초</div>
           <div class="row"><label class="k" for="opacity">배경 투명도</label><span class="hint" style="margin:0">투명</span><input type="range" id="opacity" min="0" max="100" step="5" style="flex:1;min-width:120px;accent-color:var(--acc)"><span class="hint" style="margin:0">진하게</span><b id="opacityV" style="width:46px;text-align:right"></b></div>
@@ -149,7 +161,6 @@
         <div class="card">
           <h3><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg>투표 불가 · 선호 직업</h3>
           <div class="legend"><span>누를 때마다</span><span>없음</span><span>→ <b class="lgB"></b>투표 불가</span><span>→ <b class="lgH"></b>선호</span><span>→ 없음</span></div>
-          <p class="hint" style="margin:0 0 4px">선호 직업은 판에 하트로 표시만 돼요. 표 금액·표 수에는 영향이 없어요.</p>
           <div class="jobs ban" id="banJobs"></div>
           <div class="row" style="margin-top:10px"><button class="b s sm" id="banClear">모두 해제</button><span class="hint" id="banCnt"></span></div>
         </div>
@@ -160,8 +171,7 @@
           <div class="sub-opts" id="rrOpts">
             <div class="row"><label class="k">횟수</label><select id="rrN" style="max-width:120px"><option value="1">1회</option><option value="2">2회</option><option value="3">3회</option></select></div>
             <div id="rrCosts"></div>
-            <label class="tg" style="margin-top:8px"><input type="checkbox" id="rrShowE"> <span>투표 중에도 판에 리롤 표시 <small style="color:var(--sub)">(끄면 집계 완료 뒤에만 나와요)</small><em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></span></label>
-            <p class="hint">끄면 편집창(E) <b>집계 완료 · 추첨 시작</b>을 누른 뒤에 리롤 칸이 나와요. 리롤 후원이 오면 <b>판의 리롤 칸을 눌러</b> 사용 처리해요.</p>
+            <label class="tg" style="margin-top:8px"><input type="checkbox" id="rrShowE"> <span>투표 중에도 판에 리롤 표시<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></span></label>
           </div>
         </div>
 
@@ -185,20 +195,12 @@
       <div class="side">
        <div class="follow"><div class="stick">
         <div class="save">
-          <div class="obs"><svg class="i" aria-hidden="true"><use href="#i-size"/></svg> <span class="pn">OBS</span> 소스 크기 <b class="obsRec"></b><small>편집창(E)이 판 오른쪽에 떠서 판을 안 가려요. 설정을 바꾸면 높이도 다시 맞춰요.</small></div>
-          <div class="tipw"><button class="b" id="saveBtn"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>내 현황판 파일 저장</button>
+          <div class="obs"><svg class="i" aria-hidden="true"><use href="#i-size"/></svg> <span class="pn">OBS</span> 소스 크기 <b class="obsRec"></b></div>
+          <div class="duo">
+          <div class="tipw"><button class="b web" id="webBtn"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>바로 시작하기<small>주소만 붙여 넣어요</small></button>
+            <div class="tipb" role="tooltip"><b>바로 시작하기</b><ul class="pro"><li>받을 파일 없이 주소만 붙여 넣어요</li><li>열 때마다 항상 최신 버전이에요</li></ul><ul class="con"><li>파일로 쌓은 표는 넘어오지 않아요</li></ul></div></div>
+          <div class="tipw"><button class="b" id="saveBtn"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>파일 저장<small>html 파일로 받아요</small></button>
             <div class="tipb" role="tooltip"><b>파일로 받기</b><ul class="pro"><li>지금까지 쌓은 표가 그대로예요</li></ul><ul class="con"><li>새 버전은 판의 업데이트 버튼으로 받아요</li></ul></div></div>
-          <div class="tipw"><button class="b web" id="webBtn"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>바로 시작하기 <em class="beta">BETA</em><small>파일 없이 주소만 <span class="pn">OBS</span>에 붙여 넣어요</small></button>
-            <div class="tipb" role="tooltip"><b>바로 시작하기 <em class="beta">BETA</em></b><ul class="pro"><li>받을 파일 없이 주소만 붙여 넣어요</li><li>열 때마다 항상 최신 버전이에요</li></ul><ul class="con"><li>파일로 쌓은 표는 넘어오지 않아요</li><li>아직 시험 중인 기능이에요</li></ul></div></div>
-          <div class="webbox hide" id="webBox">
-            <div class="wh"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>바로 시작하기 <em class="beta">BETA</em><button id="webX">닫기</button></div>
-            <div class="line"><input id="webUrl" readonly aria-label="현황판 주소"><button class="b s sm" id="webCopy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>복사</button></div>
-            <p class="chg">설정이 바뀌어서 주소도 바뀌었어요. 다시 복사해 주세요.</p>
-            <ol><li><span class="pn">OBS</span>에서 소스 추가 → <b>브라우저</b>를 골라요.</li>
-              <li><span class="po"><b>로컬 파일 체크는 끄고</b> </span><b>URL</b> 칸에 복사한 주소를 붙여 넣어요.</li>
-              <li>크기는 <b class="obsRec"></b>으로 맞춰요.</li>
-              <li>설정을 바꾸면 주소가 바뀌어요. 소스 속성의 URL만 새 주소로 바꾸면 <b>표는 그대로</b>예요.</li></ol>
-            <p class="hint">파일 판의 표는 넘어오지 않아요. 파일로 방송 중이면 그대로 쓰셔도 돼요.</p>
           </div>
           <div class="two"><label class="b s sm" style="cursor:pointer" title="예전에 받은 현황판 파일의 설정을 불러와 이어서 고쳐요(득표수는 방송 프로그램 안에 있어 불러오지 않아요)"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>파일 설정 불러오기<input type="file" id="loadFile" accept=".html,text/html" hidden></label>
             <button class="b s sm" id="resetBtn"><svg class="i" aria-hidden="true"><use href="#i-reset"/></svg>처음 설정으로</button></div>
@@ -207,20 +209,6 @@
           <iframe id="pv" title="현황판 미리보기"></iframe></div>
        </div></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="in">
-    <h2>사용법</h2>
-    <p class="desc">자세한 화면 설명은 <a href="GUIDE.pdf" target="_blank">사용 가이드(PDF)</a>에 있어요.</p>
-    <div class="progRow"><span>방송 프로그램</span><div class="seg2 progSw"><button type="button" data-p="obs"><img class="pImg" src="img/prog-obs.png" alt="">OBS를 사용해요</button><button type="button" data-p="fs"><img class="pImg" src="img/prog-fs.png" alt="">프릭샷을 사용해요</button></div></div>
-    <div class="steps">
-      <div class="card"><h3>파일 저장</h3><p>위에서 설정하고 <b>내 현황판 파일 저장</b>. 파일은 지우지 않을 폴더(예: 문서\방송)에 두세요.</p></div>
-      <div class="card"><h3><span><span class="pn">OBS</span>에 추가</span></h3><p><span class="po">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 체크 후 파일 선택.</span><span class="pf">장면 소스 리스트 + → <b>브라우저</b> 추가 → 속성 창에서 <b>로컬 파일</b> 체크 후 파일 선택.</span> 크기는 <b class="obsRec"></b>.</p></div>
-      <div class="card"><h3>후원 입력</h3><p><span class="po">소스 우클릭 → <b>상호작용</b></span><span class="pf">소스 더블클릭 → 속성 창 맨 위 <b>상호작용</b></span> → <b>E</b> 키로 편집창. 직업 버튼 누르고 +1표. 입력 끝나면 E로 닫기.</p></div>
-      <div class="card"><h3>핀볼 추첨</h3><p>종료 후 편집창에서 <b>집계 완료</b>를 누르면 자동으로 복사돼요. 핀볼 추첨 사이트에 붙여넣으면 직업과 표 수가 그대로 들어가요.</p></div>
     </div>
   </div>
 </section>
@@ -240,6 +228,20 @@
   Maple Job Roulette Board · 메이플스토리 팬메이드 도구이며 넥슨의 공식 도구가 아니에요. 메이플스토리 및 직업 이름의 권리는 넥슨코리아에 있어요.
 </div></footer>
 <div class="toast" id="toast"></div>
+<div class="modal hide" id="webModal" role="dialog" aria-modal="true" aria-labelledby="webT">
+  <div class="mbox">
+    <div class="mhead"><b id="webT"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>바로 시작하기</b><button type="button" id="webX">닫기</button></div>
+    <div class="mbody webbox" id="webBox">
+            <div class="line"><input id="webUrl" readonly aria-label="현황판 주소"><button class="b s sm" id="webCopy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>복사</button></div>
+            <p class="chg">설정이 바뀌어서 주소도 바뀌었어요. 다시 복사해 주세요.</p>
+            <ol><li><span class="pn">OBS</span>에서 소스 추가 → <b>브라우저</b>를 골라요.</li>
+              <li><span class="po"><b>로컬 파일 체크는 끄고</b> </span><b>URL</b> 칸에 복사한 주소를 붙여 넣어요.</li>
+              <li>크기는 <b class="obsRec"></b>으로 맞춰요.</li>
+              <li>설정을 바꾸면 주소가 바뀌어요. 소스 속성의 URL만 새 주소로 바꾸면 <b>표는 그대로</b>예요.</li></ol>
+            <p class="hint">파일 판의 표는 넘어오지 않아요. 파일로 방송 중이면 그대로 쓰셔도 돼요.</p>
+    </div>
+  </div>
+</div>
 <div class="modal hide" id="sug" role="dialog" aria-modal="true" aria-labelledby="sugT">
   <div class="mbox">
     <div class="mhead"><b id="sugT"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>건의하기</b><button type="button" id="sugClose">닫기</button></div>

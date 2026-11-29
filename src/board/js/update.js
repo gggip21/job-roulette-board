@@ -5,9 +5,9 @@ const LIVE=String(window.name).indexOf("mjrb-live:")===0?window.name.slice(10):"
 const CODE_K="mapleJobRouletteBoard.code",CODE_BAD="mapleJobRouletteBoard.codeBad";
 try{if(LIVE&&parent.__mjrbLive)parent.__mjrbLive.ok();}catch(e){}
 try{const fb=sessionStorage.getItem("mjrb.fellback");if(fb&&!LIVE){sessionStorage.removeItem("mjrb.fellback");setTimeout(()=>toast(`v${fb}가 제대로 안 열려서 원래 파일 버전으로 돌아왔어요`,1),400);}}catch(e){}
-$("verNow").textContent="v"+VER+" · 수정 "+BOARD_BUILD+(LIVE?` (버튼 업데이트로 실행 중, 파일은 v${LIVE})`:"")+(WEB?" · 바로 시작하기(BETA)로 실행 중":"");
+$("verNow").textContent="v"+VER+" · 수정 "+BOARD_BUILD+(LIVE?` (버튼 업데이트로 실행 중, 파일은 v${LIVE})`:"")+(WEB?" · 바로 시작하기로 실행 중":"");
 if(WEB){if(WEB_BAD)setTimeout(()=>toast("주소의 설정을 못 읽었어요. 설정 페이지에서 바로 시작하기 주소를 다시 복사해 주세요",1),800);
-  else if(!S.webSeen){S.webSeen=1;save();setTimeout(()=>toast("바로 시작하기(BETA)로 실행 중 · 표는 이 방송 프로그램 안에 저장돼요"),1500);}
+  else if(!S.webSeen){S.webSeen=1;save();setTimeout(()=>toast("바로 시작하기로 실행 중 · 표는 이 방송 프로그램 안에 저장돼요"),1500);}
   // 인터넷이 잠깐 끊겨도 마지막으로 연 판이 뜨게 (sw.js: 현황판·글꼴만 저장)
   if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});}
 $("liveBack").classList.toggle("hide",!LIVE);$("liveBack").textContent=`원래 파일 버전(v${LIVE})으로 되돌리기`;
@@ -29,7 +29,7 @@ function showUpd(log,force){const nw=log.filter(x=>x&&!x.minor&&verGt(x.v,VER));
   u.innerHTML=`<div class="uh"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><span>새 버전 v${esc(L)}이 나왔어요 <small style="color:var(--sub);font-weight:700">(지금 v${VER})</small></span><button id="updT"></button></div>
   <div class="ub">${nw.map(x=>`<div class="uv"><b>v${esc(x.v)} ${esc(x.title||"")}</b><small>${ago(x.date)}</small><ul>${(x.items||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}
   <button class="btn go" id="updGo" style="width:100%;margin-top:8px">지금 업데이트 (표·설정 그대로)</button>
-  <div class="how"><b>버튼으로 안 되면:</b> 설정 페이지 → <b>파일 설정 불러오기</b>로 지금 파일 고르기 → <b>내 현황판 파일 저장</b>으로 같은 파일에 덮어쓰기 → 아래 <b>판 새로 고침</b>. 표는 그대로 남아요.</div>
+  <div class="how"><b>버튼으로 안 되면:</b> 설정 페이지 → <b>파일 설정 불러오기</b>로 지금 파일 고르기 → <b>파일 저장</b>으로 같은 파일에 덮어쓰기 → 아래 <b>판 새로 고침</b>. 표는 그대로 남아요.</div>
   <div class="site"><input id="updUrl" readonly value="${SITE}"><button class="btn g" id="updCopy">주소 복사</button></div></div>`;
   const mini=()=>S.updSeen===L;u.classList.toggle("mini",mini());$("updT").textContent=mini()?"펼치기":"접기";u.classList.remove("hide");$("gear").classList.toggle("new",!mini());
   $("updT").onclick=()=>{S.updSeen=mini()?"":L;save();u.classList.toggle("mini",mini());$("updT").textContent=mini()?"펼치기":"접기";$("gear").classList.toggle("new",!mini());};
@@ -40,7 +40,7 @@ function showUpd(log,force){const nw=log.filter(x=>x&&!x.minor&&verGt(x.v,VER));
     <div class="nm">${esc(x.title||"")}</div><div class="dt">${ago(x.date)} · 지금 쓰는 파일은 v${VER}</div><div class="ubody"><ul>${li(x.items)}</ul>
     ${nw.length>1?`<div class="old">그 전 업데이트도 있어요: ${nw.slice(1).map(y=>`<b>v${esc(y.v)}</b> ${esc(y.title||"")}`).join(", ")} (편집창 맨 위에서 자세히)</div>`:""}</div><div class="foot2">
     <button class="btn go" id="updGo2">지금 업데이트 (표·설정 그대로)</button>
-    <div class="how">버튼으로 안 되면: 설정 페이지 → <b>파일 설정 불러오기</b> → <b>내 현황판 파일 저장</b>으로 덮어쓰기 → 편집창(E) <b>판 새로 고침</b></div>
+    <div class="how">버튼으로 안 되면: 설정 페이지 → <b>파일 설정 불러오기</b> → <b>파일 저장</b>으로 덮어쓰기 → 편집창(E) <b>판 새로 고침</b></div>
     <div class="line"><input id="updUrl2" readonly value="${SITE}" style="flex:2"><button class="btn s" id="updCopy2">주소 복사</button></div>
     <button class="btn s pclose" id="updClose">닫기 (다음 버전까지 안 떠요)</button></div>`;
   pop.classList.toggle("hide",!force&&S.updBar===L);
@@ -58,7 +58,9 @@ function showMinor(list){const pop=$("updPop"),li=a=>(a||[]).map(t=>`<li>${esc(t
     <button class="btn s pclose" id="updClose">닫기</button></div>`;
   pop.classList.remove("hide");$("updClose").onclick=()=>pop.classList.add("hide");pop.onclick=e=>{if(e.target===pop)pop.classList.add("hide");};$("updGo2").onclick=e=>liveUpdate(e.currentTarget);}
 // 새 버전 확인: OBS를 켤 때는 정식 패치만 알림. 판 새로 고침을 누른 뒤에는 정식 → 마이너 → 최신 순으로 알려 줌
-if(!PREVIEW&&window.fetch) fetch(SITE+"version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.log))return;
+// 바로 시작하기로 띄운 판은 열 때마다 사이트 최신이라 업데이트 확인·창을 띄우지 않음
+if(WEB&&!PREVIEW){if(RELOADED){RELOADED=false;setTimeout(()=>toast(`소스 새로 고침을 완료했어요 · 바로 시작하기는 항상 최신이에요 (v${VER})`),300);}}
+else if(!PREVIEW&&window.fetch) fetch(SITE+"version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.log))return;
   const asked=RELOADED;RELOADED=false;const shown=showUpd(j.log,asked);if(!asked||shown)return;
   const mi=j.log.filter(x=>x&&x.minor&&x.v===VER&&(+x.build||0)>BOARD_BUILD);
   if(mi.length)showMinor(mi);else toast(`소스 새로 고침을 완료했고 업데이트도 확인했어요 · 최신 v${VER}`);}).catch(()=>{});

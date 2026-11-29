@@ -1,15 +1,18 @@
 // 파일·주소에 넣을 설정 (화면용 값은 빼고, 표 금액 그룹 정리)
 const outCfg=()=>{const cfg=JSON.parse(JSON.stringify(F)); delete cfg._spOpen; const used=spG().map(g=>({...g,jobs:g.jobs.filter(x=>!F.banned.includes(x))})).filter(g=>g.jobs.length);cfg.spJobs=used.length?used[0].jobs:[];cfg.spUnit=used.length?used[0].unit:F.spUnit;cfg.spMore=used.slice(1); cfg.reroll.costs=cfg.reroll.costs.slice(0,3);return cfg;};
-// 바로 시작하기(BETA): 설정을 주소의 # 뒤에 넣음(# 뒤는 서버로 가지 않음). 기본 프로필 그림은 현황판에 들어 있어서 뺌
+// 바로 시작하기: 설정을 주소의 # 뒤에 넣음(# 뒤는 서버로 가지 않음). 기본 프로필 그림은 현황판에 들어 있어서 뺌
 const b64u=t=>{const u=new TextEncoder().encode(t);let b="";for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");};
 const webUrl=()=>{const c=outCfg();if(c.avatarImg===LEAF)delete c.avatarImg;const u=new URL("roulette-board.html",location.href);u.search="";u.hash="";return u.href+"#c="+b64u(JSON.stringify(c));};
 const webCopy=()=>{const v=$("webUrl").value,done=ok=>{$("webBox").classList.remove("changed");toast(ok?`주소를 복사했어요 · ${document.body.classList.contains("fs")?"프릭샷":"OBS"} 브라우저 소스 URL에 붙여 넣으세요`:"주소 칸을 눌러 Ctrl+C로 복사해 주세요",ok?3200:3000);};
   const old=()=>{const i=$("webUrl");i.focus();i.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}done(ok);};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(v).then(()=>done(true),old);else old();};
 var webShown=false;const setWeb=changed=>{const v=webUrl();if($("webUrl").value&&$("webUrl").value!==v&&changed)$("webBox").classList.add("changed");$("webUrl").value=v;};
-$("webBtn").onclick=()=>{webShown=true;$("webBox").classList.remove("hide");setWeb(false);webCopy();};
-$("webCopy").onclick=webCopy;$("webUrl").onclick=e=>e.target.select();$("webX").onclick=()=>{webShown=false;$("webBox").classList.add("hide");};
-$("saveBtn").onclick=async()=>{ if(!TEMPLATE) return toast("파일을 아직 불러오는 중이에요");
+// 바로 시작하기 안내는 팝업으로(누르면 주소 복사)
+const webOpen=o=>{webShown=o;$("webModal").classList.toggle("hide",!o);document.body.style.overflow=o?"hidden":"";};
+$("webBtn").onclick=()=>{setHow("web");webOpen(true);setWeb(false);webCopy();};$("webModal").onclick=e=>{if(e.target===$("webModal"))webOpen(false);};
+addEventListener("keydown",e=>{if(e.key==="Escape"&&webShown)webOpen(false);});
+$("webCopy").onclick=webCopy;$("webUrl").onclick=e=>e.target.select();$("webX").onclick=()=>webOpen(false);
+$("saveBtn").onclick=async()=>{ if(!TEMPLATE) return toast("파일을 아직 불러오는 중이에요");setHow("file");
   const cfg=outCfg();
   const blob=new Blob([build(cfg)],{type:"text/html"});
   // 크롬·엣지·웨일: 저장 위치를 직접 골라 OBS에 넣은 기존 파일에 바로 덮어쓰기(다운로드 폴더에 "(1)" 붙은 새 파일이 생기지 않게)

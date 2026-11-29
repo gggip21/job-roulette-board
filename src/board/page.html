@@ -38,6 +38,7 @@
     <div class="foot">
       <div class="tot"><small>총 득표</small><b id="votes">0표</b></div>
       <div class="dd" id="dday"><small id="ddayD"></small><b id="ddayN"></b></div>
+      <div class="dd pk hide" id="pickBox"><small>스트리머 픽</small><b id="pickN"></b></div>
       <div class="sum" id="sum"></div>
     </div>
     <div id="lkBox"><div class="sec">선호 직업</div><div class="ban lk" id="liked"></div></div>
@@ -66,6 +67,7 @@
   <div class="jg" id="jg"></div>
   <div id="rrEdBox"><hr><h3><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg> 리롤 사용 처리</h3><div class="amtTip">판의 리롤 칸을 눌러도 같아요. 다시 누르면 취소돼요.</div><div class="line" id="rrEdit"></div></div>
   <div class="inBar" id="inBar">
+    <div class="line pkMove hide" id="pkMove"><span class="pkL">스트리머 픽 <b id="pkLeft"></b> 남음</span><button class="btn s" data-pm="1">+1표 넣기</button><button class="btn s" data-pm="5">+5</button><button class="btn s" data-pm="all">전부</button></div>
     <div class="line dec"><span class="pk" id="pk"></span><button class="btn s" data-dv="1">−1표</button><button class="btn s" data-dv="5">−5표</button><button class="btn s" data-dv="10">−10표</button><button class="btn s ud" id="undo" data-tip="마지막 입력 취소" aria-label="마지막 입력 취소"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button></div>
   <div class="line"><span class="cur" id="curLbl">원</span>
     <button class="btn" data-v="1">+1표</button><button class="btn" data-v="5">+5표</button><button class="btn" data-v="10">+10표</button></div>
@@ -81,8 +83,8 @@
   <div class="line"><label for="sTitle" class="lb">제목</label><input id="sTitle" maxlength="30"></div>
   <div class="line"><label for="sSub" class="lb">부제</label><input id="sSub" maxlength="40" placeholder="비우면 숨김"></div>
   <div class="line"><label>한 페이지 개수</label><input id="sTop" type="number" min="2" max="40" step="2"><label>넘김 간격(초)</label><input id="sSec" type="number" min="2" max="60"></div>
-  <div class="line"><label>크기 배율</label><input id="sScale" type="number" step="0.1" min="0.5" max="2.5" style="flex:2.4"></div>
-  <div class="amtTip">배율을 올리면 판과 이 편집창이 같이 커져요.</div>
+  <div class="line sc"><label>크기 배율</label><button class="btn s st" id="scDec" aria-label="배율 줄이기">−</button><input id="sScale" type="number" step="0.1" min="0.5" max="2.5"><button class="btn s st" id="scInc" aria-label="배율 키우기">+</button></div>
+  <div class="amtTip">배율을 바꾸면 판과 이 편집창이 같이 커지거나 작아져요. <b>OBS 소스 크기도 아래 숫자로 다시 맞춰 주세요.</b></div>
   <div class="line op"><label for="sOp">배경 투명도</label><small>투명</small><input id="sOp" type="range" min="0" max="100" step="5"><small>진하게</small><b id="sOpV"></b></div>
   <div class="line chk" id="sBanBox"><span>투표 불가 직업</span><label><input id="sBanned" type="checkbox">판 아래에 표시</label><label><input id="sBanPage" type="checkbox">페이지 표시</label></div>
   <div class="line chk" id="sRrBox"><span>리롤</span><label><input id="sRrShow" type="checkbox">투표 중에도 판에 표시</label></div>

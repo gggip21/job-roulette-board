@@ -10,6 +10,10 @@ function setProg(p){p=p==="fs"?"fs":"obs";try{localStorage.setItem("mjrb.prog",p
   document.querySelectorAll(".pn").forEach(e=>e.textContent=p==="fs"?"프릭샷":"OBS");document.querySelectorAll(".progSw button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));}
 document.querySelectorAll(".progSw").forEach(s=>s.onclick=e=>{const b=e.target.closest("[data-p]");if(b)setProg(b.dataset.p);});
 setProg((()=>{try{return localStorage.getItem("mjrb.prog")}catch(e){return null}})());
+// 사용법: 시작 방법(바로 시작하기 / 파일 저장)에 따라 안내를 바꿈. 고른 값은 이 브라우저에 기억
+function setHow(m){m=m==="file"?"file":"web";try{localStorage.setItem("mjrb.how",m)}catch(e){}document.querySelectorAll(".hm").forEach(e=>e.classList.toggle("hide",e.dataset.m!==m));document.querySelectorAll(".howSw button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));}
+document.querySelectorAll(".howSw").forEach(s=>s.onclick=e=>{const b=e.target.closest("[data-m]");if(b)setHow(b.dataset.m);});
+setHow((()=>{try{return localStorage.getItem("mjrb.how")}catch(e){return null}})());
 // 2.0 소개 띠: 업데이트 방법 펼치기, 스킨 구경하기(스킨 칸으로 가서 하나씩 반짝)
 $("v2howBtn").onclick=e=>{const h=$("v2how"),o=h.classList.toggle("hide");e.currentTarget.setAttribute("aria-expanded",String(!o));};
 const skinWow=()=>{const g=$("skins");g.scrollIntoView({behavior:"smooth",block:"center"});g.classList.remove("wow");[...g.children].forEach((b,i)=>b.style.animationDelay=(.25+i*.07)+"s");void g.offsetWidth;g.classList.add("wow");setTimeout(()=>g.classList.remove("wow"),2200);};

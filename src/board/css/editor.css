@@ -25,7 +25,7 @@ body.edit .editor{display:block}
 .seg{gap:0;background:#2a2844;border:1px solid #3d3a5a;border-radius:8px;padding:3px}
 .seg button{font:inherit;font-weight:900;font-size:13px;border:0;border-radius:6px;padding:6px;cursor:pointer;background:none;color:var(--sub)}
 .seg button.on{background:var(--acc);color:var(--on-acc)}.seg button.on[data-k="m"]{background:var(--hi);color:#2a2200}
-.amt .pm{flex:0 0 76px;display:flex}.amt .st{flex:1;font-size:20px;line-height:1;padding:7px 0;user-select:none;touch-action:none}
+.amt .pm{flex:0 0 76px;display:flex}.line.sc .st{flex:0 0 38px;font-size:18px;padding:6px 0}.line.sc input{text-align:center}.amt .st{flex:1;font-size:20px;line-height:1;padding:7px 0;user-select:none;touch-action:none}
 .amt #amtDec{border-radius:8px 0 0 8px;border-right:1px solid #1d1b2a}.amt #amtInc{border-radius:0 8px 8px 0}
 .amt .ic{flex:0 0 36px;display:grid;place-items:center;padding:9px 0}.amt #addCustom{flex:0 0 86px}
 #amt{flex:1;text-align:right;appearance:textfield;-moz-appearance:textfield}#amt::-webkit-inner-spin-button,#amt::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
@@ -53,6 +53,10 @@ body.edit .editor{display:block}
 .line.dec .btn{flex:0 0 auto!important;padding:7px 8px;font-size:12px}.line.dec .ud{width:34px;padding:6px 0;display:flex;align-items:center;justify-content:center}.line.dec .ud .i{width:17px;height:17px}
 .line.dec .btn:disabled{opacity:.35;cursor:default}
 .line.ub{margin:2px 0 4px;padding-top:8px;border-top:1px solid var(--line)}.line.ub .btn{padding:7px 6px;font-size:12px}
+.jg .g.pk{color:var(--hi);margin-top:0}.jg .g.pk small{color:var(--sub);font-weight:700;margin-left:4px}.jg .chips.pk{padding-bottom:6px;border-bottom:1px dashed #3d3a5a}
+.jg button.pkb{border-color:rgba(var(--hi-rgb),.55);color:var(--hi)}.jg button.pkb.on{background:var(--hi);color:#1a1206;border-color:var(--hi)}
+.line.pkMove{padding:6px 8px;border-radius:9px;background:rgba(var(--hi-rgb),.1);border:1px dashed rgba(var(--hi-rgb),.5)}.line.pkMove .pkL{flex:1;font-size:12px;font-weight:700;color:var(--sub)}.line.pkMove .pkL b{color:var(--hi)}
+.line.pkMove .btn{flex:0 0 auto;padding:6px 9px;font-size:12px}
 .jg .g.rc{color:var(--acc)}.jg .chips.rc{padding-bottom:6px;border-bottom:1px dashed #3d3a5a}
 .jg .g{font-size:11px;color:var(--sub);font-weight:900;margin:6px 0 4px}
 .jg .chips{display:flex;flex-wrap:wrap;gap:4px}

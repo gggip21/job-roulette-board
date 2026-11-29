@@ -6,12 +6,12 @@ let tt; function toast(t,bad){const e=$("toast");e.textContent=t;e.classList.tog
 function add(job,amt,silent,kind){
   kind=kind||"c"; amt=Math.round(+amt||0); if(!job||!amt) return;
   if(amt>0&&EX.includes(job)) return toast(`${disp(job)}는 투표 불가 직업`,1);
-  if(amt>0&&!JOBS.includes(job)) return toast(`'${job}' 직업을 못 찾았어요`,1);
+  if(amt>0&&!JOBS.includes(job)&&job!==PICK) return toast(`'${job}' 직업을 못 찾았어요`,1);
   const box=kind==="m"?S.meso:S.data;
   box[job]=(box[job]||0)+amt; if(box[job]<=0) delete box[job];
   S.log.push([job,amt,kind]); S.log=S.log.slice(-300); save();
   const idx=ordered().findIndex(x=>x[0]===job); if(idx>=0){page=Math.floor(idx/opt("top")); restartTimer();}
-  render(job); if(amt>0) burst(job);
+  render(job); if(amt>0&&job!==PICK) burst(job);
   if(!silent&&amt>0) toast(`${disp(job)} +${kind==="m"?Math.floor(amt/MU):Math.floor(amt/unitOf(job))}표`);
 }
 let page=0,timer=null;
@@ -56,6 +56,7 @@ function render(flash){
   const total=Object.entries(S.data).filter(([j])=>!EX.includes(j)).reduce((s,x)=>s+x[1],0);
   const mesoTotal=Object.entries(S.meso).filter(([j])=>!EX.includes(j)).reduce((s,x)=>s+x[1],0);
   const votes=arr.reduce((s,x)=>s+x[1],0), max=arr.length&&arr[0][1]?arr[0][1]:1;
+  const pv=vOf(PICK);$("pickBox").classList.toggle("hide",!pv);$("pickN").textContent=fmt(pv)+"표";
   $("votes").textContent=fmt(votes)+"표";
   const T=curShow("total"), sumRow=(c,k,v,t)=>`<span class="k ${c}">${esc(k)}</span><span class="v ${c}">${fmt(v)}표</span>${T?`<span>${t}</span>`:""}`;
   $("sum").classList.toggle("amt3",T);
@@ -93,8 +94,9 @@ function render(flash){
   $("undo").disabled=!S.log.length;
   // 직업 버튼: 맨 위에 최근 입력한 직업(최신순, 지금 표가 있는 직업만) → 그 아래 직업군별 전체
   const jb=j=>{const vt=vOf(j);return `<button data-pick="${j}" class="${j===picked?"on":""}">${full(j)}${LK.includes(j)?HEART:""}${isSp(j)?`<span class="u">×${+(unitOf(j)/UNIT).toFixed(1)}</span>`:""}${vt?`<span class="v">${vt}</span>`:""}</button>`};
+  const pkv=vOf(PICK),pkC=`<div class="g pk">스트리머 픽 <small>"원하는 직업" 후원을 모아 두는 칸</small></div><div class="chips pk"><button data-pick="${PICK}" class="pkb${picked===PICK?" on":""}">스트리머 픽${pkv?`<span class="v">${pkv}</span>`:""}</button></div>`;
   const rcJ=[];for(let i=S.log.length-1;i>=0&&rcJ.length<10;i--){const j=S.log[i][0];if(!rcJ.includes(j)&&vOf(j)>0&&JOBS.includes(j)&&!EX.includes(j))rcJ.push(j);}
-  $("jg").innerHTML=(rcJ.length?`<div class="g rc">최근 입력</div><div class="chips rc">${rcJ.map(jb).join("")}</div>`:"")+GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(jb).join("")}</div>`).join("");
+  $("jg").innerHTML=pkC+(rcJ.length?`<div class="g rc">최근 입력</div><div class="chips rc">${rcJ.map(jb).join("")}</div>`:"")+GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(jb).join("")}</div>`).join("");
   $("rrEdBox").classList.toggle("hide",!RR||!S.draw);
   $("pinOpen").classList.toggle("hide",!S.draw);
   $("drawBtn").textContent=S.draw?"추첨 모드 끝내기":"집계 완료 · 추첨 시작"; $("drawBtn").classList.toggle("y",!S.draw); $("drawBtn").classList.toggle("s",S.draw);
@@ -135,12 +137,13 @@ function fitRows(){
 function needSize(){
   const v=$("votes"),s=$("sum"),a=v.textContent,h=s.innerHTML,k=opt("scale"),up=n=>Math.ceil(n*k/10-1e-6)*10;
   v.textContent="99,999표"; s.querySelectorAll(".v").forEach(e=>e.textContent="99,999표"); s.querySelectorAll("span:not(.k):not(.v)").forEach(e=>{if(curShow("total"))e.textContent=e.textContent.replace(/[\d,]+/,"99,999,999");});
+  const pb=$("pickBox"),ph=pb.classList.contains("hide"),pT=$("pickN").textContent;pb.classList.remove("hide");$("pickN").textContent="999표";
   const rb=$("rrBox"),rh=RR&&rb.classList.contains("hide"),dd=$("dday"),dh=dd.classList.contains("hide"),dT=[$("ddayD").textContent,$("ddayN").textContent];
   if(rh) rb.classList.remove("hide"); if(dh){dd.classList.remove("hide");$("ddayD").textContent="투표 마감";$("ddayN").textContent="집계 완료";}
   const dw=S.draw; if(dw) $("board").classList.remove("drawing");
   const dmo=[DEMO_EX&&$("exBox"),DEMO_LK&&$("lkBox")].filter(e=>e&&!e.classList.contains("hide")); dmo.forEach(e=>e.classList.add("hide"));
   const H=$("board").offsetHeight; dmo.forEach(e=>e.classList.remove("hide")); if(dw) $("board").classList.add("drawing"); if(rh) rb.classList.add("hide"); if(dh){dd.classList.add("hide");$("ddayD").textContent=dT[0];$("ddayN").textContent=dT[1];}
-  v.textContent=a; s.innerHTML=h;
+  v.textContent=a; s.innerHTML=h; if(ph)pb.classList.add("hide"); $("pickN").textContent=pT;
   return {w:up(460),h:up(Math.max(500,H+30))};
 }
 // 편집창 크기: 기본 1.3배, 판 크기 배율을 올리면 같이 커짐. 창(소스) 안에 맞게 너비·높이를 나눠 잡음

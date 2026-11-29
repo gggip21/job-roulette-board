@@ -115,6 +115,7 @@ body{overflow:hidden}
 .tot small{font-size:11px;display:block;margin-bottom:2px}
 .tot b{font-family:'Black Han Sans';font-weight:400;font-size:24px;color:var(--txt);white-space:nowrap}
 .dd{flex:none;max-width:150px;text-align:center;line-height:1.1;padding:5px 11px 4px;border-radius:10px;border:1.5px solid rgba(var(--pt-rgb),.6);background:rgba(var(--pt-rgb),.14)}
+.dd.pk{border-color:rgba(var(--hi-rgb),.6);background:rgba(var(--hi-rgb),.12)}.dd.pk b{color:var(--hi)}
 .dd small{display:block;font-size:11px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:1px}
 .dd b{font-family:'Black Han Sans';font-weight:400;font-size:21px;color:var(--txt);white-space:nowrap}
 .dd.today{border-color:var(--hi);background:rgba(var(--hi-rgb),.16)}.dd.today small,.dd.today b{color:var(--hi)}

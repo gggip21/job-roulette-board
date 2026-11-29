@@ -10,6 +10,7 @@ function renderAmt(){
   // −표 줄: 고른 직업(1표 금액). 원/메소 선택을 따라 그 표에서 뺌
   const m=kind==="m"&&MESO;$("pk").className="pk"+(picked?"":" none");
   $("pk").innerHTML=picked?`<b>${esc(full(picked))}</b>(1표 ${m?fmt(MU)+"억 메소":fmt(unitOf(picked))+esc(CUR)})`:"직업을 먼저 골라요";
+  const pkv=vOf(PICK),pm=picked&&picked!==PICK&&pkv>0;$("pkMove").classList.toggle("hide",!pm);if(pm)$("pkLeft").textContent=fmt(pkv)+"표";
   document.querySelectorAll(".editor [data-dv]").forEach(b=>{b.classList.toggle("y",m);b.disabled=!(picked&&(m?S.meso[picked]:S.data[picked]));});
 }
 function bump(dir,n){const u=stepOf(),v=+$("amt").value||0,k=dir>0?Math.floor(v/u)+n:Math.ceil(v/u)-n; $("amt").value=Math.max(0,k*u)||"";}
@@ -24,6 +25,12 @@ $("kindRow").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||b.dataset.k
 $("addCustom").onclick=()=>{if(!need())return;add(picked,$("amt").value,false,kind);$("amt").value="";};
 $("amt").onkeydown=e=>{if(e.key==="Enter")$("addCustom").click();};
 $("jg").onclick=e=>{const b=e.target.closest("[data-pick]");if(!b)return;picked=b.dataset.pick;render();};
+// 스트리머 픽 표를 고른 직업에 넣기: 원 표부터, 모자라면 메소 표에서. 기록 [직업,표,"x",원 표,메소 표]로 되돌릴 수 있음
+const pickMove=(j,a,b)=>{const put=(box,k,v)=>{box[k]=(box[k]||0)+v;if(box[k]<=0)delete box[k];};
+  put(S.data,PICK,-a*UNIT);put(S.data,j,a*unitOf(j));put(S.meso,PICK,-b*MU);put(S.meso,j,b*MU);};
+document.querySelectorAll("#pkMove [data-pm]").forEach(b=>b.onclick=()=>{const j=picked;if(!j||j===PICK)return;const left=vOf(PICK);if(!left)return;
+  const n=b.dataset.pm==="all"?left:Math.min(+b.dataset.pm,left),ca=cV(PICK),a=Math.min(n,ca),m=n-a;
+  pickMove(j,a,m);S.log.push([j,n,"x",a,m]);S.log=S.log.slice(-300);save();render(j);burst(j);toast(`${full(j)}에 스트리머 픽 ${n}표를 넣었어요`);});
 // 고른 직업에서 빼기: −1·−5·−10표. 원/메소 선택을 따라 그 표에서 뺌(메소는 1표 억). 0표 아래로는 안 내려감
 document.querySelectorAll(".editor [data-dv]").forEach(b=>b.onclick=()=>{if(!need())return;const n=+b.dataset.dv,j=picked;
   if(kind==="m"&&MESO){if(S.meso[j])add(j,-Math.min(S.meso[j],n*MU),true,"m");}else if(S.data[j])add(j,-Math.min(S.data[j],n*unitOf(j)),true);});
@@ -61,7 +68,7 @@ document.querySelectorAll("[data-ra]").forEach(b=>{const dir=+b.dataset.ra;
   b.onpointerdown=e=>{if(e.button)return;e.preventDefault();rrHoldEnd();let i=0;const tick=()=>{if(!rrBump(dir,i<8?1:i<20?5:10))return;rrHold=setTimeout(tick,i++?120:400);};tick();};
   b.onpointerup=b.onpointerleave=b.onpointercancel=rrHoldEnd;b.oncontextmenu=e=>e.preventDefault();});
 window.addEventListener("pointerup",rrHoldEnd);
-$("undo").onclick=()=>{const l=S.log.pop();if(!l)return;const box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)-l[1];if(box[l[0]]<=0)delete box[l[0]];save();render();};
+$("undo").onclick=()=>{const l=S.log.pop();if(!l)return;if(l[2]==="x"){pickMove(l[0],-l[3],-l[4]);save();render();return;}const box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)-l[1];if(box[l[0]]<=0)delete box[l[0]];save();render();};
 const ICO=p=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const PIN_COPY=ICO('<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5V4.5A1.5 1.5 0 0 1 4.5 3H13.5A1.5 1.5 0 0 1 15 4.5V5"/>')+"복사하기";
 const PIN_OK=ICO('<path d="M4 12.5l5.5 5.5L20 7"/>')+"복사됨";
@@ -89,6 +96,11 @@ $("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="한 번 �
 ["sTop","sSec","sScale"].forEach(id=>$(id).onchange=()=>{
   S.top=Math.max(2,Math.round(+$("sTop").value/2)*2||10);S.sec=Math.max(2,+$("sSec").value||6);S.scale=Math.min(2.5,Math.max(.5,+$("sScale").value||1));
   page=0;restartTimer();save();render();});
+// 크기 배율 −/+ (0.1씩). 바뀌면 OBS 소스 크기를 다시 맞추라고 알림
+const scaleTo=v=>{v=Math.round(Math.min(2.5,Math.max(.5,v))*10)/10;if(v===opt("scale"))return;S.scale=v;save();render();
+  const r=recSize(needSize());toast(`판 크기 ${v}배 · OBS 소스 크기를 너비 ${r.w} · 높이 ${r.h}에 맞춰 주세요`);};
+$("scDec").onclick=()=>scaleTo(opt("scale")-.1);$("scInc").onclick=()=>scaleTo(opt("scale")+.1);
+$("sScale").addEventListener("change",()=>{const r=recSize(needSize());toast(`판 크기 ${opt("scale")}배 · OBS 소스 크기를 너비 ${r.w} · 높이 ${r.h}에 맞춰 주세요`);});
 // 움직이는 동안만 편집창을 비치게 해서 판이 보이게
 let opT;$("sOp").oninput=e=>{const v=+e.target.value;S.op={v,base:OP};setOp(v);$("sOpV").textContent=v+"%";save();
   if(document.body.classList.contains("wide"))return;$("editor").classList.add("peek");clearTimeout(opT);opT=setTimeout(()=>$("editor").classList.remove("peek"),900);};
