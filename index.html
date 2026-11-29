@@ -75,6 +75,9 @@ h2{font-family:'Black Han Sans';font-weight:400;font-size:28px;margin:0 0 6px}
 .today{font-style:normal;font-weight:900;color:#ff8a1f;border:1.5px solid #ff8a1f;border-radius:999px;padding:0 7px;margin-left:1px;background:rgba(255,138,31,.12);white-space:nowrap}
 /* OBS / 프릭샷 구분: .pn = 프로그램 이름, .po = OBS 때만, .pf = 프릭샷 때만 */
 .pf{display:none}body.fs .po{display:none}body.fs .pf{display:revert}
+/* 프로그램 아이콘: 태그(.pIc)는 고른 프로그램을 따라 바뀜, 고르기 버튼(.pImg) */
+.pIc{display:inline-block;flex:none;width:13px;height:13px;border-radius:50%;background:url(img/prog-obs.png) center/cover}body.fs .pIc{background-image:url(img/prog-fs.png)}
+.pImg{width:18px;height:18px;border-radius:50%;vertical-align:-4px;margin-right:6px}
 .progRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px;font-size:14px;font-weight:700;color:var(--sub)}
 .progRow .seg2 button{font-size:13.5px;padding:6px 14px}
 .ver .log .mn{font-style:normal;font-size:11px;font-weight:900;color:#1a0e00;background:#8fd3ff;border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:1px}
@@ -302,17 +305,17 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 <section id="setup">
   <div class="in">
     <h2>내 현황판 설정</h2>
-    <div class="progRow"><span>방송 프로그램</span><div class="seg2 progSw"><button type="button" data-p="obs">OBS를 사용해요</button><button type="button" data-p="fs">프릭샷을 사용해요</button></div></div>
+    <div class="progRow"><span>방송 프로그램</span><div class="seg2 progSw"><button type="button" data-p="obs"><img class="pImg" src="img/prog-obs.png" alt="">OBS를 사용해요</button><button type="button" data-p="fs"><img class="pImg" src="img/prog-fs.png" alt="">프릭샷을 사용해요</button></div></div>
     <ol class="flowbar"><li><b>1</b><span>설정하고 <em>파일 저장</em></span></li><li><b>2</b><span><span class="pn">OBS</span>에 <em>브라우저 소스</em>로 추가</span></li><li><b>3</b><span class="po">후원 오면 소스 우클릭 → <em>상호작용</em> 창에서 <em>E</em></span><span class="pf">후원 오면 소스 더블클릭 → <em>상호작용</em> 버튼 → <em>E</em></span></li><li><b>4</b><span><em>집계 완료</em> → 핀볼에 붙여넣기</span></li><li class="more"><a href="#how">자세한 사용법 ↓</a></li></ol>
     <p class="desc">왼쪽에서 고치면 오른쪽 미리보기에 바로 반영돼요. 다 고쳤으면 <b>내 현황판 파일 저장</b>을 누르세요. 설정은 이 브라우저에 자동 저장돼요.</p>
     <p class="keep"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><span><b>처음 설정을 잘못해도 괜찮아요.</b> 다시 설정해서 받은 html 파일을 기존 파일에 덮어씌우면 득표수는 그대로 유지돼요.<small>단, 표 금액을 바꾸면 쌓인 금액 기준으로 표 수가 다시 계산돼요.</small></span></p>
-    <p class="keep tagkey"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg><span><em class="ed" style="margin:0 6px 0 0"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>다운 후 변경 가능</em>태그가 붙은 칸은 받은 뒤에도 <span class="po"><b>OBS</b> 소스 우클릭 → 상호작용 창에서 <b>E</b>를 눌러 편집창에서</span><span class="pf"><b>프릭샷</b> 소스 더블클릭 → 속성 창 <b>상호작용</b>에서 <b>E</b>를 눌러 편집창에서</span> 바로 바꿀 수 있어요.<small>태그가 없는 칸은 여기서 다시 설정해 받은 파일을 같은 파일에 덮어쓰면 바뀌어요. 표는 그대로예요.</small></span></p>
+    <p class="keep tagkey"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg><span><em class="ed" style="margin:0 6px 0 0"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em>태그가 붙은 칸은 받은 뒤에도 <span class="po"><b>OBS</b> 소스 우클릭 → 상호작용 창에서 <b>E</b>를 눌러 편집창에서</span><span class="pf"><b>프릭샷</b> 소스 더블클릭 → 속성 창 <b>상호작용</b>에서 <b>E</b>를 눌러 편집창에서</span> 바로 바꿀 수 있어요.<small>태그가 없는 칸은 여기서 다시 설정해 받은 파일을 같은 파일에 덮어쓰면 바뀌어요. 표는 그대로예요.</small></span></p>
     <div class="grid">
       <div class="form">
         <div class="card">
           <h3><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>기본 정보</h3>
-          <div class="row"><label class="k">제목<em class="ed sm" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>다운 후 변경 가능</em></label><input class="f" type="text" id="title" maxlength="30"></div>
-          <div class="row"><label class="k">부제 <small>(비우면 숨김)</small><em class="ed sm" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>다운 후 변경 가능</em></label><input class="f" type="text" id="sub" maxlength="40"></div>
+          <div class="row"><label class="k">제목<em class="ed sm" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></label><input class="f" type="text" id="title" maxlength="30"></div>
+          <div class="row"><label class="k">부제 <small>(비우면 숨김)</small><em class="ed sm" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></label><input class="f" type="text" id="sub" maxlength="40"></div>
           <div class="row"><label class="k">프로필 이미지</label>
             <div class="f ava-row"><div class="ava-pv" id="avaPv" role="button" tabindex="0" title="눌러서 이미지 선택"></div>
               <label class="b s sm" style="cursor:pointer">이미지 선택<input type="file" id="avatarFile" accept="image/*" hidden></label>
@@ -323,10 +326,10 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 
         <div class="card">
           <h3><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg>테마</h3>
-          <div class="skinsLbl">스킨<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>다운 후 변경 가능</em></div>
+          <div class="skinsLbl">스킨<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></div>
           <div class="skins" id="skins"></div>
           <p class="hint" style="margin:0 0 14px">판 구성은 그대로, 꾸밈과 색이 바뀌어요. 스킨마다 색이 정해져 있고, 색을 직접 고르려면 <b>기본</b>을 쓰세요.<span id="evHint"><br><b style="color:#ffd166">크리스마스 이벤트:</b> 2.0 전에 받은 판을 업데이트하면 색은 그대로 두고 크리스마스 장식이 씌워져요. 원하지 않으면 편집창(E) 꾸미기 탭에서 스킨을 바꾸면 돼요.</span></p>
-          <div id="colorBox"><div class="skinsLbl">색<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>다운 후 변경 가능</em></div>
+          <div id="colorBox"><div class="skinsLbl">색<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></div>
           <div class="sw" id="presets"></div>
           <div class="colors">
             <label><input type="color" id="c_acc"> 메인</label>
@@ -340,7 +343,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
         </div>
 
         <div class="card">
-          <h3><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg>표시<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>다운 후 변경 가능</em></h3>
+          <h3><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg>표시<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></h3>
           <label class="tg"><input type="checkbox" id="showTotal"> 총 후원 금액 표시</label>
           <label class="tg"><input type="checkbox" id="showBanned"> <span>판 아래에 투표 불가 직업 표시</span></label>
           <label class="tg"><input type="checkbox" id="showBanPage"> <span>투표 불가 직업 페이지 표시 <small style="color:var(--sub)">(<span id="secE"></span>초 간격으로 넘어가며 보여요)</small></span></label>
@@ -390,7 +393,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
           <div class="sub-opts" id="rrOpts">
             <div class="row"><label class="k">횟수</label><select id="rrN" style="max-width:120px"><option value="1">1회</option><option value="2">2회</option><option value="3">3회</option></select></div>
             <div id="rrCosts"></div>
-            <label class="tg" style="margin-top:8px"><input type="checkbox" id="rrShowE"> <span>투표 중에도 판에 리롤 표시 <small style="color:var(--sub)">(끄면 집계 완료 뒤에만 나와요)</small><em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>다운 후 변경 가능</em></span></label>
+            <label class="tg" style="margin-top:8px"><input type="checkbox" id="rrShowE"> <span>투표 중에도 판에 리롤 표시 <small style="color:var(--sub)">(끄면 집계 완료 뒤에만 나와요)</small><em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></span></label>
             <p class="hint">위를 끄면 리롤은 처음엔 판에 안 보여요. 투표를 다 받은 뒤 편집창(E) 맨 위 <b>집계 완료 · 추첨 시작</b>을 누르면 판에 리롤 칸이 나오고 모든 회차가 미사용으로 시작해요. 리롤 후원이 오면 <b>판의 리롤 칸을 눌러</b> 사용 처리해요. 이 설정은 받은 뒤 편집창(E) "화면"에서도 바꿀 수 있어요.</p>
           </div>
         </div>
@@ -445,7 +448,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
   <div class="in">
     <h2>사용법</h2>
     <p class="desc">자세한 화면 설명은 <a href="GUIDE.pdf" target="_blank">사용 가이드(PDF)</a>에 있어요.</p>
-    <div class="progRow"><span>방송 프로그램</span><div class="seg2 progSw"><button type="button" data-p="obs">OBS를 사용해요</button><button type="button" data-p="fs">프릭샷을 사용해요</button></div></div>
+    <div class="progRow"><span>방송 프로그램</span><div class="seg2 progSw"><button type="button" data-p="obs"><img class="pImg" src="img/prog-obs.png" alt="">OBS를 사용해요</button><button type="button" data-p="fs"><img class="pImg" src="img/prog-fs.png" alt="">프릭샷을 사용해요</button></div></div>
     <div class="steps">
       <div class="card"><h3>파일 저장</h3><p>위에서 설정하고 <b>내 현황판 파일 저장</b>. 파일은 지우지 않을 폴더(예: 문서\방송)에 두세요.</p></div>
       <div class="card"><h3><span><span class="pn">OBS</span>에 추가</span></h3><p><span class="po">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 체크 후 파일 선택.</span><span class="pf">장면 소스 리스트 + → <b>브라우저</b> 추가 → 속성 창에서 <b>로컬 파일</b> 체크 후 파일 선택.</span> 크기는 <b class="obsSize"></b>.</p></div>

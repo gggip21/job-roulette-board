@@ -57,6 +57,9 @@ h2{font-family:'Black Han Sans';font-weight:400;font-size:28px;margin:0 0 6px}
 .today{font-style:normal;font-weight:900;color:#ff8a1f;border:1.5px solid #ff8a1f;border-radius:999px;padding:0 7px;margin-left:1px;background:rgba(255,138,31,.12);white-space:nowrap}
 /* OBS / 프릭샷 구분: .pn = 프로그램 이름, .po = OBS 때만, .pf = 프릭샷 때만 */
 .pf{display:none}body.fs .po{display:none}body.fs .pf{display:revert}
+/* 프로그램 아이콘: 태그(.pIc)는 고른 프로그램을 따라 바뀜, 고르기 버튼(.pImg) */
+.pIc{display:inline-block;flex:none;width:13px;height:13px;border-radius:50%;background:url(img/prog-obs.png) center/cover}body.fs .pIc{background-image:url(img/prog-fs.png)}
+.pImg{width:18px;height:18px;border-radius:50%;vertical-align:-4px;margin-right:6px}
 .progRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px;font-size:14px;font-weight:700;color:var(--sub)}
 .progRow .seg2 button{font-size:13.5px;padding:6px 14px}
 .ver .log .mn{font-style:normal;font-size:11px;font-weight:900;color:#1a0e00;background:#8fd3ff;border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:1px}
