@@ -63,7 +63,7 @@ tools/guide-source.html  GUIDE.pdf 원본 (브라우저 PDF 인쇄로 생성)
 - 버전을 올릴 때는 `roulette-board.html`의 `BOARD_VER`와 `version.json` 맨 앞 항목을 같이 고쳐요.
 - 버튼 업데이트는 사이트의 `roulette-board.html`을 OBS 안(`mapleJobRouletteBoard.code`)에 저장해 두고, 받은 파일보다 새 버전이면 그 코드에 파일의 설정을 넣어 실행해요. 실행 신호가 없으면 그 버전을 막고(`mapleJobRouletteBoard.codeBad`) 파일 버전으로 돌아가요.
 - 바로 시작하기(BETA)는 `roulette-board.html#c=설정` 주소로 띄워요. `#` 뒤(설정 JSON을 base64url로 바꾼 것)는 서버로 가지 않아요. `sw.js`가 현황판과 글꼴만 저장해 두고, 인터넷이 안 되거나 사이트 오류일 때 그걸 띄워요.
-- 현황판 소스는 `src/board/`에 나눠 있고, `python tools/build.py`로 한 파일 `roulette-board.html`(과 다운로드 zip)을 만들어요. push 전에는 `python tools/check.py`로 점검해요.
+- 소스는 `src/board/`(현황판)·`src/site/`(설정 페이지)에 나눠 있고, `python tools/build.py`로 한 파일씩 `roulette-board.html`(과 다운로드 zip)·`index.html`을 만들어요. push 전에는 `python tools/check.py`로 점검해요.
 - npm 같은 빌드 도구 없이 html·css·js와 Python만 써요.
 - 왜 이렇게 만들었는지(구조·업데이트 방식·스킨·크기 규칙 등)는 [결정 기록](docs/decisions.md)에 정리했어요.
 

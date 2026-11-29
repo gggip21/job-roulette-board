@@ -23,11 +23,11 @@ def read(p):
 
 IDX, BRD = read("index.html"), read("roulette-board.html")
 
-# 0. 현황판이 src/board에서 만든 그대로인지 (roulette-board.html을 직접 고치면 다음 빌드 때 사라짐)
+# 0. 두 페이지가 src에서 만든 그대로인지 (결과 파일을 직접 고치면 다음 빌드 때 사라짐)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import build as _build
-if _build.build() != io.open("roulette-board.html", encoding="utf-8", newline="").read():
-    bad("roulette-board.html이 src/board와 다름 → src/board에서 고치고 python tools/build.py")
+for f in _build.stale():
+    bad(f"{f}이(가) src와 다름 → src에서 고치고 python tools/build.py")
 
 
 def js_value(src, name):
