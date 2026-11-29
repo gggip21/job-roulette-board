@@ -23,20 +23,20 @@
 "xmas":{"n":"크리스마스","t":{"acc":"#e5383b","hi":"#ffd166","pt":"#2ec27e","bg":"#1b1f2a"},"font":"https://fonts.googleapis.com/css2?family=Jua&display=swap","fx":"snow"},
 "snow":{"n":"겨울 눈","t":{"acc":"#7cc6ff","hi":"#ffffff","pt":"#b8e1ff","bg":"#16202e"},"font":"https://fonts.googleapis.com/css2?family=Gowun+Dodum:wght@400;700&display=swap","fx":"snow"},
 "retro":{"n":"레트로 픽셀","t":{"acc":"#ff4f9a","hi":"#ffe14f","pt":"#4ff0c8","bg":"#141026"},"font":"https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"},
-"newyear":{"n":"새해·설날","t":{"acc":"#d7263d","hi":"#f2c14e","pt":"#3fa34d","bg":"#2a1416"},"font":"https://fonts.googleapis.com/css2?family=Song+Myung&display=swap","fx":"spark"},
+"newyear":{"n":"새해·설날","t":{"acc":"#d7263d","hi":"#f2c14e","pt":"#3fa34d","bg":"#2a1416"},"font":"https://fonts.googleapis.com/css2?family=Gugi&display=swap","fx":"spark"},
 "sakura":{"n":"봄 벚꽃","t":{"acc":"#ff8fb3","hi":"#fff0f5","pt":"#9be08a","bg":"#2a1c26"},"font":"https://fonts.googleapis.com/css2?family=Yeon+Sung&display=swap","fx":"petal"},
 "summer":{"n":"여름 바다","t":{"acc":"#19b8e6","hi":"#ffe066","pt":"#3ee0c5","bg":"#0f2335"},"font":"https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap","fx":"bubble"},
 "halloween":{"n":"할로윈","t":{"acc":"#ff7a1a","hi":"#c77dff","pt":"#7cff6b","bg":"#1a1024"},"font":"https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Gamja+Flower&display=swap"},
 "autumn":{"n":"가을 단풍","t":{"acc":"#e8673a","hi":"#ffc857","pt":"#c9a227","bg":"#24170f"},"font":"https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap","fx":"leaf"},
 "neon":{"n":"네온 사이버","t":{"acc":"#00e5ff","hi":"#ff3df2","pt":"#b6ff3d","bg":"#0a0a16"},"font":"https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap"},
-"night":{"n":"별밤·우주","t":{"acc":"#9b8cff","hi":"#ffe9a8","pt":"#6fd3ff","bg":"#0d1030"},"font":"https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&display=swap","fx":"star"},
+"night":{"n":"별밤·우주","t":{"acc":"#9b8cff","hi":"#ffe9a8","pt":"#6fd3ff","bg":"#0d1030"},"font":"https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap","fx":"star"},
 "paper":{"n":"종이·다이어리","t":{"acc":"#e9a03b","hi":"#c8553d","pt":"#2a9d8f","bg":"#fbf6ea"},"font":"https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap"},
 "glass":{"n":"유리","t":{"acc":"#8fd3ff","hi":"#ffffff","pt":"#a5ffd6","bg":"#2a3550"}}}}</script>
 <script>
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.3.0",BOARD_BUILD=7;
+var BOARD_VER="2.3.0",BOARD_BUILD=8;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -295,6 +295,8 @@ body{overflow:hidden}
 /* ===== 스킨별 글꼴·순위 배지·1위 장식·막대 무늬 ===== */
 :where(.board[class*=" sk-"]) .row{grid-template-columns:26px minmax(0,1fr) auto}
 :where(.board[class*=" sk-"]) .rank{z-index:0;display:grid;place-items:center;width:26px;height:26px;font-size:13.5px!important;line-height:1}
+/* 순위 배지가 칸보다 큰 스킨(별밤 별)은 이름과 붙지 않게 틈을 더 줌 */
+.sk-night .row{column-gap:9px}
 :where(.board[class*=" sk-"]) .rank:before{content:"";position:absolute;inset:0;z-index:-1;background-position:center;background-size:contain;background-repeat:no-repeat}
 :where(.board[class*=" sk-"]) .row.first .rank:after{content:"";position:absolute;width:18px;height:18px;left:-6px;top:-11px;background-position:center;background-size:contain;background-repeat:no-repeat;transform:rotate(-18deg)}
 .board.sk-glass .row.first .rank:after,.board.sk-neon .row.first .rank:after,.board.sk-paper .row.first .rank:after{left:4px;top:-12px;transform:none}
@@ -313,7 +315,7 @@ body{overflow:hidden}
 .sk-retro .rank{color:var(--hi)!important}.sk-retro .rank:before{border:2px solid var(--hi);background:rgba(0,0,0,.35);inset:2px}
 .sk-retro .row.first .rank:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='8' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='11' y='6' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='19' y='8' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='3' y='10' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='5' y='10' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='11' y='8' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='9' y='10' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='13' y='10' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='19' y='10' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='17' y='10' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='3' y='12' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='5' y='12' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='7' y='12' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='9' y='12' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='11' y='12' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='13' y='12' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='15' y='12' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='17' y='12' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='19' y='12' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='3' y='14' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='5' y='14' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='7' y='14' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='9' y='14' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='11' y='14' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='13' y='14' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='15' y='14' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='17' y='14' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='19' y='14' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='3' y='16' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='5' y='16' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='7' y='16' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='9' y='16' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='11' y='16' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='13' y='16' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='15' y='16' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='17' y='16' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='19' y='16' width='2' height='2' fill='%23ffe14f'/%3E%3Crect x='11' y='13' width='2' height='2' fill='%23ff4f9a'/%3E%3C/svg%3E");transform:none;left:3px;top:-12px}
 /* 새해·설날 */
-.sk-newyear .ttl h1,.sk-newyear .name,.sk-newyear .sec,.sk-newyear .ttl .s{font-family:'Song Myung',serif!important;font-weight:400}.sk-newyear .ttl h1{font-size:24px}
+.sk-newyear .ttl h1,.sk-newyear .name,.sk-newyear .sec,.sk-newyear .ttl .s{font-family:'Gugi',sans-serif!important;font-weight:400}.sk-newyear .ttl h1{font-size:24px}
 .sk-newyear .rank{color:#5a3a06!important}.sk-newyear .rank:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10.5' fill='%23f2c14e' stroke='%23b8862a' stroke-width='1.2'/%3E%3Ccircle cx='12' cy='12' r='8' fill='none' stroke='%23b8862a' stroke-width='.8'/%3E%3C/svg%3E")}
 .sk-newyear .row.first .rank:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.2 9c-3.6 2.4-4.6 6.3-3.3 9.4 1 2.4 3.9 3.4 7.1 3.4s6.1-1 7.1-3.4c1.3-3.1.3-7-3.3-9.4z' fill='%23d7263d'/%3E%3Cpath d='M8.6 9.2h6.8' stroke='%23f2c14e' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M9 8.8c-1-1.6-1.4-3.6-.3-4.4 1-.7 2 .4 3.3 1.6 1.3-1.2 2.3-2.3 3.3-1.6 1.1.8.7 2.8-.3 4.4' fill='%23d7263d'/%3E%3C/svg%3E");width:20px;height:20px}
 .sk-newyear .row .bar{background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(242,193,78,.25) 10px 11px),linear-gradient(90deg,rgba(215,38,61,.12),rgba(215,38,61,.45) 55%,rgba(242,193,78,.75))}
@@ -346,7 +348,7 @@ body{overflow:hidden}
 .sk-neon .row.first .rank:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 18 4 7.5l5 4.5L12 4l3 8 5-4.5L21.5 18z' fill='%23ff3df2' stroke='rgba%280,0,0,.35%29' stroke-width='.8'/%3E%3Crect x='3' y='18.4' width='18' height='2.6' rx='.8' fill='%23ff3df2'/%3E%3C/svg%3E");filter:drop-shadow(0 0 3px #ff3df2)}
 .sk-neon .row .bar{background:linear-gradient(90deg,transparent,rgba(var(--acc-rgb),.18) 70%,rgba(var(--acc-rgb),.35));box-shadow:inset -3px 0 0 var(--hi),6px 0 14px -4px var(--hi)}
 /* 별밤 */
-.sk-night .ttl h1,.sk-night .name,.sk-night .sec,.sk-night .ttl .s{font-family:'Nanum Myeongjo',serif!important;font-weight:800}
+.sk-night .ttl h1,.sk-night .name,.sk-night .sec,.sk-night .ttl .s{font-family:'Bagel Fat One',sans-serif!important;font-weight:400}
 .sk-night .rank{color:#1a1640!important}.sk-night .rank:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .8l3.3 7 7.6.9-5.6 5.2 1.5 7.5L12 17.6l-6.8 3.8 1.5-7.5L1.1 8.7l7.6-.9z' fill='%23ffe9a8'/%3E%3C/svg%3E");inset:-3px}
 .sk-night .row.first .rank:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 18 4 7.5l5 4.5L12 4l3 8 5-4.5L21.5 18z' fill='%23ffd166' stroke='rgba%280,0,0,.35%29' stroke-width='.8'/%3E%3Crect x='3' y='18.4' width='18' height='2.6' rx='.8' fill='%23ffd166'/%3E%3C/svg%3E")}
 .sk-night .row .bar{background:radial-gradient(circle at 4px 5px,rgba(255,255,255,.7) .8px,transparent 1.2px) 0 0/11px 13px,radial-gradient(circle at 9px 10px,rgba(255,255,255,.45) .6px,transparent 1px) 0 0/17px 15px,linear-gradient(90deg,rgba(111,211,255,.1),rgba(155,140,255,.45) 55%,rgba(155,140,255,.85))}
@@ -484,10 +486,10 @@ body{overflow:hidden}
 /* ===== 아래쪽·작은 부분까지 스킨별 (크기는 그대로: 테두리 굵기·안쪽 여백은 안 바꿈) ===== */
 .sk-xmas .pill,.sk-xmas .tot small,.sk-xmas .dd small,.sk-xmas .sum,.sk-xmas .ban span,.sk-xmas .pager span,.sk-xmas .rr .n{font-family:Jua,'Noto Sans KR',sans-serif!important}
 .sk-snow .pill,.sk-snow .tot small,.sk-snow .dd small,.sk-snow .sum,.sk-snow .ban span,.sk-snow .pager span,.sk-snow .rr .n{font-family:'Gowun Dodum','Noto Sans KR',sans-serif!important}
-.sk-newyear .pill,.sk-newyear .tot small,.sk-newyear .dd small,.sk-newyear .sum,.sk-newyear .ban span,.sk-newyear .pager span,.sk-newyear .rr .n{font-family:'Song Myung',serif!important}
+.sk-newyear .pill,.sk-newyear .tot small,.sk-newyear .dd small,.sk-newyear .sum,.sk-newyear .ban span,.sk-newyear .pager span,.sk-newyear .rr .n{font-family:'Gugi',sans-serif!important}
 .sk-summer .pill,.sk-summer .tot small,.sk-summer .dd small,.sk-summer .sum,.sk-summer .ban span,.sk-summer .pager span,.sk-summer .rr .n{font-family:'Do Hyeon','Noto Sans KR',sans-serif!important}
 .sk-autumn .pill,.sk-autumn .tot small,.sk-autumn .dd small,.sk-autumn .sum,.sk-autumn .ban span,.sk-autumn .pager span,.sk-autumn .rr .n{font-family:'Gowun Batang',serif!important}
-.sk-night .pill,.sk-night .tot small,.sk-night .dd small,.sk-night .sum,.sk-night .ban span,.sk-night .pager span,.sk-night .rr .n{font-family:'Nanum Myeongjo',serif!important}
+.sk-night .pill,.sk-night .tot small,.sk-night .dd small,.sk-night .sum,.sk-night .ban span,.sk-night .pager span,.sk-night .rr .n{font-family:'Bagel Fat One',sans-serif!important}
 .sk-paper .pill,.sk-paper .tot small,.sk-paper .dd small,.sk-paper .sum,.sk-paper .ban span,.sk-paper .pager span,.sk-paper .rr .n{font-family:Gaegu,'Noto Sans KR',sans-serif!important}
 .sk-paper .pill,.sk-paper .ban span,.sk-paper .pager span,.sk-paper .sum,.sk-paper .tot small,.sk-paper .dd small{font-weight:700;font-size:13.5px}
 
@@ -548,13 +550,13 @@ body{overflow:hidden}
 .sk-xmas .dd{border-color:#ffd166;background:linear-gradient(90deg,transparent 46%,rgba(255,209,102,.4) 46% 54%,transparent 54%),rgba(229,56,59,.25)}
 .sk-snow .dd{border-radius:999px;border-color:rgba(220,242,255,.6);background:rgba(220,242,255,.12)}
 .sk-retro .tot b,.sk-retro .dd b{font-size:22px}.sk-retro .dd{border-radius:0;border-color:var(--hi);box-shadow:3px 3px 0 rgba(0,0,0,.55)}
-.sk-newyear .tot b,.sk-newyear .dd b{font-family:'Song Myung',serif}.sk-newyear .dd{border-radius:3px;border-color:#f2c14e;background:rgba(215,38,61,.25);box-shadow:inset 0 0 0 2px rgba(242,193,78,.25)}
+.sk-newyear .tot b,.sk-newyear .dd b{font-family:'Gugi',sans-serif}.sk-newyear .dd{border-radius:3px;border-color:#f2c14e;background:rgba(215,38,61,.25);box-shadow:inset 0 0 0 2px rgba(242,193,78,.25)}
 .sk-sakura .dd{border-radius:999px;border-color:rgba(255,170,200,.7);background:rgba(255,143,179,.15)}
 .sk-summer .tot b,.sk-summer .dd b{font-family:'Do Hyeon',sans-serif}.sk-summer .dd{border-radius:999px;border-color:#3ee0c5;background:linear-gradient(transparent 60%,rgba(25,184,230,.35) 60%)}
 .sk-halloween .tot b,.sk-halloween .dd b{font-family:'East Sea Dokdo',serif;font-size:30px}.sk-halloween .dd{border-style:dashed;border-color:#ff7a1a;background:rgba(42,18,56,.6)}
 .sk-autumn .tot b,.sk-autumn .dd b{font-family:'Gowun Batang',serif;font-weight:700}.sk-autumn .dd{border-radius:4px;border-color:rgba(255,200,87,.6);background:repeating-linear-gradient(90deg,rgba(120,70,30,.15) 0 2px,transparent 2px 9px),rgba(110,60,25,.3)}
 .sk-neon .dd{background:transparent;border-color:var(--hi);box-shadow:0 0 8px rgba(var(--hi-rgb),.6)}.sk-neon .tot b{text-shadow:0 0 8px rgba(var(--acc-rgb),.8)}
-.sk-night .tot b,.sk-night .dd b{font-family:'Nanum Myeongjo',serif;font-weight:800}.sk-night .dd{border-radius:999px;border-color:rgba(255,233,168,.6);background:rgba(155,140,255,.15)}
+.sk-night .tot b,.sk-night .dd b{font-family:'Bagel Fat One',sans-serif;font-weight:400}.sk-night .dd{border-radius:999px;border-color:rgba(255,233,168,.6);background:rgba(155,140,255,.15)}
 .sk-paper .tot b,.sk-paper .dd b{font-family:Gaegu,sans-serif;font-weight:700;font-size:28px}.sk-paper .dd{border:1.5px dashed var(--hi);background:#fff6c9;transform:rotate(1.5deg)}
 .sk-glass .dd{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.12)}
 
