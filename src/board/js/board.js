@@ -103,7 +103,7 @@ function render(flash){
     "투표를 다 받은 뒤 누르세요. 판에 <b>집계 완료</b>가 뜨고"+(RR?", 리롤 칸이 나와요(모든 회차 미사용으로 시작). 리롤은 판의 칸을 눌러 사용 처리해요.":" 투표가 끝났음을 알려요.");
   $("rrEdit").innerHTML=rrA.map((u,i)=>`<button class="btn ${u?"g":"s"}" data-rr="${i}">${i+1}회 ${u?"사용됨":"미사용"}</button>`).join("");
   $("sTop").value=top;$("sSec").value=opt("sec");$("sScale").value=opt("scale");$("sOp").value=curOp();$("sOpV").textContent=curOp()+"%";
-  $("sBanBox").classList.toggle("hide",!EX.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");$("sAbbr").checked=curShow("abbr");$("sFx").checked=curShow("fx");$("sSkin").value=curSkin();
+  $("sBanBox").classList.toggle("hide",!EX.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");$("sAbbr").checked=curShow("abbr");$("sFx").checked=curShow("fx");document.querySelectorAll("#sSkin [data-sk]").forEach(b=>{const on=b.dataset.sk===curSkin();b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});
   if(document.activeElement!==$("sTitle"))$("sTitle").value=curTitle();if(document.activeElement!==$("sSub"))$("sSub").value=curSub();
   {const lk=curSkin()!==""&&!evActive();$("sColBox").classList.toggle("hide",lk);$("sColLock").classList.toggle("hide",!lk);const cur=JSON.stringify(S.theme&&S.theme.t?S.theme.t:null);$("sCols").innerHTML=`<button class="sk${cur==="null"?" on":""}" data-col="skin">파일 색</button>`+PRESETS.map(([n,t],i)=>`<button data-col="${i}" title="${n}" class="${JSON.stringify(t)===cur?"on":""}" style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></button>`).join("");}
   $("evLine").classList.toggle("hide",!evActive());$("evLine").innerHTML=`<span>${EVENT.n} 스킨 적용 중</span><button id="evOff">끄기</button>`;$("list").classList.toggle("flip",pages()>1);
@@ -133,12 +133,32 @@ function needSize(){
   return {w:up(460),h:up(Math.max(500,H+30))};
 }
 // 편집창 크기: 기본 1.3배, 판 크기 배율을 올리면 같이 커짐. 창(소스) 안에 맞게 너비·높이를 나눠 잡음
-const ED_BASE=1.3;
+// 넓은 소스(너비 wideW() 이상 = 판 양옆에 편집창이 들어감): 판을 가운데 위에 두고, 편집창은 판 옆에 띄워 머리줄을 끌어서 옮김. 위치는 S.edPos (D56)
+const ED_BASE=1.3,ED_W=460,ED_GAP=16;
+const wideW=()=>Math.ceil((460*opt("scale")+2*(ED_W+2*ED_GAP))/10)*10;
 function fitEditor(){const e=$("editor"),k=Math.max(ED_BASE,ED_BASE*opt("scale"));if(!(innerWidth>40&&innerHeight>40))return; // 창 크기를 아직 모르면 다음 기회에
-  e.style.boxSizing="border-box";e.style.transformOrigin="0 0";e.style.transform=`scale(${k})`;e.style.right=e.style.bottom="auto";
-  e.style.width=Math.min(460,(innerWidth-16)/k)+"px";e.style.height=Math.max(120,(innerHeight-16)/k)+"px";}
+  const wide=!PREVIEW&&innerWidth>=wideW(),bw=440*opt("scale"),L=wide?Math.floor((innerWidth-bw)/2):0;
+  document.body.classList.toggle("wide",wide);document.body.classList.toggle("edMoved",!!S.edMoved);$("wrap").style.marginLeft=wide?L+"px":"";
+  e.style.boxSizing="border-box";e.style.transformOrigin="0 0";e.style.right=e.style.bottom="auto";
+  if(!wide){e.style.transform=`scale(${k})`;e.style.left=e.style.top="";e.style.width=Math.min(460,(innerWidth-16)/k)+"px";e.style.height=Math.max(120,(innerHeight-16)/k)+"px";return;}
+  const kw=Math.min(k,(L-2*ED_GAP)/ED_W);e.style.transform=`scale(${kw})`;e.style.width=ED_W+"px";e.style.height=Math.max(120,(innerHeight-16)/kw)+"px";
+  edPlace(S.edPos?S.edPos.x:L+bw+ED_GAP,S.edPos?S.edPos.y:8);}
+// 편집창을 창 안에서만 움직이게
+function edPlace(x,y){const e=$("editor"),r=e.getBoundingClientRect(),w=r.width||ED_W,h=r.height||0;
+  x=Math.round(Math.min(Math.max(8,x),innerWidth-w-8));y=Math.round(Math.min(Math.max(8,y),Math.max(8,innerHeight-h-8)));e.style.left=x+"px";e.style.top=y+"px";}
+// 머리줄(버튼 말고)을 끌면 옮김, 두 번 누르면 처음 자리(판 오른쪽)
+(function(){const h=$("ehead");let d=null;
+  h.addEventListener("pointerdown",e=>{if(e.button||!document.body.classList.contains("wide")||e.target.closest("button"))return;
+    const r=$("editor").getBoundingClientRect();d={dx:e.clientX-r.left,dy:e.clientY-r.top,x:e.clientX,y:e.clientY,mv:false};h.setPointerCapture(e.pointerId);document.body.classList.add("edDrag");e.preventDefault();});
+  h.addEventListener("pointermove",e=>{if(!d)return;if(Math.abs(e.clientX-d.x)+Math.abs(e.clientY-d.y)>3)d.mv=true;if(d.mv)edPlace(e.clientX-d.dx,e.clientY-d.dy);});
+  const end=()=>{if(!d)return;const mv=d.mv;d=null;document.body.classList.remove("edDrag");if(!mv)return;
+    const e=$("editor");S.edPos={x:parseFloat(e.style.left),y:parseFloat(e.style.top)};S.edMoved=1;document.body.classList.add("edMoved");save();};
+  h.addEventListener("pointerup",end);h.addEventListener("pointercancel",end);
+  h.addEventListener("dblclick",e=>{if(e.target.closest("button")||!document.body.classList.contains("wide"))return;delete S.edPos;save();fitEditor();});
+})();
 function renderSize(){const z=needSize(),bad=!PREVIEW&&(innerWidth<z.w||innerHeight<z.h);
-  $("sizeTip").innerHTML=`OBS 소스 크기: <b>너비 ${z.w} · 높이 ${z.h}</b>`+(bad?` <em>지금은 ${innerWidth}×${innerHeight}라 잘릴 수 있어요</em>`:" (지금 설정·배율 기준)");}
+  $("sizeTip").innerHTML=`OBS 소스 크기: <b>너비 ${z.w} · 높이 ${z.h}</b>`+(bad?` <em>지금은 ${innerWidth}×${innerHeight}라 잘릴 수 있어요</em>`:" (지금 설정·배율 기준)")+
+    (innerWidth<wideW()?`<br>너비를 <b>${wideW()}</b> 이상으로 넉넉하게 잡으면 판이 가운데에 오고, 편집창을 판 옆으로 끌어서 옮길 수 있어요.`:"<br>넓은 소스라 편집창을 판 옆으로 끌어서 옮길 수 있어요. 머리줄을 두 번 누르면 처음 자리로 가요.");}
 const need=()=>{if(!picked){toast("먼저 직업을 눌러주세요",1);return false}return true};
 document.querySelectorAll(".editor [data-v]").forEach(b=>b.onclick=()=>{if(need())add(picked,+b.dataset.v*unitOf(picked));});
 document.querySelectorAll(".editor [data-mv]").forEach(b=>b.onclick=()=>{if(need())add(picked,+b.dataset.mv*MU,false,"m");});

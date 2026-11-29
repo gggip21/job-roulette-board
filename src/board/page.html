@@ -21,7 +21,7 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h6M16 18h4"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="13" cy="18" r="2.2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3.5l3 3-3 3M4 11V9.5a3 3 0 0 1 3-3h13M7 20.5l-3-3 3-3M20 13v1.5a3 3 0 0 1-3 3H4"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h6M16 18h4"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="13" cy="18" r="2.2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3.5l3 3-3 3M4 11V9.5a3 3 0 0 1 3-3h13M7 20.5l-3-3 3-3M20 13v1.5a3 3 0 0 1-3 3H4"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="9" cy="5.5" r="1.7"/><circle cx="15" cy="5.5" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18.5" r="1.7"/><circle cx="15" cy="18.5" r="1.7"/></g></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol></defs></svg>
 <div class="wrap" id="wrap">
   <div class="board" id="board">
     <div class="fx" id="fx"></div><div class="deco" id="deco"></div>
@@ -57,7 +57,7 @@
 </div>
 
 <div class="editor" id="editor">
-  <div class="ehead"><b>현황판 편집</b><span class="ehb"><button id="edReload" data-tip="판 새로 고침: 설정 페이지에서 받은 파일로 덮어썼다면 누르세요. 바로 적용되고 표는 그대로예요."><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg> 새로 고침</button><button id="closeEd">닫기 (E)</button></span></div>
+  <div class="ehead" id="ehead"><span class="grip" data-tip="끌어서 옮기기 · 두 번 누르면 처음 자리로"><svg class="i" aria-hidden="true"><use href="#i-grip"/></svg></span><b>현황판 편집</b><em class="mvHint"><svg class="i" aria-hidden="true"><use href="#i-move"/></svg>끌어서 옮겨요</em><span class="ehb"><button id="edReload" data-tip="판 새로 고침: 설정 페이지에서 받은 파일로 덮어썼다면 누르세요. 바로 적용되고 표는 그대로예요."><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg> 새로 고침</button><button id="closeEd">닫기 (E)</button></span></div>
   <div class="upd hide" id="upd"></div>
   <div class="draw"><button class="btn y" id="drawBtn"></button><button class="btn g hide" id="pinOpen">추첨(핀볼)용 텍스트 다시 보기</button><div class="amtTip" id="drawTip"></div></div>
   <div class="evLine hide" id="evLine"></div>
@@ -101,7 +101,7 @@
   </div>
   <div class="tab hide" data-tab="look">
   <div class="amtTip hide" id="evTip"><b>크리스마스 이벤트 스킨</b>을 끄려면 아래 스킨을 <b>기본</b>(또는 다른 스킨)으로 바꾸세요.</div>
-  <div class="line"><label for="sSkin" class="lb">스킨</label><select id="sSkin" style="flex:1"></select></div>
+  <div class="line" style="align-items:flex-start"><span class="lb" style="padding-top:6px">스킨</span><div class="skins" id="sSkin" role="radiogroup" aria-label="스킨"></div></div>
   <div class="line" id="sColBox" style="align-items:flex-start"><label class="lb" style="padding-top:6px">색</label><div class="cols" id="sCols"></div></div>
   <div class="amtTip hide" id="sColLock">이 스킨은 색이 정해져 있어요. 색을 바꾸려면 스킨을 <b>기본</b>으로 고르세요.</div>
   <div class="line chk"><span>움직이는 장식</span><label><input id="sFx" type="checkbox">눈·꽃잎·별·전구 깜빡임</label></div>

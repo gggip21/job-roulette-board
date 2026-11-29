@@ -140,7 +140,7 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .pv iframe{display:block;width:460px;height:var(--pvh,740px);border:0;background:transparent;margin:0 auto}
 .save{display:flex;flex-direction:column;gap:8px}.notes .note{margin:0 0 8px}.notes .note:last-child{margin:0}
 .save .b{justify-content:center;font-size:17px;padding:14px}
-.obs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.5}.obs b{color:var(--hi);font-size:16px}.obs small{display:block;color:var(--sub);font-size:12px}
+.obs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.5}.obs b{color:var(--hi);font-size:16px}.obs small{display:block;color:var(--sub);font-size:12px}.obs small b{font-size:inherit}.obs .wideTip{margin-top:4px}
 .save .two{display:flex;gap:8px}.save .two>*{flex:1;justify-content:center}
 /* 받기 / 바로 시작하기(BETA): 버튼에 마우스를 올리면 장단점 */
 .tipw{position:relative;display:flex;flex-direction:column}
@@ -415,7 +415,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
       <div class="side">
        <div class="follow"><div class="stick">
         <div class="save">
-          <div class="obs"><svg class="i" aria-hidden="true"><use href="#i-size"/></svg> <span class="pn">OBS</span> 소스 크기 <b class="obsSize"></b><small>지금 설정에 맞춘 크기예요. 설정을 바꾸면 <span class="pn">OBS</span> 소스 속성의 높이도 이 숫자로 맞춰 주세요.</small></div>
+          <div class="obs"><svg class="i" aria-hidden="true"><use href="#i-size"/></svg> <span class="pn">OBS</span> 소스 크기 <b class="obsSize"></b><small>지금 설정에 맞춘 크기예요. 설정을 바꾸면 <span class="pn">OBS</span> 소스 속성의 높이도 이 숫자로 맞춰 주세요.</small><small class="wideTip">소스 너비를 <b class="obsWide"></b> 이상으로 넉넉하게 잡으면 판이 가운데에 오고, 편집창(E)을 판 옆으로 끌어서 옮길 수 있어 편해요.</small></div>
           <div class="tipw"><button class="b" id="saveBtn"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>내 현황판 파일 저장</button>
             <div class="tipb" role="tooltip"><b>파일로 받기</b><ul class="pro"><li>지금까지 쌓은 표가 그대로예요</li></ul><ul class="con"><li>새 버전은 판의 업데이트 버튼으로 받아요</li></ul></div></div>
           <div class="tipw"><button class="b web" id="webBtn"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>바로 시작하기 <em class="beta">BETA</em><small>파일 없이 주소만 <span class="pn">OBS</span>에 붙여 넣어요</small></button>
@@ -574,7 +574,9 @@ let SIZE={w:460,h:500};
 $("pv").onload=async()=>{try{const w=$("pv").contentWindow;if(!w.needSize)return;await w.document.fonts.ready;SIZE=w.needSize();const bd=w.document.getElementById("board");if(bd)PVH=Math.max(PVH,Math.ceil(bd.getBoundingClientRect().bottom)+80);showSize();}catch(e){}};
 // 미리보기 칸 높이 = 판 높이에 맞춤(저장 버튼과 함께 화면 안에 들어오도록)
 let PVH=680; // 기본을 넉넉히, 판이 길어지면 늘고 짧아져도 줄이지 않음
-function showSize(){document.querySelector(".pv").style.setProperty("--pvh",PVH+"px");document.querySelectorAll(".obsSize").forEach(e=>e.textContent=`너비 ${SIZE.w} · 높이 ${SIZE.h}`);}
+function showSize(){document.querySelector(".pv").style.setProperty("--pvh",PVH+"px");document.querySelectorAll(".obsSize").forEach(e=>e.textContent=`너비 ${SIZE.w} · 높이 ${SIZE.h}`);
+  // 편집창을 판 옆에 둘 수 있는 너비 (현황판 wideW()와 같은 계산: 판 + 양옆에 편집창 460 + 여백)
+  document.querySelectorAll(".obsWide").forEach(e=>e.textContent=Math.ceil((SIZE.w+2*(460+32))/10)*10);}
 showSize();
 // 미리보기 예시 직업: 한 번이라도 직업을 고르면 "처음 설정으로" 전까지 다시 안 띄움
 const DEMO_KEY="mjrb.demoOff";let demoOff=false;try{demoOff=!!localStorage.getItem(DEMO_KEY)}catch(e){}

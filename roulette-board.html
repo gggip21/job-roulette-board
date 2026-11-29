@@ -36,7 +36,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.1.0",BOARD_BUILD=3;
+var BOARD_VER="2.2.0",BOARD_BUILD=4;
 /* 바로 시작하기(BETA): 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -579,6 +579,15 @@ body{overflow:hidden}
 .ehb{display:flex;gap:6px}.ehb button{position:relative;display:inline-flex;align-items:center;gap:4px}.ehb .i{width:15px;height:15px}
 .ehead button{border:0;background:#37344f;color:var(--txt);border-radius:8px;padding:5px 10px;font-weight:900;cursor:pointer}
 body.edit .editor{display:block}
+/* 넓은 소스: 편집창을 판 옆에 띄우고 머리줄(손잡이)을 끌어서 옮김. 한 번 옮기기 전까지 "끌어서 옮겨요" 안내 */
+.ehead{gap:8px}.ehead .ehb{margin-left:auto}.grip,.mvHint{display:none}
+body.wide .ehead{cursor:grab;user-select:none;touch-action:none}body.wide.edDrag .ehead{cursor:grabbing}
+body.wide .grip{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:28px;margin:-4px -4px -4px -6px;border-radius:7px;color:#8c88a8;transition:color .15s,background .15s}
+body.wide .grip .i{width:18px;height:18px}body.wide .ehead:hover .grip,body.edDrag .grip{color:var(--acc);background:#2a2844}
+body.wide .mvHint{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:900;white-space:nowrap;color:var(--on-acc);background:var(--acc);border-radius:999px;padding:3px 8px 3px 6px;animation:mvNudge 1.8s ease-in-out infinite}
+body.wide .mvHint .i{width:13px;height:13px;stroke-width:2.4}body.wide.edMoved .mvHint{display:none}
+@keyframes mvNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+body.edDrag .editor{box-shadow:0 18px 44px rgba(0,0,0,.7),0 0 0 2px var(--acc)}
 .editor.peek{opacity:.22}
 .editor h3{margin:2px 0 8px;font-size:15px;font-weight:900;color:var(--acc)}
 .editor select{font:inherit;font-size:14px;font-weight:700;padding:7px 9px;background:#2a2844;color:var(--txt);border:1px solid #3d3a5a;border-radius:8px;min-width:0;cursor:pointer}.editor select option{background:#2a2844;color:var(--txt)}
@@ -638,12 +647,18 @@ body.edit .editor{display:block}
 @keyframes nwPop{50%{transform:translateY(-2px)}}
 .lb{flex:none!important;width:44px;color:var(--sub);font-weight:700}
 .cols{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+/* 스킨 고르기 버튼 (OBS에서는 <select> 목록이 안 열림). 점 = 스킨 대표 색 */
+.skins{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border-radius:10px}
+.skins button{display:flex;align-items:center;gap:6px;min-width:0;padding:6px 8px;border:1px solid #3d3a5a;border-radius:9px;background:#2a2844;color:var(--txt);font:inherit;font-size:12px;font-weight:900;cursor:pointer;text-align:left}
+.skins button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.skins button:hover{border-color:#5a5680}
+.skins button i{flex:none;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+.skins button.on{border-color:var(--acc);background:rgba(var(--acc-rgb),.18);box-shadow:0 0 0 1px var(--acc)}
 .cols button{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid #3d3a5a;cursor:pointer;padding:0}
 .cols button.on{border-color:#fff;box-shadow:0 0 0 2px var(--acc)}
 .cols button.sk{width:auto;border-radius:999px;padding:0 11px;font:inherit;font-size:12px;font-weight:900;color:var(--txt);background:#37344f}
 .evLine{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:7px 10px;border-radius:10px;font-size:12px;font-weight:900;color:#ffd166;background:rgba(229,56,59,.14);border:1px solid rgba(229,56,59,.45)}
 .evLine span{flex:1}
-@keyframes selBlink{50%{box-shadow:0 0 0 3px var(--acc)}}.editor select.blink{animation:selBlink .45s 3}.evLine button{border:0;border-radius:7px;padding:4px 9px;font:inherit;font-size:11.5px;font-weight:900;background:#37344f;color:var(--txt);cursor:pointer}
+@keyframes selBlink{50%{box-shadow:0 0 0 3px var(--acc)}}.editor select.blink,.skins.blink{animation:selBlink .45s 3}.evLine button{border:0;border-radius:7px;padding:4px 9px;font:inherit;font-size:11.5px;font-weight:900;background:#37344f;color:var(--txt);cursor:pointer}
 /* 새 버전 알림: 판 위 큰 창(#updPop, 닫으면 다음 버전까지 안 뜸) + 편집창 맨 위 카드 */
 .upd{margin:0 0 12px;padding:10px 12px;border:1px solid rgba(var(--pt-rgb),.55);border-radius:12px;background:rgba(var(--pt-rgb),.09);line-height:1.5}
 .upd .uh{display:flex;align-items:center;gap:6px;font-weight:900;color:var(--pt)}.upd .uh span{flex:1}
@@ -670,7 +685,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h6M16 18h4"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="13" cy="18" r="2.2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3.5l3 3-3 3M4 11V9.5a3 3 0 0 1 3-3h13M7 20.5l-3-3 3-3M20 13v1.5a3 3 0 0 1-3 3H4"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h6M16 18h4"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="13" cy="18" r="2.2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3.5l3 3-3 3M4 11V9.5a3 3 0 0 1 3-3h13M7 20.5l-3-3 3-3M20 13v1.5a3 3 0 0 1-3 3H4"/></symbol><symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="9" cy="5.5" r="1.7"/><circle cx="15" cy="5.5" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18.5" r="1.7"/><circle cx="15" cy="18.5" r="1.7"/></g></symbol><symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol></defs></svg>
 <div class="wrap" id="wrap">
   <div class="board" id="board">
     <div class="fx" id="fx"></div><div class="deco" id="deco"></div>
@@ -706,7 +721,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 </div>
 
 <div class="editor" id="editor">
-  <div class="ehead"><b>현황판 편집</b><span class="ehb"><button id="edReload" data-tip="판 새로 고침: 설정 페이지에서 받은 파일로 덮어썼다면 누르세요. 바로 적용되고 표는 그대로예요."><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg> 새로 고침</button><button id="closeEd">닫기 (E)</button></span></div>
+  <div class="ehead" id="ehead"><span class="grip" data-tip="끌어서 옮기기 · 두 번 누르면 처음 자리로"><svg class="i" aria-hidden="true"><use href="#i-grip"/></svg></span><b>현황판 편집</b><em class="mvHint"><svg class="i" aria-hidden="true"><use href="#i-move"/></svg>끌어서 옮겨요</em><span class="ehb"><button id="edReload" data-tip="판 새로 고침: 설정 페이지에서 받은 파일로 덮어썼다면 누르세요. 바로 적용되고 표는 그대로예요."><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg> 새로 고침</button><button id="closeEd">닫기 (E)</button></span></div>
   <div class="upd hide" id="upd"></div>
   <div class="draw"><button class="btn y" id="drawBtn"></button><button class="btn g hide" id="pinOpen">추첨(핀볼)용 텍스트 다시 보기</button><div class="amtTip" id="drawTip"></div></div>
   <div class="evLine hide" id="evLine"></div>
@@ -750,7 +765,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
   </div>
   <div class="tab hide" data-tab="look">
   <div class="amtTip hide" id="evTip"><b>크리스마스 이벤트 스킨</b>을 끄려면 아래 스킨을 <b>기본</b>(또는 다른 스킨)으로 바꾸세요.</div>
-  <div class="line"><label for="sSkin" class="lb">스킨</label><select id="sSkin" style="flex:1"></select></div>
+  <div class="line" style="align-items:flex-start"><span class="lb" style="padding-top:6px">스킨</span><div class="skins" id="sSkin" role="radiogroup" aria-label="스킨"></div></div>
   <div class="line" id="sColBox" style="align-items:flex-start"><label class="lb" style="padding-top:6px">색</label><div class="cols" id="sCols"></div></div>
   <div class="amtTip hide" id="sColLock">이 스킨은 색이 정해져 있어요. 색을 바꾸려면 스킨을 <b>기본</b>으로 고르세요.</div>
   <div class="line chk"><span>움직이는 장식</span><label><input id="sFx" type="checkbox">눈·꽃잎·별·전구 깜빡임</label></div>
@@ -995,7 +1010,7 @@ function render(flash){
     "투표를 다 받은 뒤 누르세요. 판에 <b>집계 완료</b>가 뜨고"+(RR?", 리롤 칸이 나와요(모든 회차 미사용으로 시작). 리롤은 판의 칸을 눌러 사용 처리해요.":" 투표가 끝났음을 알려요.");
   $("rrEdit").innerHTML=rrA.map((u,i)=>`<button class="btn ${u?"g":"s"}" data-rr="${i}">${i+1}회 ${u?"사용됨":"미사용"}</button>`).join("");
   $("sTop").value=top;$("sSec").value=opt("sec");$("sScale").value=opt("scale");$("sOp").value=curOp();$("sOpV").textContent=curOp()+"%";
-  $("sBanBox").classList.toggle("hide",!EX.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");$("sAbbr").checked=curShow("abbr");$("sFx").checked=curShow("fx");$("sSkin").value=curSkin();
+  $("sBanBox").classList.toggle("hide",!EX.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");$("sAbbr").checked=curShow("abbr");$("sFx").checked=curShow("fx");document.querySelectorAll("#sSkin [data-sk]").forEach(b=>{const on=b.dataset.sk===curSkin();b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});
   if(document.activeElement!==$("sTitle"))$("sTitle").value=curTitle();if(document.activeElement!==$("sSub"))$("sSub").value=curSub();
   {const lk=curSkin()!==""&&!evActive();$("sColBox").classList.toggle("hide",lk);$("sColLock").classList.toggle("hide",!lk);const cur=JSON.stringify(S.theme&&S.theme.t?S.theme.t:null);$("sCols").innerHTML=`<button class="sk${cur==="null"?" on":""}" data-col="skin">파일 색</button>`+PRESETS.map(([n,t],i)=>`<button data-col="${i}" title="${n}" class="${JSON.stringify(t)===cur?"on":""}" style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></button>`).join("");}
   $("evLine").classList.toggle("hide",!evActive());$("evLine").innerHTML=`<span>${EVENT.n} 스킨 적용 중</span><button id="evOff">끄기</button>`;$("list").classList.toggle("flip",pages()>1);
@@ -1025,12 +1040,32 @@ function needSize(){
   return {w:up(460),h:up(Math.max(500,H+30))};
 }
 // 편집창 크기: 기본 1.3배, 판 크기 배율을 올리면 같이 커짐. 창(소스) 안에 맞게 너비·높이를 나눠 잡음
-const ED_BASE=1.3;
+// 넓은 소스(너비 wideW() 이상 = 판 양옆에 편집창이 들어감): 판을 가운데 위에 두고, 편집창은 판 옆에 띄워 머리줄을 끌어서 옮김. 위치는 S.edPos (D56)
+const ED_BASE=1.3,ED_W=460,ED_GAP=16;
+const wideW=()=>Math.ceil((460*opt("scale")+2*(ED_W+2*ED_GAP))/10)*10;
 function fitEditor(){const e=$("editor"),k=Math.max(ED_BASE,ED_BASE*opt("scale"));if(!(innerWidth>40&&innerHeight>40))return; // 창 크기를 아직 모르면 다음 기회에
-  e.style.boxSizing="border-box";e.style.transformOrigin="0 0";e.style.transform=`scale(${k})`;e.style.right=e.style.bottom="auto";
-  e.style.width=Math.min(460,(innerWidth-16)/k)+"px";e.style.height=Math.max(120,(innerHeight-16)/k)+"px";}
+  const wide=!PREVIEW&&innerWidth>=wideW(),bw=440*opt("scale"),L=wide?Math.floor((innerWidth-bw)/2):0;
+  document.body.classList.toggle("wide",wide);document.body.classList.toggle("edMoved",!!S.edMoved);$("wrap").style.marginLeft=wide?L+"px":"";
+  e.style.boxSizing="border-box";e.style.transformOrigin="0 0";e.style.right=e.style.bottom="auto";
+  if(!wide){e.style.transform=`scale(${k})`;e.style.left=e.style.top="";e.style.width=Math.min(460,(innerWidth-16)/k)+"px";e.style.height=Math.max(120,(innerHeight-16)/k)+"px";return;}
+  const kw=Math.min(k,(L-2*ED_GAP)/ED_W);e.style.transform=`scale(${kw})`;e.style.width=ED_W+"px";e.style.height=Math.max(120,(innerHeight-16)/kw)+"px";
+  edPlace(S.edPos?S.edPos.x:L+bw+ED_GAP,S.edPos?S.edPos.y:8);}
+// 편집창을 창 안에서만 움직이게
+function edPlace(x,y){const e=$("editor"),r=e.getBoundingClientRect(),w=r.width||ED_W,h=r.height||0;
+  x=Math.round(Math.min(Math.max(8,x),innerWidth-w-8));y=Math.round(Math.min(Math.max(8,y),Math.max(8,innerHeight-h-8)));e.style.left=x+"px";e.style.top=y+"px";}
+// 머리줄(버튼 말고)을 끌면 옮김, 두 번 누르면 처음 자리(판 오른쪽)
+(function(){const h=$("ehead");let d=null;
+  h.addEventListener("pointerdown",e=>{if(e.button||!document.body.classList.contains("wide")||e.target.closest("button"))return;
+    const r=$("editor").getBoundingClientRect();d={dx:e.clientX-r.left,dy:e.clientY-r.top,x:e.clientX,y:e.clientY,mv:false};h.setPointerCapture(e.pointerId);document.body.classList.add("edDrag");e.preventDefault();});
+  h.addEventListener("pointermove",e=>{if(!d)return;if(Math.abs(e.clientX-d.x)+Math.abs(e.clientY-d.y)>3)d.mv=true;if(d.mv)edPlace(e.clientX-d.dx,e.clientY-d.dy);});
+  const end=()=>{if(!d)return;const mv=d.mv;d=null;document.body.classList.remove("edDrag");if(!mv)return;
+    const e=$("editor");S.edPos={x:parseFloat(e.style.left),y:parseFloat(e.style.top)};S.edMoved=1;document.body.classList.add("edMoved");save();};
+  h.addEventListener("pointerup",end);h.addEventListener("pointercancel",end);
+  h.addEventListener("dblclick",e=>{if(e.target.closest("button")||!document.body.classList.contains("wide"))return;delete S.edPos;save();fitEditor();});
+})();
 function renderSize(){const z=needSize(),bad=!PREVIEW&&(innerWidth<z.w||innerHeight<z.h);
-  $("sizeTip").innerHTML=`OBS 소스 크기: <b>너비 ${z.w} · 높이 ${z.h}</b>`+(bad?` <em>지금은 ${innerWidth}×${innerHeight}라 잘릴 수 있어요</em>`:" (지금 설정·배율 기준)");}
+  $("sizeTip").innerHTML=`OBS 소스 크기: <b>너비 ${z.w} · 높이 ${z.h}</b>`+(bad?` <em>지금은 ${innerWidth}×${innerHeight}라 잘릴 수 있어요</em>`:" (지금 설정·배율 기준)")+
+    (innerWidth<wideW()?`<br>너비를 <b>${wideW()}</b> 이상으로 넉넉하게 잡으면 판이 가운데에 오고, 편집창을 판 옆으로 끌어서 옮길 수 있어요.`:"<br>넓은 소스라 편집창을 판 옆으로 끌어서 옮길 수 있어요. 머리줄을 두 번 누르면 처음 자리로 가요.");}
 const need=()=>{if(!picked){toast("먼저 직업을 눌러주세요",1);return false}return true};
 document.querySelectorAll(".editor [data-v]").forEach(b=>b.onclick=()=>{if(need())add(picked,+b.dataset.v*unitOf(picked));});
 document.querySelectorAll(".editor [data-mv]").forEach(b=>b.onclick=()=>{if(need())add(picked,+b.dataset.mv*MU,false,"m");});
@@ -1123,14 +1158,14 @@ $("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="한 번 �
   page=0;restartTimer();save();render();});
 // 움직이는 동안만 편집창을 비치게 해서 판이 보이게
 let opT;$("sOp").oninput=e=>{const v=+e.target.value;S.op={v,base:OP};setOp(v);$("sOpV").textContent=v+"%";save();
-  $("editor").classList.add("peek");clearTimeout(opT);opT=setTimeout(()=>$("editor").classList.remove("peek"),900);};
+  if(document.body.classList.contains("wide"))return;$("editor").classList.add("peek");clearTimeout(opT);opT=setTimeout(()=>$("editor").classList.remove("peek"),900);};
 $("sOp").onchange=e=>e.target.blur();
 [["sBanned","banned"],["sBanPage","banPage"],["sLiked","liked"],["sRrShow","reroll"],["sTotal","total"],["sCredit","credit"],["sAbbr","abbr"],["sFx","fx"]].forEach(([id,k])=>$(id).onchange=e=>{S.show[k]={v:e.target.checked,base:!!CFG.show[k]};e.target.blur();page=0;restartTimer();save();if(k==="fx")applySkin();render();});
-$("sSkin").innerHTML=Object.entries(SKINS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join("");
-$("sSkin").onchange=e=>{S.skin={v:e.target.value,base:CFG.skin||""};delete S.theme;e.target.blur();$("evTip").classList.add("hide");applySkin();save();render();};
+$("sSkin").innerHTML=Object.entries(SKINS).map(([k,v])=>`<button type="button" role="radio" data-sk="${k}"><i style="background:${(v.t||CFG.theme||{}).acc||"#ff8a1f"}"></i><span>${v.n}</span></button>`).join("");
+$("sSkin").onclick=e=>{const b=e.target.closest("[data-sk]");if(!b)return;S.skin={v:b.dataset.sk,base:CFG.skin||""};delete S.theme;b.blur();$("evTip").classList.add("hide");applySkin();save();render();};
 $("sCols").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;const c=b.dataset.col;
   if(c==="skin")delete S.theme;else S.theme={t:{...PRESETS[+c][1]},base:themeBase()};applySkin();save();render();};
-$("evLine").onclick=e=>{if(!e.target.closest("#evOff"))return;showTab("look");$("evTip").classList.remove("hide");const s=$("sSkin");s.focus();s.classList.add("blink");setTimeout(()=>s.classList.remove("blink"),1400);};
+$("evLine").onclick=e=>{if(!e.target.closest("#evOff"))return;showTab("look");$("evTip").classList.remove("hide");const s=$("sSkin");s.scrollIntoView({block:"nearest"});s.classList.add("blink");setTimeout(()=>s.classList.remove("blink"),1400);};
 [["sTitle","title"],["sSub","sub"]].forEach(([id,k])=>{$(id).oninput=e=>{S[k]={v:e.target.value,base:CFG[k]};render();clearTimeout(window.__tSave);window.__tSave=setTimeout(save,400);};$(id).onkeydown=e=>{if(e.key==="Enter")e.target.blur();};});
 // 편집창 탭: 열 때마다 후원 입력부터
 // 새로 생긴 탭(화면·꾸미기)에는 한 번 열어 볼 때까지 NEW 표시

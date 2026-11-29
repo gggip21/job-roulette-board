@@ -87,14 +87,14 @@ $("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="한 번 �
   page=0;restartTimer();save();render();});
 // 움직이는 동안만 편집창을 비치게 해서 판이 보이게
 let opT;$("sOp").oninput=e=>{const v=+e.target.value;S.op={v,base:OP};setOp(v);$("sOpV").textContent=v+"%";save();
-  $("editor").classList.add("peek");clearTimeout(opT);opT=setTimeout(()=>$("editor").classList.remove("peek"),900);};
+  if(document.body.classList.contains("wide"))return;$("editor").classList.add("peek");clearTimeout(opT);opT=setTimeout(()=>$("editor").classList.remove("peek"),900);};
 $("sOp").onchange=e=>e.target.blur();
 [["sBanned","banned"],["sBanPage","banPage"],["sLiked","liked"],["sRrShow","reroll"],["sTotal","total"],["sCredit","credit"],["sAbbr","abbr"],["sFx","fx"]].forEach(([id,k])=>$(id).onchange=e=>{S.show[k]={v:e.target.checked,base:!!CFG.show[k]};e.target.blur();page=0;restartTimer();save();if(k==="fx")applySkin();render();});
-$("sSkin").innerHTML=Object.entries(SKINS).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join("");
-$("sSkin").onchange=e=>{S.skin={v:e.target.value,base:CFG.skin||""};delete S.theme;e.target.blur();$("evTip").classList.add("hide");applySkin();save();render();};
+$("sSkin").innerHTML=Object.entries(SKINS).map(([k,v])=>`<button type="button" role="radio" data-sk="${k}"><i style="background:${(v.t||CFG.theme||{}).acc||"#ff8a1f"}"></i><span>${v.n}</span></button>`).join("");
+$("sSkin").onclick=e=>{const b=e.target.closest("[data-sk]");if(!b)return;S.skin={v:b.dataset.sk,base:CFG.skin||""};delete S.theme;b.blur();$("evTip").classList.add("hide");applySkin();save();render();};
 $("sCols").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;const c=b.dataset.col;
   if(c==="skin")delete S.theme;else S.theme={t:{...PRESETS[+c][1]},base:themeBase()};applySkin();save();render();};
-$("evLine").onclick=e=>{if(!e.target.closest("#evOff"))return;showTab("look");$("evTip").classList.remove("hide");const s=$("sSkin");s.focus();s.classList.add("blink");setTimeout(()=>s.classList.remove("blink"),1400);};
+$("evLine").onclick=e=>{if(!e.target.closest("#evOff"))return;showTab("look");$("evTip").classList.remove("hide");const s=$("sSkin");s.scrollIntoView({block:"nearest"});s.classList.add("blink");setTimeout(()=>s.classList.remove("blink"),1400);};
 [["sTitle","title"],["sSub","sub"]].forEach(([id,k])=>{$(id).oninput=e=>{S[k]={v:e.target.value,base:CFG[k]};render();clearTimeout(window.__tSave);window.__tSave=setTimeout(save,400);};$(id).onkeydown=e=>{if(e.key==="Enter")e.target.blur();};});
 // 편집창 탭: 열 때마다 후원 입력부터
 // 새로 생긴 탭(화면·꾸미기)에는 한 번 열어 볼 때까지 NEW 표시

@@ -7,6 +7,15 @@
 .ehb{display:flex;gap:6px}.ehb button{position:relative;display:inline-flex;align-items:center;gap:4px}.ehb .i{width:15px;height:15px}
 .ehead button{border:0;background:#37344f;color:var(--txt);border-radius:8px;padding:5px 10px;font-weight:900;cursor:pointer}
 body.edit .editor{display:block}
+/* 넓은 소스: 편집창을 판 옆에 띄우고 머리줄(손잡이)을 끌어서 옮김. 한 번 옮기기 전까지 "끌어서 옮겨요" 안내 */
+.ehead{gap:8px}.ehead .ehb{margin-left:auto}.grip,.mvHint{display:none}
+body.wide .ehead{cursor:grab;user-select:none;touch-action:none}body.wide.edDrag .ehead{cursor:grabbing}
+body.wide .grip{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:28px;margin:-4px -4px -4px -6px;border-radius:7px;color:#8c88a8;transition:color .15s,background .15s}
+body.wide .grip .i{width:18px;height:18px}body.wide .ehead:hover .grip,body.edDrag .grip{color:var(--acc);background:#2a2844}
+body.wide .mvHint{display:inline-flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:900;white-space:nowrap;color:var(--on-acc);background:var(--acc);border-radius:999px;padding:3px 8px 3px 6px;animation:mvNudge 1.8s ease-in-out infinite}
+body.wide .mvHint .i{width:13px;height:13px;stroke-width:2.4}body.wide.edMoved .mvHint{display:none}
+@keyframes mvNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+body.edDrag .editor{box-shadow:0 18px 44px rgba(0,0,0,.7),0 0 0 2px var(--acc)}
 .editor.peek{opacity:.22}
 .editor h3{margin:2px 0 8px;font-size:15px;font-weight:900;color:var(--acc)}
 .editor select{font:inherit;font-size:14px;font-weight:700;padding:7px 9px;background:#2a2844;color:var(--txt);border:1px solid #3d3a5a;border-radius:8px;min-width:0;cursor:pointer}.editor select option{background:#2a2844;color:var(--txt)}
@@ -66,12 +75,18 @@ body.edit .editor{display:block}
 @keyframes nwPop{50%{transform:translateY(-2px)}}
 .lb{flex:none!important;width:44px;color:var(--sub);font-weight:700}
 .cols{flex:1;display:flex;flex-wrap:wrap;gap:6px}
+/* 스킨 고르기 버튼 (OBS에서는 <select> 목록이 안 열림). 점 = 스킨 대표 색 */
+.skins{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border-radius:10px}
+.skins button{display:flex;align-items:center;gap:6px;min-width:0;padding:6px 8px;border:1px solid #3d3a5a;border-radius:9px;background:#2a2844;color:var(--txt);font:inherit;font-size:12px;font-weight:900;cursor:pointer;text-align:left}
+.skins button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.skins button:hover{border-color:#5a5680}
+.skins button i{flex:none;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.15)}
+.skins button.on{border-color:var(--acc);background:rgba(var(--acc-rgb),.18);box-shadow:0 0 0 1px var(--acc)}
 .cols button{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid #3d3a5a;cursor:pointer;padding:0}
 .cols button.on{border-color:#fff;box-shadow:0 0 0 2px var(--acc)}
 .cols button.sk{width:auto;border-radius:999px;padding:0 11px;font:inherit;font-size:12px;font-weight:900;color:var(--txt);background:#37344f}
 .evLine{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:7px 10px;border-radius:10px;font-size:12px;font-weight:900;color:#ffd166;background:rgba(229,56,59,.14);border:1px solid rgba(229,56,59,.45)}
 .evLine span{flex:1}
-@keyframes selBlink{50%{box-shadow:0 0 0 3px var(--acc)}}.editor select.blink{animation:selBlink .45s 3}.evLine button{border:0;border-radius:7px;padding:4px 9px;font:inherit;font-size:11.5px;font-weight:900;background:#37344f;color:var(--txt);cursor:pointer}
+@keyframes selBlink{50%{box-shadow:0 0 0 3px var(--acc)}}.editor select.blink,.skins.blink{animation:selBlink .45s 3}.evLine button{border:0;border-radius:7px;padding:4px 9px;font:inherit;font-size:11.5px;font-weight:900;background:#37344f;color:var(--txt);cursor:pointer}
 /* 새 버전 알림: 판 위 큰 창(#updPop, 닫으면 다음 버전까지 안 뜸) + 편집창 맨 위 카드 */
 .upd{margin:0 0 12px;padding:10px 12px;border:1px solid rgba(var(--pt-rgb),.55);border-radius:12px;background:rgba(var(--pt-rgb),.09);line-height:1.5}
 .upd .uh{display:flex;align-items:center;gap:6px;font-weight:900;color:var(--pt)}.upd .uh span{flex:1}
