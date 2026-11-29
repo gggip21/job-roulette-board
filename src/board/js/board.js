@@ -89,13 +89,12 @@ function render(flash){
   renderDday();
   // editor
   $("curLbl").textContent=CUR; $("mesoRow").classList.toggle("hide",!MESO); renderAmt();
-  $("jlist").innerHTML=arr.map(([j,vt])=>`<div class="jl"><span>${full(j)} — ${fmt(vt)}표 <small>(${fmt(S.data[j]||0)}${esc(CUR)}${MESO&&S.meso[j]?` · ${fmt(S.meso[j])}억`:""})</small></span>
-    <button data-j="${j}" data-a="${unitOf(j)}">+1</button><button data-j="${j}" data-a="${-unitOf(j)}">−1</button><button data-j="${j}" data-del="1">삭제</button></div>`).join("");
   $("pinTxt").value=pinText(); $("pinCopy").disabled=!pinText();
-  $("pickedName").textContent=picked?full(picked):"없음";
-  $("pickedUnit").textContent=picked?`(1표 ${fmt(unitOf(picked))}${CUR})`:"— 직업을 누른 뒤 +표 버튼";
-  $("jg").innerHTML=GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(j=>{const vt=vOf(j);
-    return `<button data-pick="${j}" class="${j===picked?"on":""}">${full(j)}${LK.includes(j)?HEART:""}${isSp(j)?`<span class="u">×${+(unitOf(j)/UNIT).toFixed(1)}</span>`:""}${vt?`<span class="v">${vt}</span>`:""}</button>`}).join("")}</div>`).join("");
+  $("undo").disabled=!S.log.length;
+  // 직업 버튼: 맨 위에 최근 입력한 직업(최신순, 지금 표가 있는 직업만) → 그 아래 직업군별 전체
+  const jb=j=>{const vt=vOf(j);return `<button data-pick="${j}" class="${j===picked?"on":""}">${full(j)}${LK.includes(j)?HEART:""}${isSp(j)?`<span class="u">×${+(unitOf(j)/UNIT).toFixed(1)}</span>`:""}${vt?`<span class="v">${vt}</span>`:""}</button>`};
+  const rcJ=[];for(let i=S.log.length-1;i>=0&&rcJ.length<10;i--){const j=S.log[i][0];if(!rcJ.includes(j)&&vOf(j)>0&&JOBS.includes(j)&&!EX.includes(j))rcJ.push(j);}
+  $("jg").innerHTML=(rcJ.length?`<div class="g rc">최근 입력</div><div class="chips rc">${rcJ.map(jb).join("")}</div>`:"")+GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(jb).join("")}</div>`).join("");
   $("rrEdBox").classList.toggle("hide",!RR||!S.draw);
   $("pinOpen").classList.toggle("hide",!S.draw);
   $("drawBtn").textContent=S.draw?"추첨 모드 끝내기":"집계 완료 · 추첨 시작"; $("drawBtn").classList.toggle("y",!S.draw); $("drawBtn").classList.toggle("s",S.draw);
@@ -140,9 +139,9 @@ function fitEditor(){const e=$("editor"),k=Math.max(ED_BASE,ED_BASE*opt("scale")
   const wide=!PREVIEW&&innerWidth>=wideW(),bw=440*opt("scale"),L=wide?Math.floor((innerWidth-bw)/2):0;
   document.body.classList.toggle("wide",wide);document.body.classList.toggle("edMoved",!!S.edMoved);$("wrap").style.marginLeft=wide?L+"px":"";
   e.style.boxSizing="border-box";e.style.transformOrigin="0 0";e.style.right=e.style.bottom="auto";
-  if(!wide){e.style.transform=`scale(${k})`;e.style.left=e.style.top="";e.style.width=Math.min(460,(innerWidth-16)/k)+"px";e.style.height=Math.max(120,(innerHeight-16)/k)+"px";return;}
+  if(!wide){e.style.transform=`scale(${k})`;e.style.left=e.style.top="";e.style.width=Math.min(460,(innerWidth-16)/k)+"px";e.style.height=Math.max(120,(innerHeight-16)/k)+"px";e.classList.toggle("stick",(innerHeight-16)/k>=560);return;}
   const kw=Math.min(k,(L-2*ED_GAP)/ED_W);e.style.transform=`scale(${kw})`;e.style.width=ED_W+"px";e.style.height=Math.max(120,(innerHeight-16)/kw)+"px";
-  edPlace(S.edPos?S.edPos.x:L+bw+ED_GAP,S.edPos?S.edPos.y:8);}
+  edPlace(S.edPos?S.edPos.x:L+bw+ED_GAP,S.edPos?S.edPos.y:8);e.classList.toggle("stick",(innerHeight-16)/kw>=560);}
 // 편집창을 창 안에서만 움직이게
 function edPlace(x,y){const e=$("editor"),r=e.getBoundingClientRect(),w=r.width||ED_W,h=r.height||0;
   x=Math.round(Math.min(Math.max(8,x),innerWidth-w-8));y=Math.round(Math.min(Math.max(8,y),Math.max(8,innerHeight-h-8)));e.style.left=x+"px";e.style.top=y+"px";}

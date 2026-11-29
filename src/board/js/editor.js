@@ -7,6 +7,10 @@ function renderAmt(){
   $("addCustom").textContent=kind==="m"?"메소 추가":"금액 추가"; $("addCustom").classList.toggle("y",kind==="m");
   $("amt").placeholder=kind==="m"?"억 단위":"금액";
   $("amtTip").textContent=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?"억 메소":CUR}${picked?` (${full(picked)} 1표)`:""} · 꾹 누르면 빨라져요`;
+  // −표 줄: 고른 직업(1표 금액). 원/메소 선택을 따라 그 표에서 뺌
+  const m=kind==="m"&&MESO;$("pk").className="pk"+(picked?"":" none");
+  $("pk").innerHTML=picked?`<b>${esc(full(picked))}</b>(1표 ${m?fmt(MU)+"억 메소":fmt(unitOf(picked))+esc(CUR)})`:"직업을 먼저 골라요";
+  document.querySelectorAll(".editor [data-dv]").forEach(b=>{b.classList.toggle("y",m);b.disabled=!(picked&&(m?S.meso[picked]:S.data[picked]));});
 }
 function bump(dir,n){const u=stepOf(),v=+$("amt").value||0,k=dir>0?Math.floor(v/u)+n:Math.ceil(v/u)-n; $("amt").value=Math.max(0,k*u)||"";}
 let holdT=null;const holdEnd=()=>{clearTimeout(holdT);holdT=null;};
@@ -20,9 +24,9 @@ $("kindRow").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||b.dataset.k
 $("addCustom").onclick=()=>{if(!need())return;add(picked,$("amt").value,false,kind);$("amt").value="";};
 $("amt").onkeydown=e=>{if(e.key==="Enter")$("addCustom").click();};
 $("jg").onclick=e=>{const b=e.target.closest("[data-pick]");if(!b)return;picked=b.dataset.pick;render();};
-$("jlist").onclick=e=>{const b=e.target.closest("button");if(!b)return;const j=b.dataset.j;
-  if(b.dataset.del){if(S.data[j])S.log.push([j,-S.data[j],"c"]);if(S.meso[j])S.log.push([j,-S.meso[j],"m"]);delete S.data[j];delete S.meso[j];save();render();}
-  else add(j,+b.dataset.a,true);};
+// 고른 직업에서 빼기: −1·−5·−10표. 원/메소 선택을 따라 그 표에서 뺌(메소는 1표 억). 0표 아래로는 안 내려감
+document.querySelectorAll(".editor [data-dv]").forEach(b=>b.onclick=()=>{if(!need())return;const n=+b.dataset.dv,j=picked;
+  if(kind==="m"&&MESO){if(S.meso[j])add(j,-Math.min(S.meso[j],n*MU),true,"m");}else if(S.data[j])add(j,-Math.min(S.data[j],n*unitOf(j)),true);});
 $("rrEdit").onclick=e=>{const b=e.target.closest("[data-rr]");if(!b)return;const i=+b.dataset.rr;S.rr[i]=!S.rr[i];
   if(S.rr[i])toast(`리롤 ${i+1}회 사용!`);save();render();};
 $("rr").onclick=e=>{if(!S.draw)return;const c=e.target.closest(".rr>div");if(!c)return;const i=[...$("rr").children].indexOf(c);if(i<0)return;
@@ -108,7 +112,7 @@ $("gear").onclick=toggle;$("closeEd").onclick=toggle;
 $("bReload").onclick=()=>$("reload").onclick();$("edReload").onclick=()=>$("reload").onclick();
 // 판 새로 고침: 덮어쓴 설정 파일을 다시 읽음(표는 OBS 안에 저장돼 그대로)
 $("reload").onclick=()=>{save();try{sessionStorage.setItem("mjrb.reloaded","1")}catch(e){}(typeof HOST!=="undefined"?HOST:window).location.reload();};
-let RELOADED=false;try{if(sessionStorage.getItem("mjrb.reloaded")){sessionStorage.removeItem("mjrb.reloaded");RELOADED=true;setTimeout(()=>{if(RELOADED){RELOADED=false;toast("새로 고침 완료 · 표는 그대로예요");}},3000);}}catch(e){}
+let RELOADED=false;try{if(sessionStorage.getItem("mjrb.reloaded")){sessionStorage.removeItem("mjrb.reloaded");RELOADED=true;setTimeout(()=>{if(RELOADED){RELOADED=false;toast("소스 새로 고침을 완료했어요 · 업데이트는 인터넷이 안 돼서 확인하지 못했어요");}},3000);}}catch(e){}
 document.addEventListener("keydown",e=>{if(/^(e|E|ㄷ)$/.test(e.key)&&!/INPUT|SELECT/.test(document.activeElement.tagName))toggle();});
 if(PREVIEW&&CFG._demo){const d=[["아란",6],["에반",4],["엔젤릭버스터",3],["카데나",3],["아델",2],["아크메이지(썬,콜)",2],["칼리",1]].filter(([j])=>JOBS.includes(j)&&!EX.includes(j));
   d.forEach(([j,v])=>S.data[j]=v*unitOf(j)); if(MESO&&d[1])S.meso[d[1][0]]=2*MU; }

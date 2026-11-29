@@ -61,5 +61,5 @@ function showMinor(list){const pop=$("updPop"),li=a=>(a||[]).map(t=>`<li>${esc(t
 if(!PREVIEW&&window.fetch) fetch(SITE+"version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.log))return;
   const asked=RELOADED;RELOADED=false;const shown=showUpd(j.log,asked);if(!asked||shown)return;
   const mi=j.log.filter(x=>x&&x.minor&&x.v===VER&&(+x.build||0)>BOARD_BUILD);
-  if(mi.length)showMinor(mi);else toast(`새로 고침 완료 · 최신 버전이에요 (v${VER})`);}).catch(()=>{});
+  if(mi.length)showMinor(mi);else toast(`소스 새로 고침을 완료했고 업데이트도 확인했어요 · 최신 v${VER}`);}).catch(()=>{});
 addEventListener("resize",()=>{renderSize();fitEditor();});if(document.fonts){const refit=()=>{fitRows();renderSize();};document.fonts.ready.then(refit);document.fonts.addEventListener("loadingdone",refit);}

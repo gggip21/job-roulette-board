@@ -51,15 +51,17 @@ body.edDrag .editor{box-shadow:0 18px 44px rgba(0,0,0,.7),0 0 0 2px var(--acc)}
 .pbox .pclose{width:100%;margin-top:4px;background:#6e6c7c;color:#fff}.pbox .pclose:hover{background:#85838f}
 .draw #pinOpen{margin-top:7px;font-size:13px;padding:8px 6px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
-.jlist{max-height:180px;overflow:auto;margin-top:6px;border-top:1px solid var(--line)}
-.jl{display:flex;align-items:center;gap:5px;padding:5px 0;border-bottom:1px solid var(--line)}
-.jl span{flex:1}
-.jl button{border:0;background:#37344f;color:var(--txt);border-radius:6px;padding:3px 7px;cursor:pointer;font-weight:700}
 .draw{margin:0 0 12px;padding:10px;border:1px solid rgba(var(--hi-rgb),.5);border-radius:12px;background:rgba(var(--hi-rgb),.07)}
 .draw .btn{width:100%;padding:10px 6px;font-size:14px}.draw .amtTip{margin:7px 0 0}
-.picked{font-size:13px;margin:2px 0 8px;color:var(--sub);font-weight:700}
-.picked b{color:var(--acc);font-size:16px}
-.picked em{font-style:normal;color:var(--hi)}
+/* 후원 입력: 직업 버튼 아래의 선택한 직업·+표·금액 입력 묶음은 편집창 아래쪽에 붙어 있음(직업 버튼만 스크롤). 편집창이 낮으면(작은 소스) 붙이지 않음: 직업 버튼 칸이 없어짐 */
+.inBar{position:static;margin:8px 0 0}.editor.stick .inBar{position:sticky;bottom:-14px;z-index:2;margin:8px -14px 0;padding:10px 14px 6px;background:#1d1b2a;border-top:1px solid var(--line);box-shadow:0 -10px 18px -8px rgba(0,0,0,.55)}
+/* −표 줄: 왼쪽 고른 직업(1표 금액), 오른쪽 −1·−5·−10표, 맨 오른쪽 마지막 입력 취소(아이콘) */
+.line.dec .pk{flex:1 1 auto!important;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:700;color:var(--sub)}
+.line.dec .pk b{color:var(--acc);font-size:15px;font-weight:900;margin-right:3px}.line.dec .pk.none{color:var(--sub);font-weight:500}
+.line.dec .btn{flex:0 0 auto!important;padding:7px 8px;font-size:12px}.line.dec .ud{width:34px;padding:6px 0;display:flex;align-items:center;justify-content:center}.line.dec .ud .i{width:17px;height:17px}
+.line.dec .btn:disabled{opacity:.35;cursor:default}
+.line.ub{margin:2px 0 4px;padding-top:8px;border-top:1px solid var(--line)}.line.ub .btn{padding:7px 6px;font-size:12px}
+.jg .g.rc{color:var(--acc)}.jg .chips.rc{padding-bottom:6px;border-bottom:1px dashed #3d3a5a}
 .jg .g{font-size:11px;color:var(--sub);font-weight:900;margin:6px 0 4px}
 .jg .chips{display:flex;flex-wrap:wrap;gap:4px}
 .jg button{font:inherit;font-size:12px;font-weight:700;border:1px solid #3d3a5a;background:#2a2844;color:var(--txt);border-radius:7px;padding:5px 8px;cursor:pointer}

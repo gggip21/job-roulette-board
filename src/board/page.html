@@ -63,8 +63,10 @@
   <div class="evLine hide" id="evLine"></div>
   <div class="etabs" id="etabs"><button data-tab="in" class="on">후원 입력</button><button data-tab="view">화면</button><button data-tab="look">꾸미기</button></div>
   <div class="tab" data-tab="in">
-  <div class="picked">선택한 직업: <b id="pickedName">없음</b> <em id="pickedUnit"></em></div>
   <div class="jg" id="jg"></div>
+  <div id="rrEdBox"><hr><h3><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg> 리롤 사용 처리</h3><div class="amtTip">판의 리롤 칸을 눌러도 같아요. 다시 누르면 취소돼요.</div><div class="line" id="rrEdit"></div></div>
+  <div class="inBar" id="inBar">
+    <div class="line dec"><span class="pk" id="pk"></span><button class="btn s" data-dv="1">−1표</button><button class="btn s" data-dv="5">−5표</button><button class="btn s" data-dv="10">−10표</button><button class="btn s ud" id="undo" data-tip="마지막 입력 취소" aria-label="마지막 입력 취소"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button></div>
   <div class="line"><span class="cur" id="curLbl">원</span>
     <button class="btn" data-v="1">+1표</button><button class="btn" data-v="5">+5표</button><button class="btn" data-v="10">+10표</button></div>
   <div class="line" id="mesoRow"><span class="cur m">메소</span>
@@ -72,13 +74,8 @@
   <div class="line seg" id="kindRow"><button data-k="c" id="kindC"></button><button data-k="m">메소 (억)</button></div>
   <div class="line amt"><input id="amt" type="number" min="0"><div class="pm"><button class="btn s st" id="amtDec" aria-label="금액 줄이기">−</button><button class="btn s st" id="amtInc" aria-label="금액 늘리기">+</button></div><button class="btn s ic" id="amtClr" title="금액 지우기" aria-label="금액 지우기"></button><button class="btn" id="addCustom"></button></div>
   <div class="amtTip" id="amtTip"></div>
-  <div class="jlist" id="jlist"></div>
-  <div id="rrEdBox"><hr><h3><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg> 리롤 사용 처리</h3><div class="amtTip">판의 리롤 칸을 눌러도 같아요. 다시 누르면 취소돼요.</div><div class="line" id="rrEdit"></div></div>
-  <hr>
-  <div class="line"><button class="btn s" id="undo"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg> 마지막 입력 취소</button><button class="btn red" id="reset">투표 전체 초기화</button></div>
-  <div class="tip">• OBS 소스 우클릭 → <b>상호작용</b>에서 조작. <b>E</b> 키로 편집창 열기/닫기.<br>
-    • 직업 버튼을 누른 뒤 +표 버튼을 누르면 그 직업의 표 금액만큼 들어가요.<br>
-    • 데이터는 OBS 안에 저장돼 방송을 껐다 켜도 유지돼요.</div>
+  <div class="line ub"><button class="btn red" id="reset">투표 전체 초기화</button></div>
+  </div>
   </div>
   <div class="tab hide" data-tab="view">
   <div class="line"><label for="sTitle" class="lb">제목</label><input id="sTitle" maxlength="30"></div>
