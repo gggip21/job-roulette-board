@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<title>이용 조건 · 메이플 직업 룰렛 현황판</title>
+<style>
+html,body{margin:0;background:#14121c;color:#ece8f6;font-family:'Noto Sans KR','Malgun Gothic',sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 20px 48px}
+a{color:#ffe08a}
+h1{font-size:22px;margin:0 0 6px}
+p.back{margin:0 0 20px;font-size:14px}
+pre{white-space:pre-wrap;word-break:keep-all;background:#1d1b2a;border:1px solid #3b3652;border-radius:14px;padding:18px 20px;font:15px/1.75 'Noto Sans KR','Malgun Gothic',sans-serif;margin:0}
+</style>
+</head>
+<body>
+<main>
+  <h1>이용 조건</h1>
+  <p class="back"><a href="./">설정 페이지로 돌아가기</a></p>
+  <!-- 내용은 저장소의 LICENSE 파일을 그대로 읽어 보여 줌 (LICENSE만 고치면 됨) -->
+  <pre id="t">불러오는 중...</pre>
+</main>
+<script>
+fetch("LICENSE",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{document.getElementById("t").textContent=t;})
+  .catch(()=>{document.getElementById("t").textContent="이용 조건을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.";});
+</script>
+</body>
+</html>
