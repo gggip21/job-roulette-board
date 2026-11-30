@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>치지직 연결 시험</title>
+<style>
+  body{font:14px/1.5 system-ui,"Malgun Gothic",sans-serif;margin:0;padding:24px;background:#16181d;color:#e8eaf0}
+  h1{font-size:18px;margin:0 0 4px}
+  p{margin:4px 0 14px;color:#9aa3b2}
+  button{font:inherit;padding:8px 14px;margin:0 6px 6px 0;border:0;border-radius:8px;background:#3b82f6;color:#fff;cursor:pointer}
+  button.g{background:#2a2f3a}
+  #st{margin:10px 0;padding:10px 12px;border-radius:8px;background:#20242d}
+  #log{white-space:pre-wrap;word-break:break-all;font:12px/1.5 Consolas,monospace;background:#0f1115;border-radius:8px;padding:12px;min-height:240px;max-height:60vh;overflow:auto}
+</style>
+</head>
+<body>
+<h1>치지직 연결 시험</h1>
+<p>로그인 → 후원 이벤트 받기가 되는지만 확인하는 임시 페이지예요. 받은 내용은 이 화면에만 보이고 어디에도 저장·전송하지 않아요.</p>
+<div>
+  <button id="login">치지직 로그인</button>
+  <button id="connect" class="g">후원 받기 시작</button>
+  <button id="logout" class="g">로그아웃(저장 지움)</button>
+</div>
+<div id="st">준비됨</div>
+<div id="log"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.0.3/socket.io.js"></script>
+<script>
+const CLIENT_ID="54cf8564-fe50-4637-8ebf-182971ac2e89";
+const WORKER="https://roulette-token.gggip21.workers.dev";
+const API="https://openapi.chzzk.naver.com";
+const TK="mjrb.chzzk.test";
+const $=id=>document.getElementById(id);
+const log=(...a)=>{const t=a.map(x=>typeof x==="string"?x:JSON.stringify(x)).join(" ");$("log").textContent+=new Date().toLocaleTimeString()+"  "+t+"\n";$("log").scrollTop=1e9;};
+const status=t=>$("st").textContent=t;
+const redirect=()=>location.origin+location.pathname;
+const load=()=>{try{return JSON.parse(localStorage.getItem(TK)||"null")}catch(e){return null}};
+const save=t=>localStorage.setItem(TK,JSON.stringify(t));
+const unwrap=j=>(j&&j.content)?j.content:j;
+
+async function worker(path,body){
+  const r=await fetch(WORKER+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error("토큰 요청 실패 "+r.status+" "+JSON.stringify(j));
+  const c=unwrap(j);if(!c||!c.accessToken)throw new Error("토큰이 없어요 "+JSON.stringify(j));
+  return {access:c.accessToken,refresh:c.refreshToken,exp:Date.now()+(Number(c.expiresIn)||86400)*1000-60000};
+}
+
+$("login").onclick=()=>{
+  const state=crypto.getRandomValues(new Uint32Array(4)).join("-");
+  sessionStorage.setItem("mjrb.chzzk.state",state);
+  location.href="https://chzzk.naver.com/account-interlock?clientId="+encodeURIComponent(CLIENT_ID)+"&redirectUri="+encodeURIComponent(redirect())+"&state="+encodeURIComponent(state);
+};
+$("logout").onclick=()=>{localStorage.removeItem(TK);status("저장된 로그인을 지웠어요");log("로그아웃");};
+
+async function token(){
+  let t=load();if(!t)throw new Error("먼저 로그인해 주세요");
+  if(Date.now()>t.exp){log("토큰 갱신 중");t=await worker("/refresh",{refreshToken:t.refresh});save(t);}
+  return t;
+}
+
+$("connect").onclick=async()=>{
+  try{
+    const t=await token();
+    status("연결 주소 받는 중");
+    const r=await fetch(API+"/open/v1/sessions/auth",{headers:{Authorization:"Bearer "+t.access}});
+    const j=await r.json();log("sessions/auth",r.status,j);
+    const url=unwrap(j).url;if(!url)throw new Error("연결 주소가 없어요");
+    const s=io.connect(url,{reconnection:false,forceNew:true,timeout:3000,transports:["websocket"]});
+    const parse=d=>{try{return typeof d==="string"?JSON.parse(d):d}catch(e){return d}};
+    s.on("connect",()=>log("소켓 연결됨"));
+    s.on("disconnect",()=>{status("연결이 끊겼어요");log("소켓 끊김");});
+    s.on("SYSTEM",async d=>{
+      const m=parse(d);log("SYSTEM",m);
+      if(m&&m.type==="connected"&&m.data&&m.data.sessionKey){
+        const key=m.data.sessionKey;
+        const sr=await fetch(API+"/open/v1/sessions/events/subscribe/donation?sessionKey="+encodeURIComponent(key),{method:"POST",headers:{Authorization:"Bearer "+t.access}});
+        const sj=await sr.json().catch(()=>({}));log("subscribe/donation",sr.status,sj);
+        status(sr.ok?"후원 받는 중 - 후원을 보내 보세요":"후원 구독 실패");
+      }
+    });
+    s.on("DONATION",d=>{const m=parse(d);log("DONATION",m);status("후원이 왔어요: "+(m.donatorNickname||"")+" "+(m.payAmount||"")+"원");});
+    s.on("error",e=>log("소켓 오류",String(e)));
+  }catch(e){status("실패: "+e.message);log("실패",e.message);}
+};
+
+(async()=>{
+  const q=new URLSearchParams(location.search);
+  if(q.get("code")){
+    const ok=q.get("state")===sessionStorage.getItem("mjrb.chzzk.state");
+    history.replaceState(null,"",location.pathname);
+    if(!ok){status("로그인 확인 값이 달라요. 다시 시도해 주세요");return;}
+    try{status("로그인 처리 중");save(await worker("/token",{code:q.get("code"),state:q.get("state")}));status("로그인 완료. 이제 '후원 받기 시작'을 눌러 주세요");log("로그인 완료");}
+    catch(e){status("실패: "+e.message);log("실패",e.message);}
+  }else if(load())status("저장된 로그인이 있어요. '후원 받기 시작'을 눌러 주세요");
+})();
+</script>
+</body>
+</html>
