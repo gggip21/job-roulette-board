@@ -9,7 +9,7 @@ const CHZ_ANY=CHZ||SOOP; // 후원 자동 집계를 쓰는 판(플랫폼이 하�
 const chzStat={}; // 플랫폼별 연결 상태 {치지직:{t,bad}}
 // 투표 명령어: !룰렛 직업 / !핀볼 직업 (!투표는 다른 봇·명령어와 겹칠 수 있어서 쓰지 않음)
 const CHZ_VOTE=/[!！]\s*(?:룰렛|핀볼)/;
-const chzMode=()=>S.chzMode&&S.chzMode.base===CHZ_ANY.mode?S.chzMode.v:(CHZ_ANY.mode==="auto"?"auto":"queue");
+const chzMode=()=>S.chzMode&&S.chzMode.base===CHZ_ANY.mode?S.chzMode.v:(CHZ_ANY.mode==="queue"?"queue":"auto");
 // ── 직업 이름 읽기: "!룰렛"·"!핀볼" 뒤 글에서 직업 이름·줄임말을 찾음. 하나로 정해질 때만 직업으로 인정
 const chzNz=s=>String(s||"").toLowerCase().replace(/[\s​.,~!?"'`·]/g,"");
 let CHZ_AL=null;

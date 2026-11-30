@@ -39,7 +39,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.3.0",BOARD_BUILD=16;
+var BOARD_VER="2.3.0",BOARD_BUILD=17;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -758,7 +758,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
   <div class="evLine hide" id="evLine"></div>
   <div class="etabs" id="etabs"><button data-tab="auto" id="tabAuto" class="hide">자동<span class="chzN hide" id="chzBadge"></span></button><button data-tab="in" class="on">후원 입력</button><button data-tab="view">화면</button><button data-tab="look">꾸미기</button></div>
   <div class="tab hide" data-tab="auto">
-  <div class="chz hide" id="chzBox"><div class="chzH"><b>치지직 후원</b><span class="chzB"><button class="btn s" id="chzTest" title="가짜 후원을 하나 받아 봐요(눌러 볼 때마다 다른 예시). 반영된 표는 마지막 입력 취소로 되돌려요">테스트</button></span></div><div class="line seg" id="chzMode"><button data-m="queue">확인 후 적용</button><button data-m="auto">자동 적용 <small>(예외면 확인)</small></button></div><div class="chzS" id="chzSt"></div><div id="chzQ"></div><div class="chzLg hide" id="chzLog"></div><div class="chzR hide" id="chzRec"></div></div>
+  <div class="chz hide" id="chzBox"><div class="chzH"><b>치지직 후원</b><span class="chzB"><button class="btn s" id="chzTest" title="가짜 후원을 하나 받아 봐요(눌러 볼 때마다 다른 예시). 반영된 표는 마지막 입력 취소로 되돌려요">테스트</button></span></div><div class="line seg" id="chzMode"><button data-m="auto">자동 적용 <small>(예외면 확인)</small></button><button data-m="queue">확인 후 적용</button></div><div class="chzS" id="chzSt"></div><div id="chzQ"></div><div class="chzLg hide" id="chzLog"></div><div class="chzR hide" id="chzRec"></div></div>
   </div>
   <div class="tab" data-tab="in">
   <div class="jg" id="rcBox"></div>
@@ -1055,7 +1055,7 @@ function render(flash){
   $("rrEdBox").classList.toggle("hide",!RR||!S.draw);
   $("pinOpen").classList.toggle("hide",!S.draw);
   $("drawBtn").textContent=S.draw?"추첨 모드 끝내기":"집계 완료 · 추첨 시작"; $("drawBtn").classList.toggle("y",!S.draw); $("drawBtn").classList.toggle("s",S.draw);
-  $("drawTip").innerHTML=S.draw?(RR?"리롤 후원이 오면 판의 리롤 칸을 누르세요.":""):"투표를 다 받은 뒤 누르세요.";$("drawTip").classList.toggle("hide",!$("drawTip").innerHTML);
+  $("drawTip").innerHTML=S.draw?(RR?"리롤 후원이 오면 판의 리롤 칸을 누르세요.":""):"D-day에 눌러 주세요.";$("drawTip").classList.toggle("hide",!$("drawTip").innerHTML);
   $("rrEdit").innerHTML=rrA.map((u,i)=>`<button class="btn ${u?"g":"s"}" data-rr="${i}">${i+1}회 ${u?"사용됨":"미사용"}</button>`).join("");
   $("sTop").value=top;$("sSec").value=opt("sec");$("sSec").disabled=!!opt("only");$("sOnly").checked=!!opt("only");$("sScale").value=opt("scale");$("sOp").value=curOp();$("sOpV").textContent=curOp()+"%";
   $("sBanBox").classList.toggle("hide",!EX.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");$("sAbbr").checked=curShow("abbr");$("sFx").checked=curShow("fx");document.querySelectorAll("#sSkin [data-sk]").forEach(b=>{const on=b.dataset.sk===curSkin();b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});
@@ -1131,7 +1131,7 @@ const CHZ_ANY=CHZ||SOOP; // 후원 자동 집계를 쓰는 판(플랫폼이 하�
 const chzStat={}; // 플랫폼별 연결 상태 {치지직:{t,bad}}
 // 투표 명령어: !룰렛 직업 / !핀볼 직업 (!투표는 다른 봇·명령어와 겹칠 수 있어서 쓰지 않음)
 const CHZ_VOTE=/[!！]\s*(?:룰렛|핀볼)/;
-const chzMode=()=>S.chzMode&&S.chzMode.base===CHZ_ANY.mode?S.chzMode.v:(CHZ_ANY.mode==="auto"?"auto":"queue");
+const chzMode=()=>S.chzMode&&S.chzMode.base===CHZ_ANY.mode?S.chzMode.v:(CHZ_ANY.mode==="queue"?"queue":"auto");
 // ── 직업 이름 읽기: "!룰렛"·"!핀볼" 뒤 글에서 직업 이름·줄임말을 찾음. 하나로 정해질 때만 직업으로 인정
 const chzNz=s=>String(s||"").toLowerCase().replace(/[\s​.,~!?"'`·]/g,"");
 let CHZ_AL=null;

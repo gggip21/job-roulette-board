@@ -9,7 +9,7 @@
     $("chzLogin").textContent=c?"다시 연결":"연결";show("chzOut",!!c);$("chzInfo").textContent=c?c.name||"연결됨":"연결 안 됨";
     $("soopLogin").textContent=so?"다시 연결":"연결";show("soopLogin",!!SOOP_CID);show("soopOut",!!so);
     $("soopInfo").innerHTML=so?"연결됨":SOOP_CID?"연결 안 됨":'<span class="soon">개발 중</span> 심사 진행 중';
-    show("chzModeRow",!!(c||so));if(c||so)$("chzMode").value=((c||so).mode)==="auto"?"auto":"queue";};
+    show("chzModeRow",!!(c||so));if(c||so)$("chzMode").value=((c||so).mode)==="queue"?"queue":"auto";};
   // 로그인 결과를 저장: 설정 불러오기(loadF)보다 먼저 끝날 수도 있어서 저장된 설정에도 직접 넣음
   const put=(key,v)=>{try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");s[key]=v;localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}F[key]=v;if(TEMPLATE)refresh();else chzRender();};
   const mark=p=>{try{sessionStorage.setItem(PK,p);}catch(e){}};
@@ -20,7 +20,7 @@
   $("chzOut").onclick=out("chz","치지직");$("soopOut").onclick=out("soop","SOOP");
   $("chzMode").onchange=e=>{const v=e.target.value;if(F.chz){F.chz.mode=v;put("chz",F.chz);}if(F.soop){F.soop.mode=v;put("soop",F.soop);}}; // 방식은 판 하나에 하나라 같이 바꿈
   const post=async(path,body)=>{const r=await fetch(CHZ_W+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(path+" "+r.status);return j.content||j;};
-  const sharedMode=()=>((F.chz||F.soop||{}).mode)==="auto"?"auto":"queue";
+  const sharedMode=()=>((F.chz||F.soop||{}).mode)==="queue"?"queue":"auto"; // 기본은 자동 적용(예외는 확인)
   (async()=>{
     const q=new URLSearchParams(location.search),code=q.get("code");if(!code)return;
     let plat="";try{plat=sessionStorage.getItem(PK)||"";sessionStorage.removeItem(PK);}catch(e){}
