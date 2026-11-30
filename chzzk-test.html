@@ -64,7 +64,7 @@ $("connect").onclick=async()=>{
   try{
     const t=await token();
     status("연결 주소 받는 중");
-    const r=await fetch(API+"/open/v1/sessions/auth",{headers:{Authorization:"Bearer "+t.access}});
+    const r=await fetch(WORKER+"/session-auth",{headers:{Authorization:"Bearer "+t.access}});
     const j=await r.json();log("sessions/auth",r.status,j);
     const url=unwrap(j).url;if(!url)throw new Error("연결 주소가 없어요");
     const s=io.connect(url,{reconnection:false,forceNew:true,timeout:3000,transports:["websocket"]});
@@ -75,7 +75,7 @@ $("connect").onclick=async()=>{
       const m=parse(d);log("SYSTEM",m);
       if(m&&m.type==="connected"&&m.data&&m.data.sessionKey){
         const key=m.data.sessionKey;
-        const sr=await fetch(API+"/open/v1/sessions/events/subscribe/donation?sessionKey="+encodeURIComponent(key),{method:"POST",headers:{Authorization:"Bearer "+t.access}});
+        const sr=await fetch(WORKER+"/subscribe-donation?sessionKey="+encodeURIComponent(key),{method:"POST",headers:{Authorization:"Bearer "+t.access}});
         const sj=await sr.json().catch(()=>({}));log("subscribe/donation",sr.status,sj);
         status(sr.ok?"후원 받는 중 - 후원을 보내 보세요":"후원 구독 실패");
       }
