@@ -352,6 +352,16 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
               <span class="ava-txt hide" id="avaTxtBox">대신 보일 글자<input type="text" id="avatarText" maxlength="2" style="width:56px" title="이미지가 없을 때 보일 글자 (1~2자)"></span></div></div>
         </div>
 
+        <div class="card" id="chzCard" style="display:none">
+          <h3><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>후원 자동 집계 <span class="beta">BETA</span></h3>
+          <div class="cmds"><span class="cl">후원 글에 쓰면 판이 읽어 표로 바꿔요</span><span class="cc"><code>!룰렛 직업</code><code>!핀볼 직업</code><code>!리롤</code></span></div>
+          <div class="plr"><svg class="pl" viewBox="0 0 24 24" role="img" aria-label="치지직"><rect width="24" height="24" rx="6" fill="#00ffa3"/><path d="M13.8 3.8L6.6 13.4h4.3L9.8 20.2l7.6-9.9h-4.5z" fill="#0b0d10"/></svg><b>치지직</b><span class="hint" id="chzInfo"></span><button type="button" class="b sm" id="chzLogin">연결</button><button type="button" class="b s sm" id="chzOut" style="display:none">끊기</button></div>
+          <div class="plr" title="별풍선에는 글이 없어서, 같은 사람이 채팅에 명령을 쓰고 60초 안에 별풍선을 보내면 짝을 맞춰요(1개 = 100원)"><svg class="pl wide" viewBox="0 0 34 24" role="img" aria-label="SOOP"><path d="M17 12C14.5 7.5 12.3 5.5 9.5 5.5a6.5 6.5 0 0 0 0 13c2.8 0 5-2 7.5-6.5s4.7-6.5 7.5-6.5a6.5 6.5 0 0 1 0 13c-2.8 0-5-2-7.5-6.5z" fill="none" stroke="url(#soopg)" stroke-width="4.6" stroke-linejoin="round"/></svg><b>SOOP</b><span class="hint" id="soopInfo"></span><button type="button" class="b sm" id="soopLogin">연결</button><button type="button" class="b s sm" id="soopOut" style="display:none">끊기</button></div>
+          <div class="plr"><img class="pl wide yt" src="img/youtube.png" alt="유튜브"><b>YouTube</b><span class="hint"><span class="soon">개발 중</span> 심사 진행 중</span></div>
+          <div class="row" id="chzModeRow" style="display:none"><label class="k">반영 방식</label><select id="chzMode" style="max-width:240px"><option value="auto">자동 적용 (예외면 확인)</option><option value="queue">확인 후 적용</option></select></div>
+          <p class="note">연결하면 채널 이름·ID가 만든 사람에게 전달돼요. 연결 정보가 든 <b>주소·파일은 남에게 주지 마세요</b>.</p>
+        </div>
+
         <div class="card">
           <h3><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg>테마<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></h3>
           <div class="skinsLbl">스킨</div>
@@ -431,16 +441,6 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
             <div class="row"><label class="k">날짜</label><input type="date" id="ddDate" style="max-width:190px"></div>
             <div class="row"><label class="k">앞에 붙는 말</label><input type="text" id="ddLabel" maxlength="6" placeholder="마감 / 추첨" style="max-width:140px"></div>
           </div>
-        </div>
-
-        <div class="card" id="chzCard" style="display:none">
-          <h3><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>후원 자동 집계 <span class="beta">BETA</span></h3>
-          <div class="cmds"><span class="cl">후원 글에 쓰면 판이 읽어 표로 바꿔요</span><span class="cc"><code>!룰렛 직업</code><code>!핀볼 직업</code><code>!리롤</code></span></div>
-          <div class="plr"><svg class="pl" viewBox="0 0 24 24" role="img" aria-label="치지직"><rect width="24" height="24" rx="6" fill="#00ffa3"/><path d="M13.8 3.8L6.6 13.4h4.3L9.8 20.2l7.6-9.9h-4.5z" fill="#0b0d10"/></svg><b>치지직</b><span class="hint" id="chzInfo"></span><button type="button" class="b sm" id="chzLogin">연결</button><button type="button" class="b s sm" id="chzOut" style="display:none">끊기</button></div>
-          <div class="plr" title="별풍선에는 글이 없어서, 같은 사람이 채팅에 명령을 쓰고 60초 안에 별풍선을 보내면 짝을 맞춰요(1개 = 100원)"><svg class="pl wide" viewBox="0 0 34 24" role="img" aria-label="SOOP"><path d="M17 12C14.5 7.5 12.3 5.5 9.5 5.5a6.5 6.5 0 0 0 0 13c2.8 0 5-2 7.5-6.5s4.7-6.5 7.5-6.5a6.5 6.5 0 0 1 0 13c-2.8 0-5-2-7.5-6.5z" fill="none" stroke="url(#soopg)" stroke-width="4.6" stroke-linejoin="round"/></svg><b>SOOP</b><span class="hint" id="soopInfo"></span><button type="button" class="b sm" id="soopLogin">연결</button><button type="button" class="b s sm" id="soopOut" style="display:none">끊기</button></div>
-          <div class="plr"><img class="pl wide yt" src="img/youtube.png" alt="유튜브"><b>YouTube</b><span class="hint"><span class="soon">개발 중</span> 심사 진행 중</span></div>
-          <div class="row" id="chzModeRow" style="display:none"><label class="k">반영 방식</label><select id="chzMode" style="max-width:240px"><option value="auto">자동 적용 (예외면 확인)</option><option value="queue">확인 후 적용</option></select></div>
-          <p class="note">연결하면 채널 이름·ID가 만든 사람에게 전달돼요. 연결 정보가 든 <b>주소·파일은 남에게 주지 마세요</b>.</p>
         </div>
 
         <div class="card notes">
