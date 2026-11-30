@@ -36,7 +36,7 @@ function fill(){
   $("rrCosts").innerHTML=Array.from({length:F.reroll.n},(_,i)=>`<div class="row"><label class="k">${i+1}회 금액</label><input type="number" data-rc="${i}" min="0" value="${F.reroll.costs[i]||0}" style="max-width:160px"> <span class="curE">${F.currency}</span></div>`).join("");
   $("ddOn").checked=F.dday.on;$("ddOpts").classList.toggle("off",!F.dday.on);$("ddDate").value=F.dday.date;$("ddLabel").value=F.dday.label;
   $("showTotal").checked=F.show.total;$("showBanned").checked=F.show.banned;$("showLiked").checked=F.show.liked;$("rrShowE").checked=F.show.reroll;$("showBanPage").checked=F.show.banPage;$("showCredit").checked=F.show.credit;$("showAbbr").checked=F.show.abbr!==false;$("showFx").checked=F.show.fx!==false;
-  $("top").value=F.page.top;$("sec").value=F.page.sec;$("secE").textContent=F.page.sec;
+  $("top").value=F.page.top;$("onlyTop").checked=!!F.page.only;$("secRow").classList.toggle("off",!!F.page.only);$("sec").value=F.page.sec;$("secE").textContent=F.page.sec;
 }
 /* 미리보기 현황판에서 필요한 크기를 재서 표시 */
 let SIZE={w:460,h:500};

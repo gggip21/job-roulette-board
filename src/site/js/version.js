@@ -21,6 +21,7 @@ document.querySelectorAll('a[href="#skins"]').forEach(a=>a.onclick=e=>{e.prevent
 // 펼친 업데이트 내역은 바깥을 누르거나 Esc로 닫기
 document.addEventListener("click",e=>{const v=$("ver");if(v.open&&!v.contains(e.target))v.open=false;});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("ver").open=false;});
+$("onlyTop").onchange=e=>upd(()=>{F.page.only=e.target.checked;$("secRow").classList.toggle("off",e.target.checked);});
 $("top").onchange=e=>upd(()=>F.page.top=+e.target.value);
 $("sec").onchange=e=>upd(()=>F.page.sec=Math.min(60,Math.max(2,+e.target.value||6)),true);
 

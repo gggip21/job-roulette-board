@@ -96,6 +96,7 @@ $("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="한 번 �
 ["sTop","sSec","sScale"].forEach(id=>$(id).onchange=()=>{
   S.top=Math.max(2,Math.round(+$("sTop").value/2)*2||10);S.sec=Math.max(2,+$("sSec").value||6);S.scale=Math.min(2.5,Math.max(.5,+$("sScale").value||1));
   page=0;restartTimer();save();render();});
+$("sOnly").onchange=()=>{S.only=$("sOnly").checked;page=0;restartTimer();save();render();};
 // 크기 배율 −/+ (0.1씩). 바뀌면 OBS 소스 크기를 다시 맞추라고 알림
 const scaleTo=v=>{v=Math.round(Math.min(2.5,Math.max(.5,v))*10)/10;if(v===opt("scale"))return;S.scale=v;save();render();
   const r=recSize(needSize());toast(`판 크기 ${v}배 · OBS 소스 크기를 너비 ${r.w} · 높이 ${r.h}에 맞춰 주세요`);};
