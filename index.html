@@ -778,11 +778,11 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
   $("saveBtn").addEventListener("click",()=>send("파일 저장"));
 })();
 // 후원 자동 집계 연결(BETA): 여기서 치지직·SOOP에 로그인해 토큰을 받아 설정(F.chz·F.soop)에 넣으면, 바로 시작하기 주소·저장 파일에 같이 들어가 현황판이 후원을 받음.
-// 토큰 교환은 비밀 키를 가진 Cloudflare 함수(CHZ_W)가 대신함. 카드는 주소에 ?chz를 붙여 한 번 열어 본 브라우저, 이미 연결한 사람에게만 보임(정식 공개 전).
+// 토큰 교환은 비밀 키를 가진 Cloudflare 함수(CHZ_W)가 대신함.
 // SOOP_CID는 SOOP 앱 심사(Consent) 승인 뒤 채우면 SOOP 연결 버튼이 열림.
 (function(){
   const CID="54cf8564-fe50-4637-8ebf-182971ac2e89",SOOP_CID="",CHZ_W="https://roulette-token.gggip21.workers.dev",RED="https://gggip21.github.io/job-roulette-board/",SK="mjrb.chz.state",PK="mjrb.chz.plat",GATE="mjrb.chz";
-  let gate=false;try{if(new URLSearchParams(location.search).has("chz"))localStorage.setItem(GATE,"1");gate=!!localStorage.getItem(GATE);}catch(e){}
+  let gate=false;try{gate=true;}catch(e){}
   const show=(id,on)=>{$(id).style.display=on?"":"none";};
   window.chzRender=()=>{const c=F.chz,so=F.soop;show("chzCard",gate||!!c||!!so);if(!(gate||c||so))return;
     $("chzLogin").textContent=c?"다시 연결":"연결";show("chzOut",!!c);$("chzInfo").textContent=c?c.name||"연결됨":"연결 안 됨";
