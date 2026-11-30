@@ -117,8 +117,9 @@ if not vm:
     bad("BOARD_VER·BOARD_BUILD를 못 찾음")
 elif log:
     ver, build = vm.group(1), int(vm.group(2))
-    if log[0].get("v") != ver or log[0].get("build") != build:
-        bad(f"version.json 맨 앞({log[0].get('v')}, 수정 {log[0].get('build')})이 현황판(v{ver}, 수정 {build})과 다름")
+    # 내역에 안 올리는 조용한 수정(이용 조건 문구 등)도 있어서, 맨 앞 내역의 수정 번호는 현황판보다 작아도 됨
+    if log[0].get("v") != ver or (log[0].get("build") or 0) > build:
+        bad(f"version.json 맨 앞({log[0].get('v')}, 수정 {log[0].get('build')})이 현황판(v{ver}, 수정 {build})과 맞지 않음")
     vt = lambda v: tuple(int(x) for x in v.split("."))
     for a, b in zip(log, log[1:]):
         if vt(a["v"]) < vt(b["v"]) or (a.get("build") is not None and b.get("build") is not None and a["build"] < b["build"]):
