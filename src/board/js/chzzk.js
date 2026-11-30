@@ -103,9 +103,10 @@ if(CHZ_ANY){
     if(e.target.closest("[data-rr]")){if(!chzRr(x.amt))return toast("추첨 모드에서 리롤을 켜 두면 쓸 수 있어요",1);chzNote(`${x.nick||"익명"} ${fmt(x.amt)}${CUR} → 리롤 모금`);q.splice(i,1);save();chzDraw();return;}
     if(e.target.closest("[data-ap]")){if(!x.job){chzOpen=x.id;chzDraw();return toast("직업을 먼저 골라 주세요",1);}
       picked=x.job;chzAdd(x.job,x.amt,x.nick,x.p);q.splice(i,1);if(chzOpen===x.id)chzOpen=null;save();chzDraw();}};
+  if(SIM)chzSet("시뮬레이션 중 · 가짜 후원이에요");
   chzDraw();
 }
-if(CHZ){
+if(CHZ&&!SIM){
   // ── 연결: 토큰(파일·주소에 든 것과 이 판에 저장된 최신 것 중 새것)을 쓰고, 끊기면 다시 붙음
   let tok,stop=false,sock=null,retry=0,timer=0,forced=false;
   const rd=()=>{try{return JSON.parse(localStorage.getItem(CHZ_LS)||"null")}catch(e){return null}},wr=t=>{try{localStorage.setItem(CHZ_LS,JSON.stringify(t))}catch(e){}};

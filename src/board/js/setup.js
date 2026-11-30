@@ -9,6 +9,7 @@ const DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",the
   meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:true,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null};
 for(const k in DEF){ if(CFG[k]===undefined) CFG[k]=DEF[k]; else if(DEF[k]&&typeof DEF[k]==="object"&&!Array.isArray(DEF[k])) CFG[k]=Object.assign({},DEF[k],CFG[k]); }
 const PREVIEW=!!CFG._preview;
+const SIM=!!CFG._sim; // 후원 시뮬레이션 페이지(simulate.html)용: 저장·실제 연결 없이 가짜 후원만 받음(저장된 표를 건드리지 않음)
 
 const BD=JSON.parse(document.getElementById("board-data").textContent); // 직업·스킨 목록(맨 위 board-data)
 const GROUPS_ALL=BD.groups;
@@ -59,11 +60,11 @@ document.getElementById("board").classList.toggle("solid",CFG.grad===false);
 
 const KEY="mapleJobRouletteBoard.v1";
 let S={data:{},meso:{},log:[],rr:[false,false,false]};
-if(!PREVIEW){try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}}
+if(!PREVIEW&&!SIM){try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}}
 // 추첨 모드: 편집창 맨 위 "집계 완료 · 추첨 시작"을 누르면 켜짐(리롤 칸이 판에 나오고 눌러서 사용 처리). 예전 파일에서 이미 쓴 리롤이 있으면 켜진 상태로 이어감
 if(!Array.isArray(S.rr)) S.rr=[false,false,false];
 if(typeof S.draw!=="boolean") S.draw=S.rr.some(Boolean);
-const save=()=>{if(PREVIEW)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{if(PREVIEW||SIM)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // 편집창에서 바꾼 투명도·투표 불가 표시. 설정 페이지에서 그 값을 바꿔 새로 저장하면(base가 달라지면) 새 파일 값을 씀
 if(S.op&&S.op.base!==OP) delete S.op;
 if(!S.show||typeof S.show!=="object") S.show={};

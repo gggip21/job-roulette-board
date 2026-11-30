@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>후원 시뮬레이션</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 system-ui,"Malgun Gothic",sans-serif;background:#14121c;color:#f3f1f8}
+  .top{padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.09)}
+  .top b{font-size:16px}.top span{color:#a09cb4;margin-left:8px}
+  .main{display:flex;gap:16px;padding:16px;flex-wrap:wrap;align-items:flex-start}
+  .bd{flex:0 0 auto;max-width:100%;overflow:auto;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:#0d0c13}
+  iframe{display:block;width:1060px;height:800px;border:0}
+  .ctl{flex:1 1 340px;min-width:320px;max-width:520px}
+  .box{margin:0 0 12px;padding:12px;border-radius:12px;background:#1d1a28;border:1px solid rgba(255,255,255,.09)}
+  h3{margin:0 0 8px;font-size:14px;color:#ff8a1f}
+  button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:7px 11px;margin:0 6px 6px 0;background:#2c2840;color:#f3f1f8;cursor:pointer}
+  button.p{background:#ff8a1f;color:#1a0e00}button.on{background:#ffe08a;color:#1a0e00}
+  input{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid #3d3a5a;background:#14121c;color:#f3f1f8;margin:0 6px 6px 0}
+  .row{display:flex;flex-wrap:wrap;align-items:center}
+  small{color:#a09cb4}
+  #log{max-height:160px;overflow:auto;font:12px/1.6 Consolas,monospace;color:#a09cb4}
+</style>
+</head>
+<body>
+<div class="top"><b>후원 시뮬레이션</b><span>가짜 후원으로 명령어(!룰렛 · !핀볼 · !리롤)와 편집창 동작을 시험해요. 실제 표나 저장값에는 영향이 없어요.</span></div>
+<div class="main">
+  <div class="bd"><iframe id="bd" title="현황판"></iframe></div>
+  <div class="ctl">
+    <div class="box"><h3>반영 방식 · 추첨 모드</h3>
+      <div class="row"><button id="mAuto" class="on">자동 적용</button><button id="mQueue">확인 후 적용</button><button id="draw">추첨 모드 켜기/끄기</button></div>
+      <small>리롤은 추첨 모드에서만 모여요(리롤 3회: 4,000 · 6,000 · 8,000원).</small></div>
+    <div class="box"><h3>치지직 후원 보내기</h3>
+      <div class="row" id="pre"></div>
+      <div class="row"><input id="nick" value="시청자" size="8" aria-label="닉네임"><input id="amt" type="number" value="2000" style="width:90px" aria-label="금액"><input id="txt" value="!룰렛 엔버" style="flex:1;min-width:140px" aria-label="후원 글"></div>
+      <button class="p" id="send">후원 보내기</button></div>
+    <div class="box"><h3>SOOP (채팅 + 별풍선)</h3>
+      <div class="row"><input id="su" value="u1" size="4" aria-label="사용자 ID"><input id="stx" value="!룰렛 데슬" style="flex:1;min-width:120px" aria-label="채팅"><input id="sct" type="number" value="20" style="width:70px" aria-label="별풍선 개수"></div>
+      <button id="schat">채팅만</button><button id="sball">별풍선만</button><button class="p" id="sboth">채팅 + 별풍선</button>
+      <small>별풍선 1개 = 100원으로 계산해요. 채팅과 별풍선은 60초 안에 짝지어요.</small></div>
+    <div class="box"><h3>시나리오</h3>
+      <button id="scRr">리롤 시험 (추첨 모드 켜고 !리롤 4,000 → 6,500)</button><button id="reset">처음부터</button></div>
+    <div class="box"><h3>보낸 기록</h3><div id="log"></div></div>
+  </div>
+</div>
+<script>
+const CFG0={chz:{id:"sim",name:"시뮬레이션",mode:"auto",at:1,tok:{a:"x",r:"x",e:9e15}},reroll:{on:true,n:3,costs:[4000,6000,8000]},unit:2000,currency:"원",_sim:true};
+const $=id=>document.getElementById(id);let win=null;
+const log=t=>{const d=document.createElement("div");d.textContent=new Date().toLocaleTimeString()+"  "+t;$("log").prepend(d);};
+const RE=/(<script id="board-config" type="application\/json">)[\s\S]*?(<\/script>)/,RE2=/<script id="board-config" type="application\/json">([\s\S]*?)<\/script>/;
+async function load(){
+  const t=await (await fetch("roulette-board.html",{cache:"no-cache"})).text();
+  const cfg=Object.assign(JSON.parse(RE2.exec(t)[1]),CFG0);
+  $("bd").srcdoc=t.replace(RE,(m,a,b)=>a+JSON.stringify(cfg).replace(/</g,"\\u003c")+b);
+}
+$("bd").onload=()=>{win=$("bd").contentWindow;setTimeout(()=>{try{win.document.getElementById("gear").click();win.showTab("auto");}catch(e){}},400);setMode("auto");};
+const setMode=m=>{try{win.document.querySelector('#chzMode [data-m="'+m+'"]').click();}catch(e){}$("mAuto").classList.toggle("on",m==="auto");$("mQueue").classList.toggle("on",m==="queue");};
+$("mAuto").onclick=()=>setMode("auto");$("mQueue").onclick=()=>setMode("queue");
+const drawOn=()=>win.document.getElementById("drawBtn").textContent.includes("끝내기");
+const closePin=()=>setTimeout(()=>{try{win.document.getElementById("pinClose").click()}catch(e){}},60); // 추첨 모드를 켜면 뜨는 핀볼 텍스트 창은 닫음
+$("draw").onclick=()=>{win.document.getElementById("drawBtn").click();closePin();log("추첨 모드 "+(drawOn()?"켬":"끔"));};
+function send(nick,amt,text){if(!win)return;win.chzOn({payAmount:String(amt),donationText:text,donatorNickname:nick},"치지직");log(`치지직 ${nick} ${amt}원 "${text}"`);}
+const PRE=[["!룰렛 엔버 2,000",2000,"!룰렛 엔버"],["!핀볼 아란 4,000",4000,"!핀볼 아란"],["!룰렛 데슬 화이팅",2000,"!룰렛 데슬 화이팅"],["애매: 아란 말고 에반",2000,"!룰렛 아란 말고 에반"],["못 찾음",2000,"!룰렛 아무직업"],["!리롤 4,000",4000,"!리롤"],["!리롤 6,500",6500,"!리롤"],["명령 없음(무시)",2000,"응원해요"]];
+$("pre").innerHTML="";PRE.forEach(([l,a,t])=>{const b=document.createElement("button");b.textContent=l;b.onclick=()=>send($("nick").value||"시청자",a,t);$("pre").appendChild(b);});
+$("send").onclick=()=>send($("nick").value||"시청자",+$("amt").value||0,$("txt").value);
+$("schat").onclick=()=>{win.soopMsg($("su").value,$("su").value,$("stx").value);log(`SOOP 채팅 ${$("su").value} "${$("stx").value}"`);};
+$("sball").onclick=()=>{win.soopBalloon($("su").value,$("su").value,+$("sct").value||0);log(`SOOP 별풍선 ${$("su").value} ${$("sct").value}개`);};
+$("sboth").onclick=()=>{$("schat").click();$("sball").click();};
+$("scRr").onclick=async()=>{if(!drawOn()){win.document.getElementById("drawBtn").click();closePin();}log("시나리오: 추첨 모드 켬");
+  await new Promise(r=>setTimeout(r,300));send("리롤A",4000,"!리롤");await new Promise(r=>setTimeout(r,600));send("리롤B",6500,"!리롤");};
+$("reset").onclick=()=>{$("log").innerHTML="";load();};
+load();
+</script>
+</body>
+</html>
