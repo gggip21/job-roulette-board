@@ -1,0 +1,137 @@
+// 치지직 후원 자동 집계 (설정 chz가 있을 때만 켜짐): 설정 페이지에서 연결한 로그인으로 치지직에 붙어 후원을 받고,
+// "!룰렛 직업" 또는 "!핀볼 직업"(줄임말도 됨)을 읽어 표로, "!리롤"은 리롤 모금으로 바꿈. 방식은 둘: 확인 후 적용(기본) / 자동 적용(직업이 하나로 정해질 때만, 예외는 확인).
+// 치지직 서버가 브라우저 직접 호출을 막아서 토큰·연결 주소는 Cloudflare 함수(WORKER)를 거침. 후원 내용은 함수를 거치지 않고 치지직에서 이 판으로 바로 옴.
+// 직업 고르기는 select 대신 버튼(OBS 상호작용 창에서는 select 목록이 안 뜸)
+const CHZ_W="https://roulette-token.gggip21.workers.dev",CHZ_LS="mapleJobRouletteBoard.chz",CHZ_LIB="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.0.3/socket.io.js";
+const CHZ=CFG.chz&&CFG.chz.tok&&CFG.chz.tok.r&&!PREVIEW&&!WEB_BAD?CFG.chz:null;
+const SOOP=CFG.soop&&CFG.soop.cid&&CFG.soop.tok&&CFG.soop.tok.r&&!PREVIEW&&!WEB_BAD?CFG.soop:null; // SOOP 연결(soop.js)
+const CHZ_ANY=CHZ||SOOP; // 후원 자동 집계를 쓰는 판(플랫폼이 하나라도 연결됨)
+const chzStat={}; // 플랫폼별 연결 상태 {치지직:{t,bad}}
+// 투표 명령어: !룰렛 직업 / !핀볼 직업 (!투표는 다른 봇·명령어와 겹칠 수 있어서 쓰지 않음)
+const CHZ_VOTE=/[!！]\s*(?:룰렛|핀볼)/;
+const chzMode=()=>S.chzMode&&S.chzMode.base===CHZ_ANY.mode?S.chzMode.v:(CHZ_ANY.mode==="auto"?"auto":"queue");
+// ── 직업 이름 읽기: "!룰렛"·"!핀볼" 뒤 글에서 직업 이름·줄임말을 찾음. 하나로 정해질 때만 직업으로 인정
+const chzNz=s=>String(s||"").toLowerCase().replace(/[\s​.,~!?"'`·]/g,"");
+let CHZ_AL=null;
+const chzAl=()=>CHZ_AL||(CHZ_AL=JOBS.filter(j=>!EX.includes(j)).flatMap(j=>[...new Set([j,SHORT[j],ABBR[j],j.replace(/\(.*?\)/g,"")].filter(Boolean).map(chzNz).filter(a=>a.length>=1))].map(a=>[a,j])));
+function chzParse(text){
+  const m=/[!！]\s*(?:룰렛|핀볼)\s*([\s\S]*)/.exec(text),rest=chzNz(m?m[1]:text);
+  if(!rest)return {job:"",why:"직업이 없어요"};
+  const al=chzAl(),exact=[...new Set(al.filter(([a])=>a===rest).map(x=>x[1]))];
+  if(exact.length===1)return {job:exact[0]};
+  if(exact.length>1)return {job:"",why:"직업이 둘 이상이에요"};
+  // 한 글자 이름(예: 렌)은 글 맨 앞에 올 때만 인정(다른 말 속에 우연히 들어간 글자를 직업으로 읽지 않게)
+  let hit=al.filter(([a])=>a.length===1?rest.startsWith(a):rest.includes(a));
+  hit=hit.filter(([a,j])=>!hit.some(([b,k])=>k!==j&&b.length>a.length&&b.includes(a)));
+  const js=[...new Set(hit.map(x=>x[1]))];
+  return js.length===1?{job:js[0]}:{job:"",why:js.length?"직업이 둘 이상이에요":"직업을 못 찾았어요"};
+}
+// ── 리롤 모금: 추첨 모드에서 금액을 리롤 칸에 더함. 회차 금액이 차면 사용 처리(남는 금액은 다음 회차로)
+const chzRrOk=()=>RR&&S.draw&&S.rr.slice(0,RRN).indexOf(false)>=0;
+function chzRr(amt){
+  if(!chzRrOk())return false;S.rrAmt=(+S.rrAmt||0)+amt;let done=-1;
+  for(let i=S.rr.slice(0,RRN).indexOf(false);i>=0;i=S.rr.slice(0,RRN).indexOf(false)){const cost=+CFG.reroll.costs[i]||0;if(cost>0&&S.rrAmt>=cost){S.rr[i]=true;S.rrAmt-=cost;done=i;}else break;}
+  if(S.rr.slice(0,RRN).indexOf(false)<0)S.rrAmt=0;
+  save();popI=done;render();popI=-1;toast(done>=0?`리롤 ${done+1}회 금액 다 모였어요! 사용 처리`:`리롤 ${fmt(amt)}${CUR} 모금`);return true;
+}
+// ── 대기 목록(S.chzQ): 판을 새로 고쳐도 남음
+const chzQ=()=>Array.isArray(S.chzQ)?S.chzQ:(S.chzQ=[]);
+const chzRecent=[];let chzOpen=null;
+// 후원에서 넣은 표(입력 기록에 출처가 있는 것)를 한 줄씩. 최근 8건
+const chzTab=()=>CHZ_ANY&&chzQ().length?"auto":"in";
+function chzAdd(job,amt,nick,plat){addSrc={n:nick||"익명",p:plat||"치지직"};try{add(job,amt)}finally{addSrc=null}}
+function chzLogHtml(){
+  const rows=[];for(let i=S.log.length-1;i>=0&&rows.length<8;i--){const l=S.log[i];if(!l[4]||!l[4].n||l[2]==="x")continue;rows.push(l);}
+  return rows.length?`<div class="g">최근 반영 <small>잘못 읽었으면 취소</small></div>`+rows.map(l=>{const v=l[2]==="m"?l[1]/MU:l[1]/unitOf(l[0]),n=v>=1?Math.floor(v+1e-9):+v.toFixed(1);
+    return `<div class="chzL" data-t="${l[3]}" data-j="${esc(l[0])}"><span><b>${esc(l[4].n)}</b> · ${esc(l[4].p||"")} · ${fmt(l[1])}${l[2]==="m"?"억":esc(CUR)} → ${esc(disp(l[0]))} +${n}표</span><button class="btn s" data-cx>취소</button></div>`;}).join(""):"";
+}
+function chzDraw(){
+  const b=$("chzBox");if(!b)return;b.classList.toggle("hide",!CHZ_ANY);if(!CHZ_ANY)return;
+  const q=chzQ(),rrOk=chzRrOk();
+  $("chzQ").innerHTML=q.length?q.map(x=>{const rr=x.kind==="rr",open=chzOpen===x.id;
+    return `<div class="chzI" data-id="${x.id}"><div class="t"><b>${esc(x.nick||"익명")}</b>${x.p?`<small>${esc(x.p)}</small>`:""}<span>${fmt(x.amt)}${esc(CUR)}</span></div><div class="x">${esc(x.text)}${x.why?` <em>${esc(x.why)}</em>`:""}</div>`+
+    `<div class="a">${rr?"":`<button class="btn s chzJ${x.job?" has":""}" data-pk>${x.job?esc(full(x.job)):"직업 고르기"}</button><button class="btn" data-ap>적용</button>`}${rr||rrOk?`<button class="btn y" data-rr ${rrOk?"":"disabled"} title="${rrOk?"리롤 모금에 더해요":"추첨 모드에서 리롤을 켜 두면 쓸 수 있어요"}">리롤</button>`:""}<button class="btn s" data-ig>무시</button></div>`+
+    (open&&!rr?`<div class="jg chzP">${GROUPS.map(([g,l])=>`<div class="g">${esc(g)}</div><div class="chips">${l.map(j=>`<button data-pj="${esc(j)}" class="${j===x.job?"on":""}">${esc(full(j))}</button>`).join("")}</div>`).join("")}</div>`:"")+`</div>`;}).join(""):`<div class="amtTip">대기 중인 후원이 없어요</div>`;
+  $("chzLog").innerHTML=chzLogHtml();$("chzLog").classList.toggle("hide",!$("chzLog").innerHTML);
+  $("tabAuto").classList.toggle("hide",false);$("tabAuto").firstChild.nodeValue="자동";$("chzBadge").textContent=q.length?String(q.length):"";$("chzBadge").classList.toggle("hide",!q.length);
+  document.querySelector('#etabs [data-tab="in"]').textContent="수동";
+  $("chzRec").innerHTML=chzRecent.map(r=>`<div>${esc(r)}</div>`).join("");$("chzRec").classList.toggle("hide",!chzRecent.length);
+  chzStatus();
+}
+function chzStatus(){
+  const b=$("chzBox");if(!b||!CHZ_ANY)return;
+  $("chzSt").innerHTML=Object.entries(chzStat).map(([p,x])=>`<div class="${x.bad?"bad":""}">${esc(p)}: ${esc(x.t)}</div>`).join("");
+  const m=chzMode();document.querySelectorAll("#chzMode [data-m]").forEach(x=>x.classList.toggle("on",x.dataset.m===m));
+}
+function chzNote(t){chzRecent.unshift(t);chzRecent.length=Math.min(chzRecent.length,5);}
+function chzSet(t,bad,plat){chzStat[plat||"치지직"]={t,bad:!!bad};chzStatus();}
+function chzOn(m,plat){plat=plat||"치지직";
+  if(!m)return;const amt=Math.round(+m.payAmount||0),text=String(m.donationText||""),nick=String(m.donatorNickname||"");
+  const isRr=/[!！]\s*리롤/.test(text);
+  if(!amt||(!isRr&&!CHZ_VOTE.test(text)))return; // "!룰렛"·"!핀볼"·"!리롤"이 없는 후원은 건드리지 않음
+  const auto=chzMode()==="auto";
+  if(isRr){
+    if(auto&&chzRr(amt)){chzNote(`${nick||"익명"} · ${plat} ${fmt(amt)}${CUR} → 리롤 모금`);chzDraw();return;}
+    chzQ().unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,6),nick,p:plat,amt,text,job:"",kind:"rr",why:chzRrOk()?"":"리롤은 추첨 모드에서만 받아요"});S.chzQ=chzQ().slice(0,30);save();chzDraw();toast(`리롤 후원 대기 ${fmt(amt)}${CUR}`);return;
+  }
+  const r=chzParse(text);
+  if(r.job&&auto){chzAdd(r.job,amt,nick,plat);chzDraw();return;}
+  chzQ().unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,6),nick,p:plat,amt,text,job:r.job||"",why:r.job?"":r.why});S.chzQ=chzQ().slice(0,30);save();chzDraw();
+  toast(`후원 확인 필요 ${fmt(amt)}${CUR}${r.job?` · ${disp(r.job)}`:""}`);
+}
+// 테스트 후원: 눌러 볼 때마다 다른 예시(줄임말·전체 이름·애매함·못 찾음·리롤·명령어 없음)를 진짜 후원처럼 처리
+let chzTi=0;
+function chzTest(){
+  const js=JOBS.filter(j=>!EX.includes(j));if(!js.length)return;
+  const pick=()=>js[Math.floor(Math.random()*js.length)],a=pick(),b=pick(),ab=j=>ABBR[j]||SHORT[j]||j;
+  const cases=[[`!룰렛 ${ab(a)}`,1],[`!핀볼 ${full(b)} 화이팅`,2],[`!룰렛 ${ab(a)} 말고 ${ab(b===a?js[0]:b)}`,1],["!핀볼 아무직업",1],["!리롤",RR?+CFG.reroll.costs[0]/UNIT||1:1],["응원해요 방송 재밌어요",1]];
+  const [text,n]=cases[chzTi++%cases.length];
+  if(!CHZ_VOTE.test(text)&&!/[!！]\s*리롤/.test(text))toast("테스트: '!룰렛'·'!핀볼'·'!리롤'이 없는 후원은 무시돼요");
+  chzOn({payAmount:String(Math.round(UNIT*n)),donationText:text,donatorNickname:"테스트"});
+}
+if(CHZ_ANY){
+  $("chzTest").onclick=chzTest;
+  $("chzLog").onclick=e=>{const r=e.target.closest(".chzL");if(!r||!e.target.closest("[data-cx]"))return;
+    const i=S.log.findIndex(l=>String(l[3])===r.dataset.t&&l[0]===r.dataset.j&&l[4]);if(i<0)return;
+    const l=S.log.splice(i,1)[0],box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)-l[1];if(box[l[0]]<=0)delete box[l[0]];save();render();chzDraw();toast(`${l[4].n} 후원 반영을 취소했어요`);};
+  $("chzMode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b||b.dataset.m===chzMode())return;S.chzMode={v:b.dataset.m,base:CHZ_ANY.mode};save();chzStatus();
+    toast(b.dataset.m==="auto"?"자동 적용: 직업이 하나로 정해진 후원은 바로 반영, 애매한 것만 확인해요":"확인 후 적용: 후원이 목록에 뜨고 직접 적용해요");};
+  $("chzQ").onclick=e=>{const it=e.target.closest(".chzI");if(!it)return;const q=chzQ(),i=q.findIndex(x=>x.id===it.dataset.id);if(i<0)return;const x=q[i];
+    if(e.target.closest("[data-ig]")){q.splice(i,1);if(chzOpen===x.id)chzOpen=null;save();chzDraw();return;}
+    if(e.target.closest("[data-pk]")){chzOpen=chzOpen===x.id?null:x.id;chzDraw();return;}
+    const pj=e.target.closest("[data-pj]");if(pj){x.job=pj.dataset.pj;chzOpen=null;save();chzDraw();return;}
+    if(e.target.closest("[data-rr]")){if(!chzRr(x.amt))return toast("추첨 모드에서 리롤을 켜 두면 쓸 수 있어요",1);chzNote(`${x.nick||"익명"} ${fmt(x.amt)}${CUR} → 리롤 모금`);q.splice(i,1);save();chzDraw();return;}
+    if(e.target.closest("[data-ap]")){if(!x.job){chzOpen=x.id;chzDraw();return toast("직업을 먼저 골라 주세요",1);}
+      picked=x.job;chzAdd(x.job,x.amt,x.nick,x.p);q.splice(i,1);if(chzOpen===x.id)chzOpen=null;save();chzDraw();}};
+  chzDraw();
+}
+if(CHZ){
+  // ── 연결: 토큰(파일·주소에 든 것과 이 판에 저장된 최신 것 중 새것)을 쓰고, 끊기면 다시 붙음
+  let tok,stop=false,sock=null,retry=0,timer=0,forced=false;
+  const rd=()=>{try{return JSON.parse(localStorage.getItem(CHZ_LS)||"null")}catch(e){return null}},wr=t=>{try{localStorage.setItem(CHZ_LS,JSON.stringify(t))}catch(e){}};
+  {const s=rd();tok=s&&s.id===CHZ.id&&s.at>=(CHZ.at||0)?s:{id:CHZ.id,at:CHZ.at||0,a:CHZ.tok.a,r:CHZ.tok.r,e:CHZ.tok.e};}
+  const wk=async(path,body)=>{const r=await fetch(CHZ_W+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({})),c=j.content||j;if(!r.ok||!c.accessToken)throw {code:r.status||0};return c;};
+  const access=async()=>{if(Date.now()<tok.e-60000)return tok.a;const c=await wk("/refresh",{refreshToken:tok.r});tok={id:CHZ.id,at:Date.now(),a:c.accessToken,r:c.refreshToken,e:Date.now()+(+c.expiresIn||86400)*1000};wr(tok);return tok.a;};
+  const lib=()=>window.io?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src=CHZ_LIB;s.onload=ok;s.onerror=()=>no({code:0});document.head.appendChild(s);});
+  const pj=d=>{try{return typeof d==="string"?JSON.parse(d):d}catch(e){return null}};
+  const again=()=>{if(stop||timer)return;try{sock&&sock.close()}catch(e){}sock=null;retry++;chzSet("연결이 끊겼어요 · 다시 연결 중…",true);timer=setTimeout(()=>{timer=0;connect();},Math.min(30000,2000*retry));};
+  async function connect(){
+    if(stop)return;chzSet("연결 중…");
+    try{
+      const a=await access();await lib();
+      const r=await fetch(CHZ_W+"/session-auth",{headers:{Authorization:"Bearer "+a}});
+      if(r.status===401&&!forced){forced=true;tok.e=0;return connect();}
+      const j=await r.json().catch(()=>({})),url=(j.content||j).url;if(!r.ok||!url)throw {code:r.status};
+      sock=io.connect(url,{reconnection:false,forceNew:true,timeout:5000,transports:["websocket"]});
+      sock.on("SYSTEM",async d=>{const m=pj(d);if(m&&m.type==="connected"&&m.data&&m.data.sessionKey){
+        try{const sr=await fetch(CHZ_W+"/subscribe-donation?sessionKey="+encodeURIComponent(m.data.sessionKey),{method:"POST",headers:{Authorization:"Bearer "+a}});
+          if(sr.ok){retry=0;forced=false;chzSet("연결됨"+(CHZ.name?" · "+CHZ.name:""));}else chzSet("후원을 받지 못해요 · 설정 페이지에서 다시 연결해 주세요",true);}catch(e){again();}}});
+      sock.on("DONATION",d=>chzOn(pj(d)));
+      sock.on("disconnect",again);sock.on("error",again);sock.on("connect_error",again);
+    }catch(e){
+      if(e&&(e.code===400||e.code===401||e.code===403)){stop=true;chzSet("로그인이 만료됐어요 · 설정 페이지에서 다시 연결해 주세요",true);return;}
+      again();
+    }
+  }
+  connect();
+}

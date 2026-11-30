@@ -4,6 +4,7 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
   const vid=()=>{try{let v=localStorage.getItem("mjrb.vid");if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem("mjrb.vid",v);}return v;}catch(e){return "";}};
   const send=(k,f)=>{if(!STATS.form||!STATS.ev||/^(localhost|127\.|\[::1\])/.test(location.hostname)||location.protocol==="file:")return;
     try{fetch(STATS.form,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({[f||STATS.ev]:k,[STATS.id]:vid()})}).catch(()=>{});}catch(e){}};
+  window.mjrbStat=send; // 치지직 연결 때 채널 이름·ID를 같은 폼에 한 줄 보냄(chzzk.js)
   try{if(!sessionStorage.getItem("mjrb.vis")){sessionStorage.setItem("mjrb.vis","1");send("방문");}}catch(e){send("방문");}
   $("webBtn").addEventListener("click",()=>send("바로 시작하기"));
   $("pbAw").addEventListener("click",()=>send("클릭",STATS.aw));

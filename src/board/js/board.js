@@ -3,16 +3,26 @@ const $=id=>document.getElementById(id);
 const fmt=n=>(+n||0).toLocaleString("ko-KR");
 let tt; function toast(t,bad){const e=$("toast");e.textContent=t;e.classList.toggle("bad",!!bad);e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),2400);}
 
+let addSrc=null; // 자동 후원이 넣는 표에 붙는 출처({n:닉네임,p:플랫폼}). 입력 기록에 남겨 자동 탭에서 그 후원만 되돌림
 function add(job,amt,silent,kind){
   kind=kind||"c"; amt=Math.round(+amt||0); if(!job||!amt) return;
   if(amt>0&&EX.includes(job)) return toast(`${disp(job)}는 투표 불가 직업`,1);
   if(amt>0&&!JOBS.includes(job)&&job!==PICK) return toast(`'${job}' 직업을 못 찾았어요`,1);
   const box=kind==="m"?S.meso:S.data;
   box[job]=(box[job]||0)+amt; if(box[job]<=0) delete box[job];
-  S.log.push([job,amt,kind]); S.log=S.log.slice(-300); save();
+  S.log.push([job,amt,kind,Date.now(),addSrc]); S.log=S.log.slice(-300); save();
   const idx=ordered().findIndex(x=>x[0]===job); if(idx>=0){page=Math.floor(idx/opt("top")); restartTimer();}
   render(job); if(amt>0&&job!==PICK) burst(job);
   if(!silent&&amt>0) toast(`${disp(job)} +${kind==="m"?Math.floor(amt/MU):Math.floor(amt/unitOf(job))}표`);
+}
+// 편집창 "최근 입력": 입력 기록(S.log)에서 바로 계산. 지금 득표수가 아니라 그때 넣은 표만, 같은 직업을 RC_GAP 안에 연달아 누른 건 한 칸으로 합침(타이머·별도 저장 없음)
+const RC_GAP=4000;
+function recentIn(){
+  const out=[];let cur=null;
+  for(let i=S.log.length-1;i>=0&&out.length<8;i--){const l=S.log[i],j=l[0];if(!JOBS.includes(j)||EX.includes(j))continue;
+    const x=l[2]==="x",m=l[2]==="m",t=+(x?l[5]:l[3])||0,v=x?l[1]:m?l[1]/MU:l[1]/unitOf(j);
+    if(cur&&cur.j===j&&cur.m===m&&cur.t&&t&&cur.t-t<=RC_GAP){cur.v+=v;cur.t=t;}else{cur={j,m,v,t};out.push(cur);}}
+  return out.filter(g=>g.v>0).map(g=>({j:g.j,m:g.m,n:g.v>=1?Math.floor(g.v+1e-9):+g.v.toFixed(1)}));
 }
 let page=0,timer=null;
 const cV=j=>Math.floor((S.data[j]||0)/unitOf(j)), mV=j=>MESO?Math.floor((S.meso[j]||0)/MU):0, vOf=j=>cV(j)+mV(j);
@@ -95,8 +105,9 @@ function render(flash){
   // 직업 버튼: 맨 위에 최근 입력한 직업(최신순, 지금 표가 있는 직업만) → 그 아래 직업군별 전체
   const jb=j=>{const vt=vOf(j);return `<button data-pick="${j}" class="${j===picked?"on":""}">${full(j)}${LK.includes(j)?HEART:""}${isSp(j)?`<span class="u">×${+(unitOf(j)/UNIT).toFixed(1)}</span>`:""}${vt?`<span class="v">${vt}</span>`:""}</button>`};
   const pkv=vOf(PICK),pkC=`<div class="g pk">스트리머 픽 <small>"원하는 직업" 후원을 모아 두는 칸</small></div><div class="chips pk"><button data-pick="${PICK}" class="pkb${picked===PICK?" on":""}">스트리머 픽${pkv?`<span class="v">${pkv}</span>`:""}</button></div>`;
-  const rcJ=[];for(let i=S.log.length-1;i>=0&&rcJ.length<10;i--){const j=S.log[i][0];if(!rcJ.includes(j)&&vOf(j)>0&&JOBS.includes(j)&&!EX.includes(j))rcJ.push(j);}
-  $("jg").innerHTML=pkC+(rcJ.length?`<div class="g rc">최근 입력</div><div class="chips rc">${rcJ.map(jb).join("")}</div>`:"")+GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(jb).join("")}</div>`).join("");
+  const rcJ=recentIn();
+  $("rcBox").innerHTML=(rcJ.length?`<div class="g rc">최근 입력</div><div class="chips rc">${rcJ.map(g=>`<button data-pick="${g.j}" class="${g.j===picked?"on":""}" title="${g.m?"메소 ":""}${g.n}표 입력">${full(g.j)}${LK.includes(g.j)?HEART:""}<span class="v">+${g.n}${g.m?"억":""}</span></button>`).join("")}</div>`:"");
+  $("jg").innerHTML=pkC+GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(jb).join("")}</div>`).join("");
   $("rrEdBox").classList.toggle("hide",!RR||!S.draw);
   $("pinOpen").classList.toggle("hide",!S.draw);
   $("drawBtn").textContent=S.draw?"추첨 모드 끝내기":"집계 완료 · 추첨 시작"; $("drawBtn").classList.toggle("y",!S.draw); $("drawBtn").classList.toggle("s",S.draw);

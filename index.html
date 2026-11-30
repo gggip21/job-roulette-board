@@ -183,6 +183,10 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .pb .tx{position:relative;z-index:1;flex:1;min-width:0;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px}
 .pb .h{font-family:'Black Han Sans';font-weight:400;font-size:22px;line-height:1.2}
 .pb .m{font-size:11.5px;color:var(--sub);margin-top:2px}
+.beta{font-size:11px;font-weight:900;letter-spacing:.04em;padding:1px 8px;border-radius:999px;background:var(--acc);color:#1a0e00}
+.plr{display:flex;align-items:center;gap:9px;margin:0 0 8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.plr .pl{width:24px;height:24px;flex:none}.plr .pl.wide{width:36px;height:24px}.plr img.pl.yt{height:18px;width:auto;max-width:36px;object-fit:contain}.plr b{font-size:14.5px;min-width:64px}.plr .hint{flex:1;margin:0}.plr .b{flex:none}
+.soon{font-weight:900;color:#1a0e00;background:var(--hi);border-radius:6px;padding:0 6px;margin-right:4px;font-size:11.5px}
 /* shared official-style */
 .pb.aw,.pb.gd{min-height:176px;border:0}
 .pb.aw .tx,.pb.gd .tx{max-width:60%;padding:20px 22px;gap:5px}
@@ -426,6 +430,16 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
           </div>
         </div>
 
+        <div class="card" id="chzCard" style="display:none">
+          <h3><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>후원 자동 집계 <span class="beta">BETA</span></h3>
+          <p class="hint" style="margin-top:0"><b>!룰렛 직업</b> · <b>!핀볼 직업</b> · <b>!리롤</b> 후원을 판이 읽어 표로 바꿔요.</p>
+          <div class="plr"><svg class="pl" viewBox="0 0 24 24" role="img" aria-label="치지직"><rect width="24" height="24" rx="6" fill="#00ffa3"/><path d="M13.8 3.8L6.6 13.4h4.3L9.8 20.2l7.6-9.9h-4.5z" fill="#0b0d10"/></svg><b>치지직</b><span class="hint" id="chzInfo"></span><button type="button" class="b sm" id="chzLogin">연결</button><button type="button" class="b s sm" id="chzOut" style="display:none">끊기</button></div>
+          <div class="plr" title="별풍선에는 글이 없어서, 같은 사람이 채팅에 명령을 쓰고 60초 안에 별풍선을 보내면 짝을 맞춰요(1개 = 100원)"><svg class="pl wide" viewBox="0 0 34 24" role="img" aria-label="SOOP"><path d="M17 12C14.5 7.5 12.3 5.5 9.5 5.5a6.5 6.5 0 0 0 0 13c2.8 0 5-2 7.5-6.5s4.7-6.5 7.5-6.5a6.5 6.5 0 0 1 0 13c-2.8 0-5-2-7.5-6.5z" fill="none" stroke="url(#soopg)" stroke-width="4.6" stroke-linejoin="round"/></svg><b>SOOP</b><span class="hint" id="soopInfo"></span><button type="button" class="b sm" id="soopLogin">연결</button><button type="button" class="b s sm" id="soopOut" style="display:none">끊기</button></div>
+          <div class="plr"><img class="pl wide yt" src="img/youtube.png" alt="유튜브"><b>YouTube</b><span class="hint"><span class="soon">개발 중</span> 심사 진행 중</span></div>
+          <div class="row" id="chzModeRow" style="display:none"><label class="k">반영 방식</label><select id="chzMode" style="max-width:240px"><option value="queue">확인 후 적용 (추천)</option><option value="auto">자동 적용 (예외면 확인)</option></select></div>
+          <p class="note">연결하면 채널 이름·ID가 만든 사람에게 전달돼요. 연결 정보가 든 <b>주소·파일은 남에게 주지 마세요</b>.</p>
+        </div>
+
         <div class="card notes">
           <h3><svg class="i" aria-hidden="true"><use href="#i-save"/></svg>저장할 때 알아 둘 것</h3>
           <p class="note">설정을 바꿀 때는 <b><span class="pn">OBS</span>에 넣어 둔 roulette-board.html에 덮어쓰고</b> 편집창(E) <b>판 새로 고침</b>. 방송 중에도 되고 표는 그대로예요.</p>
@@ -521,7 +535,7 @@ const todayPlus=n=>{const d=new Date(Date.now()+n*864e5);return d.toISOString().
 /* 기본 프로필(단풍잎) */
 const DEFAULT=()=>({v:1,title:"직업 룰렛 현황",sub:"원하는 직업에 투표!",avatarText:"룰",avatarImg:LEAF,theme:{...PRESETS[0][1]},opacity:100,grad:true,currency:"원",unit:2000,
   spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},
-  dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:true,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:""});
+  dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:true,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null});
 const KEY="mjrb.setup.v1";
 const merge=(base,o)=>{for(const k in o){if(o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k])&&base[k]&&typeof base[k]==="object")merge(base[k],o[k]);else if(k in base)base[k]=o[k];}return base;};
 let F=DEFAULT(); const loadF=()=>{F=DEFAULT(); try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s){ if(s.avatarText==="🍁"){ if(!("opacity" in s)&&!s.avatarImg) s.avatarImg=LEAF; if(s.avatarImg===LEAF) s.avatarText="룰"; } F=merge(DEFAULT(),s);} }catch(e){}};
@@ -595,8 +609,9 @@ showSize();
 const DEMO_KEY="mjrb.demoOff";let demoOff=false;try{demoOff=!!localStorage.getItem(DEMO_KEY)}catch(e){}
 let rt; function refresh(){ try{localStorage.setItem(KEY,JSON.stringify(F))}catch(e){}
   if(window.webShown)setWeb(true);
+  if(window.chzRender)chzRender();
   if(!demoOff&&(F.banned.length||(F.liked||[]).length)){demoOff=true;try{localStorage.setItem(DEMO_KEY,"1")}catch(e){}}
-  clearTimeout(rt); rt=setTimeout(()=>{ if(!TEMPLATE) return; $("pv").srcdoc=build({...F,_preview:true,_demo:true,_demoEx:!demoOff}).replace("<body>",'<body style="background:transparent">'); },200); }
+  clearTimeout(rt); rt=setTimeout(()=>{ if(!TEMPLATE) return; $("pv").srcdoc=build({...F,chz:null,soop:null,_preview:true,_demo:true,_demoEx:!demoOff}).replace("<body>",'<body style="background:transparent">'); },200); }
 const upd=(fn,refill)=>{fn();if(refill)fill();refresh();};
 
 // listeners
@@ -752,11 +767,64 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
   const vid=()=>{try{let v=localStorage.getItem("mjrb.vid");if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem("mjrb.vid",v);}return v;}catch(e){return "";}};
   const send=(k,f)=>{if(!STATS.form||!STATS.ev||/^(localhost|127\.|\[::1\])/.test(location.hostname)||location.protocol==="file:")return;
     try{fetch(STATS.form,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({[f||STATS.ev]:k,[STATS.id]:vid()})}).catch(()=>{});}catch(e){}};
+  window.mjrbStat=send; // 치지직 연결 때 채널 이름·ID를 같은 폼에 한 줄 보냄(chzzk.js)
   try{if(!sessionStorage.getItem("mjrb.vis")){sessionStorage.setItem("mjrb.vis","1");send("방문");}}catch(e){send("방문");}
   $("webBtn").addEventListener("click",()=>send("바로 시작하기"));
   $("pbAw").addEventListener("click",()=>send("클릭",STATS.aw));
   $("pbGd").addEventListener("click",()=>send("클릭",STATS.gd));
   $("saveBtn").addEventListener("click",()=>send("파일 저장"));
+})();
+// 후원 자동 집계 연결(BETA): 여기서 치지직·SOOP에 로그인해 토큰을 받아 설정(F.chz·F.soop)에 넣으면, 바로 시작하기 주소·저장 파일에 같이 들어가 현황판이 후원을 받음.
+// 토큰 교환은 비밀 키를 가진 Cloudflare 함수(CHZ_W)가 대신함. 카드는 주소에 ?chz를 붙여 한 번 열어 본 브라우저, 이미 연결한 사람에게만 보임(정식 공개 전).
+// SOOP_CID는 SOOP 앱 심사(Consent) 승인 뒤 채우면 SOOP 연결 버튼이 열림.
+(function(){
+  const CID="54cf8564-fe50-4637-8ebf-182971ac2e89",SOOP_CID="",CHZ_W="https://roulette-token.gggip21.workers.dev",RED="https://gggip21.github.io/job-roulette-board/",SK="mjrb.chz.state",PK="mjrb.chz.plat",GATE="mjrb.chz";
+  let gate=false;try{if(new URLSearchParams(location.search).has("chz"))localStorage.setItem(GATE,"1");gate=!!localStorage.getItem(GATE);}catch(e){}
+  const show=(id,on)=>{$(id).style.display=on?"":"none";};
+  window.chzRender=()=>{const c=F.chz,so=F.soop;show("chzCard",gate||!!c||!!so);if(!(gate||c||so))return;
+    $("chzLogin").textContent=c?"다시 연결":"연결";show("chzOut",!!c);$("chzInfo").textContent=c?c.name||"연결됨":"연결 안 됨";
+    $("soopLogin").textContent=so?"다시 연결":"연결";show("soopLogin",!!SOOP_CID);show("soopOut",!!so);
+    $("soopInfo").innerHTML=so?"연결됨":SOOP_CID?"연결 안 됨":'<span class="soon">개발 중</span> 심사 진행 중';
+    show("chzModeRow",!!(c||so));if(c||so)$("chzMode").value=((c||so).mode)==="auto"?"auto":"queue";};
+  // 로그인 결과를 저장: 설정 불러오기(loadF)보다 먼저 끝날 수도 있어서 저장된 설정에도 직접 넣음
+  const put=(key,v)=>{try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");s[key]=v;localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}F[key]=v;if(TEMPLATE)refresh();else chzRender();};
+  const mark=p=>{try{sessionStorage.setItem(PK,p);}catch(e){}};
+  $("chzLogin").onclick=()=>{const st=Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");try{sessionStorage.setItem(SK,st);}catch(e){}mark("chz");
+    location.href="https://chzzk.naver.com/account-interlock?clientId="+encodeURIComponent(CID)+"&redirectUri="+encodeURIComponent(RED)+"&state="+encodeURIComponent(st);};
+  $("soopLogin").onclick=()=>{if(!SOOP_CID)return;mark("soop");location.href="https://openapi.sooplive.com/auth/code?client_id="+encodeURIComponent(SOOP_CID)+"&scope="+encodeURIComponent("broad_access_chatinfo");};
+  const out=(k,n)=>()=>{put(k,null);toast(`${n} 연결을 끊었어요 · 이미 만든 주소·파일에는 연결 정보가 남아 있어요. 새로 만들어 쓰세요`,4200);};
+  $("chzOut").onclick=out("chz","치지직");$("soopOut").onclick=out("soop","SOOP");
+  $("chzMode").onchange=e=>{const v=e.target.value;if(F.chz){F.chz.mode=v;put("chz",F.chz);}if(F.soop){F.soop.mode=v;put("soop",F.soop);}}; // 방식은 판 하나에 하나라 같이 바꿈
+  const post=async(path,body)=>{const r=await fetch(CHZ_W+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(path+" "+r.status);return j.content||j;};
+  const sharedMode=()=>((F.chz||F.soop||{}).mode)==="auto"?"auto":"queue";
+  (async()=>{
+    const q=new URLSearchParams(location.search),code=q.get("code");if(!code)return;
+    let plat="";try{plat=sessionStorage.getItem(PK)||"";sessionStorage.removeItem(PK);}catch(e){}
+    const st=q.get("state"),ok=st&&st===sessionStorage.getItem(SK);try{sessionStorage.removeItem(SK);}catch(e){}
+    history.replaceState(null,"",location.pathname);
+    try{localStorage.setItem(GATE,"1");gate=true;}catch(e){}
+    if(plat==="soop"){ // SOOP: 인증 코드만 돌아옴
+      try{
+        const t=await post("/soop-token",{code});
+        put("soop",{cid:SOOP_CID,name:"",mode:sharedMode(),at:Date.now(),rate:100,tok:{a:t.access_token,r:t.refresh_token,e:Date.now()+(+t.expires_in||28800)*1000}});
+        if(window.mjrbStat)window.mjrbStat("SOOP 연결");
+        toast("SOOP에 연결했어요 · 바로 시작하기 주소나 파일을 새로 받아 쓰세요",4200);
+      }catch(e){toast("SOOP 연결에 실패했어요. 잠시 뒤 다시 시도해 주세요",4000);}
+      return;
+    }
+    if(!st)return;
+    if(!ok)return toast("치지직 로그인 확인 값이 달라요. 다시 시도해 주세요",4000);
+    try{
+      const t=await post("/token",{code,state:st});
+      const r=await fetch(CHZ_W+"/me",{headers:{Authorization:"Bearer "+t.accessToken}}),j=await r.json().catch(()=>({})),me=j.content||j;
+      if(!r.ok||!me.channelId)throw new Error("me "+r.status);
+      const prev=F.chz&&F.chz.id===me.channelId?F.chz.mode:sharedMode();
+      put("chz",{id:me.channelId,name:me.channelName||"",mode:prev,at:Date.now(),tok:{a:t.accessToken,r:t.refreshToken,e:Date.now()+(+t.expiresIn||86400)*1000}});
+      if(window.mjrbStat)window.mjrbStat("치지직 연결 | "+(me.channelName||"")+" | "+me.channelId);
+      toast("치지직에 연결했어요 · 바로 시작하기 주소나 파일을 새로 받아 쓰세요",4200);
+    }catch(e){toast("치지직 연결에 실패했어요. 잠시 뒤 다시 시도해 주세요",4000);}
+  })();
+  chzRender();
 })();
 </script>
 </body>

@@ -24,13 +24,14 @@ window.addEventListener("pointerup",holdEnd);window.addEventListener("blur",hold
 $("kindRow").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||b.dataset.k===kind)return;kind=b.dataset.k;$("amt").value="";renderAmt();};
 $("addCustom").onclick=()=>{if(!need())return;add(picked,$("amt").value,false,kind);$("amt").value="";};
 $("amt").onkeydown=e=>{if(e.key==="Enter")$("addCustom").click();};
-$("jg").onclick=e=>{const b=e.target.closest("[data-pick]");if(!b)return;picked=b.dataset.pick;render();};
+$("jg").onclick=e=>{const b=e.target.closest("[data-pick]");if(!b)return;picked=picked===b.dataset.pick?null:b.dataset.pick;render();}; // 고른 직업을 한 번 더 누르면 선택 해제
+$("rcBox").onclick=$("jg").onclick;
 // 스트리머 픽 표를 고른 직업에 넣기: 원 표부터, 모자라면 메소 표에서. 기록 [직업,표,"x",원 표,메소 표]로 되돌릴 수 있음
 const pickMove=(j,a,b)=>{const put=(box,k,v)=>{box[k]=(box[k]||0)+v;if(box[k]<=0)delete box[k];};
   put(S.data,PICK,-a*UNIT);put(S.data,j,a*unitOf(j));put(S.meso,PICK,-b*MU);put(S.meso,j,b*MU);};
 document.querySelectorAll("#pkMove [data-pm]").forEach(b=>b.onclick=()=>{const j=picked;if(!j||j===PICK)return;const left=vOf(PICK);if(!left)return;
   const n=b.dataset.pm==="all"?left:Math.min(+b.dataset.pm,left),ca=cV(PICK),a=Math.min(n,ca),m=n-a;
-  pickMove(j,a,m);S.log.push([j,n,"x",a,m]);S.log=S.log.slice(-300);save();render(j);burst(j);toast(`${full(j)}에 스트리머 픽 ${n}표를 넣었어요`);});
+  pickMove(j,a,m);S.log.push([j,n,"x",a,m,Date.now()]);S.log=S.log.slice(-300);save();render(j);burst(j);toast(`${full(j)}에 스트리머 픽 ${n}표를 넣었어요`);});
 // 고른 직업에서 빼기: −1·−5·−10표. 원/메소 선택을 따라 그 표에서 뺌(메소는 1표 억). 0표 아래로는 안 내려감
 document.querySelectorAll(".editor [data-dv]").forEach(b=>b.onclick=()=>{if(!need())return;const n=+b.dataset.dv,j=picked;
   if(kind==="m"&&MESO){if(S.meso[j])add(j,-Math.min(S.meso[j],n*MU),true,"m");}else if(S.data[j])add(j,-Math.min(S.data[j],n*unitOf(j)),true);});
@@ -121,7 +122,7 @@ function markNewTabs(){const seen=S.tabSeen||{};document.querySelectorAll("#etab
 function showTab(t){if(NEW_TABS.includes(t)&&!(S.tabSeen&&S.tabSeen[t])){S.tabSeen={...(S.tabSeen||{}),[t]:1};save();}markNewTabs();document.querySelectorAll("#etabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));document.querySelectorAll(".editor .tab").forEach(d=>d.classList.toggle("hide",d.dataset.tab!==t));$("editor").scrollTop=0;}
 $("etabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab);};
 markNewTabs();
-const toggle=()=>{if(document.body.classList.toggle("edit"))showTab("in");fitEditor();};
+const toggle=()=>{if(document.body.classList.toggle("edit"))showTab(chzTab());fitEditor();};
 $("gear").onclick=toggle;$("closeEd").onclick=toggle;
 $("bReload").onclick=()=>$("reload").onclick();$("edReload").onclick=()=>$("reload").onclick();
 // 판 새로 고침: 덮어쓴 설정 파일을 다시 읽음(표는 OBS 안에 저장돼 그대로)

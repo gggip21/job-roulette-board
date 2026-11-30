@@ -111,3 +111,21 @@ body.edit .editor{display:block}
 .updPop .how{font-size:12px;color:var(--sub);line-height:1.5;margin:0 0 8px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.04)}.updPop .how b{color:var(--txt)}
 .gear.new:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--pt);margin:-2px 0 0 -3px}
 hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+/* 치지직 후원(설정에 chz가 있을 때만 보임) */
+.chz{margin:0 0 10px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
+.chzH{display:flex;align-items:center;justify-content:space-between;gap:8px}.chzH b{color:var(--acc);font-size:14px}.chzH .btn{flex:0 0 auto;padding:5px 9px;font-size:12px}
+.chzS{font-size:11px;color:var(--pt);margin:3px 0 7px;font-weight:700}.chzS.bad{color:#ff8b96}
+.chzI{padding:8px 9px;margin:0 0 6px;border-radius:10px;background:#26233a}
+.chzI .t{display:flex;justify-content:space-between;gap:8px;font-size:13px}.chzI .t span{color:var(--hi);font-weight:900}
+.chzI .x{margin:3px 0 6px;font-size:12px;color:var(--sub);word-break:break-all}.chzI .x em{font-style:normal;color:#ff8b96;font-weight:700}
+.chzI .a{display:flex;gap:5px}.chzI .a select{flex:1;min-width:0}.chzI .a .btn{flex:0 0 auto;padding:6px 10px;font-size:12px}
+.chzR{margin-top:6px;font-size:11px;color:var(--sub);line-height:1.5}
+.chzB{display:flex;gap:5px}.chzB .btn{flex:0 0 auto}
+.chz .seg{margin:4px 0 6px}.chz .seg button{flex:1}.chz .seg small{font-size:10px;opacity:.8}
+.chzI .a .chzJ{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chzI .a .chzJ.has{color:var(--acc)}
+.chzI .a .btn:disabled{opacity:.35}.chzP{margin-top:7px;max-height:180px;overflow-y:auto;padding:6px;border-radius:8px;background:#1d1b2a}
+.jg .g.rc small{color:var(--sub);font-weight:700;margin-left:4px}
+.chzN{display:inline-block;min-width:16px;margin-left:5px;padding:0 5px;border-radius:9px;background:var(--hi);color:#2a2200;font-size:11px;font-weight:900;line-height:16px;text-align:center}
+.chzLg{margin-top:8px}.chzLg .g{font-size:11px;color:var(--sub);font-weight:900;margin:6px 0 4px}.chzLg .g small{font-weight:700;margin-left:4px}
+.chzL{display:flex;align-items:center;gap:6px;padding:5px 8px;margin:0 0 4px;border-radius:8px;background:#26233a;font-size:12px}.chzL span{flex:1;min-width:0;word-break:break-all}.chzL b{color:var(--acc)}.chzL .btn{flex:0 0 auto;padding:4px 8px;font-size:11px}
+.chzS div.bad{color:#ff8b96}.chzI .t small{margin:0 auto 0 6px;font-size:10px;color:var(--sub);font-weight:700}
