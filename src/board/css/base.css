@@ -16,6 +16,8 @@ body{overflow:hidden}
 .ttl{flex:1;min-width:0}
 .board.drawing .rule{display:none}
 .board.drawing .toast{top:92px;right:auto;left:50%;transform:translate(-50%,-6px)}.board.drawing .toast.show{transform:translate(-50%,0)}.board.drawing .head{margin-bottom:14px}
+/* 추첨 모드: 숨어 있는 버튼 자리 때문에 제목이 잘리지 않게, 버튼은 자리를 차지하지 않고 오른쪽 위에 겹쳐 뜸 */
+.board.drawing .hbtns{position:absolute;top:16px;right:16px;z-index:6}
 .board.drawing .ttl .s{display:none}.board.drawing .ttl h1{font-size:30px;color:var(--hi);letter-spacing:.5px}
 .rrBig{flex:none;display:flex;align-items:baseline;gap:3px;padding:6px 12px;border-radius:14px;border:1.5px solid var(--pt);background:rgba(var(--pt-rgb),.16);font-weight:900;color:var(--txt);white-space:nowrap}
 .rrBig small{font-size:13px;color:var(--pt)}.rrBig b{font-family:'Black Han Sans';font-weight:400;font-size:30px;line-height:1;color:var(--pt)}
