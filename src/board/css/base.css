@@ -128,3 +128,7 @@ body{overflow:hidden}
 .ban span{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#d0cdde;background:rgba(255,77,94,.08);
   border:1px solid rgba(255,77,94,.35);border-radius:8px;padding:3px 8px 3px 5px}
 .ban span svg,.brow svg{flex:none}
+
+/* 추첨 모드: 판 바깥에 포인트 색 테두리(방송에도 나옴) */
+.board.drawing{outline:4px solid rgba(var(--pt-rgb),1);outline-offset:2px;animation:drawGlow 2.2s ease-in-out infinite}
+@keyframes drawGlow{50%{outline-color:rgba(var(--pt-rgb),.4)}}

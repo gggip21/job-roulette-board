@@ -109,9 +109,8 @@ function render(flash){
   $("rcBox").innerHTML=(rcJ.length?`<div class="g rc">최근 입력</div><div class="chips rc">${rcJ.map(g=>`<button data-pick="${g.j}" class="${g.j===picked?"on":""}" title="${g.m?"메소 ":""}${g.n}표 입력">${full(g.j)}${LK.includes(g.j)?HEART:""}<span class="v">+${g.n}${g.m?"억":""}</span></button>`).join("")}</div>`:"");
   $("jg").innerHTML=pkC+GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(jb).join("")}</div>`).join("");
   $("rrEdBox").classList.toggle("hide",!RR||!S.draw);
-  $("pinOpen").classList.toggle("hide",!S.draw);
-  $("drawBtn").textContent=S.draw?"추첨 모드 끝내기":"집계 완료 · 추첨 시작"; $("drawBtn").classList.toggle("y",!S.draw); $("drawBtn").classList.toggle("s",S.draw);
-  $("drawTip").innerHTML=S.draw?"핀볼 추첨용 텍스트가 필요할 때 위 버튼을 누르세요."+(RR?"<br>리롤 후원이 오면 판의 리롤 칸을 누르세요.":""):"D-day에 눌러 주세요.";$("drawTip").classList.toggle("hide",!$("drawTip").innerHTML);
+  $("drawBtn").textContent=S.draw?"추첨 끝내기":"집계 완료 · 추첨 시작"; $("drawBtn").classList.toggle("y",!S.draw); $("drawBtn").classList.toggle("s",S.draw);
+  $("drawTip").innerHTML=S.draw?"핀볼 추첨용 텍스트가 필요할 때 오른쪽 버튼을 누르세요."+(RR?"<br>리롤 후원이 오면 판의 리롤 칸을 누르세요.":""):"D-day에 눌러 주세요.";$("drawTip").classList.toggle("hide",!$("drawTip").innerHTML);
   $("rrEdit").innerHTML=rrA.map((u,i)=>`<button class="btn ${u?"g":"s"}" data-rr="${i}">${i+1}회 ${u?"사용됨":"미사용"}</button>`).join("");
   $("sTop").value=top;$("sSec").value=opt("sec");$("sSec").disabled=!!opt("only");$("sOnly").checked=!!opt("only");$("sScale").value=opt("scale");$("sOp").value=curOp();$("sOpV").textContent=curOp()+"%";
   $("sBanBox").classList.toggle("hide",!EX.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");$("sAbbr").checked=curShow("abbr");$("sFx").checked=curShow("fx");document.querySelectorAll("#sSkin [data-sk]").forEach(b=>{const on=b.dataset.sk===curSkin();b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});
