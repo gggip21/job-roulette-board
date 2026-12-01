@@ -156,7 +156,9 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .duo .tipb{right:auto;left:0;top:calc(100% + 8px);transform:none}.duo .tipw:last-child .tipb{left:auto;right:0}
 .tipw{position:relative;display:flex;flex-direction:column}
 .save .b.web{background:transparent;color:var(--txt);border:2px solid var(--pt);padding:12px;flex-wrap:wrap;column-gap:6px;row-gap:0}.save .b.web .i{color:var(--pt)}.b.web:hover{background:rgba(143,211,255,.08)}
-.b.web small{color:var(--sub);opacity:1}
+.save #saveBtn{background:transparent;color:var(--txt);border:2px solid var(--acc);padding:12px;flex-wrap:wrap;column-gap:6px;row-gap:0}.save #saveBtn .i{color:var(--acc)}#saveBtn:hover{background:rgba(255,160,40,.1)}
+
+.b.web small,#saveBtn small{color:var(--sub);opacity:1}
 .tipb{position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);width:262px;background:#231f33;border:1px solid #3b3652;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:500;line-height:1.55;color:var(--txt);box-shadow:0 12px 32px rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none;z-index:30;word-break:keep-all}
 .tipw:hover .tipb,.tipw:has(:focus-visible) .tipb{opacity:1;visibility:visible}
 .tipb>b{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:14px}
