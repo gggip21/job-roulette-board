@@ -5,7 +5,8 @@
 const CHZ_W="https://roulette-token.gggip21.workers.dev",CHZ_LS="mapleJobRouletteBoard.chz",CHZ_LIB="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.0.3/socket.io.js";
 const CHZ=CFG.chz&&CFG.chz.tok&&CFG.chz.tok.r&&!PREVIEW&&!WEB_BAD?CFG.chz:null;
 const SOOP=CFG.soop&&CFG.soop.cid&&CFG.soop.tok&&CFG.soop.tok.r&&!PREVIEW&&!WEB_BAD?CFG.soop:null; // SOOP 연결(soop.js)
-const CHZ_ANY=CHZ||SOOP||(CFG.yt&&CFG.yt.cid&&CFG.yt.tok&&CFG.yt.tok.r&&!PREVIEW&&!WEB_BAD?CFG.yt:null); // 후원 자동 집계를 쓰는 판(플랫폼이 하나라도 연결됨)
+const CHZ_DEMO=PREVIEW&&CFG._demoChz?{mode:CFG._demoChz.mode==="queue"?"queue":"auto"}:null; // 설정 페이지 미리보기 전용: 연결한 것처럼 자동/수동 탭과 테스트 버튼만 보여 줌(실제 연결·저장 없음)
+const CHZ_ANY=CHZ||SOOP||(CFG.yt&&CFG.yt.cid&&CFG.yt.tok&&CFG.yt.tok.r&&!PREVIEW&&!WEB_BAD?CFG.yt:null)||CHZ_DEMO; // 후원 자동 집계를 쓰는 판(플랫폼이 하나라도 연결됨)
 const chzStat={}; // 플랫폼별 연결 상태 {치지직:{t,bad}}
 // 명령어: 설정 cmd(투표 기본 !룰렛·!핀볼, 리롤 기본 !리롤). 편집창에서 바꾸면 S.cmd(파일 설정이 바뀌면 파일 쪽이 이김). 앞의 "!"와 띄어쓰기는 무시
 const CMD_DEF={vote:["룰렛","핀볼"],rr:["리롤"]};
@@ -129,6 +130,7 @@ if(CHZ_ANY){
     if(e.target.closest("[data-ap]")){if(!x.job){chzOpen=x.id;chzDraw();return toast("직업을 먼저 골라 주세요",1);}
       picked=x.job;chzAdd(x.job,x.amt,x.nick,x.p);q.splice(i,1);if(chzOpen===x.id)chzOpen=null;save();chzDraw();}};
   if(SIM)chzSet("시뮬레이션 중 · 가짜 후원이에요");
+  if(CHZ_DEMO)chzSet("실제 연결이 아니에요. 테스트를 눌러 보세요",false,"미리보기");
   chzDraw();
 }
 if(CHZ&&!SIM){

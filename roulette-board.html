@@ -39,7 +39,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.4.0",BOARD_BUILD=32;
+var BOARD_VER="2.4.0",BOARD_BUILD=33;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -1165,7 +1165,8 @@ document.querySelectorAll(".editor [data-mv]").forEach(b=>b.onclick=()=>{if(need
 const CHZ_W="https://roulette-token.gggip21.workers.dev",CHZ_LS="mapleJobRouletteBoard.chz",CHZ_LIB="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.0.3/socket.io.js";
 const CHZ=CFG.chz&&CFG.chz.tok&&CFG.chz.tok.r&&!PREVIEW&&!WEB_BAD?CFG.chz:null;
 const SOOP=CFG.soop&&CFG.soop.cid&&CFG.soop.tok&&CFG.soop.tok.r&&!PREVIEW&&!WEB_BAD?CFG.soop:null; // SOOP 연결(soop.js)
-const CHZ_ANY=CHZ||SOOP||(CFG.yt&&CFG.yt.cid&&CFG.yt.tok&&CFG.yt.tok.r&&!PREVIEW&&!WEB_BAD?CFG.yt:null); // 후원 자동 집계를 쓰는 판(플랫폼이 하나라도 연결됨)
+const CHZ_DEMO=PREVIEW&&CFG._demoChz?{mode:CFG._demoChz.mode==="queue"?"queue":"auto"}:null; // 설정 페이지 미리보기 전용: 연결한 것처럼 자동/수동 탭과 테스트 버튼만 보여 줌(실제 연결·저장 없음)
+const CHZ_ANY=CHZ||SOOP||(CFG.yt&&CFG.yt.cid&&CFG.yt.tok&&CFG.yt.tok.r&&!PREVIEW&&!WEB_BAD?CFG.yt:null)||CHZ_DEMO; // 후원 자동 집계를 쓰는 판(플랫폼이 하나라도 연결됨)
 const chzStat={}; // 플랫폼별 연결 상태 {치지직:{t,bad}}
 // 명령어: 설정 cmd(투표 기본 !룰렛·!핀볼, 리롤 기본 !리롤). 편집창에서 바꾸면 S.cmd(파일 설정이 바뀌면 파일 쪽이 이김). 앞의 "!"와 띄어쓰기는 무시
 const CMD_DEF={vote:["룰렛","핀볼"],rr:["리롤"]};
@@ -1289,6 +1290,7 @@ if(CHZ_ANY){
     if(e.target.closest("[data-ap]")){if(!x.job){chzOpen=x.id;chzDraw();return toast("직업을 먼저 골라 주세요",1);}
       picked=x.job;chzAdd(x.job,x.amt,x.nick,x.p);q.splice(i,1);if(chzOpen===x.id)chzOpen=null;save();chzDraw();}};
   if(SIM)chzSet("시뮬레이션 중 · 가짜 후원이에요");
+  if(CHZ_DEMO)chzSet("실제 연결이 아니에요. 테스트를 눌러 보세요",false,"미리보기");
   chzDraw();
 }
 if(CHZ&&!SIM){
@@ -1320,7 +1322,7 @@ if(CHZ&&!SIM){
     }
   }
   connect();
-}
+}
 // SOOP 별풍선 자동 집계 (설정 soop가 있을 때만 켜짐, chzzk.js의 대기 목록·인식을 같이 씀).
 // 별풍선 이벤트(BALLOON_GIFTED)에는 후원 글이 없어서, 같은 사람이 채팅에 쓴 "!룰렛 직업"·"!핀볼 직업"·"!리롤"과 60초 안에 짝지음(채팅이 먼저든 별풍선이 먼저든).
 // 별풍선 개수는 rate(기본 1개=100원)로 판 단위에 맞춤. 채팅 SDK는 본인 방송에만 접속하고, 토큰은 Cloudflare 함수가 비밀 키로 교환·갱신.
