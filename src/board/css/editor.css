@@ -44,7 +44,7 @@ body.edit .editor{display:block}
 .pmsg{margin:0 0 10px;padding:9px 11px;border-radius:10px;font-weight:900;line-height:1.45;background:rgba(var(--pt-rgb),.16);border:1px solid rgba(var(--pt-rgb),.55);color:var(--txt)}
 .pmsg.bad{background:rgba(255,77,94,.12);border-color:rgba(255,77,94,.5);color:#ffb3ba}
 .pbox .pclose{width:100%;margin-top:4px;background:#6e6c7c;color:#fff}.pbox .pclose:hover{background:#85838f}
-.draw .dbar{display:flex;gap:6px}.draw .dbar .btn{flex:1 1 0;min-width:0;width:auto}.draw #pinOpen{flex:0 0 38%;font-size:13px}
+.draw .dbar{display:flex;gap:6px}.draw .dcol{flex:1 1 0;min-width:0}.draw .dcol.dr{flex:0 0 38%}.draw .dcol .btn{width:100%}.draw #pinOpen{font-size:13px}.draw .dcap{margin:4px 0 0;text-align:center;font-size:11px;color:var(--sub);line-height:1.3}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .draw{margin:0 0 12px;padding:10px;border:1px solid rgba(var(--hi-rgb),.5);border-radius:12px;background:rgba(var(--hi-rgb),.07)}
 .draw .btn{width:100%;padding:10px 6px;font-size:14px}.draw .amtTip{margin:7px 0 0;text-align:center}
