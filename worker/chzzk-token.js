@@ -61,6 +61,20 @@ export default {
       return new Response(await r.text(), { status: r.status, headers: { ...cors, "Content-Type": "application/json" } });
     }
 
+    // 유튜브(구글): 로그인 코드·갱신 토큰 교환. 변수: YT_CLIENT_ID, YT_CLIENT_SECRET, 코드 교환 때 쓴 리디렉션 주소와 같아야 함
+    if (path === "/yt-token" || path === "/yt-refresh") {
+      const f = new URLSearchParams({ client_id: env.YT_CLIENT_ID, client_secret: env.YT_CLIENT_SECRET });
+      if (path === "/yt-token") {
+        if (!b.code) return send({ error: "params" }, 400);
+        f.set("grant_type", "authorization_code"); f.set("code", String(b.code)); f.set("redirect_uri", "https://gggip21.github.io/job-roulette-board/");
+      } else {
+        if (!b.refreshToken) return send({ error: "params" }, 400);
+        f.set("grant_type", "refresh_token"); f.set("refresh_token", String(b.refreshToken));
+      }
+      const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: f });
+      return new Response(await r.text(), { status: r.status, headers: { ...cors, "Content-Type": "application/json" } });
+    }
+
     let body;
     if (path === "/token") {
       if (!b.code || !b.state) return send({ error: "params" }, 400);
