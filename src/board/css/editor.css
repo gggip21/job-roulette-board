@@ -134,3 +134,5 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .chzC .cc button{border:0;background:none;color:var(--sub);cursor:pointer;font:900 13px/1 sans-serif;padding:1px 4px}.chzC .cc button:hover{color:#ff8b96}
 .chzC input{width:78px;min-width:0;font:inherit;font-size:12px;padding:3px 7px;border-radius:999px;border:1px solid #3d3a5a;background:#1c1a2c;color:var(--txt)}
 .chzC .cadd,.chzC .crst{border:0;border-radius:999px;padding:3px 9px;font:inherit;font-size:11px;font-weight:900;cursor:pointer;background:rgba(var(--acc-rgb),.25);color:var(--txt)}.chzC .crst{background:none;color:var(--sub);text-decoration:underline}
+
+.selBar{gap:5px;margin:8px 0 6px;align-items:center}.selBar .btn{flex:0 0 auto;padding:6px 9px;font-size:12px}.selBar .selN{margin-left:auto;font-size:12px;font-weight:900;color:var(--hi)}

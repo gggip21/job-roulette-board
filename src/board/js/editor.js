@@ -1,17 +1,17 @@
 // 금액 입력: −/+ 는 고른 직업의 표 금액(메소는 1표 억) 단위, 꾹 누르면 점점 빨라짐
 let kind="c";
-const stepOf=()=>kind==="m"?MU:picked?unitOf(picked):UNIT;
+const stepOf=()=>kind==="m"?MU:!multi&&picked?unitOf(picked):UNIT;
 function renderAmt(){
   $("kindRow").classList.toggle("hide",!MESO); $("kindC").textContent=CUR;
   document.querySelectorAll("#kindRow button").forEach(b=>b.classList.toggle("on",b.dataset.k===kind));
   $("addCustom").textContent=kind==="m"?"메소 추가":"금액 추가"; $("addCustom").classList.toggle("y",kind==="m");
   $("amt").placeholder=kind==="m"?"억 단위":"금액";
-  $("amtTip").textContent=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?"억 메소":CUR}${picked?` (${full(picked)} 1표)`:""} · 꾹 누르면 빨라져요`;
+  $("amtTip").textContent=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?"억 메소":CUR}${!multi&&picked?` (${full(picked)} 1표)`:""} · 꾹 누르면 빨라져요`;
   // −표 줄: 고른 직업(1표 금액). 원/메소 선택을 따라 그 표에서 뺌
-  const m=kind==="m"&&MESO;$("pk").className="pk"+(picked?"":" none");
-  $("pk").innerHTML=picked?`<b>${esc(full(picked))}</b>(1표 ${m?fmt(MU)+"억 메소":fmt(unitOf(picked))+esc(CUR)})`:"직업을 먼저 골라요";
-  const pkv=vOf(PICK),pm=picked&&picked!==PICK&&pkv>0;$("pkMove").classList.toggle("hide",!pm);if(pm)$("pkLeft").textContent=fmt(pkv)+"표";
-  document.querySelectorAll(".editor [data-dv]").forEach(b=>{b.classList.toggle("y",m);b.disabled=!(picked&&(m?S.meso[picked]:S.data[picked]));});
+  const m=kind==="m"&&MESO,T=targets();$("pk").className="pk"+(T.length?"":" none");
+  $("pk").innerHTML=multi?(msel.size?`<b>${msel.size}개 직업</b>(각 1표씩)`:"직업을 먼저 골라요"):picked?`<b>${esc(full(picked))}</b>(1표 ${m?fmt(MU)+"억 메소":fmt(unitOf(picked))+esc(CUR)})`:"직업을 먼저 골라요";
+  const pkv=vOf(PICK),pm=!multi&&picked&&picked!==PICK&&pkv>0;$("pkMove").classList.toggle("hide",!pm);if(pm)$("pkLeft").textContent=fmt(pkv)+"표";
+  document.querySelectorAll(".editor [data-dv]").forEach(b=>{b.classList.toggle("y",m);b.disabled=!T.some(j=>m?S.meso[j]:S.data[j]);});
 }
 function bump(dir,n){const u=stepOf(),v=+$("amt").value||0,k=dir>0?Math.floor(v/u)+n:Math.ceil(v/u)-n; $("amt").value=Math.max(0,k*u)||"";}
 let holdT=null;const holdEnd=()=>{clearTimeout(holdT);holdT=null;};
@@ -22,9 +22,16 @@ function holdStart(dir){holdEnd();let i=0;const tick=()=>{bump(dir,i<8?1:i<20?5:
   b.onclick=e=>{if(!e.detail)bump(dir,1);};});
 window.addEventListener("pointerup",holdEnd);window.addEventListener("blur",holdEnd);
 $("kindRow").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||b.dataset.k===kind)return;kind=b.dataset.k;$("amt").value="";renderAmt();};
-$("addCustom").onclick=()=>{if(!need())return;add(picked,$("amt").value,false,kind);$("amt").value="";};
+$("addCustom").onclick=()=>{if(!need())return;const a=$("amt").value;addMany(targets(),()=>a,kind);$("amt").value="";};
 $("amt").onkeydown=e=>{if(e.key==="Enter")$("addCustom").click();};
-$("jg").onclick=e=>{const b=e.target.closest("[data-pick]");if(!b)return;picked=picked===b.dataset.pick?null:b.dataset.pick;render();}; // 고른 직업을 한 번 더 누르면 선택 해제
+$("jg").onclick=e=>{const sb=e.target.closest("[data-sel]");if(sb){const k=sb.dataset.sel;
+    if(k==="multi"){multi=!multi;if(multi){msel=new Set(picked&&picked!==PICK?[picked]:[]);picked=null;}else{picked=msel.size===1?[...msel][0]:null;msel=new Set();}}
+    else if(k==="all"){multi=true;picked=null;msel=new Set(GROUPS.flatMap(g=>g[1]));}
+    else{picked=null;msel=new Set();}
+    render();return;}
+  const b=e.target.closest("[data-pick]");if(!b)return;const j=b.dataset.pick;
+  if(multi){if(j===PICK){toast("스트리머 픽은 여러 개 고르기에서 빼요",1);return;}msel.has(j)?msel.delete(j):msel.add(j);render();return;}
+  picked=picked===j?null:j;render();}; // 고른 직업을 한 번 더 누르면 선택 해제
 $("rcBox").onclick=$("jg").onclick;
 // 스트리머 픽 표를 고른 직업에 넣기: 원 표부터, 모자라면 메소 표에서. 기록 [직업,표,"x",원 표,메소 표]로 되돌릴 수 있음
 const pickMove=(j,a,b)=>{const put=(box,k,v)=>{box[k]=(box[k]||0)+v;if(box[k]<=0)delete box[k];};
@@ -33,8 +40,8 @@ document.querySelectorAll("#pkMove [data-pm]").forEach(b=>b.onclick=()=>{const j
   const n=b.dataset.pm==="all"?left:Math.min(+b.dataset.pm,left),ca=cV(PICK),a=Math.min(n,ca),m=n-a;
   pickMove(j,a,m);S.log.push([j,n,"x",a,m,Date.now()]);S.log=S.log.slice(-300);save();render(j);burst(j);toast(`${full(j)}에 스트리머 픽 ${n}표를 넣었어요`);});
 // 고른 직업에서 빼기: −1·−5·−10표. 원/메소 선택을 따라 그 표에서 뺌(메소는 1표 억). 0표 아래로는 안 내려감
-document.querySelectorAll(".editor [data-dv]").forEach(b=>b.onclick=()=>{if(!need())return;const n=+b.dataset.dv,j=picked;
-  if(kind==="m"&&MESO){if(S.meso[j])add(j,-Math.min(S.meso[j],n*MU),true,"m");}else if(S.data[j])add(j,-Math.min(S.data[j],n*unitOf(j)),true);});
+document.querySelectorAll(".editor [data-dv]").forEach(b=>b.onclick=()=>{if(!need())return;const n=+b.dataset.dv;
+  if(kind==="m"&&MESO)addMany(targets(),j=>S.meso[j]?-Math.min(S.meso[j],n*MU):0,"m");else addMany(targets(),j=>S.data[j]?-Math.min(S.data[j],n*unitOf(j)):0);});
 $("rrEdit").onclick=e=>{const b=e.target.closest("[data-rr]");if(!b)return;const i=+b.dataset.rr;S.rr[i]=!S.rr[i];
   if(S.rr[i])toast(`리롤 ${i+1}회 사용!`);save();render();};
 $("rr").onclick=e=>{if(!S.draw)return;const c=e.target.closest(".rr>div");if(!c)return;const i=[...$("rr").children].indexOf(c);if(i<0)return;
@@ -69,7 +76,9 @@ document.querySelectorAll("[data-ra]").forEach(b=>{const dir=+b.dataset.ra;
   b.onpointerdown=e=>{if(e.button)return;e.preventDefault();rrHoldEnd();let i=0;const tick=()=>{if(!rrBump(dir,i<8?1:i<20?5:10))return;rrHold=setTimeout(tick,i++?120:400);};tick();};
   b.onpointerup=b.onpointerleave=b.onpointercancel=rrHoldEnd;b.oncontextmenu=e=>e.preventDefault();});
 window.addEventListener("pointerup",rrHoldEnd);
-$("undo").onclick=()=>{const l=S.log.pop();if(!l)return;if(l[2]==="x"){pickMove(l[0],-l[3],-l[4]);save();render();return;}const box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)-l[1];if(box[l[0]]<=0)delete box[l[0]];save();render();};
+$("undo").onclick=()=>{const l0=S.log[S.log.length-1];if(!l0)return;const g=typeof l0[5]==="string"?l0[5]:null; // 같은 묶음(여러 개 고르기로 한 번에 넣은 것)은 한꺼번에 취소
+  do{const l=S.log.pop();if(l[2]==="x"){pickMove(l[0],-l[3],-l[4]);}else{const box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)-l[1];if(box[l[0]]<=0)delete box[l[0]];}}
+  while(g&&S.log.length&&S.log[S.log.length-1][5]===g);save();render();};
 const ICO=p=>`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const PIN_COPY=ICO('<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5V4.5A1.5 1.5 0 0 1 4.5 3H13.5A1.5 1.5 0 0 1 15 4.5V5"/>')+"복사하기";
 const PIN_OK=ICO('<path d="M4 12.5l5.5 5.5L20 7"/>')+"복사됨";

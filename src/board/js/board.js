@@ -10,7 +10,7 @@ function add(job,amt,silent,kind){
   if(amt>0&&!JOBS.includes(job)&&job!==PICK) return toast(`'${job}' 직업을 못 찾았어요`,1);
   const box=kind==="m"?S.meso:S.data;
   box[job]=(box[job]||0)+amt; if(box[job]<=0) delete box[job];
-  S.log.push([job,amt,kind,Date.now(),addSrc]); S.log=S.log.slice(-300); save();
+  S.log.push([job,amt,kind,Date.now(),addSrc,addGrp||undefined]); S.log=S.log.slice(-300); save();
   const idx=ordered().findIndex(x=>x[0]===job); if(idx>=0){page=Math.floor(idx/opt("top")); restartTimer();}
   render(job); if(amt>0&&job!==PICK) burst(job);
   if(!silent&&amt>0) toast(`${disp(job)} +${kind==="m"?Math.floor(amt/MU):Math.floor(amt/unitOf(job))}표`);
@@ -41,6 +41,14 @@ const HEART='<svg class="lk" width="13" height="13" viewBox="0 0 24 24" fill="#f
 const BAN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff4d5e" stroke-width="2.6"><circle cx="12" cy="12" r="9.5"/><path d="M5.5 5.5l13 13"/></svg>';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let picked=null,popI=-1,hovJ=null;
+// 여러 개 고르기: multi가 켜지면 msel(고른 직업들)에 +표/−표/금액이 한꺼번에 들어가고, 한 번에 넣은 기록은 같은 묶음 번호(addGrp)로 남아 되돌리기 한 번에 같이 취소됨
+let multi=false,msel=new Set(),addGrp=null;
+const targets=()=>multi?[...msel]:picked?[picked]:[];
+const selOn=j=>multi?msel.has(j):j===picked;
+function addMany(js,amtOf,kind){
+  if(js.length===1){add(js[0],amtOf(js[0]),false,kind);return;}
+  addGrp="g"+Date.now();let n=0;js.forEach(j=>{const a=amtOf(j);if(a){add(j,a,true,kind);n++;}});addGrp=null;if(n)toast(`${n}개 직업에 입력했어요`);
+}
 
 function renderDday(){
   const d=CFG.dday,has=d.on&&d.date; $("dday").classList.toggle("done",S.draw);
@@ -103,11 +111,12 @@ function render(flash){
   $("pinTxt").value=pinText(); $("pinCopy").disabled=!pinText();
   $("undo").disabled=!S.log.length;
   // 직업 버튼: 맨 위에 최근 입력한 직업(최신순, 지금 표가 있는 직업만) → 그 아래 직업군별 전체
-  const jb=j=>{const vt=vOf(j);return `<button data-pick="${j}" class="${j===picked?"on":""}">${full(j)}${LK.includes(j)?HEART:""}${isSp(j)?`<span class="u">×${+(unitOf(j)/UNIT).toFixed(1)}</span>`:""}${vt?`<span class="v">${vt}</span>`:""}</button>`};
+  const jb=j=>{const vt=vOf(j);return `<button data-pick="${j}" class="${selOn(j)?"on":""}">${full(j)}${LK.includes(j)?HEART:""}${isSp(j)?`<span class="u">×${+(unitOf(j)/UNIT).toFixed(1)}</span>`:""}${vt?`<span class="v">${vt}</span>`:""}</button>`};
   const pkv=vOf(PICK),pkC=`<div class="g pk">스트리머 픽 <small>"원하는 직업" 후원을 모아 두는 칸</small></div><div class="chips pk"><button data-pick="${PICK}" class="pkb${picked===PICK?" on":""}">스트리머 픽${pkv?`<span class="v">${pkv}</span>`:""}</button></div>`;
   const rcJ=recentIn();
-  $("rcBox").innerHTML=(rcJ.length?`<div class="g rc">최근 입력</div><div class="chips rc">${rcJ.map(g=>`<button data-pick="${g.j}" class="${g.j===picked?"on":""}" title="${g.m?"메소 ":""}${g.n}표 입력">${full(g.j)}${LK.includes(g.j)?HEART:""}<span class="v">+${g.n}${g.m?"억":""}</span></button>`).join("")}</div>`:"");
-  $("jg").innerHTML=pkC+GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(jb).join("")}</div>`).join("");
+  $("rcBox").innerHTML=(rcJ.length?`<div class="g rc">최근 입력</div><div class="chips rc">${rcJ.map(g=>`<button data-pick="${g.j}" class="${selOn(g.j)?"on":""}" title="${g.m?"메소 ":""}${g.n}표 입력">${full(g.j)}${LK.includes(g.j)?HEART:""}<span class="v">+${g.n}${g.m?"억":""}</span></button>`).join("")}</div>`:"");
+  const hasSel=!!targets().length,selC=`<div class="line selBar" id="selBar"><button class="btn ${multi?"y":"s"}" data-sel="multi">여러 개 고르기</button><button class="btn s" data-sel="all">모두 선택</button><button class="btn s" data-sel="clr"${hasSel?"":" disabled"}>선택 해제</button><span class="selN">${multi?msel.size+"개 선택":""}</span></div>`;
+  $("jg").innerHTML=pkC+selC+GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(jb).join("")}</div>`).join("");
   $("rrEdBox").classList.toggle("hide",!RR||!S.draw);
   $("drawBtn").textContent=S.draw?"추첨 끝내기":"집계 완료 · 추첨 시작"; $("drawBtn").classList.toggle("y",!S.draw); $("drawBtn").classList.toggle("s",S.draw);
   $("drawCap").textContent=S.draw?"추첨을 끝낼 때 눌러요":"D-day에 눌러 주세요";$("drawTip").innerHTML=S.draw&&RR?"리롤 후원이 오면 판의 리롤 칸을 누르세요.":"";$("drawTip").classList.toggle("hide",!$("drawTip").innerHTML);
@@ -172,6 +181,6 @@ const recSize=z=>({w:Math.ceil((sideX()+ED_W*edScale()+8)/10)*10,h:Math.max(z.h,
 function renderSize(){const z=needSize(),r=recSize(z),bad=!PREVIEW&&(innerWidth<z.w||innerHeight<z.h),wide=innerWidth>=wideW();
   $("sizeTip").innerHTML=`OBS 소스 크기 <b>너비 ${r.w} · 높이 ${r.h}</b>`+
     (bad?` <em>지금 ${innerWidth}×${innerHeight}라 잘려요</em>`:"");}
-const need=()=>{if(!picked){toast("먼저 직업을 눌러주세요",1);return false}return true};
-document.querySelectorAll(".editor [data-v]").forEach(b=>b.onclick=()=>{if(need())add(picked,+b.dataset.v*unitOf(picked));});
-document.querySelectorAll(".editor [data-mv]").forEach(b=>b.onclick=()=>{if(need())add(picked,+b.dataset.mv*MU,false,"m");});
+const need=()=>{if(!targets().length){toast("먼저 직업을 눌러주세요",1);return false}return true};
+document.querySelectorAll(".editor [data-v]").forEach(b=>b.onclick=()=>{if(need())addMany(targets(),j=>+b.dataset.v*unitOf(j));});
+document.querySelectorAll(".editor [data-mv]").forEach(b=>b.onclick=()=>{if(need())addMany(targets(),()=>+b.dataset.mv*MU,"m");});
