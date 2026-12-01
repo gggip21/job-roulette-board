@@ -11,7 +11,7 @@ const todayPlus=n=>{const d=new Date(Date.now()+n*864e5);return d.toISOString().
 /* 기본 프로필(단풍잎) */
 const DEFAULT=()=>({v:1,title:"직업 룰렛 현황",sub:"원하는 직업에 투표!",avatarText:"룰",avatarImg:LEAF,theme:{...PRESETS[0][1]},opacity:100,grad:true,currency:"원",unit:2000,
   spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},
-  dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:true,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"]}});
+  dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:true,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"]}});
 const KEY="mjrb.setup.v1";
 const merge=(base,o)=>{for(const k in o){if(o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k])&&base[k]&&typeof base[k]==="object")merge(base[k],o[k]);else if(k in base)base[k]=o[k];}return base;};
 let F=DEFAULT(); const loadF=()=>{F=DEFAULT(); try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s){ if(s.avatarText==="🍁"){ if(!("opacity" in s)&&!s.avatarImg) s.avatarImg=LEAF; if(s.avatarImg===LEAF) s.avatarText="룰"; } F=merge(DEFAULT(),s);} }catch(e){}};

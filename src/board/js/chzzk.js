@@ -5,7 +5,7 @@
 const CHZ_W="https://roulette-token.gggip21.workers.dev",CHZ_LS="mapleJobRouletteBoard.chz",CHZ_LIB="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.0.3/socket.io.js";
 const CHZ=CFG.chz&&CFG.chz.tok&&CFG.chz.tok.r&&!PREVIEW&&!WEB_BAD?CFG.chz:null;
 const SOOP=CFG.soop&&CFG.soop.cid&&CFG.soop.tok&&CFG.soop.tok.r&&!PREVIEW&&!WEB_BAD?CFG.soop:null; // SOOP 연결(soop.js)
-const CHZ_ANY=CHZ||SOOP; // 후원 자동 집계를 쓰는 판(플랫폼이 하나라도 연결됨)
+const CHZ_ANY=CHZ||SOOP||(CFG.yt&&CFG.yt.cid&&CFG.yt.tok&&CFG.yt.tok.r&&!PREVIEW&&!WEB_BAD?CFG.yt:null); // 후원 자동 집계를 쓰는 판(플랫폼이 하나라도 연결됨)
 const chzStat={}; // 플랫폼별 연결 상태 {치지직:{t,bad}}
 // 명령어: 설정 cmd(투표 기본 !룰렛·!핀볼, 리롤 기본 !리롤). 편집창에서 바꾸면 S.cmd(파일 설정이 바뀌면 파일 쪽이 이김). 앞의 "!"와 띄어쓰기는 무시
 const CMD_DEF={vote:["룰렛","핀볼"],rr:["리롤"]};
