@@ -87,7 +87,7 @@ body{overflow:hidden}
 @keyframes flash{0%{transform:scale(1.05);border-color:var(--acc);background:rgba(var(--acc-rgb),.4)}100%{transform:none}}
 .sec{display:flex;align-items:center;gap:8px;margin:12px 0 6px;font-size:12px;font-weight:900;color:var(--sub);letter-spacing:.5px}
 .sec:after{content:"";flex:1;height:1px;background:var(--line)}
-.rr{display:grid;grid-template-columns:repeat(var(--rrn,3),1fr);gap:6px}
+.rr{display:grid;grid-template-columns:repeat(var(--rrn,3),var(--rrw,1fr));justify-content:center;gap:6px}
 .rr>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center}
 .rr .n{font-size:11px;color:var(--sub);font-weight:700}
 .rr .a{font-family:'Black Han Sans';font-size:15px}
