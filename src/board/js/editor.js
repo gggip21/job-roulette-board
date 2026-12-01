@@ -104,14 +104,17 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pinPop").classL
 const impNote=(h,bad)=>{$("impMsg").innerHTML=h;$("impMsg").classList.toggle("bad",!!bad);};
 const impShow=()=>{document.body.classList.remove("edit");$("impPop").classList.remove("hide");impNote("핀볼 형식(예: 아란*6,에반*4)을 붙여넣으면 직업별 표를 지금 표에 더해 줘요.");$("impTxt").focus();};
 const impHide=()=>{$("impPop").classList.add("hide");document.body.classList.add("edit");fitEditor();};
-function impRun(){
-  const toks=$("impTxt").value.split(/[,，;\r\n]+/).map(x=>x.trim()).filter(Boolean);
-  if(!toks.length){impNote("붙여넣은 내용이 없어요.",1);return;}
-  const al=chzAl(),cnt={},bad=[];
+// 핀볼 형식 글 → {list:[[직업,표],…], bad:[못 읽은 조각]} (설정 페이지의 시작 표도 이걸 불러 씀)
+function impParse(text){
+  const toks=String(text||"").split(/[,，;\r\n]+/).map(x=>x.trim()).filter(Boolean),al=chzAl(),cnt={},bad=[];
   toks.forEach(t=>{const m=/^(.+?)\s*[*×xX:]\s*(\d+)$/.exec(t);if(!m||!+m[2]){bad.push(t);return;}
     const n=chzNz(m[1]),js=[...new Set(al.filter(([a])=>a===n).map(x=>x[1]))];
     if(js.length!==1){bad.push(t);return;}cnt[js[0]]=(cnt[js[0]]||0)+(+m[2]);});
-  const list=Object.entries(cnt);
+  return {list:Object.entries(cnt),bad};
+}
+function impRun(){
+  if(!$("impTxt").value.trim()){impNote("붙여넣은 내용이 없어요.",1);return;}
+  const {list,bad}=impParse($("impTxt").value);
   if(!list.length){impNote(`읽을 수 있는 직업이 없어요. 형식: 아란*6,에반*4${bad.length?`<br>못 읽은 것: ${esc(bad.join(", "))}`:""}`,1);return;}
   addGrp=list.length>1?"g"+Date.now():null;list.forEach(([j,v])=>add(j,v*unitOf(j),true));addGrp=null;
   const tot=list.reduce((a,[,v])=>a+v,0);toast(`${list.length}개 직업 ${tot}표를 불러왔어요`);
@@ -160,5 +163,10 @@ let RELOADED=false;try{if(sessionStorage.getItem("mjrb.reloaded")){sessionStorag
 document.addEventListener("keydown",e=>{if(/^(e|E|ㄷ)$/.test(e.key)&&!/INPUT|SELECT/.test(document.activeElement.tagName))toggle();});
 if(PREVIEW&&CFG._demo){const d=[["아란",6],["에반",4],["엔젤릭버스터",3],["카데나",3],["아델",2],["아크메이지(썬,콜)",2],["칼리",1]].filter(([j])=>JOBS.includes(j)&&!EX.includes(j));
   d.forEach(([j,v])=>S.data[j]=v*unitOf(j)); if(MESO&&d[1])S.meso[d[1][0]]=2*MU; }
+// 설정의 시작 표(init.text, 핀볼 형식): 판이 처음 열릴 때 한 번만 더함(init.id가 같으면 다시 안 더함). 설정 페이지 미리보기는 저장하지 않으니 예시 표 대신 이걸 보여 줌
+if(CFG.init&&CFG.init.text&&!SIM&&(PREVIEW||S.initId!==CFG.init.id)){const r=impParse(CFG.init.text);
+  if(r.list.length){if(PREVIEW){S.data={};S.meso={};}const g=r.list.length>1?"g"+Date.now():undefined;
+    r.list.forEach(([j,v])=>{const a=v*unitOf(j);S.data[j]=(S.data[j]||0)+a;if(!PREVIEW)S.log.push([j,a,"c",Date.now(),undefined,g]);});
+    if(!PREVIEW){S.log=S.log.slice(-300);S.initId=CFG.init.id;save();}}}
 render();restartTimer();setInterval(renderDday,60000);
 if(!PREVIEW&&evActive()&&S.evSeen!==EVENT.id){S.evSeen=EVENT.id;save();setTimeout(()=>toast("크리스마스 이벤트 스킨 · 편집창 꾸미기에서 끌 수 있어요"),1200);}

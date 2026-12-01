@@ -82,3 +82,6 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 .cmds .cl small{font-weight:500;opacity:.8}.cmds .crow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 6px}.cmds .ck{flex:0 0 34px;font-size:12px;font-weight:900;color:var(--hi)}
 .cmds .crow .cc{display:contents}.cmds code .cx{border:0;background:none;color:#1a0e00;font:900 14px/1 sans-serif;padding:0 0 0 6px;margin-right:-4px;cursor:pointer;opacity:.7}.cmds code .cx:hover{opacity:1}
 .cmds .crow input{width:92px;min-width:0;padding:4px 9px;border-radius:8px;font-size:13px}
+.initBox{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(255,138,31,.08);border:1px solid rgba(255,138,31,.35)}.initBox .cl{font-size:12.5px;font-weight:700;color:var(--hi);margin-bottom:6px}
+.initBox textarea{width:100%;box-sizing:border-box;min-width:0;resize:vertical;padding:8px 10px;border-radius:8px;font:inherit;font-size:13px}.initBar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}.initMsg{font-size:12px;font-weight:700}
+.save .two.three{gap:6px}.save .two.three .b{padding:8px 6px;font-size:12px;gap:4px;white-space:nowrap}
