@@ -221,7 +221,7 @@
 .sk-neon .row{background:transparent;border:1px solid rgba(var(--acc-rgb),.5);box-shadow:0 0 8px rgba(var(--acc-rgb),.3),inset 0 0 8px rgba(var(--acc-rgb),.15)}
 .sk-neon .row .bar{top:auto;bottom:5px;height:3px;border-radius:3px;background:linear-gradient(90deg,rgba(var(--acc-rgb),.1),var(--acc));box-shadow:0 0 8px var(--acc)}
 .sk-neon .row.first .bar{background:linear-gradient(90deg,rgba(var(--hi-rgb),.1),var(--hi));box-shadow:0 0 10px var(--hi)}
-.sk-neon .row .bar:after{content:"";right:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--hi)}
+.sk-neon .row .bar:after{content:"";right:-3px;top:-1.5px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 6px 1px var(--hi)}
 /* 별밤: 둥근 줄, 막대 끝 혜성 머리 */
 .sk-night .row{border-radius:999px}
 .sk-night .row .bar{border-radius:999px}
