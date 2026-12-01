@@ -5,7 +5,7 @@
   const cur=()=>{F.cmd={vote:norm((F.cmd||{}).vote,DEF.vote),rr:norm((F.cmd||{}).rr,DEF.rr)};return F.cmd;};
   window.cmdRender=()=>{
     const c=cur(),chip=(k,suf)=>c[k].map((x,i)=>`<code>!${esc(x)}${suf}<button type="button" class="cx" data-k="${k}" data-i="${i}" title="빼기" aria-label="${esc(x)} 빼기">×</button></code>`).join("");
-    $("cmdVote").innerHTML=chip("vote"," 직업");$("cmdRr").innerHTML=chip("rr","");
+    $("cmdVote").innerHTML=chip("vote","");$("cmdRr").innerHTML=chip("rr","");
     $("cmdReset").style.display=JSON.stringify(c)===JSON.stringify(DEF)?"none":"";
     const d=$("dsm");if(d)d.textContent="!"+(c.vote[0]||"룰렛")+" 아란";
   };
