@@ -18,11 +18,16 @@ function add(job,amt,silent,kind){
 // 편집창 "최근 입력": 입력 기록(S.log)에서 바로 계산. 지금 득표수가 아니라 그때 넣은 표만, 같은 직업을 RC_GAP 안에 연달아 누른 건 한 칸으로 합침(타이머·별도 저장 없음)
 const RC_GAP=4000;
 function recentIn(){
-  const out=[];let cur=null;
+  const out=[];let cur=null,grp=null;
   for(let i=S.log.length-1;i>=0&&out.length<8;i--){const l=S.log[i],j=l[0];if(!JOBS.includes(j)||EX.includes(j))continue;
-    const x=l[2]==="x",m=l[2]==="m",t=+(x?l[5]:l[3])||0,v=x?l[1]:m?l[1]/MU:l[1]/unitOf(j);
+    const x=l[2]==="x",m=l[2]==="m",t=+(x?l[5]:l[3])||0,v=x?l[1]:m?l[1]/MU:l[1]/unitOf(j),g=!x&&typeof l[5]==="string"?l[5]:null;
+    if(g){ // 여러 개 고르기로 한 번에 넣은 것: 한 묶음(테두리 박스)
+      if(grp&&grp.g===g){const f=grp.list.find(o=>o.j===j&&o.m===m);if(f)f.v+=v;else grp.list.push({j,m,v});}else{grp={g,list:[{j,m,v}]};out.push(grp);}
+      cur=null;continue;}
+    grp=null;
     if(cur&&cur.j===j&&cur.m===m&&cur.t&&t&&cur.t-t<=RC_GAP){cur.v+=v;cur.t=t;}else{cur={j,m,v,t};out.push(cur);}}
-  return out.filter(g=>g.v>0).map(g=>({j:g.j,m:g.m,n:g.v>=1?Math.floor(g.v+1e-9):+g.v.toFixed(1)}));
+  const fin=g=>({j:g.j,m:g.m,n:g.v>=1?Math.floor(g.v+1e-9):+g.v.toFixed(1)});
+  return out.map(g=>g.list?{list:g.list.filter(o=>o.v>0).map(fin)}:(g.v>0?fin(g):null)).filter(g=>g&&(!g.list||g.list.length));
 }
 let page=0,timer=null;
 const cV=j=>Math.floor((S.data[j]||0)/unitOf(j)), mV=j=>MESO?Math.floor((S.meso[j]||0)/MU):0, vOf=j=>cV(j)+mV(j);
@@ -42,12 +47,13 @@ const BAN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let picked=null,popI=-1,hovJ=null;
 // 여러 개 고르기: multi가 켜지면 msel(고른 직업들)에 +표/−표/금액이 한꺼번에 들어가고, 한 번에 넣은 기록은 같은 묶음 번호(addGrp)로 남아 되돌리기 한 번에 같이 취소됨
-let multi=false,msel=new Set(),addGrp=null;
+let multi=false,allLock=false,msel=new Set(),addGrp=null; // allLock: "모두 선택"에 잠긴 상태(직업을 하나 눌러 풀면 여러 개 고르기로 바뀜). 둘 다 한 번 수행하면 선택·모드가 풀림
 const targets=()=>multi?[...msel]:picked?[picked]:[];
 const selOn=j=>multi?msel.has(j):j===picked;
 function addMany(js,amtOf,kind){
-  if(js.length===1){add(js[0],amtOf(js[0]),false,kind);return;}
-  addGrp="g"+Date.now();let n=0;js.forEach(j=>{const a=amtOf(j);if(a){add(j,a,true,kind);n++;}});addGrp=null;if(n)toast(`${n}개 직업에 입력했어요`);
+  if(js.length===1)add(js[0],amtOf(js[0]),false,kind);
+  else{addGrp="g"+Date.now();let n=0;js.forEach(j=>{const a=amtOf(j);if(a){add(j,a,true,kind);n++;}});addGrp=null;if(n)toast(`${n}개 직업에 입력했어요`);}
+  if(multi){multi=false;allLock=false;msel=new Set();render();} // 여러 개 고르기·모두 선택 모두 한 번 수행하면 선택과 모드가 함께 풀림
 }
 
 function renderDday(){
@@ -113,9 +119,9 @@ function render(flash){
   // 직업 버튼: 맨 위에 최근 입력한 직업(최신순, 지금 표가 있는 직업만) → 그 아래 직업군별 전체
   const jb=j=>{const vt=vOf(j);return `<button data-pick="${j}" class="${selOn(j)?"on":""}">${full(j)}${LK.includes(j)?HEART:""}${isSp(j)?`<span class="u">×${+(unitOf(j)/UNIT).toFixed(1)}</span>`:""}${vt?`<span class="v">${vt}</span>`:""}</button>`};
   const pkv=vOf(PICK),pkC=`<div class="g pk">스트리머 픽 <small>"원하는 직업" 후원을 모아 두는 칸</small></div><div class="chips pk"><button data-pick="${PICK}" class="pkb${picked===PICK?" on":""}">스트리머 픽${pkv?`<span class="v">${pkv}</span>`:""}</button></div>`;
-  const rcJ=recentIn();
-  $("rcBox").innerHTML=(rcJ.length?`<div class="g rc">최근 입력</div><div class="chips rc">${rcJ.map(g=>`<button data-pick="${g.j}" class="${selOn(g.j)?"on":""}" title="${g.m?"메소 ":""}${g.n}표 입력">${full(g.j)}${LK.includes(g.j)?HEART:""}<span class="v">+${g.n}${g.m?"억":""}</span></button>`).join("")}</div>`:"");
-  const hasSel=!!targets().length,selC=`<div class="line selBar" id="selBar"><button class="btn ${multi?"y":"s"}" data-sel="multi">여러 개 고르기</button><button class="btn s" data-sel="all">모두 선택</button><button class="btn s" data-sel="clr"${hasSel?"":" disabled"}>선택 해제</button><span class="selN">${multi?msel.size+"개 선택":""}</span></div>`;
+  const rcJ=recentIn(),rcB=g=>`<button data-pick="${g.j}" class="${selOn(g.j)?"on":""}" title="${g.m?"메소 ":""}${g.n}표 입력">${full(g.j)}${LK.includes(g.j)?HEART:""}<span class="v">+${g.n}${g.m?"억":""}</span></button>`;
+  $("rcBox").innerHTML=(rcJ.length?`<div class="g rc">최근 입력</div><div class="chips rc">${rcJ.map(g=>g.list?`<span class="rbox">${g.list.slice(0,6).map(rcB).join("")}${g.list.length>6?`<span class="more">외 ${g.list.length-6}개</span>`:""}</span>`:rcB(g)).join("")}</div>`:"");
+  const hasSel=!!targets().length,selC=`<div class="line selBar" id="selBar"><button class="btn ${multi&&!allLock?"y":"s"}" data-sel="multi">여러 개 고르기</button><button class="btn ${allLock?"y":"s"}" data-sel="all">모두 선택</button><button class="btn s" data-sel="clr"${hasSel?"":" disabled"}>선택 해제</button><span class="selN">${multi?msel.size+"개 선택":""}</span></div>`;
   $("jg").innerHTML=pkC+selC+GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(jb).join("")}</div>`).join("");
   $("rrEdBox").classList.toggle("hide",!RR||!S.draw);
   $("drawBtn").textContent=S.draw?"추첨 끝내기":"집계 완료 · 추첨 시작"; $("drawBtn").classList.toggle("y",!S.draw); $("drawBtn").classList.toggle("s",S.draw);

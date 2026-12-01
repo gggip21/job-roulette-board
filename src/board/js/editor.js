@@ -25,12 +25,12 @@ $("kindRow").onclick=e=>{const b=e.target.closest("[data-k]");if(!b||b.dataset.k
 $("addCustom").onclick=()=>{if(!need())return;const a=$("amt").value;addMany(targets(),()=>a,kind);$("amt").value="";};
 $("amt").onkeydown=e=>{if(e.key==="Enter")$("addCustom").click();};
 $("jg").onclick=e=>{const sb=e.target.closest("[data-sel]");if(sb){const k=sb.dataset.sel;
-    if(k==="multi"){multi=!multi;if(multi){msel=new Set(picked&&picked!==PICK?[picked]:[]);picked=null;}else{picked=msel.size===1?[...msel][0]:null;msel=new Set();}}
-    else if(k==="all"){multi=true;picked=null;msel=new Set(GROUPS.flatMap(g=>g[1]));}
-    else{picked=null;msel=new Set();}
+    if(k==="multi"){if(allLock){allLock=false;msel=new Set();}else{multi=!multi;if(multi){msel=new Set(picked&&picked!==PICK?[picked]:[]);picked=null;}else{picked=msel.size===1?[...msel][0]:null;msel=new Set();}}}
+    else if(k==="all"){multi=true;allLock=true;picked=null;msel=new Set(GROUPS.flatMap(g=>g[1]));}
+    else{allLock=false;picked=null;msel=new Set();}
     render();return;}
   const b=e.target.closest("[data-pick]");if(!b)return;const j=b.dataset.pick;
-  if(multi){if(j===PICK){toast("스트리머 픽은 여러 개 고르기에서 빼요",1);return;}msel.has(j)?msel.delete(j):msel.add(j);render();return;}
+  if(multi){if(j===PICK){toast("스트리머 픽은 여러 개 고르기에서 빼요",1);return;}allLock=false;msel.has(j)?msel.delete(j):msel.add(j);render();return;}
   picked=picked===j?null:j;render();}; // 고른 직업을 한 번 더 누르면 선택 해제
 $("rcBox").onclick=$("jg").onclick;
 // 스트리머 픽 표를 고른 직업에 넣기: 원 표부터, 모자라면 메소 표에서. 기록 [직업,표,"x",원 표,메소 표]로 되돌릴 수 있음

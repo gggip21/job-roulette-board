@@ -136,3 +136,5 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .chzC .cadd,.chzC .crst{border:0;border-radius:999px;padding:3px 9px;font:inherit;font-size:11px;font-weight:900;cursor:pointer;background:rgba(var(--acc-rgb),.25);color:var(--txt)}.chzC .crst{background:none;color:var(--sub);text-decoration:underline}
 
 .selBar{gap:5px;margin:8px 0 6px;align-items:center}.selBar .btn{flex:0 0 auto;padding:6px 9px;font-size:12px}.selBar .selN{margin-left:auto;font-size:12px;font-weight:900;color:var(--hi)}
+.jg .chips.rc{align-items:center}.jg .chips.rc button{padding:3px 7px;font-size:11.5px}.jg .chips.rc>button{margin:3px 0}
+.jg .chips.rc .rbox{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px;padding:2px;border:1px solid var(--acc);border-radius:9px;background:rgba(var(--acc-rgb),.08)}.jg .chips.rc .rbox .more{font-size:11px;font-weight:700;color:var(--sub);padding:0 4px}
