@@ -12,7 +12,7 @@ const ytWon=(micros,cur)=>{const r=Object.assign({},YT_RATE,(YT&&YT.rates)||{})[
 function ytMsg(it){
   const s=it&&it.snippet;if(!s||s.type!=="superChatEvent"||!s.superChatDetails)return false;
   const d=s.superChatDetails,amt=ytWon(d.amountMicros,d.currencyCode||d.currency);
-  if(!amt){chzNote(`${(it.authorDetails||{}).displayName||"익명"} · YouTube ${d.currency||d.currencyCode||"?"} 금액을 원으로 못 바꿨어요`);return false;}
+  if(!amt){chzNote(`${(it.authorDetails||{}).displayName||"익명"} · YouTube ${d.currency||d.currencyCode||"?"} 금액을 원으로 못 바꿨어요`,"YouTube");return false;}
   chzOn({payAmount:String(amt),donationText:String(d.userComment||""),donatorNickname:String((it.authorDetails||{}).displayName||"")},"YouTube");return true;
 }
 // 스트리밍 응답은 "[{..},\n{..}" 꼴로 조금씩 옴 → 완성된 최상위 객체만 골라냄(문자열 안의 중괄호는 무시)

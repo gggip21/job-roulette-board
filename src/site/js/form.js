@@ -55,7 +55,7 @@ let rt; function refresh(){ try{localStorage.setItem(KEY,JSON.stringify(F))}catc
   if(window.cmdRender)cmdRender();
   if(window.initRender)initRender();
   if(!demoOff&&(F.banned.length||(F.liked||[]).length)){demoOff=true;try{localStorage.setItem(DEMO_KEY,"1")}catch(e){}}
-  clearTimeout(rt); rt=setTimeout(()=>{ if(!TEMPLATE) return; $("pv").srcdoc=build({...F,chz:null,soop:null,yt:null,_preview:true,_demo:true,_demoChz:(F.chz||F.soop||F.yt)?{mode:(F.chz||F.soop||F.yt).mode}:null,_demoEx:!demoOff}).replace("<body>",'<body style="background:transparent">'); },200); }
+  clearTimeout(rt); rt=setTimeout(()=>{ if(!TEMPLATE) return; $("pv").srcdoc=build({...F,chz:null,soop:null,yt:null,_preview:true,_demo:true,_demoChz:(F.chz||F.soop||F.yt)?{mode:(F.chz||F.soop||F.yt).mode,p:[F.chz&&"치지직",F.soop&&"SOOP",F.yt&&"YouTube"].filter(Boolean)}:null,_demoEx:!demoOff}).replace("<body>",'<body style="background:transparent">'); },200); }
 const upd=(fn,refill)=>{fn();if(refill)fill();refresh();};
 
 // listeners
