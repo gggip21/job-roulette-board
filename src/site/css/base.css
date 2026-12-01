@@ -29,14 +29,14 @@ h2{font-family:'Black Han Sans';font-weight:400;font-size:28px;margin:0 0 6px}
 .v2l p{margin:0 0 10px;font-size:14px;color:#e4e0f0;line-height:1.6;word-break:keep-all}
 .v2btn{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.v2btn .ver{margin:0}
 .v2box .ver #verT{display:none}
-.v2how{margin-top:10px;padding:10px 13px;border-radius:12px;background:rgba(143,211,255,.08);border:1px solid rgba(143,211,255,.3);font-size:13px;color:#d6d2e4}
+.v2how{grid-column:1/-1;margin-top:-4px;padding:10px 13px;border-radius:12px;background:rgba(143,211,255,.08);border:1px solid rgba(143,211,255,.3);font-size:13px;color:#d6d2e4}
 .v2how p{margin:5px 0 0}.v2how em{font-style:normal;font-weight:900;color:#1a0e00;background:var(--hi);border-radius:6px;padding:0 6px;margin-right:6px}.v2how b{color:#fff}.v2how .v2s{color:var(--sub);font-size:12px}
 .v2r{display:block;height:140px;border-radius:14px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .v2r i{display:block;height:100%;width:100%;background:url(img/skins.webp) 0 50%/auto 140px repeat-x;animation:v2s 55s linear infinite}
 @keyframes v2s{to{background-position:-2083px 50%}}
 .v2r:hover i{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.v2r i{animation:none}}
-@media(max-width:860px){.v2box{grid-template-columns:1fr}.v2r{height:110px}.v2r i{background-size:auto 110px;animation-name:v2sm}}
+@media(max-width:860px){.v2box{grid-template-columns:1fr}.v2how{order:-1;margin-top:-6px}.v2l{order:-2}.v2r{height:110px}.v2r i{background-size:auto 110px;animation-name:v2sm}}
 @keyframes v2sm{to{background-position:-1637px 50%}}
 .new2{display:inline-block;vertical-align:middle;margin:-6px 0 0 12px;font-family:'Noto Sans KR',sans-serif;font-style:normal;font-weight:900;font-size:13px;letter-spacing:.5px;color:#1a0e00;padding:4px 10px;border-radius:999px;
   background:linear-gradient(100deg,var(--acc) 30%,#ffe08a 50%,var(--acc) 70%) 0 0/250% 100%;box-shadow:0 0 14px rgba(255,138,31,.55);animation:new2 3s linear infinite}
