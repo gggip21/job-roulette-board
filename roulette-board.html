@@ -39,7 +39,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.4.0",BOARD_BUILD=22;
+var BOARD_VER="2.4.0",BOARD_BUILD=23;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -712,6 +712,11 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .chzLg{margin-top:8px}.chzLg .g{font-size:11px;color:var(--sub);font-weight:900;margin:6px 0 4px}.chzLg .g small{font-weight:700;margin-left:4px}
 .chzL{display:flex;align-items:center;gap:6px;padding:5px 8px;margin:0 0 4px;border-radius:8px;background:#26233a;font-size:12px}.chzL span{flex:1;min-width:0;word-break:break-all}.chzL b{color:var(--acc)}.chzL .btn{flex:0 0 auto;padding:4px 8px;font-size:11px}
 .chzS div.bad{color:#ff8b96}.chzI .t small{margin:0 auto 0 6px;font-size:10px;color:var(--sub);font-weight:700}
+.chzC{margin:2px 0 6px;font-size:12px}.chzC .cr{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0 0 5px}.chzC .cr>b{flex:0 0 34px;color:var(--sub);font-size:11px}
+.chzC .cc{display:inline-flex;align-items:center;gap:3px;padding:2px 3px 2px 8px;border-radius:999px;background:#2a2844;border:1px solid #3d3a5a;font-weight:900;color:var(--hi)}
+.chzC .cc button{border:0;background:none;color:var(--sub);cursor:pointer;font:900 13px/1 sans-serif;padding:1px 4px}.chzC .cc button:hover{color:#ff8b96}
+.chzC input{width:78px;min-width:0;font:inherit;font-size:12px;padding:3px 7px;border-radius:999px;border:1px solid #3d3a5a;background:#1c1a2c;color:var(--txt)}
+.chzC .cadd,.chzC .crst{border:0;border-radius:999px;padding:3px 9px;font:inherit;font-size:11px;font-weight:900;cursor:pointer;background:rgba(var(--acc-rgb),.25);color:var(--txt)}.chzC .crst{background:none;color:var(--sub);text-decoration:underline}
 </style>
 </head>
 <body>
@@ -758,7 +763,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
   <div class="evLine hide" id="evLine"></div>
   <div class="etabs" id="etabs"><button data-tab="auto" id="tabAuto" class="hide">자동<span class="chzN hide" id="chzBadge"></span></button><button data-tab="in" class="on">후원 입력</button><button data-tab="view">화면</button><button data-tab="look">꾸미기</button></div>
   <div class="tab hide" data-tab="auto">
-  <div class="chz hide" id="chzBox"><div class="chzH"><b>치지직 후원</b><span class="chzB"><button class="btn s" id="chzTest" title="가짜 후원을 하나 받아 봐요(눌러 볼 때마다 다른 예시). 반영된 표는 마지막 입력 취소로 되돌려요">테스트</button></span></div><div class="line seg" id="chzMode"><button data-m="auto">자동 적용 <small>(예외면 확인)</small></button><button data-m="queue">확인 후 적용</button></div><div class="chzS" id="chzSt"></div><div id="chzQ"></div><div class="chzLg hide" id="chzLog"></div><div class="chzR hide" id="chzRec"></div></div>
+  <div class="chz hide" id="chzBox"><div class="chzH"><b>치지직 후원</b><span class="chzB"><button class="btn s" id="chzTest" title="가짜 후원을 하나 받아 봐요(눌러 볼 때마다 다른 예시). 반영된 표는 마지막 입력 취소로 되돌려요">테스트</button></span></div><div class="line seg" id="chzMode"><button data-m="auto">자동 적용 <small>(예외면 확인)</small></button><button data-m="queue">확인 후 적용</button></div><div class="chzC" id="chzCmd"></div><div class="chzS" id="chzSt"></div><div id="chzQ"></div><div class="chzLg hide" id="chzLog"></div><div class="chzR hide" id="chzRec"></div></div>
   </div>
   <div class="tab" data-tab="in">
   <div class="jg" id="rcBox"></div>
@@ -813,7 +818,7 @@ if(WEB&&!WEB_BAD){const img=CFG.avatarImg;CFG={};for(const k in BOARD_WEB)if(k[0
 // 2.0 전에 받은 파일에는 skin 설정이 없음 → 크리스마스 이벤트는 이런 예전 파일(업데이트한 판)에만 씌움
 const OLD_FILE=!Object.prototype.hasOwnProperty.call(CFG,"skin");
 const DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",theme:{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"},opacity:100,grad:true,currency:"원",unit:2000,spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],
-  meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:true,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null};
+  meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:true,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"]}};
 for(const k in DEF){ if(CFG[k]===undefined) CFG[k]=DEF[k]; else if(DEF[k]&&typeof DEF[k]==="object"&&!Array.isArray(DEF[k])) CFG[k]=Object.assign({},DEF[k],CFG[k]); }
 const PREVIEW=!!CFG._preview;
 const SIM=!!CFG._sim; // 후원 시뮬레이션 페이지(simulate.html)용: 저장·실제 연결 없이 가짜 후원만 받음(저장된 표를 건드리지 않음)
@@ -1130,8 +1135,17 @@ const CHZ=CFG.chz&&CFG.chz.tok&&CFG.chz.tok.r&&!PREVIEW&&!WEB_BAD?CFG.chz:null;
 const SOOP=CFG.soop&&CFG.soop.cid&&CFG.soop.tok&&CFG.soop.tok.r&&!PREVIEW&&!WEB_BAD?CFG.soop:null; // SOOP 연결(soop.js)
 const CHZ_ANY=CHZ||SOOP; // 후원 자동 집계를 쓰는 판(플랫폼이 하나라도 연결됨)
 const chzStat={}; // 플랫폼별 연결 상태 {치지직:{t,bad}}
-// 투표 명령어: !룰렛 직업 / !핀볼 직업 (!투표는 다른 봇·명령어와 겹칠 수 있어서 쓰지 않음)
-const CHZ_VOTE=/[!！]\s*(?:룰렛|핀볼)/;
+// 명령어: 설정 cmd(투표 기본 !룰렛·!핀볼, 리롤 기본 !리롤). 편집창에서 바꾸면 S.cmd(파일 설정이 바뀌면 파일 쪽이 이김). 앞의 "!"와 띄어쓰기는 무시
+const CMD_DEF={vote:["룰렛","핀볼"],rr:["리롤"]};
+const cmdNorm=(a,d)=>Array.isArray(a)?[...new Set(a.map(x=>String(x==null?"":x).replace(/^[!！\s]+/,"").replace(/\s+/g,"")).filter(x=>x&&x.length<=12))].slice(0,10):d.slice();
+const cmdFile=()=>{const c=CFG.cmd||{};return {vote:cmdNorm(c.vote,CMD_DEF.vote),rr:cmdNorm(c.rr,CMD_DEF.rr)};};
+const cmdCfg=()=>{const f=cmdFile();return S.cmd&&S.cmd.base===JSON.stringify(f)&&S.cmd.v?{vote:cmdNorm(S.cmd.v.vote,f.vote),rr:cmdNorm(S.cmd.v.rr,f.rr)}:f;};
+const cmdRxC={};
+const cmdRx=(k,cap)=>{const l=cmdCfg()[k];if(!l.length)return null;const key=k+(cap?"+":"")+"|"+l.join("|");
+  const esc1=ch=>ch.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  return cmdRxC[key]||(cmdRxC[key]=new RegExp("[!！]\\s*(?:"+l.slice().sort((a,b)=>b.length-a.length).map(c=>[...c].map(esc1).join("\\s*")).join("|")+")"+(cap?"\\s*([\\s\\S]*)":"")));};
+const CHZ_VOTE={test:t=>{const r=cmdRx("vote");return !!r&&r.test(t);}};
+const CHZ_RR={test:t=>{const r=cmdRx("rr");return !!r&&r.test(t);}};
 const chzMode=()=>S.chzMode&&S.chzMode.base===CHZ_ANY.mode?S.chzMode.v:(CHZ_ANY.mode==="queue"?"queue":"auto");
 // ── 직업 이름 읽기: "!룰렛"·"!핀볼" 뒤 글에서 직업 이름·줄임말을 찾음. 하나로 정해질 때만 직업으로 인정
 const chzNz=s=>String(s||"").toLowerCase().replace(/[\s​.,~!?"'`·]/g,"");
@@ -1139,7 +1153,7 @@ let CHZ_AL=null;
 const CHZ_ALT={"다크나이트":["닼나"]}; // 자주 쓰는 다른 줄임 표기(닥나/닼나 둘 다 읽음)
 const chzAl=()=>CHZ_AL||(CHZ_AL=JOBS.filter(j=>!EX.includes(j)).flatMap(j=>[...new Set([j,SHORT[j],ABBR[j],j.replace(/\(.*?\)/g,""),...(CHZ_ALT[j]||[])].filter(Boolean).map(chzNz).filter(a=>a.length>=1))].map(a=>[a,j])));
 function chzParse(text){
-  const m=/[!！]\s*(?:룰렛|핀볼)\s*([\s\S]*)/.exec(text),rest=chzNz(m?m[1]:text);
+  const vr=cmdRx("vote",true),m=vr?vr.exec(text):null,rest=chzNz(m?m[1]:text);
   if(!rest)return {job:"",why:"직업이 없어요"};
   const al=chzAl(),exact=[...new Set(al.filter(([a])=>a===rest).map(x=>x[1]))];
   if(exact.length===1)return {job:exact[0]};
@@ -1182,6 +1196,14 @@ function chzDraw(){
   $("chzRec").innerHTML=chzRecent.map(r=>`<div>${esc(r)}</div>`).join("");$("chzRec").classList.toggle("hide",!chzRecent.length);
   chzStatus();
 }
+// 명령어 편집(편집창): 투표·리롤 각각 추가/빼기. 바꾸면 S.cmd에 저장(파일 설정이 바뀌면 파일 쪽이 이김)
+function chzCmdDraw(){
+  const b=$("chzCmd");if(!b)return;const c=cmdCfg(),isDef=JSON.stringify(c)===JSON.stringify(CMD_DEF);
+  b.innerHTML=[["vote","투표"],["rr","리롤"]].map(([k,l])=>`<div class="cr"><b>${l}</b>${c[k].map((x,i)=>`<span class="cc">!${esc(x)}<button data-cd="${k}" data-i="${i}" title="빼기">×</button></span>`).join("")}<input data-ci="${k}" maxlength="12" placeholder="+ 명령어"><button class="cadd" data-ca="${k}">추가</button></div>`).join("")+`<div class="cr"><button class="crst" data-cr="1"${isDef?" hidden":""}>기본값으로</button></div>`;
+}
+function chzCmdSet(c){S.cmd={v:c,base:JSON.stringify(cmdFile())};save();chzCmdDraw();}
+function chzCmdAdd(k){const inp=document.querySelector(`#chzCmd [data-ci="${k}"]`),v=cmdNorm([inp.value],[])[0];if(!v)return;const c=cmdCfg();
+  if(c[k].includes(v)){toast("이미 있는 명령어예요");return;}if(c[k].length>=10){toast("명령어는 10개까지예요");return;}c[k].push(v);chzCmdSet(c);}
 function chzStatus(){
   const b=$("chzBox");if(!b||!CHZ_ANY)return;
   $("chzSt").innerHTML=Object.entries(chzStat).map(([p,x])=>`<div class="${x.bad?"bad":""}">${esc(p)}: ${esc(x.t)}</div>`).join("");
@@ -1191,8 +1213,8 @@ function chzNote(t){chzRecent.unshift(t);chzRecent.length=Math.min(chzRecent.len
 function chzSet(t,bad,plat){chzStat[plat||"치지직"]={t,bad:!!bad};chzStatus();}
 function chzOn(m,plat){plat=plat||"치지직";
   if(!m)return;const amt=Math.round(+m.payAmount||0),text=String(m.donationText||""),nick=String(m.donatorNickname||"");
-  const isRr=/[!！]\s*리롤/.test(text);
-  if(!amt||(!isRr&&!CHZ_VOTE.test(text)))return; // "!룰렛"·"!핀볼"·"!리롤"이 없는 후원은 건드리지 않음
+  const isRr=CHZ_RR.test(text);
+  if(!amt||(!isRr&&!CHZ_VOTE.test(text)))return; // 투표·리롤 명령어가 없는 후원은 건드리지 않음
   const auto=chzMode()==="auto";
   if(isRr){
     if(auto&&chzRr(amt)){chzNote(`${nick||"익명"} · ${plat} ${fmt(amt)}${CUR} → 리롤 모금`);chzDraw();return;}
@@ -1208,9 +1230,10 @@ let chzTi=0;
 function chzTest(){
   const js=JOBS.filter(j=>!EX.includes(j));if(!js.length)return;
   const pick=()=>js[Math.floor(Math.random()*js.length)],a=pick(),b=pick(),ab=j=>ABBR[j]||SHORT[j]||j;
-  const cases=[[`!룰렛 ${ab(a)}`,1],[`!핀볼 ${full(b)} 화이팅`,2],[`!룰렛 ${ab(a)} 말고 ${ab(b===a?js[0]:b)}`,1],["!핀볼 아무직업",1],["!리롤",RR?+CFG.reroll.costs[0]/UNIT||1:1],["응원해요 방송 재밌어요",1]];
+  const cv=cmdCfg(),v1=cv.vote[0]||"룰렛",v2=cv.vote[1]||v1,r1=cv.rr[0]||"리롤";
+  const cases=[[`!${v1} ${ab(a)}`,1],[`!${v2} ${full(b)} 화이팅`,2],[`!${v1} ${ab(a)} 말고 ${ab(b===a?js[0]:b)}`,1],[`!${v2} 아무직업`,1],[`!${r1}`,RR?+CFG.reroll.costs[0]/UNIT||1:1],["응원해요 방송 재밌어요",1]];
   const [text,n]=cases[chzTi++%cases.length];
-  if(!CHZ_VOTE.test(text)&&!/[!！]\s*리롤/.test(text))toast("테스트: '!룰렛'·'!핀볼'·'!리롤'이 없는 후원은 무시돼요");
+  if(!CHZ_VOTE.test(text)&&!CHZ_RR.test(text))toast("테스트: 투표·리롤 명령어가 없는 후원은 무시돼요");
   chzOn({payAmount:String(Math.round(UNIT*n)),donationText:text,donatorNickname:"테스트"});
 }
 if(CHZ_ANY){
@@ -1218,6 +1241,12 @@ if(CHZ_ANY){
   $("chzLog").onclick=e=>{const r=e.target.closest(".chzL");if(!r||!e.target.closest("[data-cx]"))return;
     const i=S.log.findIndex(l=>String(l[3])===r.dataset.t&&l[0]===r.dataset.j&&l[4]);if(i<0)return;
     const l=S.log.splice(i,1)[0],box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)-l[1];if(box[l[0]]<=0)delete box[l[0]];save();render();chzDraw();toast(`${l[4].n} 후원 반영을 취소했어요`);};
+  $("chzCmd").onclick=e=>{const d=e.target.closest("[data-cd]"),ad=e.target.closest("[data-ca]");
+    if(d){const c=cmdCfg();c[d.dataset.cd].splice(+d.dataset.i,1);chzCmdSet(c);return;}
+    if(ad){chzCmdAdd(ad.dataset.ca);return;}
+    if(e.target.closest("[data-cr]")){delete S.cmd;save();chzCmdDraw();}};
+  $("chzCmd").onkeydown=e=>{const i=e.target.closest("[data-ci]");if(i&&e.key==="Enter"){e.preventDefault();chzCmdAdd(i.dataset.ci);}e.stopPropagation();};
+  chzCmdDraw();
   $("chzMode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b||b.dataset.m===chzMode())return;S.chzMode={v:b.dataset.m,base:CHZ_ANY.mode};save();chzStatus();
     toast(b.dataset.m==="auto"?"자동 적용: 직업이 하나로 정해진 후원은 바로 반영, 애매한 것만 확인해요":"확인 후 적용: 후원이 목록에 뜨고 직접 적용해요");};
   $("chzQ").onclick=e=>{const it=e.target.closest(".chzI");if(!it)return;const q=chzQ(),i=q.findIndex(x=>x.id===it.dataset.id);if(i<0)return;const x=q[i];
@@ -1268,7 +1297,7 @@ const SOOP_LS="mapleJobRouletteBoard.soop",SOOP_SDK="https://static.sooplive.com
 const soopRate=()=>Math.max(0,+(SOOP&&SOOP.rate))||(CUR==="별풍선"?1:100);
 const sCmd=new Map(),sPend=[]; // 사용자 ID → 최근 명령 채팅 / 짝을 기다리는 별풍선
 function soopMsg(u,nick,text){
-  if(!u||!(CHZ_VOTE.test(text)||/[!！]\s*리롤/.test(text)))return;const now=Date.now();
+  if(!u||!(CHZ_VOTE.test(text)||CHZ_RR.test(text)))return;const now=Date.now();
   const i=sPend.findIndex(x=>x.u===u&&now-x.t<=SOOP_KEEP);
   if(i>=0){const p=sPend.splice(i,1)[0];chzOn({payAmount:String(Math.round(p.count*soopRate())),donationText:text,donatorNickname:p.nick||nick},"SOOP");return;}
   sCmd.set(u,{text,t:now});

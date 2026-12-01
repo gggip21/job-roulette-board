@@ -129,3 +129,8 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .chzLg{margin-top:8px}.chzLg .g{font-size:11px;color:var(--sub);font-weight:900;margin:6px 0 4px}.chzLg .g small{font-weight:700;margin-left:4px}
 .chzL{display:flex;align-items:center;gap:6px;padding:5px 8px;margin:0 0 4px;border-radius:8px;background:#26233a;font-size:12px}.chzL span{flex:1;min-width:0;word-break:break-all}.chzL b{color:var(--acc)}.chzL .btn{flex:0 0 auto;padding:4px 8px;font-size:11px}
 .chzS div.bad{color:#ff8b96}.chzI .t small{margin:0 auto 0 6px;font-size:10px;color:var(--sub);font-weight:700}
+.chzC{margin:2px 0 6px;font-size:12px}.chzC .cr{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0 0 5px}.chzC .cr>b{flex:0 0 34px;color:var(--sub);font-size:11px}
+.chzC .cc{display:inline-flex;align-items:center;gap:3px;padding:2px 3px 2px 8px;border-radius:999px;background:#2a2844;border:1px solid #3d3a5a;font-weight:900;color:var(--hi)}
+.chzC .cc button{border:0;background:none;color:var(--sub);cursor:pointer;font:900 13px/1 sans-serif;padding:1px 4px}.chzC .cc button:hover{color:#ff8b96}
+.chzC input{width:78px;min-width:0;font:inherit;font-size:12px;padding:3px 7px;border-radius:999px;border:1px solid #3d3a5a;background:#1c1a2c;color:var(--txt)}
+.chzC .cadd,.chzC .crst{border:0;border-radius:999px;padding:3px 9px;font:inherit;font-size:11px;font-weight:900;cursor:pointer;background:rgba(var(--acc-rgb),.25);color:var(--txt)}.chzC .crst{background:none;color:var(--sub);text-decoration:underline}

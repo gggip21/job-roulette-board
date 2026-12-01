@@ -271,6 +271,9 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 .dsample .dsi{width:26px;height:26px;border-radius:7px;background:#7a4cf0;display:inline-flex;align-items:center;justify-content:center}.dsample .dsi svg{width:16px;height:16px}
 .dsample .dsm{margin:6px 0 8px;font-weight:700;font-size:15px}
 .dsample .dsa{display:inline-block;padding:3px 12px;border-radius:999px;background:rgba(0,0,0,.4);font-weight:900;font-size:14px}
+.cmds .cl small{font-weight:500;opacity:.8}.cmds .crow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 6px}.cmds .ck{flex:0 0 34px;font-size:12px;font-weight:900;color:var(--hi)}
+.cmds .crow .cc{display:contents}.cmds code .cx{border:0;background:none;color:#1a0e00;font:900 14px/1 sans-serif;padding:0 0 0 6px;margin-right:-4px;cursor:pointer;opacity:.7}.cmds code .cx:hover{opacity:1}
+.cmds .crow input{width:92px;min-width:0;padding:4px 9px;border-radius:8px;font-size:13px}
 </style>
 </head>
 <body>
@@ -360,8 +363,11 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 
         <div class="card" id="chzCard" style="display:none">
           <h3><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>후원 자동 집계 <span class="beta">BETA</span></h3>
-          <div class="cmds"><span class="cl">후원 글에 쓰면 판이 읽어 표로 바꿔요</span><span class="cc"><code>!룰렛 직업</code><code>!핀볼 직업</code><code>!리롤</code></span></div>
-          <div class="dsample" aria-label="후원 글 예시"><div class="dsn"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z" fill="#fff"/></svg></span>콤보드레인</div><div class="dsm">!룰렛 아란</div><div class="dsa">1,000</div></div>
+          <div class="cmds"><span class="cl">후원 글에 쓰면 판이 읽어 표로 바꿔요 <small>(직접 추가·삭제할 수 있어요)</small></span>
+            <div class="crow"><span class="ck">투표</span><span class="cc" id="cmdVote"></span><input type="text" id="cmdVoteIn" maxlength="12" placeholder="+ 명령어"><button type="button" class="b s sm" id="cmdVoteAdd">추가</button></div>
+            <div class="crow"><span class="ck">리롤</span><span class="cc" id="cmdRr"></span><input type="text" id="cmdRrIn" maxlength="12" placeholder="+ 명령어"><button type="button" class="b s sm" id="cmdRrAdd">추가</button></div>
+            <button type="button" class="b s sm" id="cmdReset" style="display:none">기본값으로</button></div>
+          <div class="dsample" aria-label="후원 글 예시"><div class="dsn"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z" fill="#fff"/></svg></span>콤보드레인</div><div class="dsm" id="dsm">!룰렛 아란</div><div class="dsa">1,000</div></div>
           <p class="note" style="margin:-2px 0 10px">직업 이름은 줄여 써도 읽어요(예: 닥나, 소마). 띄어쓰기는 상관없어요.</p>
           <div class="plr"><svg class="pl" viewBox="0 0 24 24" role="img" aria-label="치지직"><rect width="24" height="24" rx="6" fill="#00ffa3"/><path d="M13.8 3.8L6.6 13.4h4.3L9.8 20.2l7.6-9.9h-4.5z" fill="#0b0d10"/></svg><b>치지직</b><span class="hint" id="chzInfo"></span><button type="button" class="b sm" id="chzLogin">연결</button><button type="button" class="b s sm" id="chzOut" style="display:none">끊기</button></div>
           <div class="plr" title="별풍선에는 글이 없어서, 같은 사람이 채팅에 명령을 쓰고 60초 안에 별풍선을 보내면 짝을 맞춰요(1개 = 100원)"><svg class="pl wide" viewBox="0 0 34 24" role="img" aria-label="SOOP"><path d="M17 12C14.5 7.5 12.3 5.5 9.5 5.5a6.5 6.5 0 0 0 0 13c2.8 0 5-2 7.5-6.5s4.7-6.5 7.5-6.5a6.5 6.5 0 0 1 0 13c-2.8 0-5-2-7.5-6.5z" fill="none" stroke="url(#soopg)" stroke-width="4.6" stroke-linejoin="round"/></svg><b>SOOP</b><span class="hint" id="soopInfo"></span><button type="button" class="b sm" id="soopLogin">연결</button><button type="button" class="b s sm" id="soopOut" style="display:none">끊기</button></div>
@@ -546,7 +552,7 @@ const todayPlus=n=>{const d=new Date(Date.now()+n*864e5);return d.toISOString().
 /* 기본 프로필(단풍잎) */
 const DEFAULT=()=>({v:1,title:"직업 룰렛 현황",sub:"원하는 직업에 투표!",avatarText:"룰",avatarImg:LEAF,theme:{...PRESETS[0][1]},opacity:100,grad:true,currency:"원",unit:2000,
   spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},
-  dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:true,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null});
+  dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:true,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"]}});
 const KEY="mjrb.setup.v1";
 const merge=(base,o)=>{for(const k in o){if(o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k])&&base[k]&&typeof base[k]==="object")merge(base[k],o[k]);else if(k in base)base[k]=o[k];}return base;};
 let F=DEFAULT(); const loadF=()=>{F=DEFAULT(); try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s){ if(s.avatarText==="🍁"){ if(!("opacity" in s)&&!s.avatarImg) s.avatarImg=LEAF; if(s.avatarImg===LEAF) s.avatarText="룰"; } F=merge(DEFAULT(),s);} }catch(e){}};
@@ -621,6 +627,7 @@ const DEMO_KEY="mjrb.demoOff";let demoOff=false;try{demoOff=!!localStorage.getIt
 let rt; function refresh(){ try{localStorage.setItem(KEY,JSON.stringify(F))}catch(e){}
   if(window.webShown)setWeb(true);
   if(window.chzRender)chzRender();
+  if(window.cmdRender)cmdRender();
   if(!demoOff&&(F.banned.length||(F.liked||[]).length)){demoOff=true;try{localStorage.setItem(DEMO_KEY,"1")}catch(e){}}
   clearTimeout(rt); rt=setTimeout(()=>{ if(!TEMPLATE) return; $("pv").srcdoc=build({...F,chz:null,soop:null,_preview:true,_demo:true,_demoEx:!demoOff}).replace("<body>",'<body style="background:transparent">'); },200); }
 const upd=(fn,refill)=>{fn();if(refill)fill();refresh();};
@@ -836,6 +843,26 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
     }catch(e){toast("치지직 연결에 실패했어요. 잠시 뒤 다시 시도해 주세요",4000);}
   })();
   chzRender();
+})();
+// 후원 명령어 편집(F.cmd): 투표(기본 !룰렛·!핀볼)·리롤(기본 !리롤)을 각각 추가·삭제. 앞의 "!"와 띄어쓰기는 판에서 무시
+(function(){
+  const DEF={vote:["룰렛","핀볼"],rr:["리롤"]},esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const norm=(a,d)=>Array.isArray(a)?[...new Set(a.map(x=>String(x==null?"":x).replace(/^[!！\s]+/,"").replace(/\s+/g,"")).filter(x=>x&&x.length<=12))].slice(0,10):d.slice();
+  const cur=()=>{F.cmd={vote:norm((F.cmd||{}).vote,DEF.vote),rr:norm((F.cmd||{}).rr,DEF.rr)};return F.cmd;};
+  window.cmdRender=()=>{
+    const c=cur(),chip=(k,suf)=>c[k].map((x,i)=>`<code>!${esc(x)}${suf}<button type="button" class="cx" data-k="${k}" data-i="${i}" title="빼기" aria-label="${esc(x)} 빼기">×</button></code>`).join("");
+    $("cmdVote").innerHTML=chip("vote"," 직업");$("cmdRr").innerHTML=chip("rr","");
+    $("cmdReset").style.display=JSON.stringify(c)===JSON.stringify(DEF)?"none":"";
+    const d=$("dsm");if(d)d.textContent="!"+(c.vote[0]||"룰렛")+" 아란";
+  };
+  const add=k=>{const inp=$(k==="vote"?"cmdVoteIn":"cmdRrIn"),v=norm([inp.value],[])[0];if(!v)return;const c=cur();
+    if(c[k].includes(v))return toast("이미 있는 명령어예요");if(c[k].length>=10)return toast("명령어는 10개까지예요");
+    c[k].push(v);inp.value="";refresh();};
+  $("cmdVoteAdd").onclick=()=>add("vote");$("cmdRrAdd").onclick=()=>add("rr");
+  [["cmdVoteIn","vote"],["cmdRrIn","rr"]].forEach(([id,k])=>$(id).onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add(k);}});
+  $("cmdVote").onclick=$("cmdRr").onclick=e=>{const b=e.target.closest(".cx");if(!b)return;cur()[b.dataset.k].splice(+b.dataset.i,1);refresh();};
+  $("cmdReset").onclick=()=>{F.cmd={vote:DEF.vote.slice(),rr:DEF.rr.slice()};refresh();};
+  cmdRender();
 })();
 </script>
 </body>

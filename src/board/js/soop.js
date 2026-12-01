@@ -6,7 +6,7 @@ const SOOP_LS="mapleJobRouletteBoard.soop",SOOP_SDK="https://static.sooplive.com
 const soopRate=()=>Math.max(0,+(SOOP&&SOOP.rate))||(CUR==="별풍선"?1:100);
 const sCmd=new Map(),sPend=[]; // 사용자 ID → 최근 명령 채팅 / 짝을 기다리는 별풍선
 function soopMsg(u,nick,text){
-  if(!u||!(CHZ_VOTE.test(text)||/[!！]\s*리롤/.test(text)))return;const now=Date.now();
+  if(!u||!(CHZ_VOTE.test(text)||CHZ_RR.test(text)))return;const now=Date.now();
   const i=sPend.findIndex(x=>x.u===u&&now-x.t<=SOOP_KEEP);
   if(i>=0){const p=sPend.splice(i,1)[0];chzOn({payAmount:String(Math.round(p.count*soopRate())),donationText:text,donatorNickname:p.nick||nick},"SOOP");return;}
   sCmd.set(u,{text,t:now});

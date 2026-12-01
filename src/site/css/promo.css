@@ -79,3 +79,6 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 .dsample .dsi{width:26px;height:26px;border-radius:7px;background:#7a4cf0;display:inline-flex;align-items:center;justify-content:center}.dsample .dsi svg{width:16px;height:16px}
 .dsample .dsm{margin:6px 0 8px;font-weight:700;font-size:15px}
 .dsample .dsa{display:inline-block;padding:3px 12px;border-radius:999px;background:rgba(0,0,0,.4);font-weight:900;font-size:14px}
+.cmds .cl small{font-weight:500;opacity:.8}.cmds .crow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 6px}.cmds .ck{flex:0 0 34px;font-size:12px;font-weight:900;color:var(--hi)}
+.cmds .crow .cc{display:contents}.cmds code .cx{border:0;background:none;color:#1a0e00;font:900 14px/1 sans-serif;padding:0 0 0 6px;margin-right:-4px;cursor:pointer;opacity:.7}.cmds code .cx:hover{opacity:1}
+.cmds .crow input{width:92px;min-width:0;padding:4px 9px;border-radius:8px;font-size:13px}
