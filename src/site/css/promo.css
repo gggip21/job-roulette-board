@@ -64,7 +64,7 @@ footer{padding:26px 0 40px;color:var(--sub);font-size:12.5px;border-top:1px soli
 header{position:relative;z-index:2}header>.in{position:relative;z-index:1}
 /* 맨 위 배경: 직업 그림 띠(img/jobs.webp)가 왼쪽으로 흐름. 띠를 두 번 이어 붙이고 절반만큼 움직여 끊김 없이 반복 */
 .flow{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.22) 34%,#000 66%);mask-image:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.22) 34%,#000 66%)}
-.flow i{position:absolute;left:0;bottom:-86px;height:690px;aspect-ratio:16704/430;background:url(img/jobs.webp) 0 0/50% 100% repeat-x;animation:flow 160s linear infinite}
+.flow i{position:absolute;left:0;bottom:0;height:430px;aspect-ratio:16704/430;background:url(img/jobs.webp) 0 0/50% 100% repeat-x;animation:flow 160s linear infinite}
 .flow i:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/96 - 1px),rgba(255,255,255,.13) 0 calc(100%/96));-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
 @keyframes flow{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.flow i{animation:none}}
@@ -86,3 +86,5 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 .initBox textarea{width:100%;box-sizing:border-box;min-width:0;resize:vertical;padding:8px 10px;border-radius:8px;font:inherit;font-size:13px}.initBar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}.initMsg{font-size:12px;font-weight:700}
 .save .two.three{gap:6px}.save .two.three .b{padding:8px 6px;font-size:12px;gap:4px;white-space:nowrap}
 .initBar{justify-content:center}.initBar .b{padding:6px 14px;font-size:12.5px;flex:0 0 auto}.initBar .initMsg{flex:1 0 100%;text-align:center}
+.ic.kk{height:18px;border-radius:5px}a.kk{display:inline-flex}a.kd{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}a.kd:hover{text-decoration-color:currentColor}
+.by{flex-wrap:wrap;row-gap:6px}

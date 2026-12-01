@@ -47,14 +47,14 @@ h2{font-family:'Black Han Sans';font-weight:400;font-size:28px;margin:0 0 6px}
 .v2l p{margin:0 0 10px;font-size:14px;color:#e4e0f0;line-height:1.6;word-break:keep-all}
 .v2btn{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.v2btn .ver{margin:0}
 .v2box .ver #verT{display:none}
-.v2how{margin-top:10px;padding:10px 13px;border-radius:12px;background:rgba(143,211,255,.08);border:1px solid rgba(143,211,255,.3);font-size:13px;color:#d6d2e4}
+.v2how{grid-column:1/-1;margin-top:-4px;padding:10px 13px;border-radius:12px;background:rgba(143,211,255,.08);border:1px solid rgba(143,211,255,.3);font-size:13px;color:#d6d2e4}
 .v2how p{margin:5px 0 0}.v2how em{font-style:normal;font-weight:900;color:#1a0e00;background:var(--hi);border-radius:6px;padding:0 6px;margin-right:6px}.v2how b{color:#fff}.v2how .v2s{color:var(--sub);font-size:12px}
 .v2r{display:block;height:140px;border-radius:14px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .v2r i{display:block;height:100%;width:100%;background:url(img/skins.webp) 0 50%/auto 140px repeat-x;animation:v2s 55s linear infinite}
 @keyframes v2s{to{background-position:-2083px 50%}}
 .v2r:hover i{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.v2r i{animation:none}}
-@media(max-width:860px){.v2box{grid-template-columns:1fr}.v2r{height:110px}.v2r i{background-size:auto 110px;animation-name:v2sm}}
+@media(max-width:860px){.v2box{grid-template-columns:1fr}.v2how{order:-1;margin-top:-6px}.v2l{order:-2}.v2r{height:110px}.v2r i{background-size:auto 110px;animation-name:v2sm}}
 @keyframes v2sm{to{background-position:-1637px 50%}}
 .new2{display:inline-block;vertical-align:middle;margin:-6px 0 0 12px;font-family:'Noto Sans KR',sans-serif;font-style:normal;font-weight:900;font-size:13px;letter-spacing:.5px;color:#1a0e00;padding:4px 10px;border-radius:999px;
   background:linear-gradient(100deg,var(--acc) 30%,#ffe08a 50%,var(--acc) 70%) 0 0/250% 100%;box-shadow:0 0 14px rgba(255,138,31,.55);animation:new2 3s linear infinite}
@@ -256,7 +256,7 @@ footer{padding:26px 0 40px;color:var(--sub);font-size:12.5px;border-top:1px soli
 header{position:relative;z-index:2}header>.in{position:relative;z-index:1}
 /* 맨 위 배경: 직업 그림 띠(img/jobs.webp)가 왼쪽으로 흐름. 띠를 두 번 이어 붙이고 절반만큼 움직여 끊김 없이 반복 */
 .flow{position:absolute;inset:0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.22) 34%,#000 66%);mask-image:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.22) 34%,#000 66%)}
-.flow i{position:absolute;left:0;bottom:-86px;height:690px;aspect-ratio:16704/430;background:url(img/jobs.webp) 0 0/50% 100% repeat-x;animation:flow 160s linear infinite}
+.flow i{position:absolute;left:0;bottom:0;height:430px;aspect-ratio:16704/430;background:url(img/jobs.webp) 0 0/50% 100% repeat-x;animation:flow 160s linear infinite}
 .flow i:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/96 - 1px),rgba(255,255,255,.13) 0 calc(100%/96));-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
 @keyframes flow{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.flow i{animation:none}}
@@ -277,7 +277,9 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 .initBox{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(255,138,31,.08);border:1px solid rgba(255,138,31,.35)}.initBox .cl{font-size:12.5px;font-weight:700;color:var(--hi);margin-bottom:6px}
 .initBox textarea{width:100%;box-sizing:border-box;min-width:0;resize:vertical;padding:8px 10px;border-radius:8px;font:inherit;font-size:13px}.initBar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}.initMsg{font-size:12px;font-weight:700}
 .save .two.three{gap:6px}.save .two.three .b{padding:8px 6px;font-size:12px;gap:4px;white-space:nowrap}
-.initBar{justify-content:center}.initBar .b{padding:6px 14px;font-size:12.5px;flex:0 0 auto}.initBar .initMsg{flex:1 0 100%;text-align:center}
+.initBar{justify-content:center}.initBar .b{padding:6px 14px;font-size:12.5px;flex:0 0 auto}.initBar .initMsg{flex:1 0 100%;text-align:center}
+.ic.kk{height:18px;border-radius:5px}a.kk{display:inline-flex}a.kd{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}a.kd:hover{text-decoration-color:currentColor}
+.by{flex-wrap:wrap;row-gap:6px}
 </style>
 </head>
 <body>
@@ -310,12 +312,12 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
         <details class="ver hide" id="ver"><summary><b id="verV"></b><span id="verT"></span><small id="verD"></small><span class="mo">업데이트 내역</span></summary>
       <div class="log"><p class="how">판에 뜨는 업데이트 창에서 <b>지금 업데이트</b>를 누르면 돼요. 표와 설정은 그대로예요.</p><div id="verLog"></div></div></details>
         </div>
-        <div class="v2how hide" id="v2how"><b>이미 쓰고 계신가요?</b>
+      </div>
+      <a class="v2r" href="#skins" aria-label="스킨 구경하기"><i></i></a>
+      <div class="v2how hide" id="v2how"><b>이미 쓰고 계신가요?</b>
           <p><em>v1.6 이상</em> 판에 뜨는 업데이트 창에서 <b>지금 업데이트</b>. 표와 설정은 그대로예요.</p>
           <p><em>v1.5 이하</em> <b>파일 설정 불러오기</b> → <b>파일 저장</b>으로 덮어쓰기 → 편집창(E) <b>판 새로 고침</b>. 한 번만 하면 돼요.</p>
           <p class="v2s">버전은 편집창(E) 화면 탭 맨 아래에 있어요. 안 보이면 v1.5 이하예요.</p></div>
-      </div>
-      <a class="v2r" href="#skins" aria-label="스킨 구경하기"><i></i></a>
     </div>
     <h1>메이플 <span>직업 룰렛</span> 현황판<em class="new2">NEW 2.0</em></h1>
     <p class="lead">후원으로 고른 직업의 표와 확률을 방송 화면에 실시간으로 보여줘요. 설정하고, 파일 하나를 OBS나 프릭샷에 넣으면 끝.</p>
@@ -325,7 +327,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
       <a class="b s" href="GUIDE.pdf" target="_blank"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>상세 가이드 (PDF)</a>
     </div>
     <div class="feat"><span>무료</span><span>설치 없음 · html 파일 하나</span><span class="multi"><em><svg class="pi" viewBox="0 0 24 24" role="img" aria-label="치지직"><rect width="24" height="24" rx="6" fill="#00ffa3"/><path d="M13.8 3.8L6.6 13.4h4.3L9.8 20.2l7.6-9.9h-4.5z" fill="#0b0d10"/></svg>치지직</em><em><svg class="pi wide" viewBox="0 0 34 24" role="img" aria-label="SOOP"><defs><linearGradient id="soopg" x1="0" x2="1"><stop offset="0" stop-color="#0a5cff"/><stop offset="1" stop-color="#1fe3ff"/></linearGradient></defs><path d="M17 12C14.5 7.5 12.3 5.5 9.5 5.5a6.5 6.5 0 0 0 0 13c2.8 0 5-2 7.5-6.5s4.7-6.5 7.5-6.5a6.5 6.5 0 0 1 0 13c-2.8 0-5-2-7.5-6.5z" fill="none" stroke="url(#soopg)" stroke-width="4.6" stroke-linejoin="round"/></svg>SOOP</em><em><img class="pi wide" src="img/youtube.png" alt="유튜브">유튜브</em></span><span class="multi"><em><svg class="i" aria-hidden="true"><use href="#i-meso"/></svg>메소 투표</em><em><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg>리롤</em><em><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>디데이</em></span><span>방송 껐다 켜도 기록 유지</span><span class="multi"><em><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>집계 복사해 핀볼 추첨에 바로 붙여넣기</em></span></div>
-  <div class="by">만든 사람 <a class="yt" href="https://www.youtube.com/@GGG-w1q9l" target="_blank" rel="noopener"><img class="ic" src="img/youtube.png" alt="유튜브"><b>gggip</b></a> <i>·</i> <img class="ic lf" src="img/leaf.png" alt="메이플"><b>스카@콤보드레인</b> <i>·</i> <span class="yt"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><b>gggip21@gmail.com</b></span><button type="button" class="sugBtn" id="sugOpen"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>건의하기</button></div>
+  <div class="by">만든 사람 <a class="yt" href="https://www.youtube.com/@GGG-w1q9l" target="_blank" rel="noopener"><img class="ic" src="img/youtube.png" alt="유튜브"><b>gggip</b></a> <i>·</i> <img class="ic lf" src="img/leaf.png" alt="메이플"><a class="kk" href="https://open.kakao.com/o/syLx3Tfi" target="_blank" rel="noopener" title="카카오톡 오픈채팅"><img class="ic kk" src="img/kakao.png" alt="카카오톡"></a><b>스카@<a class="kd" href="https://open.kakao.com/o/syLx3Tfi" target="_blank" rel="noopener" title="카카오톡 오픈채팅">콤보드레인</a></b> <i>·</i> <span class="yt"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><b>gggip21@gmail.com</b></span><button type="button" class="sugBtn" id="sugOpen"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>건의하기</button></div>
 </div>
 </header>
 
@@ -506,7 +508,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
   </div>
 </section>
 
-<footer><div class="in"><div class="maker"><span class="mk">만든 사람</span><a class="it" href="https://www.youtube.com/@GGG-w1q9l" target="_blank" rel="noopener"><img class="ic" src="img/youtube.png" alt="유튜브"><small>유튜브</small> gggip</a><span class="it"><img class="ic lf" src="img/leaf.png" alt="메이플"><small>메이플</small> 스카@콤보드레인</span><span class="it"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><small>메일</small> gggip21@gmail.com</span></div>
+<footer><div class="in"><div class="maker"><span class="mk">만든 사람</span><a class="it" href="https://www.youtube.com/@GGG-w1q9l" target="_blank" rel="noopener"><img class="ic" src="img/youtube.png" alt="유튜브"><small>유튜브</small> gggip</a><span class="it"><img class="ic lf" src="img/leaf.png" alt="메이플"><a class="kk" href="https://open.kakao.com/o/syLx3Tfi" target="_blank" rel="noopener" title="카카오톡 오픈채팅"><img class="ic kk" src="img/kakao.png" alt="카카오톡"></a><small>메이플</small> 스카@<a class="kd" href="https://open.kakao.com/o/syLx3Tfi" target="_blank" rel="noopener" title="카카오톡 오픈채팅">콤보드레인</a></span><span class="it"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><small>메일</small> gggip21@gmail.com</span></div>
   메이플스토리 팬메이드 도구예요. 넥슨의 공식 도구가 아니며, 메이플스토리와 직업 이름의 권리는 넥슨코리아에 있어요.<br>© 2026 gggip21 · 방송 사용은 무료 · 코드·디자인 복사와 재배포는 허락이 필요해요 · <a href="license.html" target="_blank">이용 조건</a> · <a href="privacy.html" target="_blank">개인정보처리방침</a>
 </div></footer>
 <div class="toast" id="toast"></div>
@@ -581,7 +583,7 @@ const build=(cfg)=>TEMPLATE.replace(CFG_RE,(m,a,b)=>a+"\n"+JSON.stringify(cfg).r
 
 const IC_BAN='<svg viewBox="0 0 24 24" fill="none" stroke="#ff4d5e" stroke-width="2.8"><circle cx="12" cy="12" r="9.5"/><path d="M5.5 5.5l13 13"/></svg>';
 const IC_HEART='<svg viewBox="0 0 24 24" fill="#ff6fa3"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.1 1.4-1.8 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
-document.querySelectorAll(".lgB").forEach(e=>e.innerHTML=IC_BAN);document.querySelectorAll(".lgH").forEach(e=>e.innerHTML=IC_HEART);
+document.querySelectorAll(".lgB").forEach(e=>e.innerHTML=IC_BAN);document.querySelectorAll(".lgH").forEach(e=>e.innerHTML=IC_HEART);
 // 투표 불가·선호: 누를 때마다 없음 → 투표 불가 → 선호 → 없음
 function banChips(){
   if(!Array.isArray(F.liked)) F.liked=[]; F.liked=F.liked.filter(j=>!F.banned.includes(j));
@@ -686,7 +688,7 @@ $("rrShowE").onchange=e=>upd(()=>F.show.reroll=e.target.checked);
 $("showCredit").onchange=e=>upd(()=>F.show.credit=e.target.checked);
 $("showAbbr").onchange=e=>upd(()=>F.show.abbr=e.target.checked);
 $("showFx").onchange=e=>upd(()=>F.show.fx=e.target.checked);
-$("skins").onclick=e=>{const b=e.target.closest("[data-skin]");if(!b)return;const s=SKINS.find(x=>x[0]===b.dataset.skin);upd(()=>{F.skin=s[0];F.theme={...(s[2]||PRESETS[0][1])};},true);};
+$("skins").onclick=e=>{const b=e.target.closest("[data-skin]");if(!b)return;const s=SKINS.find(x=>x[0]===b.dataset.skin);upd(()=>{F.skin=s[0];F.theme={...(s[2]||PRESETS[0][1])};},true);};
 // 맨 위 버전 한 줄 + 펼치면 이전 버전까지 (version.json, 현황판도 같은 파일로 새 버전을 확인함)
 // 날짜 + 며칠 전 (HTML). 오늘·어제·n일 전을 주황 테두리로 강조
 const ago=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");if(!m)return esc(d||"");const t=new Date(),n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(+m[1],m[2]-1,+m[3]))/864e5);return d+" · "+'<em class="today">'+(n<=0?"오늘":n===1?"어제":n+"일 전")+'</em>';};
@@ -900,7 +902,7 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
     }catch(e){toast("치지직 연결에 실패했어요. 잠시 뒤 다시 시도해 주세요",4000);}
   })();
   chzRender();
-})();
+})();
 // 후원 명령어 편집(F.cmd): 투표(기본 !룰렛·!핀볼)·리롤(기본 !리롤)을 각각 추가·삭제. 앞의 "!"와 띄어쓰기는 판에서 무시
 (function(){
   const DEF={vote:["룰렛","핀볼"],rr:["리롤"]},esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -937,7 +939,7 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
       say("");box.classList.add("hide");toast(`시작표를 넣었어요 · ${r.list.length}개 직업 ${tot}표`);},700);};
   $("initDel").onclick=()=>{F.init=null;txt.value="";say("");box.classList.add("hide");refresh();toast("시작표를 뺐어요");};
   initRender();
-})();
+})();
 </script>
 </body>
 </html>
