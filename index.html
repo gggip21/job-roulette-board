@@ -265,6 +265,12 @@ header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;bac
 header h1,header .lead,header .by{text-shadow:0 1px 8px rgba(10,8,18,.9),0 0 2px rgba(10,8,18,.8)}
 header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color:#d6d2e4}header .by{color:#d6d2e4}
 @media(min-width:521px){.pv{height:calc(var(--pvh,740px)*.86 + 34px)}.pv iframe{margin:0;transform:scale(.86);transform-origin:top left}}
+
+.dsample{margin:0 0 8px;padding:12px 14px;border-radius:14px;background:linear-gradient(180deg,#5a3a9a,#2c1a52);color:#fff;max-width:420px}
+.dsample .dsn{display:flex;align-items:center;gap:8px;font-weight:900;font-size:16px}
+.dsample .dsi{width:26px;height:26px;border-radius:7px;background:#7a4cf0;display:inline-flex;align-items:center;justify-content:center}.dsample .dsi svg{width:16px;height:16px}
+.dsample .dsm{margin:6px 0 8px;font-weight:700;font-size:15px}
+.dsample .dsa{display:inline-block;padding:3px 12px;border-radius:999px;background:rgba(0,0,0,.4);font-weight:900;font-size:14px}
 </style>
 </head>
 <body>
@@ -355,6 +361,8 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
         <div class="card" id="chzCard" style="display:none">
           <h3><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>후원 자동 집계 <span class="beta">BETA</span></h3>
           <div class="cmds"><span class="cl">후원 글에 쓰면 판이 읽어 표로 바꿔요</span><span class="cc"><code>!룰렛 직업</code><code>!핀볼 직업</code><code>!리롤</code></span></div>
+          <div class="dsample" aria-label="후원 글 예시"><div class="dsn"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z" fill="#fff"/></svg></span>콤보드레인</div><div class="dsm">!룰렛 아란</div><div class="dsa">1,000</div></div>
+          <p class="note" style="margin:-2px 0 10px">직업 이름은 줄여 써도 읽어요(예: 닥나, 소마). 띄어쓰기는 상관없어요.</p>
           <div class="plr"><svg class="pl" viewBox="0 0 24 24" role="img" aria-label="치지직"><rect width="24" height="24" rx="6" fill="#00ffa3"/><path d="M13.8 3.8L6.6 13.4h4.3L9.8 20.2l7.6-9.9h-4.5z" fill="#0b0d10"/></svg><b>치지직</b><span class="hint" id="chzInfo"></span><button type="button" class="b sm" id="chzLogin">연결</button><button type="button" class="b s sm" id="chzOut" style="display:none">끊기</button></div>
           <div class="plr" title="별풍선에는 글이 없어서, 같은 사람이 채팅에 명령을 쓰고 60초 안에 별풍선을 보내면 짝을 맞춰요(1개 = 100원)"><svg class="pl wide" viewBox="0 0 34 24" role="img" aria-label="SOOP"><path d="M17 12C14.5 7.5 12.3 5.5 9.5 5.5a6.5 6.5 0 0 0 0 13c2.8 0 5-2 7.5-6.5s4.7-6.5 7.5-6.5a6.5 6.5 0 0 1 0 13c-2.8 0-5-2-7.5-6.5z" fill="none" stroke="url(#soopg)" stroke-width="4.6" stroke-linejoin="round"/></svg><b>SOOP</b><span class="hint" id="soopInfo"></span><button type="button" class="b sm" id="soopLogin">연결</button><button type="button" class="b s sm" id="soopOut" style="display:none">끊기</button></div>
           <div class="plr"><img class="pl wide yt" src="img/youtube.png" alt="유튜브"><b>YouTube</b><span class="hint"><span class="soon">심사 중</span> API 사용 심사 진행 중</span></div>
@@ -776,7 +784,7 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
   $("pbAw").addEventListener("click",()=>send("클릭",STATS.aw));
   $("pbGd").addEventListener("click",()=>send("클릭",STATS.gd));
   $("saveBtn").addEventListener("click",()=>send("파일 저장"));
-})();
+})();
 // 후원 자동 집계 연결(BETA): 여기서 치지직·SOOP에 로그인해 토큰을 받아 설정(F.chz·F.soop)에 넣으면, 바로 시작하기 주소·저장 파일에 같이 들어가 현황판이 후원을 받음.
 // 토큰 교환은 비밀 키를 가진 Cloudflare 함수(CHZ_W)가 대신함.
 // SOOP_CID는 SOOP 앱 심사(Consent) 승인 뒤 채우면 SOOP 연결 버튼이 열림.
@@ -828,7 +836,7 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
     }catch(e){toast("치지직 연결에 실패했어요. 잠시 뒤 다시 시도해 주세요",4000);}
   })();
   chzRender();
-})();
+})();
 </script>
 </body>
 </html>
