@@ -8,7 +8,7 @@
   window.chzRender=()=>{const c=F.chz,so=F.soop;show("chzCard",gate||!!c||!!so);if(!(gate||c||so))return;
     $("chzLogin").textContent=c?"다시 연결":"연결";show("chzOut",!!c);$("chzInfo").textContent=c?c.name||"연결됨":"연결 안 됨";
     $("soopLogin").textContent=so?"다시 연결":"연결";show("soopLogin",!!SOOP_CID);show("soopOut",!!so);
-    $("soopInfo").innerHTML=so?"연결됨":SOOP_CID?"연결 안 됨":'<span class="soon">개발 중</span> 심사 진행 중';
+    $("soopInfo").innerHTML=so?"연결됨":SOOP_CID?"연결 안 됨":'<span class="soon">심사 중</span> API 사용 심사 진행 중';
     show("chzModeRow",!!(c||so));if(c||so)$("chzMode").value=((c||so).mode)==="queue"?"queue":"auto";};
   // 로그인 결과를 저장: 설정 불러오기(loadF)보다 먼저 끝날 수도 있어서 저장된 설정에도 직접 넣음
   const put=(key,v)=>{try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");s[key]=v;localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}F[key]=v;if(TEMPLATE)refresh();else chzRender();};
