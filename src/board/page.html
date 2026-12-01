@@ -49,6 +49,15 @@
     <div class="credit" id="credit">Maple Job Roulette Board</div>
     <div class="toast" id="toast"></div>
     <div class="pinPop updPop hide" id="updPop" role="dialog" aria-modal="true"><div class="pbox" id="updBox"></div></div>
+    <div class="pinPop hide" id="impPop" role="dialog" aria-modal="true" aria-labelledby="impT">
+      <div class="pbox">
+        <h3 id="impT"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> 표 수 불러오기</h3>
+        <div class="pmsg" id="impMsg">핀볼 형식(예: 아란*6,에반*4)을 붙여넣으면 직업별 표를 지금 표에 더해 줘요.</div>
+        <textarea id="impTxt" rows="4" placeholder="아란*6,에반*4"></textarea>
+        <div class="line"><button class="btn y" id="impGo" style="flex:1">표에 더하기</button></div>
+        <button class="btn s pclose" id="impClose">닫기</button>
+      </div>
+    </div>
     <div class="pinPop hide" id="pinPop" role="dialog" aria-modal="true" aria-labelledby="pinT">
       <div class="pbox">
         <h3 id="pinT"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> 추첨(핀볼)용 텍스트</h3>
@@ -83,7 +92,7 @@
   <div class="line seg" id="kindRow"><button data-k="c" id="kindC"></button><button data-k="m">메소 (억)</button></div>
   <div class="line amt"><input id="amt" type="number" min="0"><div class="pm"><button class="btn s st" id="amtDec" aria-label="금액 줄이기">−</button><button class="btn s st" id="amtInc" aria-label="금액 늘리기">+</button></div><button class="btn s ic" id="amtClr" title="금액 지우기" aria-label="금액 지우기"></button><button class="btn" id="addCustom"></button></div>
   <div class="amtTip" id="amtTip"></div>
-  <div class="line ub"><button class="btn red" id="reset">투표 전체 초기화</button></div>
+  <div class="line ub"><button class="btn s" id="impOpen">표 수 불러오기</button><button class="btn red" id="reset">투표 전체 초기화</button></div>
   </div>
   </div>
   <div class="tab hide" data-tab="view">

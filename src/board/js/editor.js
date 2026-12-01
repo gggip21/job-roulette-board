@@ -99,7 +99,27 @@ const pinShow=()=>{$("pinPop").classList.remove("hide");pinCopy();};
 const pinHide=()=>{$("pinPop").classList.add("hide");};
 $("pinCopy").onclick=pinCopy;$("pinClose").onclick=pinHide;$("pinOpen").onclick=()=>{document.body.classList.remove("edit");pinShow();};
 $("pinPop").onclick=e=>{if(e.target===$("pinPop"))pinHide();};
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pinPop").classList.contains("hide"))pinHide();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pinPop").classList.contains("hide"))pinHide();if(e.key==="Escape"&&!$("impPop").classList.contains("hide"))impHide();});
+// 표 수 불러오기(핀볼 형식의 반대 방향): "아란*6,에반*4"를 읽어 직업별 표로 더함. 직업 이름은 전체 이름·줄임말 모두 읽음. 한 번에 넣은 것은 한 묶음이라 취소 한 번으로 되돌아감
+const impNote=(h,bad)=>{$("impMsg").innerHTML=h;$("impMsg").classList.toggle("bad",!!bad);};
+const impShow=()=>{document.body.classList.remove("edit");$("impPop").classList.remove("hide");impNote("핀볼 형식(예: 아란*6,에반*4)을 붙여넣으면 직업별 표를 지금 표에 더해 줘요.");$("impTxt").focus();};
+const impHide=()=>{$("impPop").classList.add("hide");document.body.classList.add("edit");fitEditor();};
+function impRun(){
+  const toks=$("impTxt").value.split(/[,，;\r\n]+/).map(x=>x.trim()).filter(Boolean);
+  if(!toks.length){impNote("붙여넣은 내용이 없어요.",1);return;}
+  const al=chzAl(),cnt={},bad=[];
+  toks.forEach(t=>{const m=/^(.+?)\s*[*×xX:]\s*(\d+)$/.exec(t);if(!m||!+m[2]){bad.push(t);return;}
+    const n=chzNz(m[1]),js=[...new Set(al.filter(([a])=>a===n).map(x=>x[1]))];
+    if(js.length!==1){bad.push(t);return;}cnt[js[0]]=(cnt[js[0]]||0)+(+m[2]);});
+  const list=Object.entries(cnt);
+  if(!list.length){impNote(`읽을 수 있는 직업이 없어요. 형식: 아란*6,에반*4${bad.length?`<br>못 읽은 것: ${esc(bad.join(", "))}`:""}`,1);return;}
+  addGrp=list.length>1?"g"+Date.now():null;list.forEach(([j,v])=>add(j,v*unitOf(j),true));addGrp=null;
+  const tot=list.reduce((a,[,v])=>a+v,0);toast(`${list.length}개 직업 ${tot}표를 불러왔어요`);
+  if(bad.length){$("impTxt").value=bad.join(",");impNote(`${list.length}개 직업 ${tot}표를 더했어요.<br>못 읽은 것(투표 불가·이름 오류): ${esc(bad.join(", "))}`,1);}
+  else{$("impTxt").value="";impHide();}
+}
+$("impOpen").onclick=impShow;$("impClose").onclick=impHide;$("impGo").onclick=impRun;$("impPop").onclick=e=>{if(e.target===$("impPop"))impHide();};
+$("impTxt").onkeydown=e=>e.stopPropagation();
 let armed=false;
 $("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="한 번 더 누르면 초기화";setTimeout(()=>{armed=false;$("reset").textContent="투표 전체 초기화"},3000);return;}
   S.data={};S.meso={};S.log=[];S.rr=[false,false,false];S.rrAmt=0;S.draw=false;armed=false;$("reset").textContent="투표 전체 초기화";save();render();};
