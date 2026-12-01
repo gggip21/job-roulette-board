@@ -4,12 +4,11 @@
 (function(){
   const CID="54cf8564-fe50-4637-8ebf-182971ac2e89",SOOP_CID="",YT_CID="172670290554-k9sfd1bsi610tb3rkn9r3gshv0pjc5q0.apps.googleusercontent.com",CHZ_W="https://roulette-token.gggip21.workers.dev",RED="https://gggip21.github.io/job-roulette-board/",SK="mjrb.chz.state",PK="mjrb.chz.plat",GATE="mjrb.chz";
   let gate=false;try{gate=true;}catch(e){}
-  const YT_TEST=new URLSearchParams(location.search).has("yt");
   const show=(id,on)=>{$(id).style.display=on?"":"none";};
   window.chzRender=()=>{const c=F.chz,so=F.soop,yt=F.yt;show("chzCard",gate||!!c||!!so||!!yt);if(!(gate||c||so||yt))return;
-    const ytOpen=!!YT_CID&&(!!yt||YT_TEST); // 주소에 ?yt가 있을 때만 시험용으로 열림(구글 검증 전이라 테스트 사용자만 로그인 가능)
+    const ytOpen=!!YT_CID;
     $("ytLogin").textContent=yt?"다시 연결":"연결";show("ytLogin",ytOpen);show("ytOut",!!yt);
-    $("ytInfo").innerHTML=yt?yt.name||"연결됨":ytOpen?"연결 안 됨 · 시험 중":'<span class="soon">심사 중</span> API 사용 심사 진행 중';
+    $("ytInfo").innerHTML=yt?yt.name||"연결됨":ytOpen?"연결 안 됨":'<span class="soon">심사 중</span> API 사용 심사 진행 중';
     $("chzLogin").textContent=c?"다시 연결":"연결";show("chzOut",!!c);$("chzInfo").textContent=c?c.name||"연결됨":"연결 안 됨";
     $("soopLogin").textContent=so?"다시 연결":"연결";show("soopLogin",!!SOOP_CID);show("soopOut",!!so);
     $("soopInfo").innerHTML=so?"연결됨":SOOP_CID?"연결 안 됨":'<span class="soon">심사 중</span> API 사용 심사 진행 중';
@@ -20,7 +19,7 @@
   $("chzLogin").onclick=()=>{const st=Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");try{sessionStorage.setItem(SK,st);}catch(e){}mark("chz");
     location.href="https://chzzk.naver.com/account-interlock?clientId="+encodeURIComponent(CID)+"&redirectUri="+encodeURIComponent(RED)+"&state="+encodeURIComponent(st);};
   $("soopLogin").onclick=()=>{if(!SOOP_CID)return;mark("soop");location.href="https://openapi.sooplive.com/auth/code?client_id="+encodeURIComponent(SOOP_CID)+"&scope="+encodeURIComponent("broad_access_chatinfo");};
-  $("ytLogin").onclick=()=>{if(!YT_CID||!(YT_TEST||F.yt))return;const st=Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");try{sessionStorage.setItem(SK,st);}catch(e){}mark("yt");
+  $("ytLogin").onclick=()=>{if(!YT_CID)return;const st=Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");try{sessionStorage.setItem(SK,st);}catch(e){}mark("yt");
     location.href="https://accounts.google.com/o/oauth2/v2/auth?response_type=code&access_type=offline&prompt=consent&client_id="+encodeURIComponent(YT_CID)+"&redirect_uri="+encodeURIComponent(RED)+"&scope="+encodeURIComponent("https://www.googleapis.com/auth/youtube.readonly")+"&state="+encodeURIComponent(st);};
   const out=(k,n)=>()=>{put(k,null);toast(`${n} 연결을 끊었어요 · 이미 만든 주소·파일에는 연결 정보가 남아 있어요. 새로 만들어 쓰세요`,4200);};
   $("chzOut").onclick=out("chz","치지직");$("soopOut").onclick=out("soop","SOOP");$("ytOut").onclick=out("yt","유튜브");

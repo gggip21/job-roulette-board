@@ -68,7 +68,7 @@ function chzDraw(){
   const b=$("chzBox");if(!b)return;b.classList.toggle("hide",!CHZ_ANY);if(!CHZ_ANY)return;
   const q=chzQ(),rrOk=chzRrOk();
   $("chzQ").innerHTML=(CHZ_PLATS.length?CHZ_PLATS:["치지직"]).map(p=>{const qv=q.filter(x=>chzPOf(x)===p),rec=chzRecent.filter(r=>r.p===p),lg=chzLogHtml(p);
-    return `<section class="chzP2"><div class="ph"><b>${esc(p)}</b>${qv.length?`<span class="pn">${qv.length}</span>`:""}</div><div class="chzS" data-sp="${esc(p)}"></div>`+
+    return `<section class="chzP2"><div class="ph"><b>${esc(p)}</b>${qv.length?`<span class="pn">${qv.length}</span>`:""}${p==="YouTube"&&CHZ_YT?`<button class="btn s" data-ytre style="margin-left:auto" title="진행 중인 방송을 다시 찾아 연결해요">다시 찾기</button>`:""}</div><div class="chzS" data-sp="${esc(p)}"></div>`+
       (qv.length?qv.map(x=>chzItem(x,rrOk)).join(""):`<div class="amtTip">대기 중인 후원이 없어요</div>`)+
       (rec.length?`<div class="chzR">${rec.map(r=>`<div>${esc(r.t)}</div>`).join("")}</div>`:"")+(lg?`<div class="chzLg">${lg}</div>`:"")+`</section>`;}).join("");
   $("tabAuto").classList.toggle("hide",false);$("tabAuto").firstChild.nodeValue="자동";$("chzBadge").textContent=q.length?String(q.length):"";$("chzBadge").classList.toggle("hide",!q.length);
