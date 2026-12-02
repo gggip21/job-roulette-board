@@ -202,7 +202,7 @@ function fitRows(){
   // 줄 나누기(D57): 직업 이름 칸 = 한글 3글자 폭으로 고정, 남는 폭은 득표·확률 칸. 득표·확률 글씨는 "99표 99.9%"(표가 더 많으면 그 수)가
   // 그 칸에 꽉 차는 크기로 모든 줄이 똑같이 씀. 3글자보다 긴 이름은 이름 칸 안에서 글씨만 줄어듦(끝까지 안 맞으면 …)
   const L=$("list"),rows=[...L.querySelectorAll(".row")],nm=r=>r.querySelector(".name"),cut=r=>{const n=nm(r),g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().width>n.getBoundingClientRect().width-.3;};
-  const FSK={paper:1.22,halloween:1.22,sakura:1.14,newyear:1.06,snow:1.04,night:1.04,summer:1.06},mul=FSK[curSkin()]||1;
+  const FSK={arcade:.86,chalk:1.02,paper:1.22,halloween:1.22,sakura:1.14,newyear:1.06,snow:1.04,night:1.04,summer:1.06},mul=FSK[curSkin()]||1;
   const big=Math.round(20*mul*2)/2;
   L.classList.remove("sm","fit");L.classList.toggle("ab",curShow("abbr"));rows.forEach(r=>r.classList.remove("two"));
   if(!rows.length)return;
@@ -210,7 +210,8 @@ function fitRows(){
   const r0=rows[0],n0=nm(r0),pr=document.createElement("span");pr.textContent="가나다";pr.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font-size:${big}px`;
   n0.appendChild(pr);const w3=pr.getBoundingClientRect().width;pr.remove();
   const inner=r0.clientWidth-parseFloat(getComputedStyle(r0).paddingLeft)-parseFloat(getComputedStyle(r0).paddingRight);
-  L.style.setProperty("--nmw",Math.ceil(Math.min(w3+2,inner*.45))+"px");L.classList.add("fit");
+  const lkW=rows.some(r=>r.querySelector(".name .lk"))?18:0; // 선호 하트(15px+간격)가 있는 판은 3글자 이름 + 하트가 글씨 줄임 없이 들어가게 이름 칸을 하트만큼 넓힘
+  L.style.setProperty("--nmw",Math.ceil(Math.min(w3+2+lkW,inner*.45))+"px");L.classList.add("fit");
   // 득표·확률: 가장 긴 경우(999표 또는 지금 가장 큰 표 수, 99.9%)가 칸에 꽉 차는 배율. 줄 높이에 맞게 위쪽 제한
   const hv0=r0.classList.contains("hv");r0.classList.remove("hv"); // 마우스 올림(−/+ 표시, % 숨김)이 크기 재기에 섞이지 않게
   const v0=r0.querySelector(".val"),most=Math.max(99,...rows.map(r=>parseInt((r.querySelector(".val .c")?.textContent||"").replace(/[^\d]/g,""))||0));

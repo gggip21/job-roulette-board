@@ -23,7 +23,7 @@ function fill(){
   $("title").value=F.title;$("sub").value=F.sub;$("avatarText").value=F.avatarText;
   $("avaPv").style.backgroundImage=F.avatarImg?`url(${F.avatarImg})`:"";$("avaPv").textContent=F.avatarImg?"":F.avatarText;$("avaPv").style.borderColor=F.theme.acc;
   $("avaTxtBox").classList.toggle("hide",!!F.avatarImg);$("avatarDel").classList.toggle("hide",!F.avatarImg);
-  $("skins").innerHTML=SKINS.map(([id,n,t])=>{const c=t||PRESETS[0][1];return `<button type="button" data-skin="${id}" class="${(F.skin||"")===id?"on":""}"><svg class="skIc" viewBox="0 0 24 24" aria-hidden="true">${SKIN_IC[id]||""}</svg>${n}</button>`;}).join("");
+  $("skins").innerHTML=SKINS.filter(x=>!x[3]||x[0]===(F.skin||"")).map(([id,n,t])=>{const c=t||PRESETS[0][1];return `<button type="button" data-skin="${id}" class="${(F.skin||"")===id?"on":""}"><svg class="skIc" viewBox="0 0 24 24" aria-hidden="true">${SKIN_IC[id]||""}</svg>${n}</button>`;}).join("");
   $("colorBox").classList.toggle("hide",!!F.skin);$("gradRow").classList.toggle("hide",!!F.skin);$("colorLock").classList.toggle("hide",!F.skin);
   $("presets").innerHTML=PRESETS.map(([n,t],i)=>`<button type="button" data-p="${i}" class="${JSON.stringify(t)===JSON.stringify(F.theme)?"on":""}"><i style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></i>${n}</button>`).join("");
   ["acc","hi","pt","bg"].forEach(k=>$("c_"+k).value=F.theme[k]); $("opacity").value=F.opacity;$("opacityV").textContent=F.opacity+"%";$("rowOpacity").value=F.rowOpacity;$("rowOpacityV").textContent=F.rowOpacity+"%";$("txtBg").value=F.txtBg;$("txtBgV").textContent=F.txtBg+"%"; document.querySelectorAll("#grad button").forEach(b=>b.classList.toggle("on",(b.dataset.g==="1")===(F.grad!==false)));

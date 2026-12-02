@@ -111,7 +111,7 @@ body{overflow:hidden}
 .rr.click>div{cursor:pointer;transition:transform .12s,border-color .12s}.rr.click>div:hover{border-color:var(--acc);transform:translateY(-1px)}.rr.click>div:active{transform:scale(.97)}
 .dd.done{border-color:var(--hi);background:rgba(var(--hi-rgb),.16)}.dd.done small,.dd.done b{color:var(--hi)}.dd.done b{font-size:19px}
 .name .lk,.ban.lk span svg,.jg button .lk{flex:none;vertical-align:-1px;margin-left:3px}
-.name .lk{width:.85em;height:.85em;vertical-align:-.08em}
+.name .lk{width:15px;height:15px;vertical-align:-2px}/* 이름이 몇 글자든 하트는 항상 같은 크기(글씨가 줄어도 같이 줄지 않음) */
 .ban.lk span{color:#ffd7e6;background:rgba(255,111,163,.1);border-color:rgba(255,111,163,.45)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-weight:700;color:var(--sub)}
 .tot{line-height:1.1;flex:none}

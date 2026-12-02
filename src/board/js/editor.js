@@ -60,14 +60,15 @@ let overBoard=false,frozenR={};
 const setHov=j=>{if(j===hovJ)return;hovJ=j;document.querySelectorAll("#list .row").forEach(r=>r.classList.toggle("hv",r.dataset.j===j));};
 $("list").addEventListener("mouseover",e=>{const r=e.target.closest(".row");if(r)setHov(r.dataset.j);});
 $("list").addEventListener("mouseleave",()=>setHov(null));
-function freezeOrder(){leaveWait=false;clearTimeout(rkT);overBoard=true;const a=sorted();frozen={};frozenR={};a.forEach((x,i)=>{frozen[x[0]]=i;frozenR[x[0]]=rankOf(a,i);});}
-$("board").addEventListener("mouseenter",freezeOrder);
+function freezeOrder(){overBoard=true;const a=sorted();frozen={};frozenR={};a.forEach((x,i)=>{frozen[x[0]]=i;frozenR[x[0]]=rankOf(a,i);});}
+let mouseIn=false;
+$("board").addEventListener("mouseenter",()=>{mouseIn=true;freezeOrder();});
 // 판에서 −/+ 를 눌렀을 때: 그 칸 글씨는 사라지고 가운데 "직업 표수 (이번 입력 합계)"만 크게. 입력이 멈출 때까지(마우스가 판을 벗어나도 1초) 유지 (D63)
 let cpT=null,cpJ=null,cpD=0;
 function popClear(){document.querySelectorAll("#list .row.cp").forEach(r=>r.classList.remove("cp"));document.querySelectorAll("#board .cpop").forEach(e=>e.remove());}
-let leaveWait=false,rkT=null;
-function unfreeze(){leaveWait=false;overBoard=false;frozen=null;frozenR={};render();restartTimer();}
-function popEnd(){clearTimeout(cpT);clearTimeout(rkT);cpJ=null;cpInp=null;cpD=0;popClear();if(leaveWait)unfreeze();}
+function unfreeze(){overBoard=false;frozen=null;frozenR={};render();restartTimer();}
+// 입력이 멈추고 1.3초 뒤 큰 글씨가 사라지면서 순위·순서가 바뀜(마우스가 판 위에 있어도). 칸을 바꿔 누르는 중(keep)에는 순서를 그대로 둠
+function popEnd(keep){clearTimeout(cpT);cpJ=null;cpInp=null;cpD=0;popClear();if(!keep&&frozen){unfreeze();overBoard=mouseIn;}}
 function popHold(ms){clearTimeout(cpT);cpT=setTimeout(popEnd,ms);}
 // 판을 다시 그려도(마우스가 판을 벗어날 때 등) 입력 중인 칸의 연출을 다시 붙임
 function popDraw(){if(cpJ===null)return;const j=cpJ,row=[...document.querySelectorAll("#list .row")].find(r=>r.dataset.j===j);if(!row)return;
@@ -75,11 +76,11 @@ function popDraw(){if(cpJ===null)return;const j=cpJ,row=[...document.querySelect
   const e=document.createElement("div");e.className="cpop";e.innerHTML=`<span><b>${esc(disp(j))}</b> ${fmt(vOf(j))}표${cpD?` <small>(${cpD>0?"+":"−"}${Math.abs(cpD)})</small>`:""}</span>`;row.classList.add("cp");
   // 글씨는 판 위에 따로 띄워서(후원 효과보다 위) 효과가 글씨 뒤로 가게 함. 오른쪽 −/+ 버튼 자리 56px은 비움
   const bd=$("board"),sc=opt("scale")||1,r=row.getBoundingClientRect(),b=bd.getBoundingClientRect();
-  e.style.cssText=`left:${(r.left-b.left)/sc}px;top:${(r.top-b.top)/sc}px;width:${r.width/sc-56}px;height:${r.height/sc}px`;bd.appendChild(e);
+  e.style.cssText=`left:${(r.left-b.left)/sc-bd.clientLeft}px;top:${(r.top-b.top)/sc-bd.clientTop}px;width:${r.width/sc-56}px;height:${r.height/sc}px`;bd.appendChild(e);
   for(let f=30;f>=14&&e.firstChild.offsetWidth>r.width/sc-72;f-=1)e.style.fontSize=f+"px";}
-function countPop(j,d){if(cpJ!==j){const k=cpInp;popEnd();cpInp=k;cpJ=j;}cpD+=d;popDraw();popHold(1300);} // 입력이 1.3초 멈추면 끝난 것으로 보고 원래대로
-$("board").addEventListener("mouseleave",()=>{
-  if(cpJ!==null){leaveWait=true;popDraw();popHold(1500);clearTimeout(rkT);rkT=setTimeout(()=>{if(!leaveWait)return;unfreeze();popDraw();},750);return;} // 벗어난 0.75초 뒤 순위·순서가 바뀌고, 0.75초 더 뒤 큰 글씨가 사라짐
+function countPop(j,d){if(cpJ!==j){const k=cpInp;popEnd(true);cpInp=k;cpJ=j;}cpD+=d;popDraw();popHold(1300);} // 입력이 1.3초 멈추면 끝난 것으로 보고 원래대로
+$("board").addEventListener("mouseleave",()=>{mouseIn=false;
+  if(cpJ!==null)return; // 입력 중이면 큰 글씨가 끝날 때(popEnd) 순위가 바뀜 - 벗어나는 것만으로는 아무 일도 없음
   unfreeze();});
 // 판을 클릭하거나 휠을 굴리면 바로 다음(이전) 페이지. 마우스가 판 위에 있는 동안은 자동 넘김이 멈춰 있음
 function goPage(d,to){const P=pages();if(P<2)return;page=to!==undefined?to:(page+d+P)%P;render();restartTimer();}
@@ -185,7 +186,7 @@ $("sTxtBg").oninput=e=>{const v=+e.target.value;S.txtBg={v,base:TXB};setTxtBg(v)
 $("sTxtBg").onchange=e=>e.target.blur();
 document.querySelectorAll("#sAbbrSeg [data-ab]").forEach(b=>b.onclick=()=>{S.show.abbr={v:b.dataset.ab==="1",base:!!CFG.show.abbr};page=0;restartTimer();save();render();});
 [["sBanned","banned"],["sBanPage","banPage"],["sLiked","liked"],["sRrShow","reroll"],["sTotal","total"],["sCredit","credit"],["sFx","fx"]].forEach(([id,k])=>$(id).onchange=e=>{S.show[k]={v:e.target.checked,base:!!CFG.show[k]};e.target.blur();page=0;restartTimer();save();if(k==="fx")applySkin();render();});
-$("sSkin").innerHTML=Object.entries(SKINS).map(([k,v])=>`<button type="button" role="radio" data-sk="${k}"><i style="background:${(v.t||CFG.theme||{}).acc||"#ff8a1f"}"></i><span>${v.n}</span></button>`).join("");
+$("sSkin").innerHTML=Object.entries(SKINS).filter(([k,v])=>!v.hide||k===curSkin()).map(([k,v])=>`<button type="button" role="radio" data-sk="${k}"><i style="background:${(v.t||CFG.theme||{}).acc||"#ff8a1f"}"></i><span>${v.n}</span></button>`).join("");
 $("sGradBox").onclick=e=>{const b=e.target.closest("[data-gr]");if(!b)return;S.grad={v:b.dataset.gr==="1",base:GRAD};b.blur();setGrad();save();render();};
 $("sSkin").onclick=e=>{const b=e.target.closest("[data-sk]");if(!b)return;S.skin={v:b.dataset.sk,base:CFG.skin||""};delete S.theme;b.blur();$("evTip").classList.add("hide");applySkin();save();render();};
 $("sCols").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;const c=b.dataset.col;
