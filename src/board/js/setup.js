@@ -5,7 +5,7 @@ const WEB=!!BOARD_WEB,WEB_BAD=!!(BOARD_WEB&&BOARD_WEB._bad);
 if(WEB&&!WEB_BAD){const img=CFG.avatarImg;CFG={};for(const k in BOARD_WEB)if(k[0]!=="_")CFG[k]=BOARD_WEB[k];if(!("avatarImg" in CFG))CFG.avatarImg=img;}
 // 2.0 전에 받은 파일에는 skin 설정이 없음 → 크리스마스 이벤트는 이런 예전 파일(업데이트한 판)에만 씌움
 const OLD_FILE=!Object.prototype.hasOwnProperty.call(CFG,"skin");
-const DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",theme:{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"},opacity:100,grad:true,currency:"원",unit:2000,spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],
+const DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",theme:{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"},opacity:100,rowOpacity:100,txtBg:100,grad:true,currency:"원",unit:2000,spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],
   meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"]}};
 for(const k in DEF){ if(CFG[k]===undefined) CFG[k]=DEF[k]; else if(DEF[k]&&typeof DEF[k]==="object"&&!Array.isArray(DEF[k])) CFG[k]=Object.assign({},DEF[k],CFG[k]); }
 const PREVIEW=!!CFG._preview;
@@ -66,13 +66,22 @@ if(!Array.isArray(S.rr)) S.rr=[false,false,false];
 if(typeof S.draw!=="boolean") S.draw=S.rr.some(Boolean);
 const save=()=>{if(PREVIEW||SIM)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // 편집창에서 바꾼 투명도·투표 불가 표시. 설정 페이지에서 그 값을 바꿔 새로 저장하면(base가 달라지면) 새 파일 값을 씀
+const clamp100=(v,d)=>Number.isFinite(+v)&&v!==null&&v!==""?Math.min(100,Math.max(0,+v)):d;
+const ROWOP=clamp100(CFG.rowOpacity,100),TXB=clamp100(CFG.txtBg,100); // 직업 칸 배경 진하기 / 글씨 뒤 배경 진하기 (설정 페이지·편집창 화면 탭). 기본은 모두 가장 진하게(100)
 if(S.op&&S.op.base!==OP) delete S.op;
+if(S.rowOp&&S.rowOp.base!==ROWOP) delete S.rowOp;
+if(S.txtBg&&S.txtBg.base!==TXB) delete S.txtBg;
 if(!S.show||typeof S.show!=="object") S.show={};
 for(const k of ["banned","banPage","liked","reroll","total","credit","abbr","fx"]) if(S.show[k]&&S.show[k].base!==!!CFG.show[k]) delete S.show[k];
 const curOp=()=>S.op&&Number.isFinite(S.op.v)?Math.min(100,Math.max(0,S.op.v)):OP;
 const curShow=k=>S.show[k]?!!S.show[k].v:!!CFG.show[k];
 const banPage=()=>EX.length>0&&curShow("banPage")&&!opt("only");
-setOp(curOp());
+// 직업 칸(투표 줄) 배경 진하기: 판 투명도와 별개. 편집창에서 바꾼 값 S.rowOp
+const setRowOp=v=>document.documentElement.style.setProperty("--row-a",v/100),curRowOp=()=>S.rowOp&&Number.isFinite(S.rowOp.v)?Math.min(100,Math.max(0,S.rowOp.v)):ROWOP;
+// 글씨 뒤 배경(제목·안내·합계·페이지 표시 등, 제작·버전 제외): 편집창 S.txtBg
+const curTxtBg=()=>S.txtBg&&Number.isFinite(S.txtBg.v)?Math.min(100,Math.max(0,S.txtBg.v)):TXB;
+const setTxtBg=v=>{document.documentElement.style.setProperty("--tb",v/100);document.getElementById("board").classList.toggle("tb",v>0);};
+setOp(curOp());setRowOp(curRowOp());setTxtBg(curTxtBg());
 // 줄·테두리 그라데이션(설정 grad, 끄면 단색): 편집창 꾸미기에서 바꾼 값 S.grad. 설정 페이지에서 바꿔 새로 저장하면(base가 달라지면) 새 파일 값
 const GRAD=CFG.grad!==false;if(S.grad&&S.grad.base!==GRAD) delete S.grad;
 const curGrad=()=>S.grad?!!S.grad.v:GRAD;

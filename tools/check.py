@@ -101,6 +101,9 @@ except Exception as e:
     bad(f"board-config JSON 오류: {e}")
 if not str(cfg.get("avatarImg", "")).startswith("data:image/"):
     bad("board-config에 기본 단풍잎(avatarImg)이 없음 (설정 페이지가 여기서 읽음)")
+_strip = lambda t: re.sub(r"\s+", "", t or "")
+if _strip(js_value(BRD, "DEF")) != _strip(js_value(IDX, "BOARD_DEF")):
+    bad("설정 페이지 BOARD_DEF(src/site/js/config.js)가 현황판 DEF(src/board/js/setup.js)와 다름 (바로 시작하기 주소 줄이기에 씀, 똑같이 맞출 것)")
 dkeys = set(re.findall(r'[{,]\s*([A-Za-z_]\w*)\s*:', js_value(BRD, "DEF") or "{}"))
 for k in cfg:
     if k not in dkeys and k != "v":

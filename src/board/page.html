@@ -29,8 +29,8 @@
   <div class="board" id="board">
     <div class="fx" id="fx"></div><div class="deco" id="deco"></div>
     <div class="head">
-      <div class="ava"><div id="ava"></div></div>
-      <div class="ttl"><div class="s" id="sub"></div><h1 id="title"></h1></div>
+      <div class="hl"><div class="ava"><div id="ava"></div></div>
+      <div class="ttl"><div class="s" id="sub"></div><h1 id="title"></h1></div></div>
       <div class="rrBig hide" id="rrBig"><small>리롤</small><b id="rrLeft"></b><small>회 남음</small></div>
       <div class="hbtns"><button class="hbtn" id="bReload" data-tip="판 새로 고침: 설정 페이지에서 받은 파일로 덮어썼다면 누르세요. 바로 적용되고 표는 그대로예요." aria-label="판 새로 고침"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></button><button class="gear hbtn" id="gear" data-tip="편집창 열기·닫기 (E)" aria-label="편집"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></button></div>
     </div>
@@ -49,15 +49,6 @@
     <div class="credit" id="credit"><span id="cver"></span><span>Maple Job Roulette Board</span></div>
     <div class="toast" id="toast"></div>
     <div class="pinPop updPop hide" id="updPop" role="dialog" aria-modal="true"><div class="pbox" id="updBox"></div></div>
-    <div class="pinPop hide" id="impPop" role="dialog" aria-modal="true" aria-labelledby="impT">
-      <div class="pbox">
-        <h3 id="impT"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> 표 수 불러오기</h3>
-        <div class="pmsg" id="impMsg">핀볼 형식(예: 아란*6,에반*4)을 붙여넣으면 직업별 표를 지금 표에 더해 줘요.</div>
-        <textarea id="impTxt" rows="4" placeholder="아란*6,에반*4"></textarea>
-        <div class="line"><button class="btn y" id="impGo" style="flex:1">표에 더하기</button></div>
-        <button class="btn s pclose" id="impClose">닫기</button>
-      </div>
-    </div>
     <div class="pinPop hide" id="pinPop" role="dialog" aria-modal="true" aria-labelledby="pinT">
       <div class="pbox">
         <h3 id="pinT"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> 추첨(핀볼)용 텍스트</h3>
@@ -84,15 +75,15 @@
   <div id="rrEdBox"><hr><h3><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg> 리롤 사용 처리</h3><div class="line" id="rrEdit"></div></div>
   <div class="inBar" id="inBar">
     <div class="line pkMove hide" id="pkMove"><span class="pkL">스트리머 픽 <b id="pkLeft"></b> 남음</span><button class="btn s" data-pm="1">+1표 넣기</button><button class="btn s" data-pm="5">+5</button><button class="btn s" data-pm="all">전부</button></div>
-    <div class="line dec"><span class="pk" id="pk"></span><button class="btn s" data-dv="1">−1표</button><button class="btn s" data-dv="5">−5표</button><button class="btn s" data-dv="10">−10표</button><button class="btn s ud" id="undo" data-tip="마지막 입력 취소" aria-label="마지막 입력 취소"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg></button></div>
+    <div class="line stgL"><span class="pk" id="pk"></span><span class="stg" id="stg"></span></div>
+    <div class="line dec"><span class="cur">빼기</span><button class="btn s" data-dv="10">−10표</button><button class="btn s" data-dv="5">−5표</button><button class="btn s" data-dv="1">−1표</button><button class="btn s" id="stgClr" title="만든 표수 지우기">비우기</button></div>
   <div class="line"><span class="cur" id="curLbl">원</span>
-    <button class="btn" data-v="1">+1표</button><button class="btn" data-v="5">+5표</button><button class="btn" data-v="10">+10표</button></div>
-  <div class="line" id="mesoRow"><span class="cur m">메소</span>
-    <button class="btn y" data-mv="1">+1표</button><button class="btn y" data-mv="5">+5표</button><button class="btn y" data-mv="10">+10표</button></div>
+    <button class="btn" data-v="10">+10표</button><button class="btn" data-v="5">+5표</button><button class="btn" data-v="1">+1표</button><button class="btn y" id="stgOk">확인</button></div>
   <div class="line seg" id="kindRow"><button data-k="c" id="kindC"></button><button data-k="m">메소 (억)</button></div>
   <div class="line amt"><input id="amt" type="number" min="0"><div class="pm"><button class="btn s st" id="amtDec" aria-label="금액 줄이기">−</button><button class="btn s st" id="amtInc" aria-label="금액 늘리기">+</button></div><button class="btn s ic" id="amtClr" title="금액 지우기" aria-label="금액 지우기"></button><button class="btn" id="addCustom"></button></div>
   <div class="amtTip" id="amtTip"></div>
-  <div class="line ub"><button class="btn s" id="impOpen">표 수 불러오기</button><button class="btn red" id="reset">투표 전체 초기화</button></div>
+  <div class="line redoBar hide" id="redoBar"></div>
+  <div class="line ub"><button class="btn red" id="reset">투표 전체 초기화</button><button class="btn s" id="impOpen">표 수 불러오기</button><button class="btn s" id="undo" data-tip="마지막 입력 취소" aria-label="직전 표 되돌리기"><svg class="i" aria-hidden="true"><use href="#i-undo"/></svg> 직전 표 되돌리기</button></div>
   </div>
   </div>
   <div class="tab hide vt" data-tab="view">
@@ -108,6 +99,8 @@
   <div class="line sc"><label>크기 배율</label><button class="btn s st" id="scDec" aria-label="배율 줄이기">−</button><input id="sScale" type="number" step="0.1" min="0.5" max="2.5"><button class="btn s st" id="scInc" aria-label="배율 키우기">+</button></div>
   <div class="amtTip" id="sizeTip"></div>
   <div class="line op"><label for="sOp">배경 투명도</label><div class="opw"><input id="sOp" type="range" min="0" max="100" step="5"><small class="l">투명</small><b id="sOpV"></b><small class="r">진하게</small></div></div>
+  <div class="line op"><label for="sTxtBg">글씨 뒤 배경</label><div class="opw"><input id="sTxtBg" type="range" min="0" max="100" step="5"><small class="l">없음</small><b id="sTxtBgV"></b><small class="r">진하게</small></div></div>
+  <div class="line op"><label for="sRowOp">직업 칸 투명도</label><div class="opw"><input id="sRowOp" type="range" min="0" max="100" step="5"><small class="l">투명</small><b id="sRowOpV"></b><small class="r">진하게</small></div></div>
   <div class="vh">판에 표시할 것</div>
   <div class="line seg vseg" id="sAbbrSeg" title="데슬·엔버·나로처럼 판에 줄여서 보여요 (편집창 버튼·추첨용 텍스트는 그대로)"><span>직업 이름</span><button data-ab="1">줄여 쓰기</button><button data-ab="0">원본으로</button></div>
   <div class="line chk"><span>아래에 표시</span><label id="sBanBox"><input id="sBanned" type="checkbox">투표 불가</label><label id="sLkBox"><input id="sLiked" type="checkbox">선호 직업</label><label id="sRrBox"><input id="sRrShow" type="checkbox">리롤</label></div>
@@ -127,6 +120,15 @@
   <div class="line seg vseg" id="sGradBox"><span>줄·테두리</span><button data-gr="1">그라데이션</button><button data-gr="0">단색</button></div>
   <div class="line chk"><span>움직이는 장식</span><label class="w" style="width:auto"><input id="sFx" type="checkbox">눈·꽃잎·별·전구 깜빡임</label></div>
   </div>
+    <div class="pinPop hide" id="impPop" role="dialog" aria-modal="true" aria-labelledby="impT">
+      <div class="pbox">
+        <h3 id="impT"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> 표 수 불러오기</h3>
+        <div class="pmsg" id="impMsg">핀볼 형식(예: 아란*6,에반*4)을 붙여넣으면 직업별 표를 지금 표에 더해 줘요.</div>
+        <textarea id="impTxt" rows="4" placeholder="아란*6,에반*4"></textarea>
+        <div class="line"><button class="btn y" id="impGo" style="flex:1">표에 더하기</button></div>
+        <button class="btn s pclose" id="impClose">닫기</button>
+      </div>
+    </div>
 </div>
 
 <script>

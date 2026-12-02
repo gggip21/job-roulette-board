@@ -26,7 +26,7 @@ function fill(){
   $("skins").innerHTML=SKINS.map(([id,n,t])=>{const c=t||PRESETS[0][1];return `<button type="button" data-skin="${id}" class="${(F.skin||"")===id?"on":""}"><svg class="skIc" viewBox="0 0 24 24" aria-hidden="true">${SKIN_IC[id]||""}</svg>${n}</button>`;}).join("");
   $("colorBox").classList.toggle("hide",!!F.skin);$("gradRow").classList.toggle("hide",!!F.skin);$("colorLock").classList.toggle("hide",!F.skin);
   $("presets").innerHTML=PRESETS.map(([n,t],i)=>`<button type="button" data-p="${i}" class="${JSON.stringify(t)===JSON.stringify(F.theme)?"on":""}"><i style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></i>${n}</button>`).join("");
-  ["acc","hi","pt","bg"].forEach(k=>$("c_"+k).value=F.theme[k]); $("opacity").value=F.opacity;$("opacityV").textContent=F.opacity+"%"; document.querySelectorAll("#grad button").forEach(b=>b.classList.toggle("on",(b.dataset.g==="1")===(F.grad!==false)));
+  ["acc","hi","pt","bg"].forEach(k=>$("c_"+k).value=F.theme[k]); $("opacity").value=F.opacity;$("opacityV").textContent=F.opacity+"%";$("rowOpacity").value=F.rowOpacity;$("rowOpacityV").textContent=F.rowOpacity+"%";$("txtBg").value=F.txtBg;$("txtBgV").textContent=F.txtBg+"%"; document.querySelectorAll("#grad button").forEach(b=>b.classList.toggle("on",(b.dataset.g==="1")===(F.grad!==false)));
   const std=["원","치즈","별풍선"].includes(F.currency); $("curSel").value=std?F.currency:"_"; $("curTxt").value=std?"":F.currency; $("curTxt").classList.toggle("hide",std);
   $("unit").value=F.unit; document.querySelectorAll(".curE").forEach(e=>e.textContent=F.currency); $("curEcho").textContent=F.currency;
   $("spOn").checked=spG().some(g=>g.jobs.length)||!!F._spOpen; $("spOpts").classList.toggle("off",!$("spOn").checked); fillSp(); banChips();
@@ -72,6 +72,8 @@ $("presets").onclick=e=>{const b=e.target.closest("[data-p]");if(b)upd(()=>F.the
 ["acc","hi","pt","bg"].forEach(k=>$("c_"+k).oninput=e=>upd(()=>{F.theme={...F.theme,[k]:e.target.value};document.querySelectorAll("#presets button").forEach(b=>b.classList.remove("on"));}));
 $("grad").onclick=e=>{const b=e.target.closest("[data-g]");if(b)upd(()=>F.grad=b.dataset.g==="1",true);};
 $("opacity").oninput=e=>upd(()=>{F.opacity=+e.target.value;$("opacityV").textContent=F.opacity+"%";});
+$("rowOpacity").oninput=e=>upd(()=>{F.rowOpacity=+e.target.value;$("rowOpacityV").textContent=F.rowOpacity+"%";});
+$("txtBg").oninput=e=>upd(()=>{F.txtBg=+e.target.value;$("txtBgV").textContent=F.txtBg+"%";});
 $("curSel").onchange=e=>upd(()=>{F.currency=e.target.value==="_"?($("curTxt").value||"포인트"):e.target.value;},true);
 $("curTxt").oninput=e=>upd(()=>{F.currency=e.target.value||"포인트";document.querySelectorAll(".curE").forEach(x=>x.textContent=F.currency);$("curEcho").textContent=F.currency;});
 $("unit").onchange=e=>upd(()=>F.unit=Math.max(1,+e.target.value||1),true);

@@ -6,3 +6,6 @@ const BANNERS={
            title:"흉성,<br>배율대로 잡아보자", meta:"메이플 인벤 팁과노하우<br>조회 2.7만+ · 추천 59+ · 댓글 150+", until:"" }
 };
 /* ================================================================================== */
+/* 현황판 setup.js의 DEF(기본 설정)와 똑같이 둘 것 (tools/check.py가 비교). 바로 시작하기 주소에 기본값과 다른 항목만 넣어 짧게 만들 때 씀 */
+const BOARD_DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",theme:{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"},opacity:100,rowOpacity:100,txtBg:100,grad:true,currency:"원",unit:2000,spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],
+  meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"]}};

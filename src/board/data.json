@@ -9,7 +9,7 @@
 "skins":{
 "":{"n":"기본"},
 "xmas":{"n":"크리스마스","t":{"acc":"#e5383b","hi":"#ffd166","pt":"#2ec27e","bg":"#1b1f2a"},"font":"https://fonts.googleapis.com/css2?family=Jua&display=swap","fx":"snow"},
-"snow":{"n":"겨울 눈","t":{"acc":"#7cc6ff","hi":"#ffffff","pt":"#b8e1ff","bg":"#16202e"},"font":"https://fonts.googleapis.com/css2?family=Gowun+Dodum:wght@400;700&display=swap","fx":"snow"},
+"snow":{"n":"겨울 눈","t":{"acc":"#7cc6ff","hi":"#ffffff","pt":"#b8e1ff","bg":"#0e1621"},"font":"https://fonts.googleapis.com/css2?family=Gowun+Dodum:wght@400;700&display=swap","fx":"snow"},
 "retro":{"n":"레트로 픽셀","t":{"acc":"#ff4f9a","hi":"#ffe14f","pt":"#4ff0c8","bg":"#141026"},"font":"https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"},
 "newyear":{"n":"새해·설날","t":{"acc":"#d7263d","hi":"#f2c14e","pt":"#3fa34d","bg":"#2a1416"},"font":"https://fonts.googleapis.com/css2?family=Gugi&display=swap","fx":"spark"},
 "sakura":{"n":"봄 벚꽃","t":{"acc":"#ff8fb3","hi":"#fff0f5","pt":"#9be08a","bg":"#2a1c26"},"font":"https://fonts.googleapis.com/css2?family=Yeon+Sung&display=swap","fx":"petal"},

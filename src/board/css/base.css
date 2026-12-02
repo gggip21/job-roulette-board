@@ -13,6 +13,7 @@ body{overflow:hidden}
 .ava{width:54px;height:54px;border-radius:50%;flex:none;padding:3px;background:conic-gradient(var(--acc),var(--hi),var(--acc));display:grid;place-items:center}
 .board.solid:before,.board.solid .ava{background:var(--acc)}
 .ava div{width:100%;height:100%;border-radius:50%;background:rgb(var(--bg-rgb)) center/cover no-repeat;display:grid;place-items:center;font-family:'Black Han Sans';font-size:22px;color:var(--acc)}
+.hl{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
 .ttl{flex:1;min-width:0}
 .board.drawing .rule{display:none}
 .board.drawing .toast{top:92px;right:auto;left:50%;transform:translate(-50%,-6px)}.board.drawing .toast.show{transform:translate(-50%,0)}.board.drawing .head{margin-bottom:14px}
@@ -56,7 +57,7 @@ body{overflow:hidden}
 .pager i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18);display:inline-block}
 .pager i.on{background:var(--acc);width:18px;border-radius:4px}
 .row{position:relative;display:grid;grid-template-columns:19px minmax(0,1fr) auto;align-items:center;gap:5px;padding:0 8px 0 7px;
-  background:var(--panel);border-radius:12px;overflow:hidden;border:1px solid transparent}
+  background:linear-gradient(var(--panel),var(--panel)),rgba(var(--bg-rgb),var(--row-a,.65));border-radius:12px;overflow:hidden;border:1px solid transparent} /* 투표 칸 배경은 화면 탭 투명도와 무관하게 일정 */
 .row .bar{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(var(--acc-rgb),.06),rgba(var(--acc-rgb),.28) 55%,rgba(var(--acc-rgb),.75));transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .row>*:not(.bar){position:relative}
 .row.first{border-color:rgba(var(--acc-rgb),.6);box-shadow:0 0 16px rgba(var(--acc-rgb),.22)}
@@ -132,3 +133,29 @@ body{overflow:hidden}
 /* 추첨 모드: 판 바깥에 포인트 색 테두리(방송에도 나옴) */
 .board.drawing{outline:4px solid rgba(var(--pt-rgb),1);outline-offset:2px;animation:drawGlow 2.2s ease-in-out infinite}
 @keyframes drawGlow{50%{outline-color:rgba(var(--pt-rgb),.4)}}
+
+/* 판에서 −/+ : 그 칸 글씨가 잠깐 사라지고 득표수만 크게 */
+.row.cp .rank,.row.cp .name,.row.cp .val .c,.row.cp .val .p{visibility:hidden}
+.cpop{position:absolute;z-index:6;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-family:'Black Han Sans',sans-serif;font-size:30px;line-height:1;color:var(--txt);text-shadow:0 0 6px rgba(0,0,0,.8),0 2px 3px rgba(0,0,0,.85);pointer-events:none}
+
+/* 편집창·자동으로 표가 들어올 때: 판 전체가 어두워지고 가운데 칩 */
+.fxdim{position:absolute;inset:0;z-index:5;border-radius:inherit;background:rgba(6,5,12,.8);pointer-events:none;opacity:0}
+.fxchips{position:absolute;inset:0;z-index:6;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px;padding:0 14px;pointer-events:none}
+.fxchips.m .fxchip{padding:7px 16px}.fxchips.m .fxchip b{font-size:20px}.fxchips.m .fxchip span{font-size:22px}
+.fxchips.m2 .fxchip{padding:4px 10px}.fxchips.m2 .fxchip b{font-size:14px}.fxchips.m2 .fxchip span{font-size:16px}
+.fxchip{position:relative;display:flex;align-items:baseline;gap:10px;padding:12px 24px;border-radius:999px;background:var(--acc);color:var(--on-acc);font-family:'Black Han Sans',sans-serif;white-space:nowrap;box-shadow:0 8px 28px rgba(0,0,0,.55);pointer-events:none;opacity:0;will-change:transform}
+.fxchip b{font-size:30px;font-weight:400}.fxchip span{font-size:34px}
+.cpop small{font-size:1em;margin-left:6px;color:var(--hi)}
+.row.dl .val .p{display:none}.row .val .c small{font-size:1em;margin-left:3px;color:var(--hi)}
+.cpop b{font-weight:400;margin-right:8px;color:var(--hi)}
+/* 글씨 뒤 배경(화면 탭 "글씨 뒤 배경"): 제목·부제·안내 알약·총 득표·합계·페이지 표시·섹션 제목·선호/불가 목록. 제작·버전(.credit)은 제외 */
+.board.tb .hl{flex:0 1 auto;padding:6px 20px 6px 8px;border-radius:999px;background:rgba(var(--bg-rgb),var(--tb))} /* 프로필·부제·제목을 알약 하나로 */
+.board.tb .sec,.board.tb .rrBig{padding:3px 9px;border-radius:10px;background:rgba(var(--bg-rgb),var(--tb))}
+.board.tb .pill,.board.tb .ban span{background:linear-gradient(rgba(var(--bg-rgb),var(--tb)),rgba(var(--bg-rgb),var(--tb))),var(--panel)}
+.board.tb .sec{width:fit-content}
+.board.tb .foot{padding:8px 12px;border-top:0;border-radius:12px;background:rgba(var(--bg-rgb),var(--tb))} /* 총 득표·디데이·합계를 한 칸으로 묶음 */
+/* 리롤 제목은 가운데. 글씨 뒤 배경이 켜져 있으면 리롤·선호 직업·투표 불가 직업은 제목과 내용을 한 상자로 묶어 같은 투명도로 (D66) */
+#rrBox .sec{justify-content:center}#rrBox .sec:after{display:none}
+.board.tb #rrBox,.board.tb #lkBox,.board.tb #exBox{margin-top:12px;padding:9px 12px 10px;border-radius:14px;background:rgba(var(--bg-rgb),var(--tb))}
+.board.tb #rrBox .sec,.board.tb #lkBox .sec,.board.tb #exBox .sec{margin:0 0 7px;padding:0;background:none;width:auto}
+.board.tb #lkBox .ban span,.board.tb #exBox .ban span{background:var(--panel)}

@@ -2,7 +2,13 @@
 const outCfg=()=>{const cfg=JSON.parse(JSON.stringify(F)); delete cfg._spOpen; const used=spG().map(g=>({...g,jobs:g.jobs.filter(x=>!F.banned.includes(x))})).filter(g=>g.jobs.length);cfg.spJobs=used.length?used[0].jobs:[];cfg.spUnit=used.length?used[0].unit:F.spUnit;cfg.spMore=used.slice(1); cfg.reroll.costs=cfg.reroll.costs.slice(0,3);return cfg;};
 // 바로 시작하기: 설정을 주소의 # 뒤에 넣음(# 뒤는 서버로 가지 않음). 기본 프로필 그림은 현황판에 들어 있어서 뺌
 const b64u=t=>{const u=new TextEncoder().encode(t);let b="";for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");};
-const webUrl=()=>{const c=outCfg();if(c.avatarImg===LEAF)delete c.avatarImg;const u=new URL("roulette-board.html",location.href);u.search="";u.hash="";return u.href+"#c="+b64u(JSON.stringify(c));};
+// 현황판은 빠진 항목을 기본 설정(DEF)으로 채우므로, 기본값과 다른 항목만 주소에 넣음(주소가 훨씬 짧아짐). 객체는 안쪽 항목까지 따로 비교
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+const slimCfg=c=>{const o={v:c.v};for(const k in c){if(k==="v")continue;const d=BOARD_DEF[k];
+  if(!(k in BOARD_DEF)){o[k]=c[k];continue;}
+  if(isObj(c[k])&&isObj(d)){const s={};for(const x in c[k])if(!same(c[k][x],d[x]))s[x]=c[k][x];if(Object.keys(s).length)o[k]=s;}
+  else if(!same(c[k],d))o[k]=c[k];}return o;};
+const webUrl=()=>{const c=outCfg();if(c.avatarImg===LEAF)delete c.avatarImg;const u=new URL("roulette-board.html",location.href);u.search="";u.hash="";return u.href+"#c="+b64u(JSON.stringify(slimCfg(c)));};
 const webCopy=()=>{const v=$("webUrl").value,done=ok=>{$("webBox").classList.remove("changed");toast(ok?`주소를 복사했어요 · ${document.body.classList.contains("fs")?"프릭샷":"OBS"} 브라우저 소스 URL에 붙여 넣으세요`:"주소 칸을 눌러 Ctrl+C로 복사해 주세요",ok?3200:3000);};
   const old=()=>{const i=$("webUrl");i.focus();i.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}done(ok);};
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(v).then(()=>done(true),old);else old();};
