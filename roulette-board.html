@@ -39,7 +39,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.5.2",BOARD_BUILD=44;
+var BOARD_VER="2.6.0",BOARD_BUILD=45;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -65,7 +65,7 @@ var BOARD_WEB=null;
       f.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:transparent;color-scheme:normal";f.srcdoc=html;document.body.style.margin="0";document.body.appendChild(f);
       f.onload=function(){if(!okd)return fail();try{f.contentWindow.focus()}catch(e){}};});
   }catch(e){}
-})();
+})();
 </script>
 <style>
 :root{--w:420px;--acc:#ff6153;--acc2:#e8453a;--hi:#fff09a;--pt:#5ce6b0;--acc-rgb:255,97,83;--hi-rgb:255,240,154;--pt-rgb:92,230,176;--bg-rgb:24,22,44;--on-acc:#fff;
@@ -578,7 +578,7 @@ body{overflow:hidden}
 .sk-neon .ban span{background:transparent;box-shadow:0 0 6px rgba(255,77,94,.4)}.sk-neon .ban.lk span{box-shadow:0 0 6px rgba(255,111,163,.45)}
 .sk-paper .ban span{border-radius:3px;border-style:dashed;transform:rotate(-1deg)}.sk-paper .ban span:nth-child(2n){transform:rotate(1deg)}
 .sk-paper .ban span{color:#a33a3a}.sk-paper .ban.lk span{color:#b0446e}
-.credit{text-align:right;margin:8px -4px -8px 0;font-size:9px;font-weight:700;color:var(--sub);opacity:.45;letter-spacing:.3px}
+.credit{display:flex;justify-content:space-between;align-items:baseline;margin:8px -4px -8px 0;font-size:9px;font-weight:700;color:var(--sub);opacity:.45;letter-spacing:.3px}
 .toast{position:absolute;right:16px;top:16px;background:var(--acc);color:var(--on-acc);font-weight:900;font-size:14px;padding:6px 12px;border-radius:999px;
   opacity:0;transform:translateY(-6px);transition:.3s;pointer-events:none;box-shadow:0 4px 14px rgba(var(--acc-rgb),.45);z-index:3}
 .toast.show{opacity:1;transform:none}
@@ -635,7 +635,7 @@ body.edit .editor{display:block}
 /* 체크 칸: 하나씩 칸 모양, 켜진 칸은 주황 테두리 (가시성) */
 .editor .chk{flex-wrap:wrap;row-gap:6px}.editor .chk label{border:1px solid #3d3a5a;background:#2a2844;border-radius:8px;padding:6px 10px;font-weight:700;transition:border-color .15s,background .15s}
 .editor .chk label:hover{border-color:#5a5680}.editor .chk label:has(input:checked){border-color:var(--acc);background:rgba(var(--acc-rgb),.16)}
-.op label,.op small{flex:none}.op small{font-size:11px;color:var(--sub)}.op #sOp{flex:1;min-width:0;padding:0;accent-color:var(--acc);cursor:pointer}.op b{flex:0 0 42px;text-align:right;font-size:13px}
+.op label{flex:none}
 #pinCopy{display:inline-flex;align-items:center;justify-content:center;gap:5px}#pinCopy svg{flex:none}
 /* 집계 완료를 누르면 뜨는 추첨용 복사 창 */
 .pinPop{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;border-radius:inherit;background:rgba(8,6,14,.55)}
@@ -742,6 +742,16 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .jg .chips.rc .rbox{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px;padding:2px;border:1px solid var(--acc);border-radius:9px;background:rgba(var(--acc-rgb),.08)}.jg .chips.rc .rbox .more{font-size:11px;font-weight:700;color:var(--sub);padding:0 4px}
 .chz .chzPl{margin:6px 0 4px}.chz .chzPl small{font-size:11px;font-weight:800;margin-left:4px;padding:0 6px;border-radius:9px;background:var(--acc);color:#12131c;opacity:1}
 .chzP2{margin-top:10px;padding:9px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}.chzP2 .ph{display:flex;align-items:center;gap:6px}.chzP2 .ph b{color:var(--acc);font-size:13px}.chzP2 .pn{font-size:11px;font-weight:800;padding:0 7px;border-radius:9px;background:var(--acc);color:#12131c}
+
+.vh{font-size:12px;font-weight:900;color:var(--hi);margin:16px 0 8px;padding-top:10px;border-top:1px solid var(--line);letter-spacing:.02em}.vtop{display:flex;justify-content:center;margin:0 0 12px}.vtop .btn{flex:0 0 auto;width:62%;padding:7px 10px}
+.vt .vh{margin-top:14px}.vt .vtop+.vh{margin-top:0;padding-top:0;border-top:0}
+.vt .line>.lb,.vt .line>label:first-child,.vt .chk>span:first-child{flex:0 0 92px;width:92px;margin:0}.vt .line>label.l2{flex:0 0 auto;width:auto}
+.vt .line.chk{display:grid;grid-template-columns:92px repeat(3,minmax(0,1fr));column-gap:5px;row-gap:6px}.vt .line.chk>span{width:auto}.vt .line.chk>label{justify-self:stretch;min-width:0;white-space:nowrap;padding:6px 7px;gap:4px;font-size:12.5px}.vt .line.chk>label.w{grid-column:2/4;justify-self:start;width:152px;box-sizing:border-box}.vt .line.chk:not(:has(>label:not(.hide))){display:none}.vt .line.chk>label.hide{display:none}
+.vt .vseg{display:grid;grid-template-columns:92px 1fr 1fr;align-items:center;padding:3px 0;background:none;border:0}.vt .vseg>span{color:var(--sub);font-weight:700}.vt .vseg button{border:1px solid #3d3a5a;background:#2a2844;margin-left:5px;padding:7px 4px}.vt .vseg button.on{border-color:var(--acc);background:var(--acc)}
+.vf{margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}.vf .line{margin-bottom:0}.vf .line:has(.hide:only-child){display:none}.vf .tip{margin-top:6px}
+.vt #sizeTip{font-size:14px;text-align:center;margin:8px 0 14px;padding-left:98px;color:var(--sub)}.vt #sizeTip b{font-size:15px;font-weight:900;color:var(--txt)}
+.opw{position:relative;flex:1;height:40px;min-width:0}.opw #sOp{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:0;padding:0;background:linear-gradient(90deg,rgba(var(--acc-rgb),.06),rgba(var(--acc-rgb),.75));border:1px solid #3d3a5a;border-radius:11px;cursor:pointer;outline:0}.opw #sOp::-webkit-slider-runnable-track{-webkit-appearance:none;height:38px;background:transparent}.opw #sOp::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:38px;border-radius:9px;background:#fff;border:2px solid var(--acc);box-shadow:0 0 0 1px rgba(0,0,0,.4)}.opw #sOp::-moz-range-track{height:38px;background:transparent}.opw #sOp::-moz-range-thumb{width:18px;height:34px;border-radius:9px;background:#fff;border:2px solid var(--acc)}.opw small,.opw b{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;color:#fff;text-shadow:-1px 0 #14122a,1px 0 #14122a,0 -1px #14122a,0 1px #14122a;font-size:12px;font-weight:900}.opw .l{left:32px}.opw .r{right:32px}.opw b{left:50%;transform:translate(-50%,-50%);padding:2px 9px;border-radius:10px;background:rgba(20,18,42,.88);border:1px solid #4a4670;font-size:13px;text-shadow:none}
+.vt #sColLock{margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -767,7 +777,7 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
     </div>
     <div id="lkBox"><div class="sec">선호 직업</div><div class="ban lk" id="liked"></div></div>
     <div id="exBox"><div class="sec">투표 불가 직업</div><div class="ban" id="excl"></div></div>
-    <div class="credit" id="credit">Maple Job Roulette Board</div>
+    <div class="credit" id="credit"><span id="cver"></span><span>Maple Job Roulette Board</span></div>
     <div class="toast" id="toast"></div>
     <div class="pinPop updPop hide" id="updPop" role="dialog" aria-modal="true"><div class="pbox" id="updBox"></div></div>
     <div class="pinPop hide" id="impPop" role="dialog" aria-modal="true" aria-labelledby="impT">
@@ -816,30 +826,37 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
   <div class="line ub"><button class="btn s" id="impOpen">표 수 불러오기</button><button class="btn red" id="reset">투표 전체 초기화</button></div>
   </div>
   </div>
-  <div class="tab hide" data-tab="view">
+  <div class="tab hide vt" data-tab="view">
+  <div class="vtop"><button class="btn s" id="reload"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg> 판 새로 고침</button></div>
+  <div class="vh">제목</div>
   <div class="line"><label for="sTitle" class="lb">제목</label><input id="sTitle" maxlength="30"></div>
   <div class="line"><label for="sSub" class="lb">부제</label><input id="sSub" maxlength="40" placeholder="비우면 숨김"></div>
-  <div class="line"><label>한 페이지 개수</label><input id="sTop" type="number" min="2" max="40" step="2"><label>넘김 간격(초)</label><input id="sSec" type="number" min="2" max="60"></div>
-  <div class="line chk"><span>상위만 보기</span><label><input id="sOnly" type="checkbox">페이지 없이 상위 개수만</label></div>
+  <div class="vh">페이지</div>
+  <div class="line"><label>한 페이지 개수</label><input id="sTop" type="number" min="2" max="40" step="2"><label class="l2">넘김 간격(초)</label><input id="sSec" type="number" min="2" max="60"></div>
+  <div class="line chk"><span>상위만 보기</span><label class="w" title="페이지 넘김 없이 상위 개수만 보여요"><input id="sOnly" type="checkbox">상위 한 페이지만 표시</label></div>
+  <div class="line chk" id="sBanPageBox"><span>투표 불가 직업</span><label class="w"><input id="sBanPage" type="checkbox">페이지로 추가</label></div>
+  <div class="vh">크기와 배경</div>
   <div class="line sc"><label>크기 배율</label><button class="btn s st" id="scDec" aria-label="배율 줄이기">−</button><input id="sScale" type="number" step="0.1" min="0.5" max="2.5"><button class="btn s st" id="scInc" aria-label="배율 키우기">+</button></div>
   <div class="amtTip" id="sizeTip"></div>
-  <div class="line op"><label for="sOp">배경 투명도</label><small>투명</small><input id="sOp" type="range" min="0" max="100" step="5"><small>진하게</small><b id="sOpV"></b></div>
-  <div class="line chk" id="sBanBox"><span>투표 불가 직업</span><label><input id="sBanned" type="checkbox">판 아래에 표시</label><label><input id="sBanPage" type="checkbox">페이지 표시</label></div>
-  <div class="line chk" id="sRrBox"><span>리롤</span><label><input id="sRrShow" type="checkbox">투표 중에도 판에 표시</label></div>
-  <div class="line chk" id="sLkBox"><span>선호 직업</span><label><input id="sLiked" type="checkbox">판 아래에 표시</label></div>
-  <div class="line chk"><span>그 외</span><label><input id="sTotal" type="checkbox">총 후원 금액</label><label><input id="sCredit" type="checkbox">제작 표시</label></div>
-  <div class="line chk"><span>직업 이름</span><label title="데슬·엔버·나로처럼 판에 줄여서 보여요 (편집창 버튼·추첨용 텍스트는 그대로)"><input id="sAbbr" type="checkbox">판에 줄여 쓰기</label></div>
+  <div class="line op"><label for="sOp">배경 투명도</label><div class="opw"><input id="sOp" type="range" min="0" max="100" step="5"><small class="l">투명</small><b id="sOpV"></b><small class="r">진하게</small></div></div>
+  <div class="vh">판에 표시할 것</div>
+  <div class="line seg vseg" id="sAbbrSeg" title="데슬·엔버·나로처럼 판에 줄여서 보여요 (편집창 버튼·추첨용 텍스트는 그대로)"><span>직업 이름</span><button data-ab="1">줄여 쓰기</button><button data-ab="0">원본으로</button></div>
+  <div class="line chk"><span>아래에 표시</span><label id="sBanBox"><input id="sBanned" type="checkbox">투표 불가</label><label id="sLkBox"><input id="sLiked" type="checkbox">선호 직업</label><label id="sRrBox"><input id="sRrShow" type="checkbox">리롤</label></div>
+  <div class="line chk"><span>그 외</span><label><input id="sTotal" type="checkbox">총 후원 금액</label><label title="판 오른쪽 아래 제작 표시와 왼쪽 아래 버전"><input id="sCredit" type="checkbox">제작·버전</label></div>
+  <div class="vf">
   <div class="line"><button class="btn s hide" id="liveBack"></button></div>
-  <div class="line"><button class="btn s" id="reload"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg> 판 새로 고침</button></div>
   <div class="tip">버전 <b id="verNow"></b></div>
   </div>
-  <div class="tab hide" data-tab="look">
+  </div>
+  <div class="tab hide vt" data-tab="look">
   <div class="amtTip hide" id="evTip"><b>크리스마스 이벤트 스킨</b>을 끄려면 아래 스킨을 <b>기본</b>(또는 다른 스킨)으로 바꾸세요.</div>
-  <div class="line" style="align-items:flex-start"><span class="lb" style="padding-top:6px">스킨</span><div class="skins" id="sSkin" role="radiogroup" aria-label="스킨"></div></div>
-  <div class="line" id="sColBox" style="align-items:flex-start"><label class="lb" style="padding-top:6px">색</label><div class="cols" id="sCols"></div></div>
-  <div class="line chk" id="sGradBox"><span>줄·테두리</span><label><input id="sGrad" type="checkbox">그라데이션</label></div>
+  <div class="vh first">스킨</div>
+  <div class="skins" id="sSkin" role="radiogroup" aria-label="스킨"></div>
+  <div id="sColBox"><div class="vh">색</div><div class="cols" id="sCols"></div></div>
   <div class="amtTip hide" id="sColLock">이 스킨은 색이 정해져 있어요.</div>
-  <div class="line chk"><span>움직이는 장식</span><label><input id="sFx" type="checkbox">눈·꽃잎·별·전구 깜빡임</label></div>
+  <div class="vh">줄·장식</div>
+  <div class="line seg vseg" id="sGradBox"><span>줄·테두리</span><button data-gr="1">그라데이션</button><button data-gr="0">단색</button></div>
+  <div class="line chk"><span>움직이는 장식</span><label class="w" style="width:auto"><input id="sFx" type="checkbox">눈·꽃잎·별·전구 깜빡임</label></div>
   </div>
 </div>
 
@@ -923,7 +940,7 @@ setOp(curOp());
 const GRAD=CFG.grad!==false;if(S.grad&&S.grad.base!==GRAD) delete S.grad;
 const curGrad=()=>S.grad?!!S.grad.v:GRAD;
 const setGrad=()=>document.getElementById("board").classList.toggle("solid",!curGrad());
-setGrad();
+setGrad();
 // ===== 스킨 (목록·색·글꼴·움직이는 장식은 맨 위 board-data, 장식 그림은 skinDeco, 모양은 .sk-이름 CSS) =====
 const SKINS=BD.skins;
 const FXN={snow:24,petal:14,leaf:12,bubble:14,star:30,spark:14};
@@ -1069,18 +1086,18 @@ function render(flash){
   const T=curShow("total"), sumRow=(c,k,v,t)=>`<span class="k ${c}">${esc(k)}</span><span class="v ${c}">${fmt(v)}표</span>${T?`<span>${t}</span>`:""}`;
   $("sum").classList.toggle("amt3",T);
   $("sum").innerHTML=!T&&!MESO?`<span>참여 직업</span><span class="v">${arr.filter(x=>x[1]>0).length}개</span>`:sumRow("","후원",arr.reduce((n,x)=>n+cV(x[0]),0),fmt(total)+CUR)+(MESO?sumRow("m","메소",arr.reduce((n,x)=>n+mV(x[0]),0),fmt(mesoTotal)+"억"):"");
-  const off=page*top, shown=arr.slice(off,off+top), rows=Math.ceil(top/2), isBan=banPage()&&page===pages()-1;
+  const off=page*top, more=opt("only")?arr.slice(top-1):[], moreN=more.filter(x=>x[1]>0).length, hasMore=opt("only")&&arr.slice(top).some(x=>x[1]>0), moreV=more.reduce((n,x)=>n+x[1],0), shown=hasMore?arr.slice(0,top-1):arr.slice(off,off+top), rows=Math.ceil(top/2), isBan=banPage()&&page===pages()-1;
   $("list").style.setProperty("--rows",rows); $("list").style.height=Math.max(rows*42+(rows-1)*5,banPage()?30+Math.ceil(EX.length/3)*35:0)+"px";
   $("list").classList.toggle("banpage",!!isBan);
   if(isBan) $("list").innerHTML=`<div class="bhead">${BAN} 투표 불가 직업 <small>이 직업들은 투표할 수 없어요</small></div>`+EX.map(j=>`<div class="brow">${BAN}<span>${disp(j)}</span></div>`).join("");
   else $("list").innerHTML=shown.length?shown.map(([j,vt],k)=>{const rk=frozen&&frozenR[j]?frozenR[j]:rankOf(arr,off+k),pct=votes?(vt/votes*100).toFixed(1):"0.0";
     return `<div class="row${rk===1&&vt?" first":""}${j===flash?" flash":""}${j===hovJ?" hv":""}" data-j="${j}"><div class="bar" style="width:${vt/max*100}%"></div>
       <div class="rank">${rk}</div><div class="name">${disp(j)}${LKROW.includes(j)?HEART:""}</div>
-      <div class="val"><span class="c">${fmt(vt)}표</span><span class="hbw"><button class="hb" data-hj="${j}" data-hd="-1" title="1표 빼기">−</button><button class="hb" data-hj="${j}" data-hd="1" title="1표 더하기">+</button></span><span class="p">${pct}%</span></div></div>`;}).join("")
+      <div class="val"><span class="c">${fmt(vt)}표</span><span class="hbw"><button class="hb" data-hj="${j}" data-hd="-1" title="1표 빼기">−</button><button class="hb" data-hj="${j}" data-hd="1" title="1표 더하기">+</button></span><span class="p">${pct}%</span></div></div>`;}).join("")+(hasMore?`<div class="row more"><div class="rank">…</div><div class="name">외 ${moreN}개</div><div class="val"><span class="p">${votes?(moreV/votes*100).toFixed(1):"0.0"}%</span></div></div>`:"")
     :`<div class="empty">아직 투표가 없어요<br><b>${fmt(UNIT)}${esc(CUR)}</b>${MESO?` 또는 <b>${fmt(MU)}억 메소</b>`:""} 후원 + 원하는 직업으로 참여!<button class="eAdd" data-open="1" title="편집창 열기 (E)" aria-label="편집창 열기">+</button></div>`;
   const P=pages();
   $("pager").innerHTML=(P>1?Array.from({length:P},(_,i)=>`<i class="${i===page?"on":""}"></i>`).join(""):"")+
-    `<span>${isBan?"투표 불가 직업":arr.length?`${rankOf(arr,off)}~${rankOf(arr,Math.min(off+top,arr.length)-1)}위 / ${arr.length}개 직업`:"투표 현황"}</span>`;
+    `<span>${isBan?"투표 불가 직업":arr.length?`${rankOf(arr,off)}~${rankOf(arr,hasMore?top-2:Math.min(off+top,arr.length)-1)}위 / ${arr.length}개 직업`:"투표 현황"}</span>`;
   $("rr").style.setProperty("--rrn",RRN);$("rr").style.setProperty("--rrw",RRN>=3?"1fr":RRN===2?"calc((100% - 12px)/3)":"calc((100% - 6px)/2)");
   const rrGot=S.draw&&nextI>=0?Math.max(0,+S.rrAmt||0):0,rrCost=nextI>=0?Math.max(0,+CFG.reroll.costs[nextI]||0):0;
   $("rr").innerHTML=rrA.map((u,i)=>`<div class="${u?"used":(i===nextI?"next":"")}${i===popI?" pop":""}">${i===nextI&&rrGot?`<i class="fill" style="width:${rrCost?Math.min(100,rrGot/rrCost*100):0}%"></i>`:""}<div class="n">${i+1}회${i===nextI&&rrGot?`<span class="got"> · ${fmt(rrGot)} 모임</span>`:""}</div><div class="a">${fmt(CFG.reroll.costs[i]||0)}${esc(CUR)}</div></div>`).join("");
@@ -1094,7 +1111,7 @@ function render(flash){
   $("lkBox").classList.toggle("hide",!curShow("liked")||!LK.length);
   $("excl").innerHTML=EX.map(j=>`<span>${BAN}${disp(j)}</span>`).join("");
   $("exBox").classList.toggle("hide",!curShow("banned")||!EX.length);
-  $("credit").classList.toggle("hide",!curShow("credit"));
+  $("credit").classList.toggle("hide",!curShow("credit"));$("cver").textContent=typeof BOARD_VER!=="undefined"?"v"+BOARD_VER:"";
   renderDday();
   // editor
   $("curLbl").textContent=CUR; $("mesoRow").classList.toggle("hide",!MESO); renderAmt();
@@ -1112,9 +1129,9 @@ function render(flash){
   $("drawCap").textContent=S.draw?"추첨을 끝낼 때 눌러요":"D-day에 눌러 주세요";$("drawTip").innerHTML=S.draw&&RR?"리롤 후원이 오면 판의 리롤 칸을 누르세요.":"";$("drawTip").classList.toggle("hide",!$("drawTip").innerHTML);
   $("rrEdit").innerHTML=rrA.map((u,i)=>`<button class="btn ${u?"g":"s"}" data-rr="${i}">${i+1}회 ${u?"사용됨":"미사용"}</button>`).join("");
   $("sTop").value=top;$("sSec").value=opt("sec");$("sSec").disabled=!!opt("only");$("sOnly").checked=!!opt("only");$("sScale").value=opt("scale");$("sOp").value=curOp();$("sOpV").textContent=curOp()+"%";
-  $("sBanBox").classList.toggle("hide",!EX.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");$("sAbbr").checked=curShow("abbr");$("sFx").checked=curShow("fx");document.querySelectorAll("#sSkin [data-sk]").forEach(b=>{const on=b.dataset.sk===curSkin();b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});
+  $("sBanBox").classList.toggle("hide",!EX.length);$("sBanPageBox").classList.toggle("hide",!EX.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");document.querySelectorAll("#sAbbrSeg [data-ab]").forEach(b=>b.classList.toggle("on",(b.dataset.ab==="1")===curShow("abbr")));$("sFx").checked=curShow("fx");document.querySelectorAll("#sSkin [data-sk]").forEach(b=>{const on=b.dataset.sk===curSkin();b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});
   if(document.activeElement!==$("sTitle"))$("sTitle").value=curTitle();if(document.activeElement!==$("sSub"))$("sSub").value=curSub();
-  {const lk=curSkin()!==""&&!evActive();$("sColBox").classList.toggle("hide",lk);$("sGradBox").classList.toggle("hide",lk);$("sGrad").checked=curGrad();$("sColLock").classList.toggle("hide",!lk);const cur=JSON.stringify(S.theme&&S.theme.t?S.theme.t:null);$("sCols").innerHTML=`<button class="sk${cur==="null"?" on":""}" data-col="skin">파일 색</button>`+PRESETS.map(([n,t],i)=>`<button data-col="${i}" title="${n}" class="${JSON.stringify(t)===cur?"on":""}" style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></button>`).join("");}
+  {const lk=curSkin()!==""&&!evActive();$("sColBox").classList.toggle("hide",lk);$("sGradBox").classList.toggle("hide",lk);document.querySelectorAll("#sGradBox [data-gr]").forEach(b=>b.classList.toggle("on",(b.dataset.gr==="1")===!!curGrad()));$("sColLock").classList.toggle("hide",!lk);const cur=JSON.stringify(S.theme&&S.theme.t?S.theme.t:null);$("sCols").innerHTML=`<button class="sk${cur==="null"?" on":""}" data-col="skin">파일 색</button>`+PRESETS.map(([n,t],i)=>`<button data-col="${i}" title="${n}" class="${JSON.stringify(t)===cur?"on":""}" style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></button>`).join("");}
   $("evLine").classList.toggle("hide",!evActive());$("evLine").innerHTML=`<span>${EVENT.n} 스킨 적용 중</span><button id="evOff">끄기</button>`;$("list").classList.toggle("flip",pages()>1);
   fitRows(); renderSize(); fitEditor();
 }
@@ -1173,7 +1190,7 @@ function renderSize(){const z=needSize(),r=recSize(z),bad=!PREVIEW&&(innerWidth<
     (bad?` <em>지금 ${innerWidth}×${innerHeight}라 잘려요</em>`:"");}
 const need=()=>{if(!targets().length){toast("먼저 직업을 눌러주세요",1);return false}return true};
 document.querySelectorAll(".editor [data-v]").forEach(b=>b.onclick=()=>{if(need())addMany(targets(),j=>+b.dataset.v*unitOf(j));});
-document.querySelectorAll(".editor [data-mv]").forEach(b=>b.onclick=()=>{if(need())addMany(targets(),()=>+b.dataset.mv*MU,"m");});
+document.querySelectorAll(".editor [data-mv]").forEach(b=>b.onclick=()=>{if(need())addMany(targets(),()=>+b.dataset.mv*MU,"m");});
 // 치지직 후원 자동 집계 (설정 chz가 있을 때만 켜짐): 설정 페이지에서 연결한 로그인으로 치지직에 붙어 후원을 받고,
 // "!룰렛 직업" 또는 "!핀볼 직업"(줄임말도 됨)을 읽어 표로, "!리롤"은 리롤 모금으로 바꿈. 방식은 둘: 확인 후 적용(기본) / 자동 적용(직업이 하나로 정해질 때만, 예외는 확인).
 // 치지직 서버가 브라우저 직접 호출을 막아서 토큰·연결 주소는 Cloudflare 함수(WORKER)를 거침. 후원 내용은 함수를 거치지 않고 치지직에서 이 판으로 바로 옴.
@@ -1484,7 +1501,7 @@ if(YT){
   window.ytRetry=()=>{clearTimeout(timer);timer=0;stop=false;try{ctl&&ctl.abort()}catch(e){}chatId="";retry=0;since=Date.now();go();};
   $("chzQ").addEventListener("click",e=>{if(e.target.closest("[data-ytre]"))ytRetry();});
   chzDraw();go();
-}
+}
 // 금액 입력: −/+ 는 고른 직업의 표 금액(메소는 1표 억) 단위, 꾹 누르면 점점 빨라짐
 let kind="c";
 const stepOf=()=>kind==="m"?MU:!multi&&picked?unitOf(picked):UNIT;
@@ -1626,9 +1643,10 @@ $("sScale").addEventListener("change",()=>{const r=recSize(needSize());toast(`�
 let opT;$("sOp").oninput=e=>{const v=+e.target.value;S.op={v,base:OP};setOp(v);$("sOpV").textContent=v+"%";save();
   if(document.body.classList.contains("wide"))return;$("editor").classList.add("peek");clearTimeout(opT);opT=setTimeout(()=>$("editor").classList.remove("peek"),900);};
 $("sOp").onchange=e=>e.target.blur();
-[["sBanned","banned"],["sBanPage","banPage"],["sLiked","liked"],["sRrShow","reroll"],["sTotal","total"],["sCredit","credit"],["sAbbr","abbr"],["sFx","fx"]].forEach(([id,k])=>$(id).onchange=e=>{S.show[k]={v:e.target.checked,base:!!CFG.show[k]};e.target.blur();page=0;restartTimer();save();if(k==="fx")applySkin();render();});
+document.querySelectorAll("#sAbbrSeg [data-ab]").forEach(b=>b.onclick=()=>{S.show.abbr={v:b.dataset.ab==="1",base:!!CFG.show.abbr};page=0;restartTimer();save();render();});
+[["sBanned","banned"],["sBanPage","banPage"],["sLiked","liked"],["sRrShow","reroll"],["sTotal","total"],["sCredit","credit"],["sFx","fx"]].forEach(([id,k])=>$(id).onchange=e=>{S.show[k]={v:e.target.checked,base:!!CFG.show[k]};e.target.blur();page=0;restartTimer();save();if(k==="fx")applySkin();render();});
 $("sSkin").innerHTML=Object.entries(SKINS).map(([k,v])=>`<button type="button" role="radio" data-sk="${k}"><i style="background:${(v.t||CFG.theme||{}).acc||"#ff8a1f"}"></i><span>${v.n}</span></button>`).join("");
-$("sGrad").onchange=e=>{S.grad={v:e.target.checked,base:GRAD};e.target.blur();setGrad();save();};
+$("sGradBox").onclick=e=>{const b=e.target.closest("[data-gr]");if(!b)return;S.grad={v:b.dataset.gr==="1",base:GRAD};b.blur();setGrad();save();render();};
 $("sSkin").onclick=e=>{const b=e.target.closest("[data-sk]");if(!b)return;S.skin={v:b.dataset.sk,base:CFG.skin||""};delete S.theme;b.blur();$("evTip").classList.add("hide");applySkin();save();render();};
 $("sCols").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;const c=b.dataset.col;
   if(c==="skin")delete S.theme;else S.theme={t:{...PRESETS[+c][1]},base:themeBase()};applySkin();save();render();};
@@ -1656,7 +1674,7 @@ if(CFG.init&&CFG.init.text&&!SIM&&(PREVIEW||S.initId!==CFG.init.id)){const r=imp
     r.list.forEach(([j,v])=>{const a=v*unitOf(j);S.data[j]=(S.data[j]||0)+a;if(!PREVIEW)S.log.push([j,a,"c",Date.now(),undefined,g]);});
     if(!PREVIEW){S.log=S.log.slice(-300);S.initId=CFG.init.id;save();}}}
 render();restartTimer();setInterval(renderDday,60000);
-if(!PREVIEW&&evActive()&&S.evSeen!==EVENT.id){S.evSeen=EVENT.id;save();setTimeout(()=>toast("크리스마스 이벤트 스킨 · 편집창 꾸미기에서 끌 수 있어요"),1200);}
+if(!PREVIEW&&evActive()&&S.evSeen!==EVENT.id){S.evSeen=EVENT.id;save();setTimeout(()=>toast("크리스마스 이벤트 스킨 · 편집창 꾸미기에서 끌 수 있어요"),1200);}
 // 버전: 설정 페이지의 version.json과 비교해 새 버전이 있으면 판 위 큰 알림 창 + 편집창 맨 위에 변경 내용
 const VER=BOARD_VER,SITE="https://gggip21.github.io/job-roulette-board/";
 // 버튼 업데이트로 실행 중이면 LIVE = 원래 파일 버전, HOST = 다시 읽을 바깥 창(원래 파일)
@@ -1725,7 +1743,7 @@ else if(!PREVIEW&&window.fetch) fetch(SITE+"version.json?t="+Date.now(),{cache:"
   if(mi.length)showMinor(mi);else toast(`소스 새로 고침을 완료했고 업데이트도 확인했어요 · 최신 v${VER}`);}).catch(()=>{});
 addEventListener("resize",()=>{renderSize();fitEditor();});if(document.fonts){const refit=()=>{fitRows();renderSize();};document.fonts.ready.then(refit);document.fonts.addEventListener("loadingdone",refit);}
 // 버튼 업데이트로 실행 중이면, 여기까지 오류 없이 읽혔다는 신호(안 오면 로더가 원래 파일 버전으로 되돌림)
-try{if(LIVE&&parent.__mjrbLive)parent.__mjrbLive.ok();}catch(e){}
+try{if(LIVE&&parent.__mjrbLive)parent.__mjrbLive.ok();}catch(e){}
 </script>
 </body>
 </html>

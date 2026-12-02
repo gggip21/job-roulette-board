@@ -34,7 +34,7 @@ body.edit .editor{display:block}
 /* 체크 칸: 하나씩 칸 모양, 켜진 칸은 주황 테두리 (가시성) */
 .editor .chk{flex-wrap:wrap;row-gap:6px}.editor .chk label{border:1px solid #3d3a5a;background:#2a2844;border-radius:8px;padding:6px 10px;font-weight:700;transition:border-color .15s,background .15s}
 .editor .chk label:hover{border-color:#5a5680}.editor .chk label:has(input:checked){border-color:var(--acc);background:rgba(var(--acc-rgb),.16)}
-.op label,.op small{flex:none}.op small{font-size:11px;color:var(--sub)}.op #sOp{flex:1;min-width:0;padding:0;accent-color:var(--acc);cursor:pointer}.op b{flex:0 0 42px;text-align:right;font-size:13px}
+.op label{flex:none}
 #pinCopy{display:inline-flex;align-items:center;justify-content:center;gap:5px}#pinCopy svg{flex:none}
 /* 집계 완료를 누르면 뜨는 추첨용 복사 창 */
 .pinPop{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:12px;border-radius:inherit;background:rgba(8,6,14,.55)}
@@ -141,3 +141,13 @@ hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .jg .chips.rc .rbox{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px;padding:2px;border:1px solid var(--acc);border-radius:9px;background:rgba(var(--acc-rgb),.08)}.jg .chips.rc .rbox .more{font-size:11px;font-weight:700;color:var(--sub);padding:0 4px}
 .chz .chzPl{margin:6px 0 4px}.chz .chzPl small{font-size:11px;font-weight:800;margin-left:4px;padding:0 6px;border-radius:9px;background:var(--acc);color:#12131c;opacity:1}
 .chzP2{margin-top:10px;padding:9px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}.chzP2 .ph{display:flex;align-items:center;gap:6px}.chzP2 .ph b{color:var(--acc);font-size:13px}.chzP2 .pn{font-size:11px;font-weight:800;padding:0 7px;border-radius:9px;background:var(--acc);color:#12131c}
+
+.vh{font-size:12px;font-weight:900;color:var(--hi);margin:16px 0 8px;padding-top:10px;border-top:1px solid var(--line);letter-spacing:.02em}.vtop{display:flex;justify-content:center;margin:0 0 12px}.vtop .btn{flex:0 0 auto;width:62%;padding:7px 10px}
+.vt .vh{margin-top:14px}.vt .vtop+.vh{margin-top:0;padding-top:0;border-top:0}
+.vt .line>.lb,.vt .line>label:first-child,.vt .chk>span:first-child{flex:0 0 92px;width:92px;margin:0}.vt .line>label.l2{flex:0 0 auto;width:auto}
+.vt .line.chk{display:grid;grid-template-columns:92px repeat(3,minmax(0,1fr));column-gap:5px;row-gap:6px}.vt .line.chk>span{width:auto}.vt .line.chk>label{justify-self:stretch;min-width:0;white-space:nowrap;padding:6px 7px;gap:4px;font-size:12.5px}.vt .line.chk>label.w{grid-column:2/4;justify-self:start;width:152px;box-sizing:border-box}.vt .line.chk:not(:has(>label:not(.hide))){display:none}.vt .line.chk>label.hide{display:none}
+.vt .vseg{display:grid;grid-template-columns:92px 1fr 1fr;align-items:center;padding:3px 0;background:none;border:0}.vt .vseg>span{color:var(--sub);font-weight:700}.vt .vseg button{border:1px solid #3d3a5a;background:#2a2844;margin-left:5px;padding:7px 4px}.vt .vseg button.on{border-color:var(--acc);background:var(--acc)}
+.vf{margin-top:16px;padding-top:10px;border-top:1px solid var(--line)}.vf .line{margin-bottom:0}.vf .line:has(.hide:only-child){display:none}.vf .tip{margin-top:6px}
+.vt #sizeTip{font-size:14px;text-align:center;margin:8px 0 14px;padding-left:98px;color:var(--sub)}.vt #sizeTip b{font-size:15px;font-weight:900;color:var(--txt)}
+.opw{position:relative;flex:1;height:40px;min-width:0}.opw #sOp{-webkit-appearance:none;appearance:none;display:block;width:100%;height:40px;margin:0;padding:0;background:linear-gradient(90deg,rgba(var(--acc-rgb),.06),rgba(var(--acc-rgb),.75));border:1px solid #3d3a5a;border-radius:11px;cursor:pointer;outline:0}.opw #sOp::-webkit-slider-runnable-track{-webkit-appearance:none;height:38px;background:transparent}.opw #sOp::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:38px;border-radius:9px;background:#fff;border:2px solid var(--acc);box-shadow:0 0 0 1px rgba(0,0,0,.4)}.opw #sOp::-moz-range-track{height:38px;background:transparent}.opw #sOp::-moz-range-thumb{width:18px;height:34px;border-radius:9px;background:#fff;border:2px solid var(--acc)}.opw small,.opw b{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;color:#fff;text-shadow:-1px 0 #14122a,1px 0 #14122a,0 -1px #14122a,0 1px #14122a;font-size:12px;font-weight:900}.opw .l{left:32px}.opw .r{right:32px}.opw b{left:50%;transform:translate(-50%,-50%);padding:2px 9px;border-radius:10px;background:rgba(20,18,42,.88);border:1px solid #4a4670;font-size:13px;text-shadow:none}
+.vt #sColLock{margin:10px 0 0}

@@ -374,7 +374,7 @@
 .sk-neon .ban span{background:transparent;box-shadow:0 0 6px rgba(255,77,94,.4)}.sk-neon .ban.lk span{box-shadow:0 0 6px rgba(255,111,163,.45)}
 .sk-paper .ban span{border-radius:3px;border-style:dashed;transform:rotate(-1deg)}.sk-paper .ban span:nth-child(2n){transform:rotate(1deg)}
 .sk-paper .ban span{color:#a33a3a}.sk-paper .ban.lk span{color:#b0446e}
-.credit{text-align:right;margin:8px -4px -8px 0;font-size:9px;font-weight:700;color:var(--sub);opacity:.45;letter-spacing:.3px}
+.credit{display:flex;justify-content:space-between;align-items:baseline;margin:8px -4px -8px 0;font-size:9px;font-weight:700;color:var(--sub);opacity:.45;letter-spacing:.3px}
 .toast{position:absolute;right:16px;top:16px;background:var(--acc);color:var(--on-acc);font-weight:900;font-size:14px;padding:6px 12px;border-radius:999px;
   opacity:0;transform:translateY(-6px);transition:.3s;pointer-events:none;box-shadow:0 4px 14px rgba(var(--acc-rgb),.45);z-index:3}
 .toast.show{opacity:1;transform:none}

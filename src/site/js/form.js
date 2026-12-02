@@ -24,7 +24,7 @@ function fill(){
   $("avaPv").style.backgroundImage=F.avatarImg?`url(${F.avatarImg})`:"";$("avaPv").textContent=F.avatarImg?"":F.avatarText;$("avaPv").style.borderColor=F.theme.acc;
   $("avaTxtBox").classList.toggle("hide",!!F.avatarImg);$("avatarDel").classList.toggle("hide",!F.avatarImg);
   $("skins").innerHTML=SKINS.map(([id,n,t])=>{const c=t||PRESETS[0][1];return `<button type="button" data-skin="${id}" class="${(F.skin||"")===id?"on":""}"><svg class="skIc" viewBox="0 0 24 24" aria-hidden="true">${SKIN_IC[id]||""}</svg>${n}</button>`;}).join("");
-  $("colorBox").classList.toggle("hide",!!F.skin);$("colorLock").classList.toggle("hide",!F.skin);
+  $("colorBox").classList.toggle("hide",!!F.skin);$("gradRow").classList.toggle("hide",!!F.skin);$("colorLock").classList.toggle("hide",!F.skin);
   $("presets").innerHTML=PRESETS.map(([n,t],i)=>`<button type="button" data-p="${i}" class="${JSON.stringify(t)===JSON.stringify(F.theme)?"on":""}"><i style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></i>${n}</button>`).join("");
   ["acc","hi","pt","bg"].forEach(k=>$("c_"+k).value=F.theme[k]); $("opacity").value=F.opacity;$("opacityV").textContent=F.opacity+"%"; document.querySelectorAll("#grad button").forEach(b=>b.classList.toggle("on",(b.dataset.g==="1")===(F.grad!==false)));
   const std=["원","치즈","별풍선"].includes(F.currency); $("curSel").value=std?F.currency:"_"; $("curTxt").value=std?"":F.currency; $("curTxt").classList.toggle("hide",std);
@@ -35,7 +35,7 @@ function fill(){
   $("rrOn").checked=F.reroll.on;$("rrOpts").classList.toggle("off",!F.reroll.on);$("rrN").value=F.reroll.n;
   $("rrCosts").innerHTML=Array.from({length:F.reroll.n},(_,i)=>`<div class="row"><label class="k">${i+1}회 금액</label><input type="number" data-rc="${i}" min="0" value="${F.reroll.costs[i]||0}" style="max-width:160px"> <span class="curE">${F.currency}</span></div>`).join("");
   $("ddOn").checked=F.dday.on;$("ddOpts").classList.toggle("off",!F.dday.on);$("ddDate").value=F.dday.date;$("ddLabel").value=F.dday.label;
-  $("showTotal").checked=F.show.total;$("showBanned").checked=F.show.banned;$("showLiked").checked=F.show.liked;$("rrShowE").checked=F.show.reroll;$("showBanPage").checked=F.show.banPage;$("showCredit").checked=F.show.credit;$("showAbbr").checked=F.show.abbr!==false;$("showFx").checked=F.show.fx!==false;
+  $("showTotal").checked=F.show.total;$("showBanned").checked=F.show.banned;$("showLiked").checked=F.show.liked;$("rrShowE").checked=F.show.reroll;$("showBanPage").checked=F.show.banPage;$("showCredit").checked=F.show.credit;document.querySelectorAll("#abbrSeg [data-ab]").forEach(b=>b.classList.toggle("on",(b.dataset.ab==="1")===(F.show.abbr!==false)));$("showFx").checked=F.show.fx!==false;
   $("top").value=F.page.top;$("onlyTop").checked=!!F.page.only;$("secRow").classList.toggle("off",!!F.page.only);$("sec").value=F.page.sec;$("secE").textContent=F.page.sec;
 }
 /* 미리보기 현황판에서 필요한 크기를 재서 표시 */
@@ -100,6 +100,6 @@ $("showBanPage").onchange=e=>upd(()=>F.show.banPage=e.target.checked);
 $("showLiked").onchange=e=>upd(()=>F.show.liked=e.target.checked);
 $("rrShowE").onchange=e=>upd(()=>F.show.reroll=e.target.checked);
 $("showCredit").onchange=e=>upd(()=>F.show.credit=e.target.checked);
-$("showAbbr").onchange=e=>upd(()=>F.show.abbr=e.target.checked);
+$("abbrSeg").onclick=e=>{const b=e.target.closest("[data-ab]");if(b)upd(()=>F.show.abbr=b.dataset.ab==="1",true);};
 $("showFx").onchange=e=>upd(()=>F.show.fx=e.target.checked);
 $("skins").onclick=e=>{const b=e.target.closest("[data-skin]");if(!b)return;const s=SKINS.find(x=>x[0]===b.dataset.skin);upd(()=>{F.skin=s[0];F.theme={...(s[2]||PRESETS[0][1])};},true);};

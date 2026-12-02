@@ -196,7 +196,10 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .cshot a{cursor:zoom-in}.zoomTip{position:fixed;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s;padding:6px;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.65)}.zoomTip.on{opacity:1;visibility:visible}.zoomTip img{display:block;width:100%;border-radius:8px}
 .zoomBox{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,6,14,.82);cursor:zoom-out}.zoomBox.hide{display:none}.zoomBox figure{margin:0;max-width:100%;max-height:100%;text-align:center}.zoomBox img{display:block;max-width:100%;max-height:calc(100vh - 70px);object-fit:contain;margin:0 auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.6)}.zoomBox figcaption{margin-top:8px;font-size:12.5px;color:var(--sub)}
 .steps p b{font-weight:900;color:var(--hi)}
-.steps.s2{grid-template-columns:270px 450px;justify-content:start;counter-reset:s 4;margin-top:14px}
+.steps.s2 .card:first-child .cshot figure{flex:0 0 184px;max-width:184px;margin:0 auto}.steps.s2 .card:first-child .cshot{justify-content:center}.steps.s2{grid-template-columns:330px 450px;justify-content:start;counter-reset:s 4;margin-top:14px}
+
+.vh{font-size:13px;font-weight:900;color:var(--hi);margin:26px 0 10px}.vh.first{margin-top:6px}
+.tg.c{display:inline-flex;flex:none;margin:0;padding:7px 10px;gap:7px;font-size:13.5px}.row:has(>.tg.c){gap:7px}.row:has(>.tg.c)>label.k{margin-right:3px}
 /* shared official-style */
 .pb.aw,.pb.gd{min-height:176px;border:0}
 .pb.aw .tx,.pb.gd .tx{max-width:60%;padding:20px 22px;gap:5px}
@@ -287,7 +290,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 .initBar{justify-content:center}.initBar .b{padding:6px 14px;font-size:12.5px;flex:0 0 auto}.initBar .initMsg{flex:1 0 100%;text-align:center}
 .ic.kk{height:18px;border-radius:5px}a.kk{display:inline-flex}a.kd{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}a.kd:hover{text-decoration-color:currentColor}
 .by{flex-wrap:wrap;row-gap:6px}
-@media(max-width:1000px){.steps.s2{grid-template-columns:270px minmax(0,450px)}}@media(max-width:760px){.steps.s2{grid-template-columns:1fr}}
+@media(max-width:1000px){.steps.s2{grid-template-columns:330px minmax(0,450px)}}@media(max-width:760px){.steps.s2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -400,9 +403,9 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 
         <div class="card">
           <h3><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg>테마<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></h3>
-          <div class="skinsLbl">스킨</div>
+          <div class="vh first">스킨</div>
           <div class="skins" id="skins"></div>
-          <div id="colorBox"><div class="skinsLbl">색</div>
+          <div id="colorBox"><div class="vh">색</div>
           <div class="sw" id="presets"></div>
           <div class="colors">
             <label><input type="color" id="c_acc"> 메인</label>
@@ -410,25 +413,27 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
             <label><input type="color" id="c_pt"> 포인트</label>
             <label><input type="color" id="c_bg"> 배경</label>
           </div>
-          <p class="hint">메인: 1위 줄·버튼·디데이 / 강조: 확률·부제 / 포인트: 리롤 사용 표시 / 배경: 판 바탕</p>
-          <div class="row" style="margin:10px 0 0"><label class="k">줄·테두리 색</label><div class="seg2" id="grad"><button type="button" data-g="1">그라데이션</button><button type="button" data-g="0">단색</button></div></div></div>
-          <p class="hint hide" id="colorLock" style="margin:0">이 스킨은 색이 정해져 있어요.</p>
+          <p class="hint">메인: 1위 줄·버튼·디데이 / 강조: 확률·부제 / 포인트: 리롤 사용 표시 / 배경: 판 바탕</p></div>
+          <p class="hint hide" id="colorLock" style="margin:10px 0 0">이 스킨은 색이 정해져 있어요.</p>
+          <div class="vh">줄·장식</div>
+          <div class="row" id="gradRow"><label class="k">줄·테두리</label><div class="seg2" id="grad"><button type="button" data-g="1">그라데이션</button><button type="button" data-g="0">단색</button></div></div>
+          <div class="row"><label class="k">움직이는 장식</label><label class="tg c" title="눈·꽃잎·단풍·별·전구 깜빡임"><input type="checkbox" id="showFx"> <span>눈·꽃잎·별·전구 깜빡임</span></label></div>
         </div>
 
         <div class="card">
           <h3><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg>표시<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></h3>
-          <label class="tg"><input type="checkbox" id="showTotal"> 총 후원 금액 표시</label>
-          <label class="tg"><input type="checkbox" id="showBanned"> <span>판 아래에 투표 불가 직업 표시</span></label>
-          <label class="tg"><input type="checkbox" id="showBanPage"> <span>투표 불가 직업 페이지 표시 <small style="color:var(--sub)">(<span id="secE"></span>초 간격으로 넘어가는 페이지에 투표 불가 페이지가 추가돼요)</small></span></label>
-          <label class="tg"><input type="checkbox" id="showLiked"> <span>판 아래에 선호 직업 표시</span></label>
-          <label class="tg"><input type="checkbox" id="showCredit"> 오른쪽 아래 작은 제작 표시 (Maple Job Roulette Board)</label>
-          <label class="tg"><input type="checkbox" id="showFx"> <span>스킨의 움직이는 장식 <small style="color:var(--sub)">(눈·꽃잎·단풍·별·전구 깜빡임)</small></span></label>
-          <label class="tg"><input type="checkbox" id="showAbbr"> <span>직업 이름 줄여 쓰기 <small style="color:var(--sub)">(데슬·엔버·나로 등)</small></span></label>
-          <div class="row" style="margin-top:10px"><label class="k">한 페이지 개수</label><select id="top" style="max-width:120px"><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option></select></div>
-          <label class="tg" style="margin-top:8px"><input type="checkbox" id="onlyTop"> <span>페이지 없이 상위 개수만 표시</span></label>
+          <div class="vh first">페이지</div>
+          <div class="row"><label class="k">한 페이지 개수</label><select id="top" style="max-width:120px"><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option></select></div>
           <div class="row" id="secRow"><label class="k">넘김 간격</label><input type="number" id="sec" min="2" max="60" style="max-width:120px"> 초</div>
+          <div class="row"><label class="k">상위만 보기</label><label class="tg c"><input type="checkbox" id="onlyTop"> <span>상위 한 페이지만 표시</span></label></div>
+          <div class="row"><label class="k">투표 불가 직업</label><label class="tg c"><input type="checkbox" id="showBanPage"> <span>페이지로 추가</span></label></div>
+          <p class="hint">한 페이지보다 많으면 <span id="secE"></span>초 간격으로 자동으로 넘어가요. 투표 불가 직업을 페이지로 추가하면 마지막에 투표 불가 페이지가 하나 더 붙어요.</p>
+          <div class="vh">배경</div>
           <div class="row"><label class="k" for="opacity">배경 투명도</label><span class="hint" style="margin:0">투명</span><input type="range" id="opacity" min="0" max="100" step="5" style="flex:1;min-width:120px;accent-color:var(--acc)"><span class="hint" style="margin:0">진하게</span><b id="opacityV" style="width:46px;text-align:right"></b></div>
-          <p class="hint">한 페이지보다 많으면 자동으로 넘어가요.</p>
+          <div class="vh">판에 표시할 것</div>
+          <div class="row"><label class="k">직업 이름</label><div class="seg2" id="abbrSeg"><button type="button" data-ab="1">줄여 쓰기</button><button type="button" data-ab="0">원본으로</button></div><span class="hint" style="margin:0">데슬·엔버·나로 등</span></div>
+          <div class="row"><label class="k">아래에 표시</label><label class="tg c"><input type="checkbox" id="showBanned"> <span>투표 불가</span></label><label class="tg c"><input type="checkbox" id="showLiked"> <span>선호 직업</span></label></div>
+          <div class="row"><label class="k">그 외</label><label class="tg c"><input type="checkbox" id="showTotal"> <span>총 후원 금액</span></label><label class="tg c" title="오른쪽 아래 작은 제작 표시(Maple Job Roulette Board)와 왼쪽 아래 버전"><input type="checkbox" id="showCredit"> <span>제작·버전</span></label></div>
         </div>
 
         <div class="card">
@@ -625,7 +630,7 @@ function fill(){
   $("avaPv").style.backgroundImage=F.avatarImg?`url(${F.avatarImg})`:"";$("avaPv").textContent=F.avatarImg?"":F.avatarText;$("avaPv").style.borderColor=F.theme.acc;
   $("avaTxtBox").classList.toggle("hide",!!F.avatarImg);$("avatarDel").classList.toggle("hide",!F.avatarImg);
   $("skins").innerHTML=SKINS.map(([id,n,t])=>{const c=t||PRESETS[0][1];return `<button type="button" data-skin="${id}" class="${(F.skin||"")===id?"on":""}"><svg class="skIc" viewBox="0 0 24 24" aria-hidden="true">${SKIN_IC[id]||""}</svg>${n}</button>`;}).join("");
-  $("colorBox").classList.toggle("hide",!!F.skin);$("colorLock").classList.toggle("hide",!F.skin);
+  $("colorBox").classList.toggle("hide",!!F.skin);$("gradRow").classList.toggle("hide",!!F.skin);$("colorLock").classList.toggle("hide",!F.skin);
   $("presets").innerHTML=PRESETS.map(([n,t],i)=>`<button type="button" data-p="${i}" class="${JSON.stringify(t)===JSON.stringify(F.theme)?"on":""}"><i style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></i>${n}</button>`).join("");
   ["acc","hi","pt","bg"].forEach(k=>$("c_"+k).value=F.theme[k]); $("opacity").value=F.opacity;$("opacityV").textContent=F.opacity+"%"; document.querySelectorAll("#grad button").forEach(b=>b.classList.toggle("on",(b.dataset.g==="1")===(F.grad!==false)));
   const std=["원","치즈","별풍선"].includes(F.currency); $("curSel").value=std?F.currency:"_"; $("curTxt").value=std?"":F.currency; $("curTxt").classList.toggle("hide",std);
@@ -636,7 +641,7 @@ function fill(){
   $("rrOn").checked=F.reroll.on;$("rrOpts").classList.toggle("off",!F.reroll.on);$("rrN").value=F.reroll.n;
   $("rrCosts").innerHTML=Array.from({length:F.reroll.n},(_,i)=>`<div class="row"><label class="k">${i+1}회 금액</label><input type="number" data-rc="${i}" min="0" value="${F.reroll.costs[i]||0}" style="max-width:160px"> <span class="curE">${F.currency}</span></div>`).join("");
   $("ddOn").checked=F.dday.on;$("ddOpts").classList.toggle("off",!F.dday.on);$("ddDate").value=F.dday.date;$("ddLabel").value=F.dday.label;
-  $("showTotal").checked=F.show.total;$("showBanned").checked=F.show.banned;$("showLiked").checked=F.show.liked;$("rrShowE").checked=F.show.reroll;$("showBanPage").checked=F.show.banPage;$("showCredit").checked=F.show.credit;$("showAbbr").checked=F.show.abbr!==false;$("showFx").checked=F.show.fx!==false;
+  $("showTotal").checked=F.show.total;$("showBanned").checked=F.show.banned;$("showLiked").checked=F.show.liked;$("rrShowE").checked=F.show.reroll;$("showBanPage").checked=F.show.banPage;$("showCredit").checked=F.show.credit;document.querySelectorAll("#abbrSeg [data-ab]").forEach(b=>b.classList.toggle("on",(b.dataset.ab==="1")===(F.show.abbr!==false)));$("showFx").checked=F.show.fx!==false;
   $("top").value=F.page.top;$("onlyTop").checked=!!F.page.only;$("secRow").classList.toggle("off",!!F.page.only);$("sec").value=F.page.sec;$("secE").textContent=F.page.sec;
 }
 /* 미리보기 현황판에서 필요한 크기를 재서 표시 */
@@ -701,7 +706,7 @@ $("showBanPage").onchange=e=>upd(()=>F.show.banPage=e.target.checked);
 $("showLiked").onchange=e=>upd(()=>F.show.liked=e.target.checked);
 $("rrShowE").onchange=e=>upd(()=>F.show.reroll=e.target.checked);
 $("showCredit").onchange=e=>upd(()=>F.show.credit=e.target.checked);
-$("showAbbr").onchange=e=>upd(()=>F.show.abbr=e.target.checked);
+$("abbrSeg").onclick=e=>{const b=e.target.closest("[data-ab]");if(b)upd(()=>F.show.abbr=b.dataset.ab==="1",true);};
 $("showFx").onchange=e=>upd(()=>F.show.fx=e.target.checked);
 $("skins").onclick=e=>{const b=e.target.closest("[data-skin]");if(!b)return;const s=SKINS.find(x=>x[0]===b.dataset.skin);upd(()=>{F.skin=s[0];F.theme={...(s[2]||PRESETS[0][1])};},true);};
 // 맨 위 버전 한 줄 + 펼치면 이전 버전까지 (version.json, 현황판도 같은 파일로 새 버전을 확인함)

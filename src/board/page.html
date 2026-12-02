@@ -46,7 +46,7 @@
     </div>
     <div id="lkBox"><div class="sec">선호 직업</div><div class="ban lk" id="liked"></div></div>
     <div id="exBox"><div class="sec">투표 불가 직업</div><div class="ban" id="excl"></div></div>
-    <div class="credit" id="credit">Maple Job Roulette Board</div>
+    <div class="credit" id="credit"><span id="cver"></span><span>Maple Job Roulette Board</span></div>
     <div class="toast" id="toast"></div>
     <div class="pinPop updPop hide" id="updPop" role="dialog" aria-modal="true"><div class="pbox" id="updBox"></div></div>
     <div class="pinPop hide" id="impPop" role="dialog" aria-modal="true" aria-labelledby="impT">
@@ -95,30 +95,37 @@
   <div class="line ub"><button class="btn s" id="impOpen">표 수 불러오기</button><button class="btn red" id="reset">투표 전체 초기화</button></div>
   </div>
   </div>
-  <div class="tab hide" data-tab="view">
+  <div class="tab hide vt" data-tab="view">
+  <div class="vtop"><button class="btn s" id="reload"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg> 판 새로 고침</button></div>
+  <div class="vh">제목</div>
   <div class="line"><label for="sTitle" class="lb">제목</label><input id="sTitle" maxlength="30"></div>
   <div class="line"><label for="sSub" class="lb">부제</label><input id="sSub" maxlength="40" placeholder="비우면 숨김"></div>
-  <div class="line"><label>한 페이지 개수</label><input id="sTop" type="number" min="2" max="40" step="2"><label>넘김 간격(초)</label><input id="sSec" type="number" min="2" max="60"></div>
-  <div class="line chk"><span>상위만 보기</span><label><input id="sOnly" type="checkbox">페이지 없이 상위 개수만</label></div>
+  <div class="vh">페이지</div>
+  <div class="line"><label>한 페이지 개수</label><input id="sTop" type="number" min="2" max="40" step="2"><label class="l2">넘김 간격(초)</label><input id="sSec" type="number" min="2" max="60"></div>
+  <div class="line chk"><span>상위만 보기</span><label class="w" title="페이지 넘김 없이 상위 개수만 보여요"><input id="sOnly" type="checkbox">상위 한 페이지만 표시</label></div>
+  <div class="line chk" id="sBanPageBox"><span>투표 불가 직업</span><label class="w"><input id="sBanPage" type="checkbox">페이지로 추가</label></div>
+  <div class="vh">크기와 배경</div>
   <div class="line sc"><label>크기 배율</label><button class="btn s st" id="scDec" aria-label="배율 줄이기">−</button><input id="sScale" type="number" step="0.1" min="0.5" max="2.5"><button class="btn s st" id="scInc" aria-label="배율 키우기">+</button></div>
   <div class="amtTip" id="sizeTip"></div>
-  <div class="line op"><label for="sOp">배경 투명도</label><small>투명</small><input id="sOp" type="range" min="0" max="100" step="5"><small>진하게</small><b id="sOpV"></b></div>
-  <div class="line chk" id="sBanBox"><span>투표 불가 직업</span><label><input id="sBanned" type="checkbox">판 아래에 표시</label><label><input id="sBanPage" type="checkbox">페이지 표시</label></div>
-  <div class="line chk" id="sRrBox"><span>리롤</span><label><input id="sRrShow" type="checkbox">투표 중에도 판에 표시</label></div>
-  <div class="line chk" id="sLkBox"><span>선호 직업</span><label><input id="sLiked" type="checkbox">판 아래에 표시</label></div>
-  <div class="line chk"><span>그 외</span><label><input id="sTotal" type="checkbox">총 후원 금액</label><label><input id="sCredit" type="checkbox">제작 표시</label></div>
-  <div class="line chk"><span>직업 이름</span><label title="데슬·엔버·나로처럼 판에 줄여서 보여요 (편집창 버튼·추첨용 텍스트는 그대로)"><input id="sAbbr" type="checkbox">판에 줄여 쓰기</label></div>
+  <div class="line op"><label for="sOp">배경 투명도</label><div class="opw"><input id="sOp" type="range" min="0" max="100" step="5"><small class="l">투명</small><b id="sOpV"></b><small class="r">진하게</small></div></div>
+  <div class="vh">판에 표시할 것</div>
+  <div class="line seg vseg" id="sAbbrSeg" title="데슬·엔버·나로처럼 판에 줄여서 보여요 (편집창 버튼·추첨용 텍스트는 그대로)"><span>직업 이름</span><button data-ab="1">줄여 쓰기</button><button data-ab="0">원본으로</button></div>
+  <div class="line chk"><span>아래에 표시</span><label id="sBanBox"><input id="sBanned" type="checkbox">투표 불가</label><label id="sLkBox"><input id="sLiked" type="checkbox">선호 직업</label><label id="sRrBox"><input id="sRrShow" type="checkbox">리롤</label></div>
+  <div class="line chk"><span>그 외</span><label><input id="sTotal" type="checkbox">총 후원 금액</label><label title="판 오른쪽 아래 제작 표시와 왼쪽 아래 버전"><input id="sCredit" type="checkbox">제작·버전</label></div>
+  <div class="vf">
   <div class="line"><button class="btn s hide" id="liveBack"></button></div>
-  <div class="line"><button class="btn s" id="reload"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg> 판 새로 고침</button></div>
   <div class="tip">버전 <b id="verNow"></b></div>
   </div>
-  <div class="tab hide" data-tab="look">
+  </div>
+  <div class="tab hide vt" data-tab="look">
   <div class="amtTip hide" id="evTip"><b>크리스마스 이벤트 스킨</b>을 끄려면 아래 스킨을 <b>기본</b>(또는 다른 스킨)으로 바꾸세요.</div>
-  <div class="line" style="align-items:flex-start"><span class="lb" style="padding-top:6px">스킨</span><div class="skins" id="sSkin" role="radiogroup" aria-label="스킨"></div></div>
-  <div class="line" id="sColBox" style="align-items:flex-start"><label class="lb" style="padding-top:6px">색</label><div class="cols" id="sCols"></div></div>
-  <div class="line chk" id="sGradBox"><span>줄·테두리</span><label><input id="sGrad" type="checkbox">그라데이션</label></div>
+  <div class="vh first">스킨</div>
+  <div class="skins" id="sSkin" role="radiogroup" aria-label="스킨"></div>
+  <div id="sColBox"><div class="vh">색</div><div class="cols" id="sCols"></div></div>
   <div class="amtTip hide" id="sColLock">이 스킨은 색이 정해져 있어요.</div>
-  <div class="line chk"><span>움직이는 장식</span><label><input id="sFx" type="checkbox">눈·꽃잎·별·전구 깜빡임</label></div>
+  <div class="vh">줄·장식</div>
+  <div class="line seg vseg" id="sGradBox"><span>줄·테두리</span><button data-gr="1">그라데이션</button><button data-gr="0">단색</button></div>
+  <div class="line chk"><span>움직이는 장식</span><label class="w" style="width:auto"><input id="sFx" type="checkbox">눈·꽃잎·별·전구 깜빡임</label></div>
   </div>
 </div>
 

@@ -130,9 +130,9 @@
 
         <div class="card">
           <h3><svg class="i" aria-hidden="true"><use href="#i-drop"/></svg>테마<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></h3>
-          <div class="skinsLbl">스킨</div>
+          <div class="vh first">스킨</div>
           <div class="skins" id="skins"></div>
-          <div id="colorBox"><div class="skinsLbl">색</div>
+          <div id="colorBox"><div class="vh">색</div>
           <div class="sw" id="presets"></div>
           <div class="colors">
             <label><input type="color" id="c_acc"> 메인</label>
@@ -140,25 +140,27 @@
             <label><input type="color" id="c_pt"> 포인트</label>
             <label><input type="color" id="c_bg"> 배경</label>
           </div>
-          <p class="hint">메인: 1위 줄·버튼·디데이 / 강조: 확률·부제 / 포인트: 리롤 사용 표시 / 배경: 판 바탕</p>
-          <div class="row" style="margin:10px 0 0"><label class="k">줄·테두리 색</label><div class="seg2" id="grad"><button type="button" data-g="1">그라데이션</button><button type="button" data-g="0">단색</button></div></div></div>
-          <p class="hint hide" id="colorLock" style="margin:0">이 스킨은 색이 정해져 있어요.</p>
+          <p class="hint">메인: 1위 줄·버튼·디데이 / 강조: 확률·부제 / 포인트: 리롤 사용 표시 / 배경: 판 바탕</p></div>
+          <p class="hint hide" id="colorLock" style="margin:10px 0 0">이 스킨은 색이 정해져 있어요.</p>
+          <div class="vh">줄·장식</div>
+          <div class="row" id="gradRow"><label class="k">줄·테두리</label><div class="seg2" id="grad"><button type="button" data-g="1">그라데이션</button><button type="button" data-g="0">단색</button></div></div>
+          <div class="row"><label class="k">움직이는 장식</label><label class="tg c" title="눈·꽃잎·단풍·별·전구 깜빡임"><input type="checkbox" id="showFx"> <span>눈·꽃잎·별·전구 깜빡임</span></label></div>
         </div>
 
         <div class="card">
           <h3><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg>표시<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></h3>
-          <label class="tg"><input type="checkbox" id="showTotal"> 총 후원 금액 표시</label>
-          <label class="tg"><input type="checkbox" id="showBanned"> <span>판 아래에 투표 불가 직업 표시</span></label>
-          <label class="tg"><input type="checkbox" id="showBanPage"> <span>투표 불가 직업 페이지 표시 <small style="color:var(--sub)">(<span id="secE"></span>초 간격으로 넘어가는 페이지에 투표 불가 페이지가 추가돼요)</small></span></label>
-          <label class="tg"><input type="checkbox" id="showLiked"> <span>판 아래에 선호 직업 표시</span></label>
-          <label class="tg"><input type="checkbox" id="showCredit"> 오른쪽 아래 작은 제작 표시 (Maple Job Roulette Board)</label>
-          <label class="tg"><input type="checkbox" id="showFx"> <span>스킨의 움직이는 장식 <small style="color:var(--sub)">(눈·꽃잎·단풍·별·전구 깜빡임)</small></span></label>
-          <label class="tg"><input type="checkbox" id="showAbbr"> <span>직업 이름 줄여 쓰기 <small style="color:var(--sub)">(데슬·엔버·나로 등)</small></span></label>
-          <div class="row" style="margin-top:10px"><label class="k">한 페이지 개수</label><select id="top" style="max-width:120px"><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option></select></div>
-          <label class="tg" style="margin-top:8px"><input type="checkbox" id="onlyTop"> <span>페이지 없이 상위 개수만 표시</span></label>
+          <div class="vh first">페이지</div>
+          <div class="row"><label class="k">한 페이지 개수</label><select id="top" style="max-width:120px"><option>6</option><option>8</option><option>10</option><option>12</option><option>14</option></select></div>
           <div class="row" id="secRow"><label class="k">넘김 간격</label><input type="number" id="sec" min="2" max="60" style="max-width:120px"> 초</div>
+          <div class="row"><label class="k">상위만 보기</label><label class="tg c"><input type="checkbox" id="onlyTop"> <span>상위 한 페이지만 표시</span></label></div>
+          <div class="row"><label class="k">투표 불가 직업</label><label class="tg c"><input type="checkbox" id="showBanPage"> <span>페이지로 추가</span></label></div>
+          <p class="hint">한 페이지보다 많으면 <span id="secE"></span>초 간격으로 자동으로 넘어가요. 투표 불가 직업을 페이지로 추가하면 마지막에 투표 불가 페이지가 하나 더 붙어요.</p>
+          <div class="vh">배경</div>
           <div class="row"><label class="k" for="opacity">배경 투명도</label><span class="hint" style="margin:0">투명</span><input type="range" id="opacity" min="0" max="100" step="5" style="flex:1;min-width:120px;accent-color:var(--acc)"><span class="hint" style="margin:0">진하게</span><b id="opacityV" style="width:46px;text-align:right"></b></div>
-          <p class="hint">한 페이지보다 많으면 자동으로 넘어가요.</p>
+          <div class="vh">판에 표시할 것</div>
+          <div class="row"><label class="k">직업 이름</label><div class="seg2" id="abbrSeg"><button type="button" data-ab="1">줄여 쓰기</button><button type="button" data-ab="0">원본으로</button></div><span class="hint" style="margin:0">데슬·엔버·나로 등</span></div>
+          <div class="row"><label class="k">아래에 표시</label><label class="tg c"><input type="checkbox" id="showBanned"> <span>투표 불가</span></label><label class="tg c"><input type="checkbox" id="showLiked"> <span>선호 직업</span></label></div>
+          <div class="row"><label class="k">그 외</label><label class="tg c"><input type="checkbox" id="showTotal"> <span>총 후원 금액</span></label><label class="tg c" title="오른쪽 아래 작은 제작 표시(Maple Job Roulette Board)와 왼쪽 아래 버전"><input type="checkbox" id="showCredit"> <span>제작·버전</span></label></div>
         </div>
 
         <div class="card">
