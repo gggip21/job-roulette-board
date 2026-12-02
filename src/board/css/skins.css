@@ -398,3 +398,5 @@
 /* 종이·다이어리 스킨: 어두운 알림창(핀볼 복사·불러오기·업데이트)에서 판의 갈색 글씨가 섞여 안 보이던 것을 밝은 글씨로 */
 .sk-paper .pbox{--txt:#f4f2fa;--sub:#a29fb8;color:#f4f2fa;-webkit-text-stroke:0;text-shadow:none}
 .sk-paper .cpop{color:#2a1d14;font-weight:400;-webkit-text-stroke:4px #fff8ea;paint-order:stroke fill;text-shadow:none}.sk-paper .cpop b,.sk-paper .cpop small{color:#8f2f1f}
+/* 종이 스킨: 퍼센트가 너무 두꺼워 보이던 것(억지 굵게 + 글씨 테두리)을 줄임 */
+.sk-paper .row .val .p{font-weight:400;-webkit-text-stroke:0}.sk-paper .row .val .c{-webkit-text-stroke:0}
