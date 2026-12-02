@@ -3,7 +3,6 @@ const VER=BOARD_VER,SITE="https://gggip21.github.io/job-roulette-board/";
 // 버튼 업데이트로 실행 중이면 LIVE = 원래 파일 버전, HOST = 다시 읽을 바깥 창(원래 파일)
 const LIVE=String(window.name).indexOf("mjrb-live:")===0?window.name.slice(10):"",HOST=LIVE?parent:window;
 const CODE_K="mapleJobRouletteBoard.code",CODE_BAD="mapleJobRouletteBoard.codeBad";
-try{if(LIVE&&parent.__mjrbLive)parent.__mjrbLive.ok();}catch(e){}
 try{const fb=sessionStorage.getItem("mjrb.fellback");if(fb&&!LIVE){sessionStorage.removeItem("mjrb.fellback");setTimeout(()=>toast(`v${fb}가 제대로 안 열려서 원래 파일 버전으로 돌아왔어요`,1),400);}}catch(e){}
 $("verNow").textContent="v"+VER+" · 수정 "+BOARD_BUILD+(LIVE?` (버튼 업데이트로 실행 중, 파일은 v${LIVE})`:"")+(WEB?" · 바로 시작하기로 실행 중":"");
 if(WEB){if(WEB_BAD)setTimeout(()=>toast("주소의 설정을 못 읽었어요. 설정 페이지에서 바로 시작하기 주소를 다시 복사해 주세요",1),800);
@@ -16,10 +15,11 @@ $("liveBack").onclick=()=>{try{localStorage.removeItem(CODE_K)}catch(e){}HOST.lo
 async function liveUpdate(b){const t0=b.textContent;b.disabled=true;b.textContent="받는 중...";
   if(WEB){b.textContent="새 버전 여는 중...";toast("새 버전으로 다시 열게요 · 표는 그대로예요");setTimeout(()=>location.reload(),700);return;} // 주소로 띄운 판은 다시 열면 최신
   try{const r=await fetch(SITE+"roulette-board.html?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;const h=await r.text();
-    const v=(/var BOARD_VER="([\d.]+)"/.exec(h)||[])[1],bb=+((/BOARD_BUILD=(\d+)/.exec(h)||[])[1]||0);if(!v||h.indexOf('id="board-config"')<0)throw 0;
+    const v=(/var BOARD_VER="([\d.]+)"/.exec(h)||[])[1],bb=+((/BOARD_BUILD=(\d+)/.exec(h)||[])[1]||0);if(!v||!/<script id="board-config" type="application\/json">[\s\S]*?<\/script>/.test(h)||h.indexOf('id="board-data"')<0||!/<\/html>\s*$/.test(h))throw 0; // 끝까지 안 받아졌거나 모양이 다르면 쓰지 않음
     const minor=v===VER&&bb>BOARD_BUILD;
     if(!verGt(v,VER)&&!minor){toast("이미 최신 버전이에요");b.disabled=false;b.textContent=t0;return;}
-    localStorage.setItem(CODE_K,JSON.stringify({v,b:bb,html:h,at:Date.now()}));localStorage.removeItem(CODE_BAD);
+    try{localStorage.setItem(CODE_K,JSON.stringify({v,b:bb,html:h,at:Date.now()}));}catch(e){b.disabled=false;b.textContent=t0;toast("이 프로그램의 저장 공간이 부족해서 업데이트를 못 받았어요. 설정 페이지에서 파일을 다시 받아 주세요",1);return;}
+    localStorage.removeItem(CODE_BAD);
     const lb=minor?`작은 수정(수정 ${bb})`:`v${v}`;b.textContent=`${lb} 적용 중...`;toast(`${lb}을 적용할게요 · 표는 그대로예요`);setTimeout(()=>HOST.location.reload(),900);}
   catch(e){b.disabled=false;b.textContent=t0;toast("업데이트를 못 받았어요. 인터넷 연결을 확인하거나 설정 페이지에서 다시 받아 주세요",1);}}
 const verGt=(a,b)=>{a=String(a).split(".").map(Number);b=String(b).split(".").map(Number);for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]||0)-(b[i]||0);if(d)return d>0;}return false;};
@@ -65,3 +65,5 @@ else if(!PREVIEW&&window.fetch) fetch(SITE+"version.json?t="+Date.now(),{cache:"
   const mi=j.log.filter(x=>x&&x.minor&&x.v===VER&&(+x.build||0)>BOARD_BUILD);
   if(mi.length)showMinor(mi);else toast(`소스 새로 고침을 완료했고 업데이트도 확인했어요 · 최신 v${VER}`);}).catch(()=>{});
 addEventListener("resize",()=>{renderSize();fitEditor();});if(document.fonts){const refit=()=>{fitRows();renderSize();};document.fonts.ready.then(refit);document.fonts.addEventListener("loadingdone",refit);}
+// 버튼 업데이트로 실행 중이면, 여기까지 오류 없이 읽혔다는 신호(안 오면 로더가 원래 파일 버전으로 되돌림)
+try{if(LIVE&&parent.__mjrbLive)parent.__mjrbLive.ok();}catch(e){}

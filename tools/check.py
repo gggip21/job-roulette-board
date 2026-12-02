@@ -4,7 +4,7 @@
 이모지·저장 키 같은 규칙을 지켰는지, 두 페이지가 오류 없이 뜨는지 확인함.
 문제가 있으면 목록을 보여주고 1로 끝남(통과하면 0).
 """
-import io, json, os, re, socket, subprocess, sys, tempfile, threading, zipfile
+import html, io, json, os, re, socket, subprocess, sys, tempfile, threading, zipfile
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -128,6 +128,14 @@ elif log:
         for k in ("v", "date", "title", "items"):
             if k not in e:
                 bad(f"version.json {e.get('v')}에 '{k}'가 없음")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e.get("date", ""))):
+            bad(f"version.json {e.get('v')} 날짜 형식이 YYYY-MM-DD가 아님: {e.get('date')}")
+        if not re.fullmatch(r"\d+(\.\d+)*", str(e.get("v", ""))):
+            bad(f"version.json 버전 '{e.get('v')}'은 숫자와 점만 써야 함(판의 비교가 숫자만 읽음)")
+        if not isinstance(e.get("items"), list):
+            bad(f"version.json {e.get('v')}의 items가 목록이 아님")
+        if e.get("minor") and not isinstance(e.get("build"), int):
+            bad(f"version.json 마이너 패치 {e.get('v')}에 정수 build가 없음")
 
 # 5. 다운로드 zip = 지금 현황판 + GUIDE.pdf
 try:
@@ -159,9 +167,33 @@ EDGE = next((p for p in (r"C:\Program Files (x86)\Microsoft\Edge\Application\mse
                          r"C:\Program Files\Microsoft\Edge\Application\msedge.exe") if os.path.exists(p)), None)
 
 
+# 버튼 업데이트 점검용 하네스: 저장 공간에 새 버전(또는 고장 난 버전)을 넣고 판을 띄운 뒤 결과를 DOM에 적음
+HARNESS = """<!doctype html><meta charset="utf-8"><body><script>
+(async()=>{const q=location.search.slice(1);let h=await (await fetch("roulette-board.html")).text();localStorage.clear();
+const ver=q==="stale"?"0.0.1":"99.0.0";h=h.replace(/var BOARD_VER="[\d.]+",BOARD_BUILD=\d+;/,'var BOARD_VER="'+ver+'",BOARD_BUILD=1;');
+if(q==="broken")h=h.replace('const KEY="mapleJobRouletteBoard.v1";','throw new Error("t");const KEY="mapleJobRouletteBoard.v1";');
+localStorage.setItem("mapleJobRouletteBoard.code",JSON.stringify({v:ver,b:1,html:h,at:Date.now()}));
+const f=document.createElement("iframe");f.name="t";f.src="roulette-board.html";document.body.appendChild(f);
+setTimeout(()=>{let d={};try{const w=f.contentWindow.document;const li=w.querySelector('iframe[name^="mjrb-live"]');d={live:!!li,list:!!(li?li.contentDocument:w).getElementById("list")};}catch(e){d={err:String(e)}}
+d.bad=localStorage.getItem("mapleJobRouletteBoard.codeBad");d.code=!!localStorage.getItem("mapleJobRouletteBoard.code");
+const p=document.createElement("pre");p.id="r";p.textContent=JSON.stringify(d);document.body.appendChild(p);},18000);})();
+</script>"""
+
+
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
+
+    def do_GET(self):
+        if self.path.startswith("/__live.html"):
+            b = HARNESS.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(b)))
+            self.end_headers()
+            self.wfile.write(b)
+        else:
+            super().do_GET()
 
 
 def page_errors(url):
@@ -196,6 +228,24 @@ else:
                 bad(f"{name} 오류: {e.split('] ', 1)[-1][:200]}")
             if need not in dom:
                 bad(f"{name}이(가) 제대로 안 뜸 ('{need}' 없음)")
+        # 버튼 업데이트: 새 버전은 iframe으로 실행, 고장 난 버전은 막고 원래 파일로, 오래된 저장본은 버림
+        want = {"good": {"live": True, "list": True, "bad": None, "code": True},
+                "broken": {"live": False, "list": True, "bad": "99.0.0#1", "code": True},
+                "stale": {"live": False, "list": True, "bad": None, "code": False}}
+        for case, exp in want.items():
+            with tempfile.TemporaryDirectory() as prof:
+                r = subprocess.run([EDGE, "--headless", "--disable-gpu", "--no-first-run", f"--user-data-dir={prof}",
+                                    "--virtual-time-budget=30000", "--dump-dom", base + "__live.html?" + case],
+                                   capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=90)
+            m = re.search(r'<pre id="r">(.*?)</pre>', r.stdout, re.S)
+            try:
+                got = json.loads(html.unescape(m.group(1)))
+            except Exception:
+                bad(f"버튼 업데이트 점검({case}): 결과를 못 읽음")
+                continue
+            for k, v in exp.items():
+                if got.get(k) != v:
+                    bad(f"버튼 업데이트 점검({case}): {k}={got.get(k)!r}, 기대 {v!r}")
     finally:
         srv.shutdown()
 
