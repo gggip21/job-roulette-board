@@ -88,3 +88,4 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 .initBar{justify-content:center}.initBar .b{padding:6px 14px;font-size:12.5px;flex:0 0 auto}.initBar .initMsg{flex:1 0 100%;text-align:center}
 .ic.kk{height:18px;border-radius:5px}a.kk{display:inline-flex}a.kd{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}a.kd:hover{text-decoration-color:currentColor}
 .by{flex-wrap:wrap;row-gap:6px}
+@media(max-width:1000px){.steps.s2{grid-template-columns:270px minmax(0,450px)}}@media(max-width:760px){.steps.s2{grid-template-columns:1fr}}

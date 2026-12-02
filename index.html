@@ -171,9 +171,9 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .webbox .chg{display:none;margin:6px 0 0;font-size:12px;font-weight:700;color:var(--pt)}.webbox.changed .chg{display:block}
 .note{font-size:12.5px;color:var(--sub);line-height:1.6}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}
-.steps .card{position:relative;padding-top:44px}
+.steps .card{position:relative;padding-top:13px}
 .steps .card:before{counter-increment:s;content:counter(s);position:absolute;top:12px;left:16px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#1a0e00;font-weight:900;display:grid;place-items:center}
-.steps h3{margin-bottom:4px}
+.steps h3{margin-bottom:8px;padding-left:36px;min-height:26px;align-items:center}
 .steps p{margin:0;color:#d0cce0;font-size:14px}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
 .faq summary{font-weight:900;cursor:pointer}
@@ -192,6 +192,11 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .cmds{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(255,138,31,.1);border:1px solid rgba(255,138,31,.45)}
 .cmds .cl{display:block;font-size:12.5px;font-weight:700;color:var(--hi);margin-bottom:6px}
 .cmds .cc{display:flex;flex-wrap:wrap;gap:6px}.cmds code{font:900 14.5px 'Noto Sans KR',sans-serif;color:#1a0e00;background:var(--acc);border-radius:8px;padding:3px 10px}
+.cshot figure.ph{min-height:110px;border:1px dashed var(--line);border-radius:8px;background:rgba(255,255,255,.02)}
+.cshot a{cursor:zoom-in}.zoomTip{position:fixed;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s;padding:6px;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.65)}.zoomTip.on{opacity:1;visibility:visible}.zoomTip img{display:block;width:100%;border-radius:8px}
+.zoomBox{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(8,6,14,.82);cursor:zoom-out}.zoomBox.hide{display:none}.zoomBox figure{margin:0;max-width:100%;max-height:100%;text-align:center}.zoomBox img{display:block;max-width:100%;max-height:calc(100vh - 70px);object-fit:contain;margin:0 auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.6)}.zoomBox figcaption{margin-top:8px;font-size:12.5px;color:var(--sub)}
+.steps p b{font-weight:900;color:var(--hi)}
+.steps.s2{grid-template-columns:270px 450px;justify-content:start;counter-reset:s 4;margin-top:14px}
 /* shared official-style */
 .pb.aw,.pb.gd{min-height:176px;border:0}
 .pb.aw .tx,.pb.gd .tx{max-width:60%;padding:20px 22px;gap:5px}
@@ -282,6 +287,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 .initBar{justify-content:center}.initBar .b{padding:6px 14px;font-size:12.5px;flex:0 0 auto}.initBar .initMsg{flex:1 0 100%;text-align:center}
 .ic.kk{height:18px;border-radius:5px}a.kk{display:inline-flex}a.kd{color:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}a.kd:hover{text-decoration-color:currentColor}
 .by{flex-wrap:wrap;row-gap:6px}
+@media(max-width:1000px){.steps.s2{grid-template-columns:270px minmax(0,450px)}}@media(max-width:760px){.steps.s2{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -340,21 +346,28 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
     <div class="howRow"><div class="seg2 howSw" role="group" aria-label="시작 방법"><button type="button" data-m="web">바로 시작하기</button><button type="button" data-m="file">파일 저장</button></div><a class="pdf" href="GUIDE.pdf" target="_blank">자세한 화면 설명 (PDF)</a></div>
     <div class="hm" data-m="web">
     <div class="steps wide">
-      <div class="card"><h3>주소 복사</h3><p>아래에서 설정하고 <b>바로 시작하기</b>로 주소 복사.</p><div class="cshot"><figure><a href="img/guide-site-web.webp" target="_blank"><img src="img/guide-site-web.webp" alt="설정 페이지의 바로 시작하기 버튼" loading="lazy"></a></figure></div></div>
-      <div class="card"><h3><span><span class="pn">OBS</span>에 추가</span></h3><p><span class="po">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 끄고 URL에 주소.</span><span class="pf">소스 + → <b>브라우저</b> → URL에 주소.</span> 크기 <b class="obsRec"></b>.</p><div class="cshot po"><figure class="nar"><a href="img/guide-obs-add.webp" target="_blank"><img src="img/guide-obs-add.webp" alt="OBS 소스 추가 메뉴에서 브라우저 고르기" loading="lazy"></a></figure><figure><a href="img/guide-obs-url.webp" target="_blank"><img src="img/guide-obs-url.webp" alt="브라우저 소스 속성: 로컬 파일 끄고 URL에 주소, 너비 1060 높이 800" loading="lazy"></a></figure></div></div>
-      <div class="card"><h3>후원 입력</h3><p><span class="po">소스 우클릭 → <b>상호작용</b></span><span class="pf">소스 더블클릭 → <b>상호작용</b></span> → <b>E</b>. 직업 누르고 +1표.</p><div class="cshot po"><figure><a href="img/guide-obs-interact.webp" target="_blank"><img src="img/guide-obs-interact.webp" alt="OBS 소스 우클릭 메뉴의 상호작용" loading="lazy"></a></figure></div></div>
-      <div class="card"><h3>핀볼 추첨</h3><p>편집창 <b>집계 완료</b> → 핀볼 사이트에 붙여넣기.</p><div class="cshot"><figure><a href="img/guide-board-draw.webp" target="_blank"><img src="img/guide-board-draw.webp" alt="편집창 맨 위 집계 완료 · 추첨 시작 버튼" loading="lazy"></a></figure><figure><a href="img/guide-board-pin.webp" target="_blank"><img src="img/guide-board-pin.webp" alt="추첨(핀볼)용 텍스트 복사 창" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3>주소 복사</h3><p>아래에서 <b>설정</b>하고 <b>바로 시작하기</b>로 <b>주소 복사</b>.</p><div class="cshot"><figure><a href="img/guide-site-web.webp" target="_blank"><img src="img/guide-site-web.webp" alt="설정 페이지의 바로 시작하기 버튼" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3><span><span class="pn">OBS</span>에 추가</span></h3><p><span class="po">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 끄고 <b>URL</b>에 <b>주소</b>.</span><span class="pf">소스 + → <b>브라우저</b> → <b>URL</b>에 <b>주소</b>.</span> 크기 <b class="obsRec"></b>.</p><div class="cshot po"><figure class="nar"><a href="img/guide-obs-add.webp" target="_blank"><img src="img/guide-obs-add.webp" alt="OBS 소스 추가 메뉴에서 브라우저 고르기" loading="lazy"></a></figure><figure><a href="img/guide-obs-url.webp" target="_blank"><img src="img/guide-obs-url.webp" alt="브라우저 소스 속성: 로컬 파일 끄고 URL에 주소, 너비 1060 높이 800" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3>후원 입력</h3><p><span class="po">소스 우클릭 → <b>상호작용</b></span><span class="pf">소스 더블클릭 → <b>상호작용</b></span> → <b>E 편집창</b>. 직업 누르고 <b>+1표</b>.</p><div class="cshot"><figure class="po"><a href="img/guide-obs-interact.webp" target="_blank"><img src="img/guide-obs-interact.webp" alt="OBS 소스 우클릭 메뉴의 상호작용" loading="lazy"></a></figure><figure><a href="img/guide-board-edit.webp" target="_blank"><img src="img/guide-board-edit.webp" alt="편집창 후원 입력: 직업을 고르고 +1표" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3>핀볼 추첨</h3><p>편집창 <b>집계 완료</b> → <b>핀볼</b> 사이트에 <b>붙여넣기</b>.</p><div class="cshot"><figure><a href="img/guide-board-draw.webp" target="_blank"><img src="img/guide-board-draw.webp" alt="편집창 맨 위 집계 완료 · 추첨 시작 버튼" loading="lazy"></a></figure><figure><a href="img/guide-board-pin.webp" target="_blank"><img src="img/guide-board-pin.webp" alt="추첨(핀볼)용 텍스트 복사 창" loading="lazy"></a></figure></div></div>
+    </div>
+    <div class="steps s2">
+      <div class="card"><h3>화면이 흐릿해요</h3><p><span class="pn">OBS</span>에서 소스를 끌어 늘리면 확대돼서 <b>흐려져요</b>. <span class="po">소스 우클릭 → <b>상호작용</b></span><span class="pf">소스 더블클릭 → <b>상호작용</b></span> → 편집창 <b>화면</b> 탭에서 <b>크기 배율</b>을 올리고, 배율 아래에 안내되는 <b>너비·높이</b>로 소스 크기를 바꿔요.</p><div class="cshot"><figure><a href="img/guide-board-view.webp" target="_blank"><img src="img/guide-board-view.webp" alt="편집창 화면 탭: 크기 배율과 소스 크기 안내를 강조한 모습" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3>편집창 숨기기</h3><p><b>소스 크기</b>를 바꾸고, <span class="po"><b>OBS</b> 미리보기에서 <b>Alt</b>를 누른 채 소스 끝을 끌어</span><span class="pf"><b>프릭샷</b> 미리보기에서 소스를 판 크기만큼 잘라</span> <b>판만 남기면</b> 방송에는 <b>편집창이 안 보여요</b>.</p><div class="cshot"><figure><a href="img/guide-board-crop.gif" target="_blank"><img src="img/guide-board-crop.gif" alt="판과 편집창을 감싼 빨간 테두리의 오른쪽 가운데 점을 왼쪽으로 끌자 편집창이 사라지고 판만 남는 모습" loading="lazy"></a></figure></div></div>
     </div>
     </div>
     <div class="hm hide" data-m="file">
     <div class="steps wide">
-      <div class="card"><h3>파일 저장</h3><p>아래에서 설정하고 <b>파일 저장</b>. 지우지 않을 폴더에 두세요.</p><div class="cshot"><figure><a href="img/guide-site-file.webp" target="_blank"><img src="img/guide-site-file.webp" alt="설정 페이지의 파일 저장 버튼" loading="lazy"></a></figure></div></div>
-      <div class="card"><h3><span><span class="pn">OBS</span>에 추가</span></h3><p><span class="po">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 체크 후 파일 선택.</span><span class="pf">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 체크 후 파일 선택.</span> 크기 <b class="obsRec"></b>.</p><div class="cshot po"><figure class="nar"><a href="img/guide-obs-add.webp" target="_blank"><img src="img/guide-obs-add.webp" alt="OBS 소스 추가 메뉴에서 브라우저 고르기" loading="lazy"></a></figure><figure><a href="img/guide-obs-file.webp" target="_blank"><img src="img/guide-obs-file.webp" alt="브라우저 소스 속성: 로컬 파일 체크 후 파일 선택" loading="lazy"></a></figure></div></div>
-      <div class="card"><h3>후원 입력</h3><p><span class="po">소스 우클릭 → <b>상호작용</b></span><span class="pf">소스 더블클릭 → <b>상호작용</b></span> → <b>E</b>. 직업 누르고 +1표.</p><div class="cshot po"><figure><a href="img/guide-obs-interact.webp" target="_blank"><img src="img/guide-obs-interact.webp" alt="OBS 소스 우클릭 메뉴의 상호작용" loading="lazy"></a></figure></div></div>
-      <div class="card"><h3>핀볼 추첨</h3><p>편집창 <b>집계 완료</b> → 핀볼 사이트에 붙여넣기.</p><div class="cshot"><figure><a href="img/guide-board-draw.webp" target="_blank"><img src="img/guide-board-draw.webp" alt="편집창 맨 위 집계 완료 · 추첨 시작 버튼" loading="lazy"></a></figure><figure><a href="img/guide-board-pin.webp" target="_blank"><img src="img/guide-board-pin.webp" alt="추첨(핀볼)용 텍스트 복사 창" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3>파일 저장</h3><p>아래에서 <b>설정</b>하고 <b>파일 저장</b>. <b>지우지 않을 폴더</b>에 두세요.</p><div class="cshot"><figure><a href="img/guide-site-file.webp" target="_blank"><img src="img/guide-site-file.webp" alt="설정 페이지의 파일 저장 버튼" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3><span><span class="pn">OBS</span>에 추가</span></h3><p><span class="po">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 체크 후 <b>파일 선택</b>.</span><span class="pf">소스 + → <b>브라우저</b> → <b>로컬 파일</b> 체크 후 <b>파일 선택</b>.</span> 크기 <b class="obsRec"></b>.</p><div class="cshot po"><figure class="nar"><a href="img/guide-obs-add.webp" target="_blank"><img src="img/guide-obs-add.webp" alt="OBS 소스 추가 메뉴에서 브라우저 고르기" loading="lazy"></a></figure><figure><a href="img/guide-obs-file.webp" target="_blank"><img src="img/guide-obs-file.webp" alt="브라우저 소스 속성: 로컬 파일 체크 후 파일 선택" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3>후원 입력</h3><p><span class="po">소스 우클릭 → <b>상호작용</b></span><span class="pf">소스 더블클릭 → <b>상호작용</b></span> → <b>E 편집창</b>. 직업 누르고 <b>+1표</b>.</p><div class="cshot"><figure class="po"><a href="img/guide-obs-interact.webp" target="_blank"><img src="img/guide-obs-interact.webp" alt="OBS 소스 우클릭 메뉴의 상호작용" loading="lazy"></a></figure><figure><a href="img/guide-board-edit.webp" target="_blank"><img src="img/guide-board-edit.webp" alt="편집창 후원 입력: 직업을 고르고 +1표" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3>핀볼 추첨</h3><p>편집창 <b>집계 완료</b> → <b>핀볼</b> 사이트에 <b>붙여넣기</b>.</p><div class="cshot"><figure><a href="img/guide-board-draw.webp" target="_blank"><img src="img/guide-board-draw.webp" alt="편집창 맨 위 집계 완료 · 추첨 시작 버튼" loading="lazy"></a></figure><figure><a href="img/guide-board-pin.webp" target="_blank"><img src="img/guide-board-pin.webp" alt="추첨(핀볼)용 텍스트 복사 창" loading="lazy"></a></figure></div></div>
+    </div>
+    <div class="steps s2">
+      <div class="card"><h3>화면이 흐릿해요</h3><p><span class="pn">OBS</span>에서 소스를 끌어 늘리면 확대돼서 <b>흐려져요</b>. <span class="po">소스 우클릭 → <b>상호작용</b></span><span class="pf">소스 더블클릭 → <b>상호작용</b></span> → 편집창 <b>화면</b> 탭에서 <b>크기 배율</b>을 올리고, 배율 아래에 안내되는 <b>너비·높이</b>로 소스 크기를 바꿔요.</p><div class="cshot"><figure><a href="img/guide-board-view.webp" target="_blank"><img src="img/guide-board-view.webp" alt="편집창 화면 탭: 크기 배율과 소스 크기 안내를 강조한 모습" loading="lazy"></a></figure></div></div>
+      <div class="card"><h3>편집창 숨기기</h3><p><b>소스 크기</b>를 바꾸고, <span class="po"><b>OBS</b> 미리보기에서 <b>Alt</b>를 누른 채 소스 끝을 끌어</span><span class="pf"><b>프릭샷</b> 미리보기에서 소스를 판 크기만큼 잘라</span> <b>판만 남기면</b> 방송에는 <b>편집창이 안 보여요</b>.</p><div class="cshot"><figure><a href="img/guide-board-crop.gif" target="_blank"><img src="img/guide-board-crop.gif" alt="판과 편집창을 감싼 빨간 테두리의 오른쪽 가운데 점을 왼쪽으로 끌자 편집창이 사라지고 판만 남는 모습" loading="lazy"></a></figure></div></div>
     </div>
     </div>
-    <div class="tipcard"><b class="tg3">TIP</b><div><h3>편집창 숨기기</h3><p>소스 크기를 <b class="obsRec"></b>으로 잡고, <span class="po">미리보기에서 <b>Alt</b>를 누른 채 소스 끝을 끌어</span><span class="pf">소스를 판 크기만큼 잘라</span> 판만 남기면 방송에는 편집창이 안 보여요.</p></div></div>
     <p class="warn"><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg><span><span class="pn">OBS</span> 소스 속성의 <b>캐시 새로 고침</b>은 누르지 마세요. 쌓인 표가 지워질 수 있어요.</span></p>
     <div class="grid">
       <div class="form">
@@ -520,12 +533,11 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
     <div class="mhead"><b id="webT"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>바로 시작하기</b><button type="button" id="webX">닫기</button></div>
     <div class="mbody webbox" id="webBox">
             <div class="line"><input id="webUrl" readonly aria-label="현황판 주소"><button class="b s sm" id="webCopy"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>복사</button></div>
-            <p class="chg">설정이 바뀌어서 주소도 바뀌었어요. 다시 복사해 주세요.</p>
-            <ol><li><span class="pn">OBS</span>에서 소스 추가 → <b>브라우저</b>를 골라요.</li>
-              <li><span class="po"><b>로컬 파일 체크는 끄고</b> </span><b>URL</b> 칸에 복사한 주소를 붙여 넣어요.</li>
-              <li>크기는 <b class="obsRec"></b>으로 맞춰요.</li>
-              <li>설정을 바꾸면 주소가 바뀌어요. 소스 속성의 URL만 새 주소로 바꾸면 <b>표는 그대로</b>예요.</li></ol>
-            <p class="hint">파일 판의 표는 넘어오지 않아요. 파일로 방송 중이면 그대로 쓰셔도 돼요.</p>
+            <p class="chg">설정이 바뀌어 주소도 바뀌었어요. 다시 복사해 주세요.</p>
+            <ol><li><span class="pn">OBS</span> 소스 추가 → <b>브라우저</b>, <span class="po">로컬 파일은 끄고 </span><b>URL</b>에 붙여 넣기.</li>
+              <li>크기 <b class="obsRec"></b></li>
+              <li>설정을 바꾸면 주소도 바뀌어요. <b>URL만 새로 바꾸면</b> 표는 그대로예요.</li></ol>
+            <p class="hint">파일 판의 표는 넘어오지 않아요.</p>
     </div>
   </div>
 </div>
@@ -566,7 +578,7 @@ const todayPlus=n=>{const d=new Date(Date.now()+n*864e5);return d.toISOString().
 /* 기본 프로필(단풍잎) */
 const DEFAULT=()=>({v:1,title:"직업 룰렛 현황",sub:"원하는 직업에 투표!",avatarText:"룰",avatarImg:LEAF,theme:{...PRESETS[0][1]},opacity:100,grad:true,currency:"원",unit:2000,
   spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},
-  dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:true,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"]}});
+  dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"]}});
 const KEY="mjrb.setup.v1";
 const merge=(base,o)=>{for(const k in o){if(o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k])&&base[k]&&typeof base[k]==="object")merge(base[k],o[k]);else if(k in base)base[k]=o[k];}return base;};
 let F=DEFAULT(); const loadF=()=>{F=DEFAULT(); try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s){ if(s.avatarText==="🍁"){ if(!("opacity" in s)&&!s.avatarImg) s.avatarImg=LEAF; if(s.avatarImg===LEAF) s.avatarText="룰"; } F=merge(DEFAULT(),s);} }catch(e){}};
@@ -748,7 +760,7 @@ $("loadFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(
   if(!m) return toast("현황판 파일이 아니에요"); try{F=merge(DEFAULT(),JSON.parse(m[1]));fill();refresh();toast("설정을 불러왔어요");}catch(err){toast("설정을 읽지 못했어요");}});e.target.value="";};
 const RESET=$("resetBtn").innerHTML;let armed=false;$("resetBtn").onclick=()=>{if(!armed){armed=true;$("resetBtn").textContent="한 번 더 누르면 초기화";setTimeout(()=>{armed=false;$("resetBtn").innerHTML=RESET},3000);return;}
   armed=false;$("resetBtn").innerHTML=RESET;F=DEFAULT();demoOff=false;try{localStorage.removeItem(DEMO_KEY)}catch(e){}fill();refresh();};
-
+
 // 건의하기: 구글 폼으로 보내고, 웹에 게시한 시트("공개" 탭 CSV: 날짜·닉네임·내용·답변)를 읽어 목록으로 보여줌
 const SUGGEST={form:"https://docs.google.com/forms/d/e/1FAIpQLSdI-HoDqe6KhqFZQgyf_pJXx3OuFVUAkTEGGIvBpJWptTs9bg/formResponse",name:"entry.87368860",text:"entry.973596111",csv:"https://docs.google.com/spreadsheets/d/e/2PACX-1vQv4nff7TxCXuAEhgQQblfyFEjQd0Aucp8QjNkL9NPtPW_0JfFswh5bRlGfH62z5c0Mw0YKf_2QqDv_/pub?gid=394649396&single=true&output=csv"};
 (function(){
@@ -834,6 +846,27 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
     send(line("체류",{t:s<10?"~10초":s<30?"10~30초":s<60?"30~60초":s<180?"1~3분":s<600?"3~10분":"10분~",act:acted?(acted.indexOf("저장")>=0?"저장":"시작"):"없음"}));};
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")bye();});
   addEventListener("pagehide",bye);
+})();
+// 사용법 그림 확대: 마우스를 올리면 큰 미리보기, 누르면 화면 가운데에 크게(다시 누르거나 Esc로 닫기)
+(function(){
+  const tip=document.createElement("div");tip.id="zoomTip";tip.className="zoomTip";tip.innerHTML="<img alt=''>";document.body.appendChild(tip);
+  const box=document.createElement("div");box.id="zoomBox";box.className="zoomBox hide";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.innerHTML="<figure><img alt=''><figcaption>누르거나 Esc로 닫기</figcaption></figure>";document.body.appendChild(box);
+  const tImg=tip.firstChild,bImg=box.querySelector("img");
+  const fine=()=>matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const wOf=(im,max,hmax)=>{const nw=im.naturalWidth||400,nh=im.naturalHeight||300;return Math.max(120,Math.min(nw*2,max,innerWidth-24,(hmax||innerHeight-40)*nw/nh));};
+  const showTip=im=>{if(!fine()||!box.classList.contains("hide"))return;tImg.src=im.currentSrc||im.src;tImg.alt=im.alt;tip.style.width=wOf(im,720,innerHeight-60)+"px";tip.classList.add("on");place(im);(tImg.decode?tImg.decode():Promise.resolve()).catch(()=>{}).then(()=>{if(tip.classList.contains("on"))place(im)});};
+  const place=im=>{const r=im.getBoundingClientRect(),h=tip.offsetHeight,w=tip.offsetWidth;let x=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12),y=r.bottom+10;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-10);tip.style.left=x+"px";tip.style.top=y+"px";};
+  const hideTip=()=>tip.classList.remove("on");
+  const openBox=im=>{hideTip();bImg.src=im.currentSrc||im.src;bImg.alt=im.alt;bImg.style.width=wOf(im,900,innerHeight-90)+"px";box.classList.remove("hide");document.body.style.overflow="hidden";};
+  const closeBox=()=>{box.classList.add("hide");document.body.style.overflow="";};
+  document.querySelectorAll(".cshot img").forEach(im=>{
+    im.addEventListener("mouseenter",()=>showTip(im));im.addEventListener("mouseleave",hideTip);
+    im.addEventListener("load",()=>{if(tip.classList.contains("on"))place(im)});
+    const a=im.closest("a");if(a)a.addEventListener("click",e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();openBox(im);});
+  });
+  box.addEventListener("click",closeBox);
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.classList.contains("hide"))closeBox();});
+  addEventListener("scroll",hideTip,{passive:true});
 })();
 // 후원 자동 집계 연결(BETA): 여기서 치지직·SOOP에 로그인해 토큰을 받아 설정(F.chz·F.soop)에 넣으면, 바로 시작하기 주소·저장 파일에 같이 들어가 현황판이 후원을 받음.
 // 토큰 교환은 비밀 키를 가진 Cloudflare 함수(CHZ_W)가 대신함.
