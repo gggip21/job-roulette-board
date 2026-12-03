@@ -495,8 +495,8 @@
 .sk-clean .rank{color:#3a3a3c!important;font-weight:800}
 .sk-clean .rank:before{border-radius:50%;background:#e9ebf0;inset:0}
 .sk-clean .row.first .rank{color:#fff!important}.sk-clean .row.first .rank:before{background:var(--acc)}
-.sk-clean .row .bar{top:0;bottom:0;left:0;border-radius:16px;background:rgba(var(--acc-rgb),.13);box-shadow:none}
-.sk-clean .row.first .bar{background:rgba(var(--acc-rgb),.2)}
+.sk-clean .row .bar{top:0;bottom:0;left:0;border-radius:16px;background:rgba(var(--acc-rgb),.3);box-shadow:none}
+.sk-clean .row.first .bar{background:rgba(var(--acc-rgb),.42)}
 .sk-clean .row .val .p{color:var(--acc);font-weight:800}.sk-clean .row .val .c{color:var(--txt);font-weight:700}
 .sk-clean .ava{background:#fff;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.1)}
 .sk-clean .pill,.sk-clean .ban span{background:#f2f4f8;border:0;border-radius:999px;color:var(--txt);font-weight:700}.sk-clean .pill b{color:var(--acc)}
