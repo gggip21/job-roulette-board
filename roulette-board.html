@@ -43,7 +43,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.8.0",BOARD_BUILD=48;
+var BOARD_VER="2.9.0",BOARD_BUILD=49;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -69,7 +69,7 @@ var BOARD_WEB=null;
       f.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:transparent;color-scheme:normal";f.srcdoc=html;document.body.style.margin="0";document.body.appendChild(f);
       f.onload=function(){if(!okd)return fail();try{f.contentWindow.focus()}catch(e){}};});
   }catch(e){}
-})();
+})();
 </script>
 <style>
 :root{--w:420px;--acc:#ff6153;--acc2:#e8453a;--hi:#fff09a;--pt:#5ce6b0;--acc-rgb:255,97,83;--hi-rgb:255,240,154;--pt-rgb:92,230,176;--bg-rgb:24,22,44;--on-acc:#fff;
@@ -185,7 +185,7 @@ body{overflow:hidden}
 .rr.click>div{cursor:pointer;transition:transform .12s,border-color .12s}.rr.click>div:hover{border-color:var(--acc);transform:translateY(-1px)}.rr.click>div:active{transform:scale(.97)}
 .dd.done{border-color:var(--hi);background:rgba(var(--hi-rgb),.16)}.dd.done small,.dd.done b{color:var(--hi)}.dd.done b{font-size:19px}
 .name .lk,.ban.lk span svg,.jg button .lk{flex:none;vertical-align:-1px;margin-left:3px}
-.name .lk{width:15px;height:15px;vertical-align:-2px}/* 이름이 몇 글자든 하트는 항상 같은 크기(글씨가 줄어도 같이 줄지 않음) */
+.name .lk{width:10px;height:10px;margin-left:2px;vertical-align:-1px}/* 이름이 몇 글자든 하트는 항상 같은 크기(글씨가 줄어도 같이 줄지 않음) */
 .ban.lk span{color:#ffd7e6;background:rgba(255,111,163,.1);border-color:rgba(255,111,163,.45)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-weight:700;color:var(--sub)}
 .tot{line-height:1.1;flex:none}
@@ -805,6 +805,9 @@ body{overflow:hidden}
 .sk-chalk .rank{padding-top:.06em;line-height:1}
 /* 칠판: 플러스/마이너스를 눌렀을 때 판 위에 크게 뜨는 득표 글씨도 상하 가운데로 */
 .sk-chalk .cpop{padding-top:.12em;-webkit-text-stroke:.5px currentColor;filter:none;font-size:34px}
+
+/* 테두리가 두꺼운 스킨은 안쪽 여백·간격을 줄여 글씨 자리를 기본 스킨 수준으로 */
+.sk-retro .list.fit .row{padding:0 4px 0 3px;gap:3px}.sk-arcade .list.fit .row{padding:0 5px 0 4px;gap:3px}
 /* editor */
 .editor{display:none;position:fixed;top:8px;left:8px;right:8px;bottom:8px;max-width:460px;overflow-y:auto;overscroll-behavior:contain;z-index:50;
   background:#1d1b2a;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
@@ -1453,7 +1456,7 @@ function fitRows(){
   // 줄 나누기(D57): 직업 이름 칸 = 한글 3글자 폭으로 고정, 남는 폭은 득표·확률 칸. 득표·확률 글씨는 "99표 99.9%"(표가 더 많으면 그 수)가
   // 그 칸에 꽉 차는 크기로 모든 줄이 똑같이 씀. 3글자보다 긴 이름은 이름 칸 안에서 글씨만 줄어듦(끝까지 안 맞으면 …)
   const L=$("list"),rows=[...L.querySelectorAll(".row")],nm=r=>r.querySelector(".name"),cut=r=>{const n=nm(r),g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().width>n.getBoundingClientRect().width-.3;};
-  const FSK={arcade:.86,chalk:1.02,paper:1.22,halloween:1.22,sakura:1.14,newyear:1.06,snow:1.04,night:1.04,summer:1.06},mul=FSK[curSkin()]||1;
+  const FSK={},mul=FSK[curSkin()]||1;
   const big=Math.round(20*mul*2)/2;
   L.classList.remove("sm","fit");L.classList.toggle("ab",curShow("abbr"));rows.forEach(r=>r.classList.remove("two"));
   if(!rows.length)return;
@@ -1461,17 +1464,19 @@ function fitRows(){
   const r0=rows[0],n0=nm(r0),pr=document.createElement("span");pr.textContent="가나다";pr.style.cssText=`position:absolute;visibility:hidden;white-space:nowrap;font-size:${big}px`;
   n0.appendChild(pr);const w3=pr.getBoundingClientRect().width;pr.remove();
   const inner=r0.clientWidth-parseFloat(getComputedStyle(r0).paddingLeft)-parseFloat(getComputedStyle(r0).paddingRight);
-  const lkW=rows.some(r=>r.querySelector(".name .lk"))?18:0; // 선호 하트(15px+간격)가 있는 판은 3글자 이름 + 하트가 글씨 줄임 없이 들어가게 이름 칸을 하트만큼 넓힘
+  const lkW=0; // 하트가 있어도 이름 칸·득표 칸 폭은 그대로(이름 글씨가 줄어서 하트 자리를 만듦)
   L.style.setProperty("--nmw",Math.ceil(Math.min(w3+2+lkW,inner*.45))+"px");L.classList.add("fit");
   // 득표·확률: 가장 긴 경우(999표 또는 지금 가장 큰 표 수, 99.9%)가 칸에 꽉 차는 배율. 줄 높이에 맞게 위쪽 제한
   const hv0=r0.classList.contains("hv");r0.classList.remove("hv"); // 마우스 올림(−/+ 표시, % 숨김)이 크기 재기에 섞이지 않게
   const v0=r0.querySelector(".val"),most=Math.max(99,...rows.map(r=>parseInt((r.querySelector(".val .c")?.textContent||"").replace(/[^\d]/g,""))||0));
-  const pv=document.createElement("div");pv.className="val";pv.style.cssText="position:absolute;visibility:hidden;left:0;top:0;--vc:15px;--vp:18px";pv.innerHTML=`<span class="c">${fmt(most)}표</span><span class="p">99.9%</span>`;
+  const pv=document.createElement("div");pv.className="val";pv.style.cssText="position:absolute;visibility:hidden;left:0;top:0;--vc:13px;--vp:13px";pv.innerHTML=`<span class="c">${fmt(most)}표</span><span class="p">99.9%</span>`;
   r0.appendChild(pv);const W0=pv.getBoundingClientRect().width;pv.remove();
-  const avail=v0.getBoundingClientRect().width;if(hv0)r0.classList.add("hv");const rh=r0.clientHeight,k=Math.max(.6,Math.min(avail/W0,(rh-8)/18/1.15));
-  L.style.setProperty("--vc",(15*k).toFixed(1)+"px");L.style.setProperty("--vp",(18*k).toFixed(1)+"px");
+  const avail=v0.getBoundingClientRect().width;if(hv0)r0.classList.add("hv");const rh=r0.clientHeight,k=Math.max(.6,Math.min((avail+lkW)/W0,(rh-8)/13/1.15));
+  // 이름(20px)과 득표(13px)의 비율은 그대로 두고 같이 줄임: 기본 크기(1배)를 넘지 않고, 칸에 들어가는 가장 큰 배율
+  const nm1=Math.ceil(Math.min(w3+2+lkW,inner*.45)),sc=Math.max(.5,Math.min(1,(avail+nm1-2-lkW)/(W0+w3),(rh-8)/13/1.15));
+  L.style.setProperty("--nmw",Math.ceil(Math.min(w3*sc+2+lkW,inner*.45))+"px");L.style.setProperty("--vc",(13*sc).toFixed(1)+"px");L.style.setProperty("--vp",(13*sc).toFixed(1)+"px");
   // 이름: 기본 크기에서 시작해 이름 칸에 맞을 때까지 줄임
-  rows.forEach(r=>{const n=nm(r);n.style.fontSize=big+"px";for(let f=big-.5;cut(r)&&f>=10;f-=.5)n.style.fontSize=f+"px";});
+  const big2=Math.max(10,Math.round(big*sc*2)/2);rows.forEach(r=>{const n=nm(r);n.style.fontSize=big2+"px";for(let f=big2-.5;cut(r)&&f>=10;f-=.5)n.style.fontSize=f+"px";});
 }
 // 지금 설정에서 필요한 OBS 소스 크기 (표가 아주 많아져 아래쪽이 두 줄이 되는 경우까지 포함)
 function needSize(){
@@ -1523,7 +1528,7 @@ const stgGo=which=>{if(!need())return;const T=targets(),c=which==="c"?stg.c:0,m=
   if(rm.length)toast(rm.length>1?(T.length>1?`${T.length}개 직업에서 뺐어요`:rm.join(", ")):rm[0]); // 표를 뺄 때는 오른쪽 위 토스트로 알림
   addGrp=null;if(which==="c")stg.c=0;else stg.m=0;if(n&&T.length>1&&!rm.length)toast(`${T.length}개 직업에 입력했어요`);
   picked=null;rpicked=null;rpickedI=-1;ract=false;multi=false;allLock=false;msel=new Set();stg={c:0,m:0};render();}; // 확인을 누르면 직업 선택도 풀림(다음 입력은 직업을 새로 고름)
-$("stgOk").onclick=()=>stgGo(curKind());
+$("stgOk").onclick=()=>stgGo(curKind());
 // 치지직 후원 자동 집계 (설정 chz가 있을 때만 켜짐): 설정 페이지에서 연결한 로그인으로 치지직에 붙어 후원을 받고,
 // "!룰렛 직업" 또는 "!핀볼 직업"(줄임말도 됨)을 읽어 표로, "!리롤"은 리롤 모금으로 바꿈. 방식은 둘: 확인 후 적용(기본) / 자동 적용(직업이 하나로 정해질 때만, 예외는 확인).
 // 치지직 서버가 브라우저 직접 호출을 막아서 토큰·연결 주소는 Cloudflare 함수(WORKER)를 거침. 후원 내용은 함수를 거치지 않고 치지직에서 이 판으로 바로 옴.

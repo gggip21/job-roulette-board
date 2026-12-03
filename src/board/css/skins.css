@@ -570,3 +570,6 @@
 .sk-chalk .rank{padding-top:.06em;line-height:1}
 /* 칠판: 플러스/마이너스를 눌렀을 때 판 위에 크게 뜨는 득표 글씨도 상하 가운데로 */
 .sk-chalk .cpop{padding-top:.12em;-webkit-text-stroke:.5px currentColor;filter:none;font-size:34px}
+
+/* 테두리가 두꺼운 스킨은 안쪽 여백·간격을 줄여 글씨 자리를 기본 스킨 수준으로 */
+.sk-retro .list.fit .row{padding:0 4px 0 3px;gap:3px}.sk-arcade .list.fit .row{padding:0 5px 0 4px;gap:3px}
