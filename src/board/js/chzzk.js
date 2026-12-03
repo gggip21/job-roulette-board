@@ -53,7 +53,10 @@ const chzRecent=[];let chzOpen=null;
 const chzPOf=x=>x.p||"치지직";
 // 후원에서 넣은 표(입력 기록에 출처가 있는 것)를 한 줄씩. 최근 8건
 const chzTab=()=>CHZ_ANY&&chzQ().length?"auto":"in";
-function chzAdd(job,amt,nick,plat){addSrc={n:nick||"익명",p:plat||"치지직"};try{add(job,amt)}finally{addSrc=null}}
+function chzAdd(job,amt,nick,plat){
+  const u=unitOf(job),ok=Math.floor(amt/u+1e-9)*u; // 1표 금액의 배수만 넣고 남는 금액은 버림(쌓이지 않음)
+  if(!ok){chzNote(`${nick||"익명"} · ${plat||"치지직"} ${fmt(amt)}${CUR} → 1표 미만이라 버림`,plat);return;}
+  amt=ok;addSrc={n:nick||"익명",p:plat||"치지직"};try{add(job,amt)}finally{addSrc=null}}
 function chzLogHtml(plat){
   const rows=[];for(let i=S.log.length-1;i>=0&&rows.length<8;i--){const l=S.log[i];if(!l[4]||!l[4].n||l[2]==="x"||(l[4].p||"치지직")!==plat)continue;rows.push(l);}
   return rows.length?`<div class="g">최근 반영 <small>잘못 읽었으면 취소</small></div>`+rows.map(l=>{const v=l[2]==="m"?l[1]/MU:l[1]/unitOf(l[0]),n=v>=1?Math.floor(v+1e-9):+v.toFixed(1);
@@ -100,6 +103,7 @@ function chzOn(m,plat){plat=plat||"치지직";
     chzQ().unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,6),nick,p:plat,amt,text,job:"",kind:"rr",why:chzRrOk()?"":"리롤은 추첨 모드에서만 받아요"});S.chzQ=chzQ().slice(0,30);save();chzDraw();toast(`리롤 후원 대기 ${fmt(amt)}${CUR}`);return;
   }
   const r=chzParse(text);
+  if(r.job&&amt<unitOf(r.job)){chzNote(`${nick||"익명"} · ${plat} ${fmt(amt)}${CUR} → 1표 미만이라 버림`,plat);chzDraw();return;} // 한 번에 들어온 후원이 1표 금액보다 적으면 넣지 않고 버림(0.5표가 남아 0표로 뜨는 것 방지)
   if(r.job&&auto){chzAdd(r.job,amt,nick,plat);chzDraw();return;}
   chzQ().unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,6),nick,p:plat,amt,text,job:r.job||"",why:r.job?"":r.why});S.chzQ=chzQ().slice(0,30);save();chzDraw();
   toast(`후원 확인 필요 ${fmt(amt)}${CUR}${r.job?` · ${disp(r.job)}`:""}`);
