@@ -177,7 +177,7 @@ function render(flash){
   $("undo").disabled=!S.log.length;{const rs=redoStack.length,show=Math.min(rs,5);$("redoBar").classList.toggle("hide",!rs);
     $("redoBar").innerHTML=(rs>show?`<span class="redoMore">… ${rs-show}</span>`:"")+Array.from({length:show},(_,k)=>{const i=rs-show+k;return `<span class="redoBox"><button class="btn s redoB" data-rd="${i}" data-tip="누르면 이 입력을 다시 넣어요"><svg class="i flip" aria-hidden="true"><use href="#i-undo"/></svg><span class="redoTxt">${esc(entrySummary(redoStack[i],1,true))}</span></button></span>`;}).join("")+`<button class="btn y redoOk" id="redoOk" data-tip="되돌리기를 확정하고 이 창을 닫아요">확인</button>`;} // 취소한 입력이 한 줄 칩으로 쌓임(최근 것이 맨 오른쪽)
   // 직업 버튼: 맨 위에 최근 입력한 직업(최신순, 지금 표가 있는 직업만) → 그 아래 직업군별 전체
-  const jb=j=>{const vt=vOf(j);return `<button data-pick="${j}" class="${selOn(j)?"on":""}">${full(j)}${LK.includes(j)?HEART:""}${isSp(j)?`<span class="u">×${+(unitOf(j)/UNIT).toFixed(1)}</span>`:""}${vt?`<span class="v">${vt}</span>`:""}</button>`};
+  const jb=j=>{const vt=vOf(j);return `<button data-pick="${j}" class="${selOn(j)?"on":""}">${full(j)}${LK.includes(j)?HEART:""}${vt?`<span class="v">${vt}</span>`:""}</button>`};
   const pkv=vOf(PICK),pkC=`<div class="g pk">스트리머 픽 <small>"원하는 직업" 후원을 모아 두는 칸</small></div><div class="chips pk"><button data-pick="${PICK}" class="pkb${picked===PICK?" on":""}">스트리머 픽${pkv?`<span class="v">${pkv}</span>`:""}</button></div>`;
   const rcJ=recentIn(),rcFlat=rcJ.flatMap(g=>g.list?g.list.slice(0,6):[g]);
   if(rpickedI>=0&&!(rcFlat[rpickedI]&&rcFlat[rpickedI].j===rpicked)){rpicked=null;rpickedI=-1;ract=false;} // 목록이 바뀌어 그 칩이 없어졌으면 선택 해제

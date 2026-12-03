@@ -45,7 +45,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.9.0",BOARD_BUILD=54;
+var BOARD_VER="2.9.0",BOARD_BUILD=55;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -118,12 +118,12 @@ body{overflow:hidden}
 .pill.y{word-break:keep-all}.pill.y b{color:var(--hi)}
 .pill.m b{color:var(--pt)}
 .list{display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--rows,5),42px);gap:5px 6px;transition:opacity .35s;align-content:start}
-.list.banpage{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:30px}
+.list.banpage{display:flex;flex-wrap:wrap;align-content:flex-start;gap:5px}.list.banpage .bhead{flex:0 0 100%;min-height:26px}
 .list.fade{opacity:0}
 .bhead{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;color:#ff8b96}
 .bhead small{color:var(--sub);font-weight:700;font-size:11px}
 /* 투표 불가 직업 페이지의 칸: 판 아래 투표 불가 칩(.ban span)과 같은 모양(스킨별 모양도 그대로). 칩은 글자 길이만큼 */
-.brow{display:flex;align-items:center;min-width:0}
+.brow{display:flex;align-items:center;min-width:0;max-width:100%}
 .brow span{max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden}
 .empty{grid-column:1/-1;grid-row:1/-1;text-align:center;color:var(--sub);padding:18px 0;font-size:14px;font-weight:700;line-height:1.7}
 .empty b{color:var(--acc)}
@@ -234,7 +234,7 @@ body{overflow:hidden}
 #rrBox .sec{justify-content:center}#rrBox .sec:after{display:none}
 .board.tb #rrBox,.board.tb #lkBox,.board.tb #exBox{margin-top:12px;padding:9px 12px 10px;border-radius:14px;background:rgba(var(--bg-rgb),var(--tb))}
 .board.tb #rrBox .sec,.board.tb #lkBox .sec,.board.tb #exBox .sec{margin:0 0 7px;padding:0;background:none;width:auto}
-.board.tb #lkBox .ban span,.board.tb #exBox .ban span{background:var(--panel)}
+.board.tb #lkBox .ban span,.board.tb #exBox .ban span,.board.tb #list .ban span{background:var(--panel)}
 /* ===== 스킨: 판 구성은 그대로, 꾸밈만 바뀜. .fx = 판 뒤(내용 아래) 움직이는 장식·배경 그림, .deco = 판 위 장식(누를 수 없음) ===== */
 .board{isolation:isolate}
 .fx{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -1519,7 +1519,7 @@ function render(flash){
   $("undo").disabled=!S.log.length;{const rs=redoStack.length,show=Math.min(rs,5);$("redoBar").classList.toggle("hide",!rs);
     $("redoBar").innerHTML=(rs>show?`<span class="redoMore">… ${rs-show}</span>`:"")+Array.from({length:show},(_,k)=>{const i=rs-show+k;return `<span class="redoBox"><button class="btn s redoB" data-rd="${i}" data-tip="누르면 이 입력을 다시 넣어요"><svg class="i flip" aria-hidden="true"><use href="#i-undo"/></svg><span class="redoTxt">${esc(entrySummary(redoStack[i],1,true))}</span></button></span>`;}).join("")+`<button class="btn y redoOk" id="redoOk" data-tip="되돌리기를 확정하고 이 창을 닫아요">확인</button>`;} // 취소한 입력이 한 줄 칩으로 쌓임(최근 것이 맨 오른쪽)
   // 직업 버튼: 맨 위에 최근 입력한 직업(최신순, 지금 표가 있는 직업만) → 그 아래 직업군별 전체
-  const jb=j=>{const vt=vOf(j);return `<button data-pick="${j}" class="${selOn(j)?"on":""}">${full(j)}${LK.includes(j)?HEART:""}${isSp(j)?`<span class="u">×${+(unitOf(j)/UNIT).toFixed(1)}</span>`:""}${vt?`<span class="v">${vt}</span>`:""}</button>`};
+  const jb=j=>{const vt=vOf(j);return `<button data-pick="${j}" class="${selOn(j)?"on":""}">${full(j)}${LK.includes(j)?HEART:""}${vt?`<span class="v">${vt}</span>`:""}</button>`};
   const pkv=vOf(PICK),pkC=`<div class="g pk">스트리머 픽 <small>"원하는 직업" 후원을 모아 두는 칸</small></div><div class="chips pk"><button data-pick="${PICK}" class="pkb${picked===PICK?" on":""}">스트리머 픽${pkv?`<span class="v">${pkv}</span>`:""}</button></div>`;
   const rcJ=recentIn(),rcFlat=rcJ.flatMap(g=>g.list?g.list.slice(0,6):[g]);
   if(rpickedI>=0&&!(rcFlat[rpickedI]&&rcFlat[rpickedI].j===rpicked)){rpicked=null;rpickedI=-1;ract=false;} // 목록이 바뀌어 그 칩이 없어졌으면 선택 해제

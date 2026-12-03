@@ -42,12 +42,12 @@ body{overflow:hidden}
 .pill.y{word-break:keep-all}.pill.y b{color:var(--hi)}
 .pill.m b{color:var(--pt)}
 .list{display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--rows,5),42px);gap:5px 6px;transition:opacity .35s;align-content:start}
-.list.banpage{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:30px}
+.list.banpage{display:flex;flex-wrap:wrap;align-content:flex-start;gap:5px}.list.banpage .bhead{flex:0 0 100%;min-height:26px}
 .list.fade{opacity:0}
 .bhead{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;color:#ff8b96}
 .bhead small{color:var(--sub);font-weight:700;font-size:11px}
 /* 투표 불가 직업 페이지의 칸: 판 아래 투표 불가 칩(.ban span)과 같은 모양(스킨별 모양도 그대로). 칩은 글자 길이만큼 */
-.brow{display:flex;align-items:center;min-width:0}
+.brow{display:flex;align-items:center;min-width:0;max-width:100%}
 .brow span{max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden}
 .empty{grid-column:1/-1;grid-row:1/-1;text-align:center;color:var(--sub);padding:18px 0;font-size:14px;font-weight:700;line-height:1.7}
 .empty b{color:var(--acc)}
@@ -158,4 +158,4 @@ body{overflow:hidden}
 #rrBox .sec{justify-content:center}#rrBox .sec:after{display:none}
 .board.tb #rrBox,.board.tb #lkBox,.board.tb #exBox{margin-top:12px;padding:9px 12px 10px;border-radius:14px;background:rgba(var(--bg-rgb),var(--tb))}
 .board.tb #rrBox .sec,.board.tb #lkBox .sec,.board.tb #exBox .sec{margin:0 0 7px;padding:0;background:none;width:auto}
-.board.tb #lkBox .ban span,.board.tb #exBox .ban span{background:var(--panel)}
+.board.tb #lkBox .ban span,.board.tb #exBox .ban span,.board.tb #list .ban span{background:var(--panel)}
