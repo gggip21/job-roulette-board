@@ -657,3 +657,5 @@
 .board.sk-paper .row .name,.board.sk-paper .row .val .c,.board.sk-paper .row .val .p{text-shadow:-.7px 0 #fff8ea,.7px 0 #fff8ea,0 -.7px #fff8ea,0 .7px #fff8ea!important}
 .board.sk-chalk .row .name,.board.sk-chalk .row .val .c,.board.sk-chalk .row .val .p{text-shadow:-.7px 0 rgba(8,18,14,.85),.7px 0 rgba(8,18,14,.85),0 -.7px rgba(8,18,14,.85),0 .7px rgba(8,18,14,.85)!important}
 .board.sk-code .row .name,.board.sk-code .row .val .c,.board.sk-code .row .val .p{text-shadow:-.7px 0 #17181a,.7px 0 #17181a,0 -.7px #17181a,0 .7px #17181a!important}
+/* 흰 칸 스킨: 판에서 직접 고칠 때(마우스를 올린 칸)는 칸을 불투명하게 해서 흰 글씨 테두리가 떠 보이지 않게 */
+.board:not(.drawing).sk-clean .row.hv,.board:not(.drawing).sk-arcade .row.hv,.board:not(.drawing).sk-paper .row.hv{--row-a:1}

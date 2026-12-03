@@ -7,7 +7,7 @@
   const show=(id,on)=>{$(id).style.display=on?"":"none";};
   window.chzRender=()=>{const c=F.chz,so=F.soop,yt=F.yt;show("chzCard",gate||!!c||!!so||!!yt);if(!(gate||c||so||yt))return;
     const ytOpen=!!YT_CID;
-    $("ytLogin").textContent=yt?"다시 연결":"연결";show("ytLogin",ytOpen);show("ytOut",!!yt);
+    $("ytLogin").textContent=yt?"다시 연결":"연결";show("ytLogin",ytOpen);show("ytOut",!!yt);show("ytNote",ytOpen);
     $("ytInfo").innerHTML=yt?yt.name||"연결됨":ytOpen?"연결 안 됨":'<span class="soon">심사 중</span> API 사용 심사 진행 중';
     $("chzLogin").textContent=c?"다시 연결":"연결";show("chzOut",!!c);$("chzInfo").textContent=c?c.name||"연결됨":"연결 안 됨";
     $("soopLogin").textContent=so?"다시 연결":"연결";show("soopLogin",!!SOOP_CID);show("soopOut",!!so);

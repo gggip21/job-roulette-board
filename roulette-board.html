@@ -45,7 +45,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.9.0",BOARD_BUILD=51;
+var BOARD_VER="2.9.0",BOARD_BUILD=52;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -894,6 +894,8 @@ body{overflow:hidden}
 .board.sk-paper .row .name,.board.sk-paper .row .val .c,.board.sk-paper .row .val .p{text-shadow:-.7px 0 #fff8ea,.7px 0 #fff8ea,0 -.7px #fff8ea,0 .7px #fff8ea!important}
 .board.sk-chalk .row .name,.board.sk-chalk .row .val .c,.board.sk-chalk .row .val .p{text-shadow:-.7px 0 rgba(8,18,14,.85),.7px 0 rgba(8,18,14,.85),0 -.7px rgba(8,18,14,.85),0 .7px rgba(8,18,14,.85)!important}
 .board.sk-code .row .name,.board.sk-code .row .val .c,.board.sk-code .row .val .p{text-shadow:-.7px 0 #17181a,.7px 0 #17181a,0 -.7px #17181a,0 .7px #17181a!important}
+/* 흰 칸 스킨: 판에서 직접 고칠 때(마우스를 올린 칸)는 칸을 불투명하게 해서 흰 글씨 테두리가 떠 보이지 않게 */
+.board:not(.drawing).sk-clean .row.hv,.board:not(.drawing).sk-arcade .row.hv,.board:not(.drawing).sk-paper .row.hv{--row-a:1}
 /* editor */
 .editor{display:none;position:fixed;top:8px;left:8px;right:8px;bottom:8px;max-width:460px;overflow-y:auto;overscroll-behavior:contain;z-index:50;
   background:#1d1b2a;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
