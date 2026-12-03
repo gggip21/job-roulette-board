@@ -30,7 +30,7 @@ function skinDeco(id){
 }
 
 // 표가 들어오면 그 줄에서 스킨별 효과 (움직이는 장식을 끄면 안 나옴)
-const BURST={xmas:"xmas",snow:"flake",retro:"pixel",newyear:"coin",sakura:"petal",summer:"bubble",halloween:"bat",autumn:"leaf",neon:"neon",night:"star",paper:"ink",glass:"shine",arcade:"pixel",space:"star",clean:"shine",chalk:"star"};
+const BURST={xmas:"xmas",snow:"flake",retro:"pixel",newyear:"coin",sakura:"petal",summer:"bubble",halloween:"bat",autumn:"leaf",neon:"neon",night:"star",paper:"ink",glass:"shine",arcade:"pixel",space:"star",clean:"shine",chalk:"star",code:"pixel",ludi:"pixel"};
 function burst(job){const k=BURST[curSkin()];if(!k||!curShow("fx")||PREVIEW)return;
   const row=[...document.querySelectorAll("#list .row")].find(r=>r.dataset.j===job);if(!row)return;
   const bd=$("board"),sc=opt("scale")||1,r=row.getBoundingClientRect(),b=bd.getBoundingClientRect(),e=document.createElement("div");

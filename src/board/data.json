@@ -17,10 +17,12 @@
 "halloween":{"n":"할로윈","t":{"acc":"#ff7a1a","hi":"#c77dff","pt":"#7cff6b","bg":"#1a1024"},"font":"https://fonts.googleapis.com/css2?family=East+Sea+Dokdo&family=Gamja+Flower&display=swap"},
 "autumn":{"hide":true,"n":"가을 단풍","t":{"acc":"#e8673a","hi":"#ffc857","pt":"#c9a227","bg":"#24170f"},"font":"https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap","fx":"leaf"},
 "neon":{"n":"네온 사이버","t":{"acc":"#00e5ff","hi":"#ff3df2","pt":"#b6ff3d","bg":"#0a0a16"},"font":"https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap"},
-"night":{"n":"별밤","t":{"acc":"#9b8cff","hi":"#ffe9a8","pt":"#6fd3ff","bg":"#0d1030"},"font":"https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap","fx":"star"},
+"night":{"n":"별밤","t":{"acc":"#9b8cff","hi":"#ffe9a8","pt":"#6fd3ff","bg":"#0d1030"},"font":"https://fonts.googleapis.com/css2?family=Jua&display=swap","fx":"star"},
 "space":{"n":"우주","t":{"acc":"#f5d28a","hi":"#fff1cf","pt":"#7f8fe0","bg":"#050507"},"font":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Gothic+A1:wght@500;700&display=swap","fx":"meteor"},
 "arcade":{"n":"아케이드","t":{"acc":"#3a7bf0","hi":"#ff9f1c","pt":"#4cc94c","bg":"#ffffff"},"font":"https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css"},
 "clean":{"n":"클린 화이트","t":{"acc":"#3478f6","hi":"#ff9500","pt":"#34c759","bg":"#ffffff"},"font":"https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css"},
 "chalk":{"n":"칠판","t":{"acc":"#ece8da","hi":"#f2d98b","pt":"#9fd3c7","bg":"#1c2523"},"font":"https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap"},
+"code":{"n":"코드 에디터","t":{"acc":"#cc7832","hi":"#ffc66d","pt":"#6897bb","bg":"#2b2b2b"},"font":"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap"},
+"ludi":{"n":"블록","t":{"acc":"#e63946","hi":"#ffd23f","pt":"#4cc9f0","bg":"#0e1018"},"font":"https://fonts.googleapis.com/css2?family=Jua&display=swap"},
 "paper":{"n":"종이·다이어리","t":{"acc":"#e9a03b","hi":"#c8553d","pt":"#2a9d8f","bg":"#fbf6ea"},"font":"https://fonts.googleapis.com/css2?family=Gaegu:wght@700&display=swap"},
 "glass":{"n":"유리","t":{"acc":"#8fd3ff","hi":"#ffffff","pt":"#a5ffd6","bg":"#2a3550"}}}}
