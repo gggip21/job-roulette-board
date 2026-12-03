@@ -73,7 +73,7 @@ function popHold(ms){clearTimeout(cpT);cpT=setTimeout(popEnd,ms);}
 // 판을 다시 그려도(마우스가 판을 벗어날 때 등) 입력 중인 칸의 연출을 다시 붙임
 function popDraw(){if(cpJ===null)return;const j=cpJ,row=[...document.querySelectorAll("#list .row")].find(r=>r.dataset.j===j);if(!row)return;
   popClear();
-  const e=document.createElement("div");e.className="cpop";e.innerHTML=`<span><b>${esc(disp(j))}</b> ${fmt(vOf(j))}표${cpD?` <small>(${cpD>0?"+":"−"}${Math.abs(cpD)})</small>`:""}</span>`;row.classList.add("cp");
+  const e=document.createElement("div");e.className="cpop";e.innerHTML=`<span><b>${esc(disp(j))}</b> ${fmt(vOf(j))}표 <small>(${cpD<0?"−":"+"}${Math.abs(cpD)})</small></span>`;row.classList.add("cp");
   // 글씨는 판 위에 따로 띄워서(후원 효과보다 위) 효과가 글씨 뒤로 가게 함. 오른쪽 −/+ 버튼 자리 56px은 비움
   const bd=$("board"),sc=opt("scale")||1,r=row.getBoundingClientRect(),b=bd.getBoundingClientRect();
   e.style.cssText=`left:${(r.left-b.left)/sc-bd.clientLeft}px;top:${(r.top-b.top)/sc-bd.clientTop}px;width:${r.width/sc-56}px;height:${r.height/sc}px`;bd.appendChild(e);

@@ -45,7 +45,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.9.0",BOARD_BUILD=53;
+var BOARD_VER="2.9.0",BOARD_BUILD=54;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -122,9 +122,9 @@ body{overflow:hidden}
 .list.fade{opacity:0}
 .bhead{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;color:#ff8b96}
 .bhead small{color:var(--sub);font-weight:700;font-size:11px}
-.brow{display:flex;align-items:center;gap:4px;padding:0 6px;border-radius:9px;background:rgba(255,77,94,.08);border:1px solid rgba(255,77,94,.35);
-  font-size:12px;font-weight:900;color:#d0cdde;white-space:nowrap;overflow:hidden}
-.brow span{overflow:hidden;text-overflow:ellipsis}
+/* 투표 불가 직업 페이지의 칸: 판 아래 투표 불가 칩(.ban span)과 같은 모양(스킨별 모양도 그대로). 칩은 글자 길이만큼 */
+.brow{display:flex;align-items:center;min-width:0}
+.brow span{max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden}
 .empty{grid-column:1/-1;grid-row:1/-1;text-align:center;color:var(--sub);padding:18px 0;font-size:14px;font-weight:700;line-height:1.7}
 .empty b{color:var(--acc)}
 .empty .eAdd{display:grid;place-items:center;width:40px;height:40px;margin:8px auto 0;border-radius:50%;border:1.5px solid var(--acc);background:rgba(var(--acc-rgb),.16);color:var(--acc);font:900 24px/1 sans-serif;cursor:pointer;opacity:0;transition:opacity .2s,background .2s}
@@ -187,7 +187,7 @@ body{overflow:hidden}
 .rr.click>div{cursor:pointer;transition:transform .12s,border-color .12s}.rr.click>div:hover{border-color:var(--acc);transform:translateY(-1px)}.rr.click>div:active{transform:scale(.97)}
 .dd.done{border-color:var(--hi);background:rgba(var(--hi-rgb),.16)}.dd.done small,.dd.done b{color:var(--hi)}.dd.done b{font-size:19px}
 .name .lk,.ban.lk span svg,.jg button .lk{flex:none;vertical-align:-1px;margin-left:3px}
-.name .lk{width:10px;height:10px;margin-left:2px;vertical-align:-1px}/* 이름이 몇 글자든 하트는 항상 같은 크기(글씨가 줄어도 같이 줄지 않음) */
+.name .lk{width:10px;height:10px;margin-left:1px;vertical-align:.55em}/* 이름이 몇 글자든 하트는 항상 같은 크기(글씨가 줄어도 같이 줄지 않음) */
 .ban.lk span{color:#ffd7e6;background:rgba(255,111,163,.1);border-color:rgba(255,111,163,.45)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-weight:700;color:var(--sub)}
 .tot{line-height:1.1;flex:none}
@@ -204,7 +204,7 @@ body{overflow:hidden}
 .ban{display:flex;flex-wrap:wrap;gap:5px}
 .ban span{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:700;color:#d0cdde;background:rgba(255,77,94,.08);
   border:1px solid rgba(255,77,94,.35);border-radius:8px;padding:3px 8px 3px 5px}
-.ban span svg,.brow svg{flex:none}
+.ban span svg{flex:none}
 
 /* 추첨 모드: 판 바깥에 포인트 색 테두리(방송에도 나옴) */
 .board.drawing{outline:4px solid rgba(var(--pt-rgb),1);outline-offset:2px;animation:drawGlow 2.2s ease-in-out infinite}
@@ -750,7 +750,7 @@ body{overflow:hidden}
 .sk-clean .list.fade{transform:translateY(6px)}
 /* 어두운 알림창(핀볼 복사·불러오기·업데이트)과 큰 표 글씨는 흰 판에서도 읽히게 */
 .sk-clean .pbox{--txt:#f4f2fa;--sub:#a29fb8;color:#f4f2fa}
-.sk-clean .cpop{color:var(--txt);-webkit-text-stroke:5px #fff;paint-order:stroke fill}.sk-clean .cpop b,.sk-clean .cpop small{color:var(--acc)}
+.sk-clean .cpop{color:var(--txt);text-shadow:none}.sk-clean .cpop b,.sk-clean .cpop small{color:var(--acc)}
 .board.sk-clean .pill,.board.sk-clean .ban span{background:#f2f4f8!important}
 .sk-clean .rr>div .n{color:var(--sub)!important}.sk-clean .rr>div .a{color:var(--txt)!important}
 /* 우주: 가운데 블랙홀 빛 위에서도 리롤 글씨가 또렷하게 (흰 글씨 + 어두운 글씨 테두리, 칸은 더 어둡게) */
@@ -772,7 +772,7 @@ body{overflow:hidden}
 .sk-chalk,.sk-chalk *{font-family:Gaegu,'Noto Sans KR',sans-serif!important;font-weight:700;-webkit-text-stroke:.55px currentColor}
 .sk-chalk .list,.sk-chalk .hl,.sk-chalk .pill,.sk-chalk .sum,.sk-chalk .tot,.sk-chalk .dd,.sk-chalk .sec,.sk-chalk #rrBox,.sk-chalk .rrBig,.sk-chalk .foot{filter:url(#chalk)}
 .sk-chalk .ttl h1{font-size:27px;letter-spacing:.5px}.sk-chalk .ttl .s{color:var(--hi);font-size:15px}
-.sk-chalk .row{background:rgba(255,255,255,.04);border:2.5px solid rgba(255,255,255,.62);border-radius:7px 10px 8px 11px/10px 7px 11px 8px;box-shadow:none}
+.sk-chalk .row{background:rgba(8,18,14,calc(var(--row-a,.65)*.45));border:2.5px solid rgba(255,255,255,.62);border-radius:7px 10px 8px 11px/10px 7px 11px 8px;box-shadow:none}
 .sk-chalk .row.first{border-color:var(--hi);box-shadow:0 0 10px rgba(242,217,139,.25)}
 .sk-chalk .name{color:var(--txt);font-size:19px}
 .sk-chalk .rank{color:var(--txt)!important;font-size:17px!important}.sk-chalk .rank:before{border-radius:50% 46% 54% 48%;border:2.2px solid rgba(255,255,255,.8);background:none;inset:0}
@@ -890,7 +890,7 @@ body{overflow:hidden}
 .board.sk-chalk .row .name,.board.sk-chalk .row .val .c,.board.sk-chalk .row .val .p{text-shadow:-.7px 0 rgba(8,18,14,.85),.7px 0 rgba(8,18,14,.85),0 -.7px rgba(8,18,14,.85),0 .7px rgba(8,18,14,.85)!important}
 .board.sk-code .row .name,.board.sk-code .row .val .c,.board.sk-code .row .val .p{text-shadow:-.7px 0 #17181a,.7px 0 #17181a,0 -.7px #17181a,0 .7px #17181a!important}
 /* 흰 칸 스킨: 판에서 직접 고칠 때(마우스를 올린 칸)는 칸을 불투명하게 해서 흰 글씨 테두리가 떠 보이지 않게 */
-.board:not(.drawing).sk-clean .row.hv,.board:not(.drawing).sk-arcade .row.hv,.board:not(.drawing).sk-paper .row.hv{--row-a:1}
+.board.sk-clean .row.cp,.board:not(.drawing).sk-clean .row.hv,.board:not(.drawing).sk-arcade .row.hv,.board:not(.drawing).sk-paper .row.hv{--row-a:1}
 /* 칸 글씨 얇은 테두리: 그림자로 그림(글씨 크기·굵기 그대로, 오래된 OBS 브라우저에서도 안전). text-stroke+paint-order는 OBS에서 글씨를 덮으니 쓰지 말 것 */
 .board:not([class*="sk-"]) .row .name,.sk-retro .row .name,.sk-newyear .row .name,.sk-summer .row .name,.sk-autumn .row .name,.sk-neon .row .name,.sk-night .row .name,.sk-space .row .name{text-shadow:-.7px 0 rgba(6,8,18,.82),.7px 0 rgba(6,8,18,.82),0 -.7px rgba(6,8,18,.82),0 .7px rgba(6,8,18,.82)}
 .board:not([class*="sk-"]) .row .val .c,.sk-retro .row .val .c,.sk-newyear .row .val .c,.sk-summer .row .val .c,.sk-autumn .row .val .c,.sk-neon .row .val .c,.sk-night .row .val .c,.sk-space .row .val .c,.sk-sakura .row .val .c,.sk-halloween .row .val .c,.board:not([class*="sk-"]) .row .val .p,.sk-retro .row .val .p,.sk-newyear .row .val .p,.sk-summer .row .val .p,.sk-autumn .row .val .p,.sk-night .row .val .p,.sk-space .row .val .p,.sk-sakura .row .val .p,.sk-halloween .row .val .p{text-shadow:-.7px 0 rgba(6,8,18,.82),.7px 0 rgba(6,8,18,.82),0 -.7px rgba(6,8,18,.82),0 .7px rgba(6,8,18,.82),0 0 4px rgba(0,0,0,.85)}
@@ -1489,7 +1489,7 @@ function render(flash){
   const off=page*top, more=opt("only")?arr.slice(top-1):[], moreN=more.filter(x=>x[1]>0).length, hasMore=opt("only")&&arr.slice(top).some(x=>x[1]>0), moreV=more.reduce((n,x)=>n+x[1],0), shown=hasMore?arr.slice(0,top-1):arr.slice(off,off+top), rows=Math.ceil(top/2), isBan=banPage()&&page===pages()-1;
   $("list").style.setProperty("--rows",rows); $("list").style.height=Math.max(rows*42+(rows-1)*5,banPage()?30+Math.ceil(EX.length/3)*35:0)+"px";
   $("list").classList.toggle("banpage",!!isBan);
-  if(isBan) $("list").innerHTML=`<div class="bhead">${BAN} 투표 불가 직업 <small>이 직업들은 투표할 수 없어요</small></div>`+EX.map(j=>`<div class="brow">${BAN}<span>${disp(j)}</span></div>`).join("");
+  if(isBan) $("list").innerHTML=`<div class="bhead">${BAN} 투표 불가 직업 <small>이 직업들은 투표할 수 없어요</small></div>`+EX.map(j=>`<div class="brow ban"><span>${BAN}${disp(j)}</span></div>`).join("");
   else $("list").innerHTML=shown.length?shown.map(([j,vt],k)=>{const rk=frozen&&frozenR[j]?frozenR[j]:rankOf(arr,off+k),pct=votes?(vt/votes*100).toFixed(1):"0.0";
     return `<div class="row${rk===1&&vt?" first":""}${j===flash?" flash":""}${j===hovJ?" hv":""}" data-j="${j}"><div class="bar" style="width:${vt/max*100}%"></div>
       <div class="rank">${rk}</div><div class="name">${disp(j)}${LKROW.includes(j)?HEART:""}</div>
@@ -2003,7 +2003,7 @@ function popHold(ms){clearTimeout(cpT);cpT=setTimeout(popEnd,ms);}
 // 판을 다시 그려도(마우스가 판을 벗어날 때 등) 입력 중인 칸의 연출을 다시 붙임
 function popDraw(){if(cpJ===null)return;const j=cpJ,row=[...document.querySelectorAll("#list .row")].find(r=>r.dataset.j===j);if(!row)return;
   popClear();
-  const e=document.createElement("div");e.className="cpop";e.innerHTML=`<span><b>${esc(disp(j))}</b> ${fmt(vOf(j))}표${cpD?` <small>(${cpD>0?"+":"−"}${Math.abs(cpD)})</small>`:""}</span>`;row.classList.add("cp");
+  const e=document.createElement("div");e.className="cpop";e.innerHTML=`<span><b>${esc(disp(j))}</b> ${fmt(vOf(j))}표 <small>(${cpD<0?"−":"+"}${Math.abs(cpD)})</small></span>`;row.classList.add("cp");
   // 글씨는 판 위에 따로 띄워서(후원 효과보다 위) 효과가 글씨 뒤로 가게 함. 오른쪽 −/+ 버튼 자리 56px은 비움
   const bd=$("board"),sc=opt("scale")||1,r=row.getBoundingClientRect(),b=bd.getBoundingClientRect();
   e.style.cssText=`left:${(r.left-b.left)/sc-bd.clientLeft}px;top:${(r.top-b.top)/sc-bd.clientTop}px;width:${r.width/sc-56}px;height:${r.height/sc}px`;bd.appendChild(e);
@@ -2145,7 +2145,7 @@ if(CFG.init&&CFG.init.text&&!SIM&&(PREVIEW||S.initId!==CFG.init.id)){const r=imp
     r.list.forEach(([j,v])=>{const a=v*unitOf(j);S.data[j]=(S.data[j]||0)+a;if(!PREVIEW)S.log.push([j,a,"c",Date.now(),undefined,g]);});
     if(!PREVIEW){S.log=S.log.slice(-300);S.initId=CFG.init.id;save();}}}
 render();restartTimer();setInterval(renderDday,60000);
-if(!PREVIEW&&evActive()&&S.evSeen!==EVENT.id){S.evSeen=EVENT.id;save();setTimeout(()=>toast("크리스마스 이벤트 스킨 · 편집창 꾸미기에서 끌 수 있어요"),1200);}
+if(!PREVIEW&&evActive()&&S.evSeen!==EVENT.id){S.evSeen=EVENT.id;save();setTimeout(()=>toast("크리스마스 이벤트 스킨 · 편집창 꾸미기에서 끌 수 있어요"),1200);}
 // 버전: 설정 페이지의 version.json과 비교해 새 버전이 있으면 판 위 큰 알림 창 + 편집창 맨 위에 변경 내용
 const VER=BOARD_VER,SITE="https://gggip21.github.io/job-roulette-board/";
 // 버튼 업데이트로 실행 중이면 LIVE = 원래 파일 버전, HOST = 다시 읽을 바깥 창(원래 파일)

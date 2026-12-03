@@ -46,9 +46,9 @@ body{overflow:hidden}
 .list.fade{opacity:0}
 .bhead{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;color:#ff8b96}
 .bhead small{color:var(--sub);font-weight:700;font-size:11px}
-.brow{display:flex;align-items:center;gap:4px;padding:0 6px;border-radius:9px;background:rgba(255,77,94,.08);border:1px solid rgba(255,77,94,.35);
-  font-size:12px;font-weight:900;color:#d0cdde;white-space:nowrap;overflow:hidden}
-.brow span{overflow:hidden;text-overflow:ellipsis}
+/* 투표 불가 직업 페이지의 칸: 판 아래 투표 불가 칩(.ban span)과 같은 모양(스킨별 모양도 그대로). 칩은 글자 길이만큼 */
+.brow{display:flex;align-items:center;min-width:0}
+.brow span{max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden}
 .empty{grid-column:1/-1;grid-row:1/-1;text-align:center;color:var(--sub);padding:18px 0;font-size:14px;font-weight:700;line-height:1.7}
 .empty b{color:var(--acc)}
 .empty .eAdd{display:grid;place-items:center;width:40px;height:40px;margin:8px auto 0;border-radius:50%;border:1.5px solid var(--acc);background:rgba(var(--acc-rgb),.16);color:var(--acc);font:900 24px/1 sans-serif;cursor:pointer;opacity:0;transition:opacity .2s,background .2s}
@@ -111,7 +111,7 @@ body{overflow:hidden}
 .rr.click>div{cursor:pointer;transition:transform .12s,border-color .12s}.rr.click>div:hover{border-color:var(--acc);transform:translateY(-1px)}.rr.click>div:active{transform:scale(.97)}
 .dd.done{border-color:var(--hi);background:rgba(var(--hi-rgb),.16)}.dd.done small,.dd.done b{color:var(--hi)}.dd.done b{font-size:19px}
 .name .lk,.ban.lk span svg,.jg button .lk{flex:none;vertical-align:-1px;margin-left:3px}
-.name .lk{width:10px;height:10px;margin-left:2px;vertical-align:-1px}/* 이름이 몇 글자든 하트는 항상 같은 크기(글씨가 줄어도 같이 줄지 않음) */
+.name .lk{width:10px;height:10px;margin-left:1px;vertical-align:.55em}/* 이름이 몇 글자든 하트는 항상 같은 크기(글씨가 줄어도 같이 줄지 않음) */
 .ban.lk span{color:#ffd7e6;background:rgba(255,111,163,.1);border-color:rgba(255,111,163,.45)}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-weight:700;color:var(--sub)}
 .tot{line-height:1.1;flex:none}
@@ -128,7 +128,7 @@ body{overflow:hidden}
 .ban{display:flex;flex-wrap:wrap;gap:5px}
 .ban span{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:700;color:#d0cdde;background:rgba(255,77,94,.08);
   border:1px solid rgba(255,77,94,.35);border-radius:8px;padding:3px 8px 3px 5px}
-.ban span svg,.brow svg{flex:none}
+.ban span svg{flex:none}
 
 /* 추첨 모드: 판 바깥에 포인트 색 테두리(방송에도 나옴) */
 .board.drawing{outline:4px solid rgba(var(--pt-rgb),1);outline-offset:2px;animation:drawGlow 2.2s ease-in-out infinite}
