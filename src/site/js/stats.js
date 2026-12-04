@@ -2,7 +2,7 @@
 // 모으는 것: 무작위 방문자 번호(localStorage mjrb.vid), 유입 도메인(주소·검색어 아님), 기기 종류·화면 너비 구간·브라우저 종류, 재방문 횟수, 머문 시간 구간,
 // 저장·시작 때 고른 선택값(프로그램·스킨·켠 표시 항목·마감·연동 여부). IP·위치·닉네임·제목·직업 표 내용은 보내지 않음. form이 비어 있으면 아무것도 안 함
 // ch: 채널명 칸(구글 폼 "채널명" 질문의 entry). 비어 있으면 이벤트 글 뒤에 " | 채널명=…"로 붙임
-const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlSDohkgcvwmj3x0xkf_gHG2w-AcNlag/formResponse",ev:"entry.913694668",id:"entry.141047171",aw:"entry.350023809",gd:"entry.914638308",ch:""};
+const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlSDohkgcvwmj3x0xkf_gHG2w-AcNlag/formResponse",ev:"entry.913694668",id:"entry.141047171",aw:"entry.350023809",gd:"entry.914638308",ch:"entry.1473009807"};
 (function(){
   const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;};
   const had=!!ls("mjrb.vid");

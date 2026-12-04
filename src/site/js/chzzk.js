@@ -43,7 +43,7 @@
   $("outX").onclick=()=>outOpen(false);$("outModal").onclick=e=>{if(e.target===$("outModal"))outOpen(false);};
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("outModal").classList.contains("hide"))outOpen(false);});
   const out=(k,n)=>()=>{const v=F[k];
-    if(window.mjrbStat)window.mjrbStat(n+" 해제",{ch:(v&&v.name)||"",anon:true});
+    if(window.mjrbStat)window.mjrbStat(n+" 해제",{ch:(v&&v.agreeAt&&v.name)||"",anon:true}); // 동의 전(예전)에 연결한 판은 채널명을 보내지 않음
     put(k,null);$("outName").textContent=n;$("outRevoke").innerHTML=REVOKE[k];outOpen(true);};
   $("chzOut").onclick=out("chz","치지직");$("soopOut").onclick=out("soop","SOOP");$("ytOut").onclick=out("yt","유튜브");
   $("chzMode").onchange=e=>{const v=e.target.value;if(F.chz){F.chz.mode=v;put("chz",F.chz);}if(F.soop){F.soop.mode=v;put("soop",F.soop);}if(F.yt){F.yt.mode=v;put("yt",F.yt);}}; // 방식은 판 하나에 하나라 같이 바꿈
