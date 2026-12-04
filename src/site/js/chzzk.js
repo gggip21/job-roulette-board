@@ -1,33 +1,40 @@
 // 후원 자동 집계 연결(BETA): 여기서 치지직·SOOP에 로그인해 토큰을 받아 설정(F.chz·F.soop)에 넣으면, 바로 시작하기 주소·저장 파일에 같이 들어가 현황판이 후원을 받음.
 // 토큰 교환은 비밀 키를 가진 Cloudflare 함수(CHZ_W)가 대신함.
 // SOOP_CID는 SOOP 앱 심사(Consent) 승인 뒤 채우면 SOOP 연결 버튼이 열림. 승인 전에도 동의 체크·전문 보기는 보임(심사자 확인용).
-// 세 플랫폼 모두 "채널명(SOOP은 방송국명) 조회·보관 동의"를 체크해야 연결됨. 동의 시각은 localStorage mjrb.<플랫폼>.agree.
+// 세 플랫폼 모두 줄마다 "자동 집계 이용 안내 확인"과 "채널명(SOOP은 방송국명) 조회·보관 동의" 두 개를 체크해야 연결됨.
+// 체크 시각은 localStorage mjrb.<플랫폼>.use / mjrb.<플랫폼>.agree.
 // 통계 폼에는 연결·해제 때 채널명·방송국명만(ID X, 방문자 번호 X) 보냄. ID는 브라우저 안에서만 씀.
 (function(){
-  const CID="54cf8564-fe50-4637-8ebf-182971ac2e89",SOOP_CID="",YT_CID="172670290554-k9sfd1bsi610tb3rkn9r3gshv0pjc5q0.apps.googleusercontent.com",CHZ_W="https://roulette-token.gggip21.workers.dev",RED="https://gggip21.github.io/job-roulette-board/",SK="mjrb.chz.state",PK="mjrb.chz.plat",GATE="mjrb.chz",AG=k=>"mjrb."+k+".agree";
+  const CID="54cf8564-fe50-4637-8ebf-182971ac2e89",SOOP_CID="",YT_CID="172670290554-k9sfd1bsi610tb3rkn9r3gshv0pjc5q0.apps.googleusercontent.com",CHZ_W="https://roulette-token.gggip21.workers.dev",RED="https://gggip21.github.io/job-roulette-board/",SK="mjrb.chz.state",PK="mjrb.chz.plat",GATE="mjrb.chz",AG=k=>"mjrb."+k+".agree",UG=k=>"mjrb."+k+".use";
   let gate=false;try{gate=true;}catch(e){}
   const show=(id,on)=>{$(id).style.display=on?"":"none";};
+  const both=k=>$(k+"Use").checked&&$(k+"Agree").checked;
   window.chzRender=()=>{const c=F.chz,so=F.soop,yt=F.yt;show("chzCard",gate||!!c||!!so||!!yt);if(!(gate||c||so||yt))return;
     const ytOpen=!!YT_CID;
     $("ytLogin").textContent=!ytOpen?"심사 중":yt?"다시 연결":"연결";show("ytLogin",ytOpen||!yt);show("ytOut",!!yt);show("ytNote",ytOpen&&!yt);
-    $("ytLogin").classList.toggle("dim",!ytOpen||!$("ytAgree").checked);show("ytAgreeBox",!yt||!$("ytAgree").checked);
-    $("chzLogin").classList.toggle("dim",!$("chzAgree").checked);show("chzAgreeBox",!c||!$("chzAgree").checked);
+    $("ytLogin").classList.toggle("dim",!ytOpen||!both("yt"));show("ytAgreeBox",!yt||!both("yt"));
+    $("chzLogin").classList.toggle("dim",!both("chz"));show("chzAgreeBox",!c||!both("chz"));
     $("ytInfo").innerHTML=yt?yt.name||"연결됨":ytOpen?"연결 안 됨":'<span class="soon">심사 중</span> API 사용 심사 진행 중';
     $("chzLogin").textContent=c?"다시 연결":"연결";show("chzOut",!!c);$("chzInfo").textContent=c?c.name||"연결됨":"연결 안 됨";
     $("soopLogin").textContent=!SOOP_CID?"심사 중":so?"다시 연결":"연결";show("soopLogin",!!SOOP_CID||!so);show("soopOut",!!so);
-    $("soopLogin").classList.toggle("dim",!SOOP_CID||!$("soopAgree").checked);show("soopAgreeBox",!so||!$("soopAgree").checked);
+    $("soopLogin").classList.toggle("dim",!SOOP_CID||!both("soop"));show("soopAgreeBox",!so||!both("soop"));
     $("soopInfo").innerHTML=so?"연결됨":SOOP_CID?"연결 안 됨":"API 사용 심사 진행 중";
     show("chzModeRow",!!(c||so||yt));if(c||so||yt)$("chzMode").value=((c||so||yt).mode)==="queue"?"queue":"auto";};
   // 로그인 결과를 저장: 설정 불러오기(loadF)보다 먼저 끝날 수도 있어서 저장된 설정에도 직접 넣음
   const put=(key,v)=>{try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");s[key]=v;localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}F[key]=v;if(TEMPLATE)refresh();else chzRender();};
   const mark=p=>{try{sessionStorage.setItem(PK,p);}catch(e){}};
   // 동의: 체크 상태를 기억하고, 전문 보기는 펼치기/접기
-  const agreed=k=>{if($(k+"Agree").checked)return true;show(k+"AgreeMsg",true);return false;};
-  const agreedAt=k=>{try{return +localStorage.getItem(AG(k))||0;}catch(e){return 0;}};
+  const NAMEW={chz:"채널명",soop:"방송국명",yt:"채널명"};
+  const agreed=k=>{const m=!$(k+"Use").checked?"자동 집계를 쓰려면 자동 집계 이용 안내를 확인해 주세요.":!$(k+"Agree").checked?`자동 집계를 쓰려면 ${NAMEW[k]} 조회·보관에 동의해 주세요.`:"";
+    if(!m)return true;$(k+"AgreeMsg").textContent=m;show(k+"AgreeMsg",true);return false;};
+  const tsOf=key=>{try{return +localStorage.getItem(key)||0;}catch(e){return 0;}};
+  const agreedAt=k=>tsOf(AG(k)),usedAt=k=>tsOf(UG(k));
+  const tog=(btn,box)=>{$(btn).onclick=()=>{const o=$(box).style.display==="none";show(box,o);$(btn).textContent=o?"접기":"전문 보기";$(btn).setAttribute("aria-expanded",o?"true":"false");};};
   ["chz","soop","yt"].forEach(k=>{
-    try{$(k+"Agree").checked=!!localStorage.getItem(AG(k));}catch(e){}
-    $(k+"Agree").onchange=e=>{try{e.target.checked?localStorage.setItem(AG(k),String(Date.now())):localStorage.removeItem(AG(k));}catch(x){}show(k+"AgreeMsg",false);chzRender();};
-    $(k+"TermsBtn").onclick=()=>{const o=$(k+"Terms").style.display==="none";show(k+"Terms",o);$(k+"TermsBtn").textContent=o?"접기":"전문 보기";$(k+"TermsBtn").setAttribute("aria-expanded",o?"true":"false");};
+    [[k+"Use",UG(k)],[k+"Agree",AG(k)]].forEach(([id,key])=>{
+      try{$(id).checked=!!localStorage.getItem(key);}catch(e){}
+      $(id).onchange=e=>{try{e.target.checked?localStorage.setItem(key,String(Date.now())):localStorage.removeItem(key);}catch(x){}show(k+"AgreeMsg",false);chzRender();};});
+    tog(k+"UseBtn",k+"UseTerms");tog(k+"TermsBtn",k+"Terms");
   });
   $("chzLogin").onclick=()=>{if(!agreed("chz"))return;const st=Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");try{sessionStorage.setItem(SK,st);}catch(e){}mark("chz");
     location.href="https://chzzk.naver.com/account-interlock?clientId="+encodeURIComponent(CID)+"&redirectUri="+encodeURIComponent(RED)+"&state="+encodeURIComponent(st);};
@@ -65,7 +72,7 @@
         if(!r.ok||!ch)throw new Error("channel "+r.status);
         if(!t.refresh_token)throw new Error("no refresh");
         const prev=F.yt&&F.yt.id===ch.id?F.yt.mode:sharedMode();
-        put("yt",{cid:YT_CID,id:ch.id,name:(ch.snippet||{}).title||"",mode:prev,at:Date.now(),agreeAt:agreedAt("yt"),tok:{a:t.access_token,r:t.refresh_token,e:Date.now()+(+t.expires_in||3600)*1000}});
+        put("yt",{cid:YT_CID,id:ch.id,name:(ch.snippet||{}).title||"",mode:prev,at:Date.now(),agreeAt:agreedAt("yt"),useAt:usedAt("yt"),tok:{a:t.access_token,r:t.refresh_token,e:Date.now()+(+t.expires_in||3600)*1000}});
         if(window.mjrbStat)window.mjrbStat("유튜브 연결",{ch:(ch.snippet||{}).title||"",anon:true});
         toast("유튜브에 연결했어요 · 바로 시작하기 주소나 파일을 새로 받아 쓰세요",4200);
       }catch(e){toast("유튜브 연결에 실패했어요. 채널이 있는 계정인지 확인하고 다시 시도해 주세요",4200);}
@@ -75,7 +82,7 @@
       try{
         const t=await post("/soop-token",{code});
         const name=await soopName(t.access_token).catch(()=>"");
-        put("soop",{cid:SOOP_CID,name,mode:sharedMode(),at:Date.now(),agreeAt:agreedAt("soop"),rate:100,tok:{a:t.access_token,r:t.refresh_token,e:Date.now()+(+t.expires_in||28800)*1000}});
+        put("soop",{cid:SOOP_CID,name,mode:sharedMode(),at:Date.now(),agreeAt:agreedAt("soop"),useAt:usedAt("soop"),rate:100,tok:{a:t.access_token,r:t.refresh_token,e:Date.now()+(+t.expires_in||28800)*1000}});
         if(window.mjrbStat)window.mjrbStat("SOOP 연결",{ch:name,anon:true});
         toast("SOOP에 연결했어요 · 바로 시작하기 주소나 파일을 새로 받아 쓰세요",4200);
       }catch(e){toast("SOOP 연결에 실패했어요. 잠시 뒤 다시 시도해 주세요",4000);}
@@ -88,7 +95,7 @@
       const r=await fetch(CHZ_W+"/me",{headers:{Authorization:"Bearer "+t.accessToken}}),j=await r.json().catch(()=>({})),me=j.content||j;
       if(!r.ok||!me.channelId)throw new Error("me "+r.status);
       const prev=F.chz&&F.chz.id===me.channelId?F.chz.mode:sharedMode();
-      put("chz",{id:me.channelId,name:me.channelName||"",mode:prev,at:Date.now(),agreeAt:agreedAt("chz"),tok:{a:t.accessToken,r:t.refreshToken,e:Date.now()+(+t.expiresIn||86400)*1000}});
+      put("chz",{id:me.channelId,name:me.channelName||"",mode:prev,at:Date.now(),agreeAt:agreedAt("chz"),useAt:usedAt("chz"),tok:{a:t.accessToken,r:t.refreshToken,e:Date.now()+(+t.expiresIn||86400)*1000}});
       if(window.mjrbStat)window.mjrbStat("치지직 연결",{ch:me.channelName||"",anon:true});
       toast("치지직에 연결했어요 · 바로 시작하기 주소나 파일을 새로 받아 쓰세요",4200);
     }catch(e){toast("치지직 연결에 실패했어요. 잠시 뒤 다시 시도해 주세요",4000);}
