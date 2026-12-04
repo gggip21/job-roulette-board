@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>직업 룰렛 현황판</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- 없는 주소용. 채팅창 고정 메시지처럼 주소 뒤에 괄호·마침표 같은 글자가 붙어 들어온 경우(.../job-roulette-board/) 등)만 그 글자를 떼고 보냄. 그 밖의 없는 주소는 안내만 보여 줌 -->
+<style>
+html,body{margin:0;height:100%;background:#16142a;color:#e8e8ee;font:15px/1.6 system-ui,sans-serif}
+body{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+a{color:#ffe08a}
+</style></head><body>
+<div><p id="m">페이지를 찾을 수 없어요.</p><p><a id="go" href="./">직업 룰렛 현황판 첫 화면으로</a></p></div>
+<script>
+(function(){
+  var p=location.pathname,seg=p.replace(/\/+$/,"").split("/").pop(),base=p.replace(/[^\/]*\/*$/,"");
+  try{seg=decodeURIComponent(seg);}catch(e){}
+  // 마지막 칸 끝에 주소에 딸려 온 기호(")", "),", "。" 등)가 붙어 있으면 떼고 다시 보냄. 떼고 남은 게 없으면 첫 화면
+  var m=/^(.*?)[\s)\]}>）」』.,;:!?'"~、。]+$/.exec(seg);
+  if(m){
+    var to=base+encodeURIComponent(m[1]).replace(/%2F/g,"/");
+    document.getElementById("m").textContent="이동하고 있어요…";
+    document.getElementById("go").href=to;
+    location.replace(to+location.search+location.hash);
+  }
+})();
+</script>
+</body></html>
