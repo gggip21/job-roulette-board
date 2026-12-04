@@ -1,8 +1,8 @@
 // 후원 자동 집계 연결(BETA): 여기서 치지직·SOOP에 로그인해 토큰을 받아 설정(F.chz·F.soop)에 넣으면, 바로 시작하기 주소·저장 파일에 같이 들어가 현황판이 후원을 받음.
 // 토큰 교환은 비밀 키를 가진 Cloudflare 함수(CHZ_W)가 대신함.
 // SOOP_CID는 SOOP 앱 심사(Consent) 승인 뒤 채우면 SOOP 연결 버튼이 열림. 승인 전에도 동의 체크·전문 보기는 보임(심사자 확인용).
-// 세 플랫폼 모두 "ID 조회·저장 동의"를 체크해야 연결됨. 동의 시각은 localStorage mjrb.<플랫폼>.agree.
-// 통계 폼에는 연결·해제 때 채널 ID만(이름 X, 방문자 번호 X) 보냄.
+// 세 플랫폼 모두 "채널명(SOOP은 방송국명) 조회·보관 동의"를 체크해야 연결됨. 동의 시각은 localStorage mjrb.<플랫폼>.agree.
+// 통계 폼에는 연결·해제 때 채널명·방송국명만(ID X, 방문자 번호 X) 보냄. ID는 브라우저 안에서만 씀.
 (function(){
   const CID="54cf8564-fe50-4637-8ebf-182971ac2e89",SOOP_CID="",YT_CID="172670290554-k9sfd1bsi610tb3rkn9r3gshv0pjc5q0.apps.googleusercontent.com",CHZ_W="https://roulette-token.gggip21.workers.dev",RED="https://gggip21.github.io/job-roulette-board/",SK="mjrb.chz.state",PK="mjrb.chz.plat",GATE="mjrb.chz",AG=k=>"mjrb."+k+".agree";
   let gate=false;try{gate=true;}catch(e){}
@@ -43,13 +43,13 @@
   $("outX").onclick=()=>outOpen(false);$("outModal").onclick=e=>{if(e.target===$("outModal"))outOpen(false);};
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("outModal").classList.contains("hide"))outOpen(false);});
   const out=(k,n)=>()=>{const v=F[k];
-    if(window.mjrbStat)window.mjrbStat(n+" 해제",{ch:(v&&v.id)||"",anon:true});
+    if(window.mjrbStat)window.mjrbStat(n+" 해제",{ch:(v&&v.name)||"",anon:true});
     put(k,null);$("outName").textContent=n;$("outRevoke").innerHTML=REVOKE[k];outOpen(true);};
   $("chzOut").onclick=out("chz","치지직");$("soopOut").onclick=out("soop","SOOP");$("ytOut").onclick=out("yt","유튜브");
   $("chzMode").onchange=e=>{const v=e.target.value;if(F.chz){F.chz.mode=v;put("chz",F.chz);}if(F.soop){F.soop.mode=v;put("soop",F.soop);}if(F.yt){F.yt.mode=v;put("yt",F.yt);}}; // 방식은 판 하나에 하나라 같이 바꿈
   const post=async(path,body)=>{const r=await fetch(CHZ_W+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(path+" "+r.status);return j.content||j;};
-  // SOOP 방송국 ID 조회(이름은 받지 않음). TODO: SOOP 승인 전에 방송국 정보 API 확인해서 채우기 — 지금은 빈 값
-  const soopId=async tok=>"";
+  // SOOP 방송국명 조회 — "방송국 정보 조회" 권한으로 받은 값 중 이름만 씀(ID·프로필·애청자 수는 버림). TODO: 승인 후 API 확인해서 채우기, 로그인 주소 scope에도 그 권한 추가 — 지금은 빈 값
+  const soopName=async tok=>"";
   const sharedMode=()=>((F.chz||F.soop||F.yt||{}).mode)==="queue"?"queue":"auto"; // 기본은 자동 적용(예외는 확인)
   (async()=>{
     const q=new URLSearchParams(location.search),code=q.get("code");if(!code)return;
@@ -66,7 +66,7 @@
         if(!t.refresh_token)throw new Error("no refresh");
         const prev=F.yt&&F.yt.id===ch.id?F.yt.mode:sharedMode();
         put("yt",{cid:YT_CID,id:ch.id,name:(ch.snippet||{}).title||"",mode:prev,at:Date.now(),agreeAt:agreedAt("yt"),tok:{a:t.access_token,r:t.refresh_token,e:Date.now()+(+t.expires_in||3600)*1000}});
-        if(window.mjrbStat)window.mjrbStat("유튜브 연결",{ch:ch.id,anon:true});
+        if(window.mjrbStat)window.mjrbStat("유튜브 연결",{ch:(ch.snippet||{}).title||"",anon:true});
         toast("유튜브에 연결했어요 · 바로 시작하기 주소나 파일을 새로 받아 쓰세요",4200);
       }catch(e){toast("유튜브 연결에 실패했어요. 채널이 있는 계정인지 확인하고 다시 시도해 주세요",4200);}
       return;
@@ -74,9 +74,9 @@
     if(plat==="soop"){ // SOOP: 인증 코드만 돌아옴
       try{
         const t=await post("/soop-token",{code});
-        const id=await soopId(t.access_token).catch(()=>"");
-        put("soop",{cid:SOOP_CID,id,name:"",mode:sharedMode(),at:Date.now(),agreeAt:agreedAt("soop"),rate:100,tok:{a:t.access_token,r:t.refresh_token,e:Date.now()+(+t.expires_in||28800)*1000}});
-        if(window.mjrbStat)window.mjrbStat("SOOP 연결",{ch:id,anon:true});
+        const name=await soopName(t.access_token).catch(()=>"");
+        put("soop",{cid:SOOP_CID,name,mode:sharedMode(),at:Date.now(),agreeAt:agreedAt("soop"),rate:100,tok:{a:t.access_token,r:t.refresh_token,e:Date.now()+(+t.expires_in||28800)*1000}});
+        if(window.mjrbStat)window.mjrbStat("SOOP 연결",{ch:name,anon:true});
         toast("SOOP에 연결했어요 · 바로 시작하기 주소나 파일을 새로 받아 쓰세요",4200);
       }catch(e){toast("SOOP 연결에 실패했어요. 잠시 뒤 다시 시도해 주세요",4000);}
       return;
@@ -89,7 +89,7 @@
       if(!r.ok||!me.channelId)throw new Error("me "+r.status);
       const prev=F.chz&&F.chz.id===me.channelId?F.chz.mode:sharedMode();
       put("chz",{id:me.channelId,name:me.channelName||"",mode:prev,at:Date.now(),agreeAt:agreedAt("chz"),tok:{a:t.accessToken,r:t.refreshToken,e:Date.now()+(+t.expiresIn||86400)*1000}});
-      if(window.mjrbStat)window.mjrbStat("치지직 연결",{ch:me.channelId,anon:true});
+      if(window.mjrbStat)window.mjrbStat("치지직 연결",{ch:me.channelName||"",anon:true});
       toast("치지직에 연결했어요 · 바로 시작하기 주소나 파일을 새로 받아 쓰세요",4200);
     }catch(e){toast("치지직 연결에 실패했어요. 잠시 뒤 다시 시도해 주세요",4000);}
   })();
