@@ -45,7 +45,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.9.0",BOARD_BUILD=59;
+var BOARD_VER="2.9.0",BOARD_BUILD=60;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -1312,11 +1312,11 @@ function skinDeco(id){
 
 // 표가 들어오면 그 줄에서 스킨별 효과 (움직이는 장식을 끄면 안 나옴)
 const BURST={xmas:"xmas",snow:"flake",retro:"pixel",newyear:"coin",sakura:"petal",summer:"bubble",halloween:"bat",autumn:"leaf",neon:"neon",night:"star",paper:"ink",glass:"shine",arcade:"pixel",space:"star",clean:"shine",chalk:"star",code:"pixel",ludi:"pixel"};
-function burst(job){const k=BURST[curSkin()];if(!k||!curShow("fx")||PREVIEW)return;
+function burst(job,n){const k=BURST[curSkin()];if(!k||!curShow("fx")||PREVIEW)return;
   const row=[...document.querySelectorAll("#list .row")].find(r=>r.dataset.j===job);if(!row)return;
   const bd=$("board"),sc=opt("scale")||1,r=row.getBoundingClientRect(),b=bd.getBoundingClientRect(),e=document.createElement("div");
   e.className="burst bk-"+k;e.style.cssText=`left:${(r.left-b.left)/sc-bd.clientLeft}px;top:${(r.top-b.top)/sc-bd.clientTop}px;width:${r.width/sc}px;height:${r.height/sc}px`;
-  if(k==="pixel"||k==="ink")e.innerHTML='<span class="txt">+1</span>';
+  if(k==="pixel"||k==="ink")e.innerHTML=`<span class="txt">+${n>0?fmt(+(+n).toFixed(1)):1}</span>`;
   else if(k==="shine")e.innerHTML='<span class="sweep"></span>';
   else{const C=["#ff4d4d","#2ec27e","#ffd166","#ffffff"];let h="";for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,d=26+Math.random()*44;
     h+=`<i style="--bx:${(Math.cos(a)*d*1.6).toFixed(0)}px;--by:${(Math.sin(a)*d).toFixed(0)}px;--br:${(Math.random()*540-270).toFixed(0)}deg;--c:${C[i%4]};animation-delay:${(Math.random()*.12).toFixed(2)}s"></i>`;}e.innerHTML=h;}
@@ -1386,7 +1386,7 @@ async function runFx(){
       await Promise.all(rows.map(async o=>{const it=o.it,dlt=dl(it);
         if(o.row&&o.row.isConnected){o.row.classList.add("flash","dl");if(o.c){const t0=performance.now(),D=Math.min(1000,dlt*150);
           await new Promise(res=>{const f=t=>{const k=Math.min(1,(t-t0)/D),st=Math.floor(dlt*k);o.c.innerHTML=`${fmt(it.old+st)}표${st?` <small>(+${st})</small>`:""}`;k<1?requestAnimationFrame(f):res();};f(t0);});
-          o.c.innerHTML=`${fmt(it.nw)}표 <small>(+${dlt})</small>`;}burst(it.job);}}));
+          o.c.innerHTML=`${fmt(it.nw)}표 <small>(+${dlt})</small>`;}burst(it.job,dlt);}}));
       await sleep(1000); // 표가 들어간 뒤 1초 동안 괄호를 보여 주며 멈춤(%는 숨김)
       rows.forEach(o=>{fxHold[o.it.job]=o.it.nw;if(o.row){o.row.classList.remove("dl");if(o.c&&o.row.isConnected)o.c.textContent=fmt(o.it.nw)+"표";}});
     }
@@ -1413,7 +1413,7 @@ function add(job,amt,silent,kind){
   if(q){q.nw=vOf(job);q.touched=true;if(q.upd)q.upd();}else{if(!(job in fxHold))fxHold[job]=oldV;if(!(job in fxOrd))fxOrd[job]=oldV;fxQ.push({job,old:oldV,nw:vOf(job),id:inp});}
   render();clearTimeout(fxKick);fxKick=setTimeout(runFx,30);} // 한꺼번에(여러 개) 들어온 표를 묶어서 시작
   else{const idx=ordered().findIndex(x=>x[0]===job); if(idx>=0){page=Math.floor(idx/opt("top")); restartTimer();}
-  render(job); if(amt>0&&job!==PICK) burst(job);}
+  render(job); if(amt>0&&job!==PICK) burst(job,vOf(job)-oldV);}
   if(!silent&&amt>0&&!fx&&!noFx) toast(`${disp(job)} +${kind==="m"?Math.floor(amt/MU):Math.floor(amt/unitOf(job))}표`);
 }
 // 편집창 "최근 입력": 입력 기록(S.log)에서 바로 계산. 지금 득표수가 아니라 그때 넣은 표만, 같은 직업을 RC_GAP 안에 연달아 누른 건 한 칸으로 합침(타이머·별도 저장 없음)
@@ -1980,7 +1980,7 @@ const pickMove=(j,a,b)=>{const put=(box,k,v)=>{box[k]=(box[k]||0)+v;if(box[k]<=0
   put(S.data,PICK,-a*UNIT);put(S.data,j,a*unitOf(j));put(S.meso,PICK,-b*MU);put(S.meso,j,b*MU);};
 document.querySelectorAll("#pkMove [data-pm]").forEach(b=>b.onclick=()=>{const j=effPicked();if(!j||j===PICK)return;const left=vOf(PICK);if(!left)return;
   const n=b.dataset.pm==="all"?left:Math.min(+b.dataset.pm,left),ca=cV(PICK),a=Math.min(n,ca),m=n-a;
-  redoStack=[];pickMove(j,a,m);S.log.push([j,n,"x",a,m,Date.now()]);S.log=S.log.slice(-300);save();render(j);burst(j);toast(`${full(j)}에 스트리머 픽 ${n}표를 넣었어요`);});
+  redoStack=[];pickMove(j,a,m);S.log.push([j,n,"x",a,m,Date.now()]);S.log=S.log.slice(-300);save();render(j);burst(j,n);toast(`${full(j)}에 스트리머 픽 ${n}표를 넣었어요`);});
 // 고른 직업에서 빼기: −1·−5·−10표. 원/메소 선택을 따라 그 표에서 뺌(메소는 1표 억). 0표 아래로는 안 내려감
 document.querySelectorAll(".editor [data-dv]").forEach(b=>b.onclick=()=>{if(!need())return;stg[kind==="m"&&MESO?"m":"c"]-=+b.dataset.dv;stgRender();});
 $("rrEdit").onclick=e=>{const b=e.target.closest("[data-rr]");if(!b)return;const i=+b.dataset.rr;S.rr[i]=!S.rr[i];

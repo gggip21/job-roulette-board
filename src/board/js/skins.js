@@ -31,11 +31,11 @@ function skinDeco(id){
 
 // 표가 들어오면 그 줄에서 스킨별 효과 (움직이는 장식을 끄면 안 나옴)
 const BURST={xmas:"xmas",snow:"flake",retro:"pixel",newyear:"coin",sakura:"petal",summer:"bubble",halloween:"bat",autumn:"leaf",neon:"neon",night:"star",paper:"ink",glass:"shine",arcade:"pixel",space:"star",clean:"shine",chalk:"star",code:"pixel",ludi:"pixel"};
-function burst(job){const k=BURST[curSkin()];if(!k||!curShow("fx")||PREVIEW)return;
+function burst(job,n){const k=BURST[curSkin()];if(!k||!curShow("fx")||PREVIEW)return;
   const row=[...document.querySelectorAll("#list .row")].find(r=>r.dataset.j===job);if(!row)return;
   const bd=$("board"),sc=opt("scale")||1,r=row.getBoundingClientRect(),b=bd.getBoundingClientRect(),e=document.createElement("div");
   e.className="burst bk-"+k;e.style.cssText=`left:${(r.left-b.left)/sc-bd.clientLeft}px;top:${(r.top-b.top)/sc-bd.clientTop}px;width:${r.width/sc}px;height:${r.height/sc}px`;
-  if(k==="pixel"||k==="ink")e.innerHTML='<span class="txt">+1</span>';
+  if(k==="pixel"||k==="ink")e.innerHTML=`<span class="txt">+${n>0?fmt(+(+n).toFixed(1)):1}</span>`;
   else if(k==="shine")e.innerHTML='<span class="sweep"></span>';
   else{const C=["#ff4d4d","#2ec27e","#ffd166","#ffffff"];let h="";for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,d=26+Math.random()*44;
     h+=`<i style="--bx:${(Math.cos(a)*d*1.6).toFixed(0)}px;--by:${(Math.sin(a)*d).toFixed(0)}px;--br:${(Math.random()*540-270).toFixed(0)}deg;--c:${C[i%4]};animation-delay:${(Math.random()*.12).toFixed(2)}s"></i>`;}e.innerHTML=h;}

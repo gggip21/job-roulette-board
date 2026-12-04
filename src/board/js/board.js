@@ -39,7 +39,7 @@ async function runFx(){
       await Promise.all(rows.map(async o=>{const it=o.it,dlt=dl(it);
         if(o.row&&o.row.isConnected){o.row.classList.add("flash","dl");if(o.c){const t0=performance.now(),D=Math.min(1000,dlt*150);
           await new Promise(res=>{const f=t=>{const k=Math.min(1,(t-t0)/D),st=Math.floor(dlt*k);o.c.innerHTML=`${fmt(it.old+st)}표${st?` <small>(+${st})</small>`:""}`;k<1?requestAnimationFrame(f):res();};f(t0);});
-          o.c.innerHTML=`${fmt(it.nw)}표 <small>(+${dlt})</small>`;}burst(it.job);}}));
+          o.c.innerHTML=`${fmt(it.nw)}표 <small>(+${dlt})</small>`;}burst(it.job,dlt);}}));
       await sleep(1000); // 표가 들어간 뒤 1초 동안 괄호를 보여 주며 멈춤(%는 숨김)
       rows.forEach(o=>{fxHold[o.it.job]=o.it.nw;if(o.row){o.row.classList.remove("dl");if(o.c&&o.row.isConnected)o.c.textContent=fmt(o.it.nw)+"표";}});
     }
@@ -66,7 +66,7 @@ function add(job,amt,silent,kind){
   if(q){q.nw=vOf(job);q.touched=true;if(q.upd)q.upd();}else{if(!(job in fxHold))fxHold[job]=oldV;if(!(job in fxOrd))fxOrd[job]=oldV;fxQ.push({job,old:oldV,nw:vOf(job),id:inp});}
   render();clearTimeout(fxKick);fxKick=setTimeout(runFx,30);} // 한꺼번에(여러 개) 들어온 표를 묶어서 시작
   else{const idx=ordered().findIndex(x=>x[0]===job); if(idx>=0){page=Math.floor(idx/opt("top")); restartTimer();}
-  render(job); if(amt>0&&job!==PICK) burst(job);}
+  render(job); if(amt>0&&job!==PICK) burst(job,vOf(job)-oldV);}
   if(!silent&&amt>0&&!fx&&!noFx) toast(`${disp(job)} +${kind==="m"?Math.floor(amt/MU):Math.floor(amt/unitOf(job))}표`);
 }
 // 편집창 "최근 입력": 입력 기록(S.log)에서 바로 계산. 지금 득표수가 아니라 그때 넣은 표만, 같은 직업을 RC_GAP 안에 연달아 누른 건 한 칸으로 합침(타이머·별도 저장 없음)
