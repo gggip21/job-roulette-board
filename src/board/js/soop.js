@@ -2,7 +2,7 @@
 // 별풍선 이벤트(BALLOON_GIFTED)에는 후원 글이 없어서, 같은 사람이 채팅에 쓴 "!룰렛 직업"·"!핀볼 직업"·"!리롤"과 60초 안에 짝지음(채팅이 먼저든 별풍선이 먼저든).
 // 별풍선 개수는 rate(기본 1개=100원)로 판 단위에 맞춤. 채팅 SDK는 본인 방송에만 접속하고, 토큰은 Cloudflare 함수가 비밀 키로 교환·갱신.
 // 승인(Consent 심사) 전에는 실제 이벤트로 시험하지 못해서, 문서(Chat SDK) 기준으로 만들고 가짜 이벤트로 처리 부분만 확인함.
-const SOOP_LS="mapleJobRouletteBoard.soop",SOOP_SDK="https://static.sooplive.com/build/chat-sdk/sooplive-chat-sdk.js",SOOP_KEEP=60000;
+const SOOP_LS="mapleJobRouletteBoard.soop"+KSUF,SOOP_SDK="https://static.sooplive.com/build/chat-sdk/sooplive-chat-sdk.js",SOOP_KEEP=60000;
 const soopRate=()=>Math.max(0,+(SOOP&&SOOP.rate))||(CUR==="별풍선"?1:100);
 const sCmd=new Map(),sPend=[]; // 사용자 ID → 최근 명령 채팅 / 짝을 기다리는 별풍선
 function soopMsg(u,nick,text){

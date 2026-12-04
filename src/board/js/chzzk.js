@@ -2,7 +2,7 @@
 // "!룰렛 직업" 또는 "!핀볼 직업"(줄임말도 됨)을 읽어 표로, "!리롤"은 리롤 모금으로 바꿈. 방식은 둘: 확인 후 적용(기본) / 자동 적용(직업이 하나로 정해질 때만, 예외는 확인).
 // 치지직 서버가 브라우저 직접 호출을 막아서 토큰·연결 주소는 Cloudflare 함수(WORKER)를 거침. 후원 내용은 함수를 거치지 않고 치지직에서 이 판으로 바로 옴.
 // 직업 고르기는 select 대신 버튼(OBS 상호작용 창에서는 select 목록이 안 뜸)
-const CHZ_W="https://roulette-token.gggip21.workers.dev",CHZ_LS="mapleJobRouletteBoard.chz",CHZ_LIB="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.0.3/socket.io.js";
+const CHZ_W="https://roulette-token.gggip21.workers.dev",CHZ_LS="mapleJobRouletteBoard.chz"+KSUF,CHZ_LIB="https://cdnjs.cloudflare.com/ajax/libs/socket.io/2.0.3/socket.io.js";
 const CHZ=CFG.chz&&CFG.chz.tok&&CFG.chz.tok.r&&!PREVIEW&&!WEB_BAD?CFG.chz:null;
 const SOOP=CFG.soop&&CFG.soop.cid&&CFG.soop.tok&&CFG.soop.tok.r&&!PREVIEW&&!WEB_BAD?CFG.soop:null; // SOOP 연결(soop.js)
 const CHZ_DEMO=PREVIEW&&CFG._demoChz?{mode:CFG._demoChz.mode==="queue"?"queue":"auto",p:Array.isArray(CFG._demoChz.p)?CFG._demoChz.p:["치지직"]}:null; // 설정 페이지 미리보기 전용: 연결한 것처럼 자동/수동 탭과 테스트 버튼만 보여 줌(실제 연결·저장 없음)

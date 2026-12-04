@@ -3,7 +3,7 @@
 // 방송 찾기 liveBroadcasts.list(1유닛) → 채팅은 streamList(연결 1번 5유닛, 서버가 밀어 줌)만 씀(5유닛/회 폴링은 하루 사용량을 빨리 써서 안 씀).
 // 슈퍼스티커·멤버십에는 글이나 금액이 없어서 무시. 외화는 대략 환율(YT_RATE)로 원으로 바꿈(설정 yt.rates로 덮어쓸 수 있음).
 // 토큰 교환·갱신은 Cloudflare 함수(/yt-token, /yt-refresh). 유튜브 API는 브라우저에서 직접 호출.
-const YT_LS="mapleJobRouletteBoard.yt",YT_API="https://www.googleapis.com/youtube/v3",YT_SEARCH_EVERY=120000,YT_SEARCH_MAX=1200000;
+const YT_LS="mapleJobRouletteBoard.yt"+KSUF,YT_API="https://www.googleapis.com/youtube/v3",YT_SEARCH_EVERY=120000,YT_SEARCH_MAX=1200000;
 const YT=CFG.yt&&CFG.yt.cid&&CFG.yt.tok&&CFG.yt.tok.r&&!PREVIEW&&!WEB_BAD?CFG.yt:null;
 const YT_RATE={KRW:1,USD:1400,EUR:1500,JPY:9.5,GBP:1750,CAD:1000,AUD:920,CNY:195,HKD:180,TWD:44,SGD:1050,THB:41,PHP:24,MXN:75,BRL:260,INR:17};
 const ytWon=(micros,cur)=>{const r=Object.assign({},YT_RATE,(YT&&YT.rates)||{})[String(cur||"").toUpperCase()];if(!(r>0))return 0;

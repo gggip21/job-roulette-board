@@ -12,23 +12,28 @@ const PREVIEW=!!CFG._preview;
 const SIM=!!CFG._sim; // 후원 시뮬레이션 페이지(simulate.html)용: 저장·실제 연결 없이 가짜 후원만 받음(저장된 표를 건드리지 않음)
 
 const BD=JSON.parse(document.getElementById("board-data").textContent); // 직업·스킨 목록(맨 위 board-data)
-const GROUPS_ALL=BD.groups;
+// 설정에 groups(항목 직접 정하기)가 있으면 board-data 목록 대신 씀: [[그룹,[이름…]]…], abbr={이름:줄임말}. 없거나 잘못되면 기본 목록
+const CG=(Array.isArray(CFG.groups)?CFG.groups:[]).map(g=>Array.isArray(g)&&Array.isArray(g[1])?[String(g[0]||"").slice(0,20),[...new Set(g[1].map(x=>String(x||"").trim()).filter(Boolean))]]:null).filter(g=>g&&g[1].length);
+const CUSTOM=CG.length>0&&new Set(CG.flatMap(g=>g[1])).size===CG.flatMap(g=>g[1]).length; // 같은 이름이 둘 이상이면 무시
+const GROUPS_ALL=CUSTOM?CG:BD.groups;
+// 판 id(설정 bid): 커스텀 판은 표 기록·자동 집계 연결을 id별로 따로 저장. 없거나 규칙(영문 소문자·숫자·-, 12자)에 안 맞으면 "custom"(직업판 기본 키는 쓰지 않음)
+const BID=CUSTOM?(/^[a-z0-9-]{1,12}$/.test(String(CFG.bid||""))?CFG.bid:"custom"):"",KSUF=BID?"."+BID:"";
 const JOBS=GROUPS_ALL.flatMap(g=>g[1]);
 const EX0=(CFG.banned||[]).filter(j=>JOBS.includes(j));
 const LK0=[...new Set(Array.isArray(CFG.liked)?CFG.liked:[])].filter(j=>JOBS.includes(j)&&!EX0.includes(j));
 // 설정 페이지 미리보기: 아직 고른 직업이 없으면 어디에 나오는지 보이도록 예시 이름을 넣음(저장 파일에는 없음)
 const DEMO_EX=!!(CFG._preview&&CFG._demo&&CFG._demoEx!==false&&!EX0.length&&!LK0.length),DEMO_LK=DEMO_EX; // 투표 불가·선호 중 하나라도 고르면 예시는 모두 사라짐(설정 페이지가 "처음 설정으로" 전까지 다시 안 띄움)
 const EX=DEMO_EX?["투표 불가 직업","투표 불가 직업"]:EX0, LK=DEMO_LK?["선호 직업","선호 직업"]:LK0;
-const LKROW=DEMO_LK?["에반","카데나"]:LK; // 순위 줄의 하트(미리보기 예시는 예시 표가 있는 직업 두 개)
+const LKROW=DEMO_LK?(CUSTOM?JOBS.slice(0,2):["에반","카데나"]):LK; // 순위 줄의 하트(미리보기 예시는 예시 표가 있는 직업 두 개)
 // 표 금액이 다른 직업: 첫 그룹은 spJobs·spUnit, 나머지 그룹은 spMore. 한 직업이 여러 그룹에 있으면 앞 그룹
 const SPG=[],SP_U={};
 [{jobs:CFG.spJobs,unit:CFG.spUnit},...(Array.isArray(CFG.spMore)?CFG.spMore:[])].forEach(g=>{
   const unit=Math.max(1,+(g&&g.unit)||1),jobs=[...new Set(g&&Array.isArray(g.jobs)?g.jobs:[])].filter(j=>JOBS.includes(j)&&!EX.includes(j)&&!SP_U[j]);
   jobs.forEach(j=>SP_U[j]=unit); if(jobs.length) SPG.push({jobs,unit});});
 const GROUPS=GROUPS_ALL.map(([g,l])=>[g,l.filter(j=>!EX.includes(j))]).filter(g=>g[1].length);
-const SHORT=BD.short;
+const SHORT=CUSTOM?{}:BD.short;
 // 판에 줄여 쓰는 이름 (표시 설정 "직업 이름 줄여 쓰기"). 편집창 버튼·추첨용 텍스트는 SHORT만 씀
-const ABBR=BD.abbr;
+const ABBR=CUSTOM?(CFG.abbr&&typeof CFG.abbr==="object"&&!Array.isArray(CFG.abbr)?CFG.abbr:{}):BD.abbr;
 // 스트리머 픽: "스트리머가 원하는 직업 n표" 후원을 모아 두는 칸. 표와 같은 저장(S.data·S.meso)의 특별 키, 순위·확률·추첨에는 안 들어감 (D60)
 const PICK="__pick";
 const full=j=>j===PICK?"스트리머 픽":SHORT[j]||j;
@@ -58,7 +63,7 @@ const OP=(v=>Number.isFinite(v)?Math.min(100,Math.max(0,v)):100)(+CFG.opacity);
 const setOp=v=>{document.documentElement.style.setProperty("--bg-a",v/100);document.getElementById("board").classList.toggle("see",v<90);};
 document.getElementById("board").classList.toggle("solid",CFG.grad===false);
 
-const KEY="mapleJobRouletteBoard.v1";
+const KEY="mapleJobRouletteBoard.v1"+KSUF;
 let S={data:{},meso:{},log:[],rr:[false,false,false]};
 if(!PREVIEW&&!SIM){try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}}
 // 추첨 모드: 편집창 맨 위 "집계 완료 · 추첨 시작"을 누르면 켜짐(리롤 칸이 판에 나오고 눌러서 사용 처리). 예전 파일에서 이미 쓴 리롤이 있으면 켜진 상태로 이어감

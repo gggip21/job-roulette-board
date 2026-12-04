@@ -20,6 +20,7 @@ function fillSp(){
   g.forEach((x,i)=>{if(i!==spA)x.jobs.forEach(j=>{const b=$("spJobs").querySelector(`[data-j="${j}"]`);if(b&&!b.disabled&&!b.classList.contains("on")){b.classList.add("oth");b.insertAdjacentHTML("beforeend",`<sup>${i+1}</sup>`);}});});
 }
 function fill(){
+  if(window.listSync)listSync();
   $("title").value=F.title;$("sub").value=F.sub;$("avatarText").value=F.avatarText;
   $("avaPv").style.backgroundImage=F.avatarImg?`url(${F.avatarImg})`:"";$("avaPv").textContent=F.avatarImg?"":F.avatarText;$("avaPv").style.borderColor=F.theme.acc;
   $("avaTxtBox").classList.toggle("hide",!!F.avatarImg);$("avatarDel").classList.toggle("hide",!F.avatarImg);

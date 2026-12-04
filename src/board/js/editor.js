@@ -207,7 +207,7 @@ $("bReload").onclick=()=>$("reload").onclick();$("edReload").onclick=()=>$("relo
 $("reload").onclick=()=>{save();try{sessionStorage.setItem("mjrb.reloaded","1")}catch(e){}(typeof HOST!=="undefined"?HOST:window).location.reload();};
 let RELOADED=false;try{if(sessionStorage.getItem("mjrb.reloaded")){sessionStorage.removeItem("mjrb.reloaded");RELOADED=true;setTimeout(()=>{if(RELOADED){RELOADED=false;toast("소스 새로 고침을 완료했어요 · 업데이트는 인터넷이 안 돼서 확인하지 못했어요");}},3000);}}catch(e){}
 document.addEventListener("keydown",e=>{if(/^(e|E|ㄷ)$/.test(e.key)&&!/INPUT|SELECT/.test(document.activeElement.tagName))toggle();});
-if(PREVIEW&&CFG._demo){const d=[["아란",6],["에반",4],["엔젤릭버스터",3],["카데나",3],["아델",2],["아크메이지(썬,콜)",2],["칼리",1]].filter(([j])=>JOBS.includes(j)&&!EX.includes(j));
+if(PREVIEW&&CFG._demo){const d=(CUSTOM?JOBS.map((j,i)=>[j,JOBS.length-i]):[["아란",6],["에반",4],["엔젤릭버스터",3],["카데나",3],["아델",2],["아크메이지(썬,콜)",2],["칼리",1]]).filter(([j])=>JOBS.includes(j)&&!EX.includes(j));
   d.forEach(([j,v])=>S.data[j]=v*unitOf(j)); if(MESO&&d[1])S.meso[d[1][0]]=2*MU; }
 // 설정의 시작 표(init.text, 핀볼 형식): 판이 처음 열릴 때 한 번만 더함(init.id가 같으면 다시 안 더함). 설정 페이지 미리보기는 저장하지 않으니 예시 표 대신 이걸 보여 줌
 if(CFG.init&&CFG.init.text&&!SIM&&(PREVIEW||S.initId!==CFG.init.id)){const r=impParse(CFG.init.text);

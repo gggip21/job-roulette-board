@@ -1,5 +1,5 @@
 // 파일·주소에 넣을 설정 (화면용 값은 빼고, 표 금액 그룹 정리)
-const outCfg=()=>{const cfg=JSON.parse(JSON.stringify(F)); delete cfg._spOpen; const used=spG().map(g=>({...g,jobs:g.jobs.filter(x=>!F.banned.includes(x))})).filter(g=>g.jobs.length);cfg.spJobs=used.length?used[0].jobs:[];cfg.spUnit=used.length?used[0].unit:F.spUnit;cfg.spMore=used.slice(1); cfg.reroll.costs=cfg.reroll.costs.slice(0,3);return cfg;};
+const outCfg=()=>{const cfg=JSON.parse(JSON.stringify(F)); delete cfg._spOpen; if(!cfg.groups||!cfg.groups.length){delete cfg.groups;delete cfg.abbr;delete cfg.bid;} const used=spG().map(g=>({...g,jobs:g.jobs.filter(x=>!F.banned.includes(x))})).filter(g=>g.jobs.length);cfg.spJobs=used.length?used[0].jobs:[];cfg.spUnit=used.length?used[0].unit:F.spUnit;cfg.spMore=used.slice(1); cfg.reroll.costs=cfg.reroll.costs.slice(0,3);return cfg;};
 // 바로 시작하기: 설정을 주소의 # 뒤에 넣음(# 뒤는 서버로 가지 않음). 기본 프로필 그림은 현황판에 들어 있어서 뺌
 const b64u=t=>{const u=new TextEncoder().encode(t);let b="";for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");};
 // 현황판은 빠진 항목을 기본 설정(DEF)으로 채우므로, 기본값과 다른 항목만 주소에 넣음(주소가 훨씬 짧아짐). 객체는 안쪽 항목까지 따로 비교

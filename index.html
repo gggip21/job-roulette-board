@@ -203,6 +203,7 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .agr{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--sub);cursor:pointer;flex:none}.agr input{margin:0}.lnk{flex:none;background:none;border:0;padding:0;font:inherit;font-size:12.5px;color:var(--hi);text-decoration:underline;cursor:pointer}.plr .b.dim{opacity:.45}.agrMsg{flex-basis:100%;margin:0;color:#ffb3bb}.terms{flex-basis:100%;margin:2px 0 0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.18);border:1px solid var(--line);font-size:12.5px;line-height:1.65;color:var(--sub)}.terms p{margin:0 0 6px}.terms p:last-child{margin:6px 0 0}.terms dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}.terms dt{color:var(--txt,#fff);font-weight:700}.terms dd{margin:0}
 .agrs{flex-basis:100%;display:flex;flex-direction:column;gap:5px;margin:6px 0 0 47px}.agrs .ln{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.agr small{font-size:11.5px;color:var(--sub);opacity:.85}.agrs .terms{margin:0}
 .agrs .agr{flex:0 1 auto;min-width:0;flex-wrap:wrap;column-gap:5px;row-gap:0}.agrs .agr small{flex-basis:auto}@media(max-width:600px){.agrs{margin-left:0}}
+.cusSub{font-size:14px;font-weight:700;color:var(--hi);margin:12px 0 6px}.cusSub em{font-style:normal;font-weight:500;color:var(--sub);font-size:12.5px}
 /* shared official-style */
 .pb.aw,.pb.gd{min-height:176px;border:0}
 .pb.aw .tx,.pb.gd .tx{max-width:60%;padding:20px 22px;gap:5px}
@@ -387,6 +388,19 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
               <label class="b s sm" style="cursor:pointer">이미지 선택<input type="file" id="avatarFile" accept="image/*" hidden></label>
               <button class="b s sm" id="avatarDel">이미지 빼기</button>
               <span class="ava-txt hide" id="avaTxtBox">대신 보일 글자<input type="text" id="avatarText" maxlength="2" style="width:56px" title="이미지가 없을 때 보일 글자 (1~2자)"></span></div></div>
+        </div>
+
+        <div class="card" id="customCard" style="display:none">
+          <h3>항목 직접 정하기</h3>
+          <div class="cusSub">판 id <em>(필수)</em></div>
+          <input class="f" type="text" id="cusId" maxlength="12" placeholder="예: loot" spellcheck="false" autocomplete="off" aria-label="판 id" style="width:100%">
+          <p class="hint">다른 소스의 판과 표 수를 나누는 이름이에요. 영문 소문자·숫자·-, 12자까지. 바꾸면 쌓인 표가 안 보여요.</p>
+          <div class="cusSub" style="margin-top:16px">항목 목록</div>
+          <textarea class="f" id="cusTxt" rows="8" spellcheck="false" aria-label="항목 목록" placeholder="#물욕템&#10;뇌전 수리검(뇌전)&#10;고드름" style="width:100%;font:inherit;font-size:13px;line-height:1.55;padding:9px 11px;background:#28243a;color:var(--txt);border:1px solid #3b3652;border-radius:9px;resize:vertical"></textarea>
+          <div class="jobs" id="cusPv" style="margin-top:8px"></div>
+          <p class="hint">한 줄에 하나, <b>이름(줄임말)</b>. <b>#그룹이름</b> 줄로 묶음을 나눠요. 비우고 적용하면 기본 직업 목록이에요.</p>
+          <div class="row" style="margin-top:8px"><button class="b s sm" id="cusApply">적용</button><span class="hint" id="cusMsg" style="margin:0"></span></div>
+          <p class="hint">자동 집계는 한 판에만 연결하세요. 다른 판 설정을 만들 땐 "처음 설정으로"를 먼저 누르세요.</p>
         </div>
 
         <div class="card" id="chzCard" style="display:none">
@@ -593,7 +607,7 @@ const BANNERS={
 const BOARD_DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",theme:{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"},opacity:100,rowOpacity:50,txtBg:50,grad:true,currency:"원",unit:2000,spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],
   meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"]}};
 // 직업·스킨 목록과 기본 단풍잎은 현황판 파일(roulette-board.html의 board-data·board-config)에서 읽음 → loadBoard()
-let GROUPS=[],SHORT={},SKINS=[],LEAF="";
+let GROUPS=[],SHORT={},SKINS=[],LEAF="",BASE_G=[],BASE_S={};
 const disp=j=>SHORT[j]||j;
 const PRESETS=[["메이플 오렌지",{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"}],["코랄",{acc:"#ff6153",hi:"#fff09a",pt:"#5ce6b0",bg:"#18162c"}],
  ["민트",{acc:"#00e6a0",hi:"#b9b0ff",pt:"#7b6cff",bg:"#141518"}],["라벤더",{acc:"#a78bfa",hi:"#ffd6f5",pt:"#67e8f9",bg:"#16142a"}],
@@ -605,7 +619,7 @@ const todayPlus=n=>{const d=new Date(Date.now()+n*864e5);return d.toISOString().
 /* 기본 프로필(단풍잎) */
 const DEFAULT=()=>({v:1,title:"직업 룰렛 현황",sub:"원하는 직업에 투표!",avatarText:"룰",avatarImg:LEAF,theme:{...PRESETS[0][1]},opacity:100,rowOpacity:50,txtBg:50,grad:true,currency:"원",unit:2000,
   spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},
-  dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"]}});
+  dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",groups:null,abbr:null,bid:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"]}});
 const KEY="mjrb.setup.v1";
 const merge=(base,o)=>{for(const k in o){if(o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k])&&base[k]&&typeof base[k]==="object")merge(base[k],o[k]);else if(k in base)base[k]=o[k];}return base;};
 let F=DEFAULT(); const loadF=()=>{F=DEFAULT(); try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s){ if(s.avatarText==="🍁"){ if(!("opacity" in s)&&!s.avatarImg) s.avatarImg=LEAF; if(s.avatarImg===LEAF) s.avatarText="룰"; } F=merge(DEFAULT(),s);} }catch(e){}};
@@ -617,7 +631,7 @@ let tt;const toast=(t,ms)=>{const e=$("toast");e.textContent=t;e.classList.add("
 let TEMPLATE=null;
 // 현황판 파일을 받아 목록·기본 그림을 읽고 나서 폼을 채움
 const loadBoard=t=>{const j=re=>JSON.parse(re.exec(t)[1]);const d=j(/<script id="board-data" type="application\/json">([\s\S]*?)<\/script>/),c=j(CFG_RE2);
-  GROUPS=d.groups;SHORT=d.short;SKINS=Object.entries(d.skins).map(([id,s])=>[id,s.n,s.t||null,!!s.hide]);LEAF=c.avatarImg;TEMPLATE=t;};
+  GROUPS=d.groups;SHORT=d.short;BASE_G=d.groups;BASE_S=d.short;SKINS=Object.entries(d.skins).map(([id,s])=>[id,s.n,s.t||null,!!s.hide]);LEAF=c.avatarImg;TEMPLATE=t;};
 fetch("roulette-board.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{loadBoard(t);loadF();fill();refresh();})
   .catch(()=>{loadF();fill();$("pv").srcdoc='<p style="color:#fff;font:14px sans-serif;padding:20px">미리보기를 불러오지 못했어요. 인터넷 주소(https://)로 열었는지 확인해 주세요.</p>';});
 const CFG_RE=/(<script id="board-config" type="application\/json">)[\s\S]*?(<\/script>)/,CFG_RE2=/<script id="board-config" type="application\/json">([\s\S]*?)<\/script>/;
@@ -648,6 +662,7 @@ function fillSp(){
   g.forEach((x,i)=>{if(i!==spA)x.jobs.forEach(j=>{const b=$("spJobs").querySelector(`[data-j="${j}"]`);if(b&&!b.disabled&&!b.classList.contains("on")){b.classList.add("oth");b.insertAdjacentHTML("beforeend",`<sup>${i+1}</sup>`);}});});
 }
 function fill(){
+  if(window.listSync)listSync();
   $("title").value=F.title;$("sub").value=F.sub;$("avatarText").value=F.avatarText;
   $("avaPv").style.backgroundImage=F.avatarImg?`url(${F.avatarImg})`:"";$("avaPv").textContent=F.avatarImg?"":F.avatarText;$("avaPv").style.borderColor=F.theme.acc;
   $("avaTxtBox").classList.toggle("hide",!!F.avatarImg);$("avatarDel").classList.toggle("hide",!F.avatarImg);
@@ -762,7 +777,7 @@ $("top").onchange=e=>upd(()=>F.page.top=+e.target.value);
 $("sec").onchange=e=>upd(()=>F.page.sec=Math.min(60,Math.max(2,+e.target.value||6)),true);
 
 // 파일·주소에 넣을 설정 (화면용 값은 빼고, 표 금액 그룹 정리)
-const outCfg=()=>{const cfg=JSON.parse(JSON.stringify(F)); delete cfg._spOpen; const used=spG().map(g=>({...g,jobs:g.jobs.filter(x=>!F.banned.includes(x))})).filter(g=>g.jobs.length);cfg.spJobs=used.length?used[0].jobs:[];cfg.spUnit=used.length?used[0].unit:F.spUnit;cfg.spMore=used.slice(1); cfg.reroll.costs=cfg.reroll.costs.slice(0,3);return cfg;};
+const outCfg=()=>{const cfg=JSON.parse(JSON.stringify(F)); delete cfg._spOpen; if(!cfg.groups||!cfg.groups.length){delete cfg.groups;delete cfg.abbr;delete cfg.bid;} const used=spG().map(g=>({...g,jobs:g.jobs.filter(x=>!F.banned.includes(x))})).filter(g=>g.jobs.length);cfg.spJobs=used.length?used[0].jobs:[];cfg.spUnit=used.length?used[0].unit:F.spUnit;cfg.spMore=used.slice(1); cfg.reroll.costs=cfg.reroll.costs.slice(0,3);return cfg;};
 // 바로 시작하기: 설정을 주소의 # 뒤에 넣음(# 뒤는 서버로 가지 않음). 기본 프로필 그림은 현황판에 들어 있어서 뺌
 const b64u=t=>{const u=new TextEncoder().encode(t);let b="";for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");};
 // 현황판은 빠진 항목을 기본 설정(DEF)으로 채우므로, 기본값과 다른 항목만 주소에 넣음(주소가 훨씬 짧아짐). 객체는 안쪽 항목까지 따로 비교
@@ -1047,6 +1062,46 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
       say("");box.classList.add("hide");toast(`시작표를 넣었어요 · ${r.list.length}개 직업 ${tot}표`);},700);};
   $("initDel").onclick=()=>{F.init=null;txt.value="";say("");box.classList.add("hide");refresh();toast("시작표를 뺐어요");};
   initRender();
+})();
+// 항목 직접 정하기(주소 뒤 ?custom): 설정 groups·abbr·bid로 현황판 목록을 덮어쓰고, 표 기록을 판 id별로 따로 둠(현황판 setup.js의 CUSTOM·BID)
+(function(){
+  const card=$("customCard"),txt=$("cusTxt"),idI=$("cusId"),msg=$("cusMsg");
+  const say=(h,bad)=>{msg.textContent=h;msg.style.color=bad?"var(--bad,#ff8b96)":"var(--hi)";};
+  const ID_RX=/^[a-z0-9-]{1,12}$/;
+  const show=()=>{card.style.display=/[?&]custom\b/.test(location.search)||(F.groups&&F.groups.length)?"":"none";};
+  const toText=()=>F.groups&&F.groups.length?F.groups.map(([g,l])=>"#"+g+"\n"+l.map(j=>(F.abbr&&F.abbr[j])?j+"("+F.abbr[j]+")":j).join("\n")).join("\n"):"";
+  const parse=(t,keep)=>{const groups=[],abbr={},seen=new Set();let cur=null;
+    for(const raw of t.split(/\r?\n/)){const s=raw.trim();if(!s)continue;
+      if(s[0]==="#"){const n=s.slice(1).trim().slice(0,20);if(n){cur=[n,[]];groups.push(cur);}continue;}
+      const m=/^(.*?)\s*\(([^()]*)\)\s*$/.exec(s),name=(m?m[1]:s).trim(),ab=m?m[2].trim():"";
+      if(!name)continue;if(name.length>20)return {err:`이름이 너무 길어요(20자까지): ${name.slice(0,12)}…`};
+      if(seen.has(name))return {err:`같은 이름이 둘 있어요: ${name}`};seen.add(name);
+      if(!cur){cur=["항목",[]];groups.push(cur);}
+      cur[1].push(name);if(ab&&ab!==name)abbr[name]=ab.slice(0,12);}
+    const n=groups.reduce((a,g)=>a+g[1].length,0);
+    if(n>60)return {err:`항목이 너무 많아요(60개까지, 지금 ${n}개)`};
+    return {groups:keep?groups:groups.filter(g=>g[1].length),abbr};};
+  // 입력하는 대로 아래에 칩 예시(적용 전 미리 보기)
+  const pv=()=>{const box=$("cusPv"),v=txt.value.trim();if(!v){box.innerHTML="";return;}
+    const r=parse(v,true);if(r.err){box.innerHTML=`<span class="hint" style="color:var(--bad,#ff8b96)">${esc(r.err)}</span>`;return;}
+    box.innerHTML=r.groups.map(([g,l])=>`<div class="g">${esc(g)}</div>`+(l.length?`<div class="chips">${l.map(j=>`<button type="button" tabindex="-1" style="pointer-events:none">${esc(r.abbr[j]||j)}</button>`).join("")}</div>`:"")).join("");};
+  txt.addEventListener("input",pv);
+  window.listSync=()=>{
+    GROUPS=F.groups&&F.groups.length?F.groups:BASE_G;SHORT=F.groups&&F.groups.length?(F.abbr||{}):BASE_S;
+    const all=new Set(GROUPS.flatMap(g=>g[1])),k=a=>(Array.isArray(a)?a:[]).filter(j=>all.has(j));
+    F.banned=k(F.banned);F.liked=k(F.liked);F.spJobs=k(F.spJobs);F.spMore=(Array.isArray(F.spMore)?F.spMore:[]).map(g=>({...g,jobs:k(g&&g.jobs)}));
+    show();};
+  $("cusApply").onclick=()=>{const t=txt.value.trim();
+    if(!t){F.groups=null;F.abbr=null;F.bid="";fill();refresh();say("기본 직업 목록으로 돌아갔어요.");return;}
+    const id=idI.value.trim();
+    if(!id){say("판 id를 먼저 적어 주세요(필수).",1);idI.focus();return;}
+    if(!ID_RX.test(id)){say("판 id는 영문 소문자·숫자·-만, 12자까지예요.",1);idI.focus();return;}
+    const r=parse(t);if(r.err){say(r.err,1);return;}if(!r.groups.length){say("항목이 없어요.",1);return;}
+    const chg=F.bid&&F.bid!==id&&F.groups&&F.groups.length;
+    F.groups=r.groups;F.abbr=r.abbr;F.bid=id;fill();refresh();txt.value=toText();pv();
+    say(`${r.groups.reduce((a,g)=>a+g[1].length,0)}개 항목을 적용했어요.`+(chg?" id를 바꿔서 이 판의 기존 표는 안 보여요.":""));};
+  let first=true;const f0=fill;window.fill=function(){f0.apply(this,arguments);if(first&&F.groups&&F.groups.length){txt.value=toText();idI.value=F.bid||"";first=false;pv();}};
+  show();
 })();
 </script>
 </body>

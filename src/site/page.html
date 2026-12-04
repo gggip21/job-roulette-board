@@ -112,6 +112,19 @@
               <span class="ava-txt hide" id="avaTxtBox">대신 보일 글자<input type="text" id="avatarText" maxlength="2" style="width:56px" title="이미지가 없을 때 보일 글자 (1~2자)"></span></div></div>
         </div>
 
+        <div class="card" id="customCard" style="display:none">
+          <h3>항목 직접 정하기</h3>
+          <div class="cusSub">판 id <em>(필수)</em></div>
+          <input class="f" type="text" id="cusId" maxlength="12" placeholder="예: loot" spellcheck="false" autocomplete="off" aria-label="판 id" style="width:100%">
+          <p class="hint">다른 소스의 판과 표 수를 나누는 이름이에요. 영문 소문자·숫자·-, 12자까지. 바꾸면 쌓인 표가 안 보여요.</p>
+          <div class="cusSub" style="margin-top:16px">항목 목록</div>
+          <textarea class="f" id="cusTxt" rows="8" spellcheck="false" aria-label="항목 목록" placeholder="#물욕템&#10;뇌전 수리검(뇌전)&#10;고드름" style="width:100%;font:inherit;font-size:13px;line-height:1.55;padding:9px 11px;background:#28243a;color:var(--txt);border:1px solid #3b3652;border-radius:9px;resize:vertical"></textarea>
+          <div class="jobs" id="cusPv" style="margin-top:8px"></div>
+          <p class="hint">한 줄에 하나, <b>이름(줄임말)</b>. <b>#그룹이름</b> 줄로 묶음을 나눠요. 비우고 적용하면 기본 직업 목록이에요.</p>
+          <div class="row" style="margin-top:8px"><button class="b s sm" id="cusApply">적용</button><span class="hint" id="cusMsg" style="margin:0"></span></div>
+          <p class="hint">자동 집계는 한 판에만 연결하세요. 다른 판 설정을 만들 땐 "처음 설정으로"를 먼저 누르세요.</p>
+        </div>
+
         <div class="card" id="chzCard" style="display:none">
           <h3><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>후원 자동 집계 <span class="beta">BETA</span></h3>
           <p class="warn" style="margin:0 0 12px"><svg class="i" aria-hidden="true"><use href="#i-warn"/></svg><span>연결한 뒤엔 <b>바로 시작하기는 새 주소로</b>, <b>파일은 새로 저장해 덮어쓰기</b> 해야 적용돼요. 득표수는 유지돼요.</span></p>
@@ -316,6 +329,7 @@
 <!--#include js/chzzk.js-->
 <!--#include js/cmds.js-->
 <!--#include js/init.js-->
+<!--#include js/custom.js-->
 </script>
 </body>
 </html>
