@@ -27,7 +27,7 @@
     F.banned=k(F.banned);F.liked=k(F.liked);F.spJobs=k(F.spJobs);F.spMore=(Array.isArray(F.spMore)?F.spMore:[]).map(g=>({...g,jobs:k(g&&g.jobs)}));
     show();};
   $("cusApply").onclick=()=>{const t=txt.value.trim();
-    if(!t){F.groups=null;F.abbr=null;F.bid="";fill();refresh();say("기본 직업 목록으로 돌아갔어요.");return;}
+    if(!t){F.groups=null;F.abbr=null;F.bid="";try{localStorage.removeItem("mjrb.custom.v1")}catch(e){}fill();refresh();say("기본 직업 목록으로 돌아갔어요.");return;}
     const id=idI.value.trim();
     if(!id){say("판 id를 먼저 적어 주세요(필수).",1);idI.focus();return;}
     if(!ID_RX.test(id)){say("판 id는 영문 소문자·숫자·-만, 12자까지예요.",1);idI.focus();return;}

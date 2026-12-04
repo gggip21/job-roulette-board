@@ -622,7 +622,12 @@ const DEFAULT=()=>({v:1,title:"직업 룰렛 현황",sub:"원하는 직업에 �
   dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",groups:null,abbr:null,bid:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"]}});
 const KEY="mjrb.setup.v1";
 const merge=(base,o)=>{for(const k in o){if(o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k])&&base[k]&&typeof base[k]==="object")merge(base[k],o[k]);else if(k in base)base[k]=o[k];}return base;};
-let F=DEFAULT(); const loadF=()=>{F=DEFAULT(); try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s){ if(s.avatarText==="🍁"){ if(!("opacity" in s)&&!s.avatarImg) s.avatarImg=LEAF; if(s.avatarImg===LEAF) s.avatarText="룰"; } F=merge(DEFAULT(),s);} }catch(e){}};
+let F=DEFAULT(); const loadF=()=>{F=DEFAULT(); try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s){ if(s.avatarText==="🍁"){ if(!("opacity" in s)&&!s.avatarImg) s.avatarImg=LEAF; if(s.avatarImg===LEAF) s.avatarText="룰"; } F=merge(DEFAULT(),s);} }catch(e){} customGate();};
+// 항목 직접 정하기(?custom) 값은 ?custom 주소에서만 씀. 기본 주소로 오면 기본 화면으로 보이고, 값은 따로 보관했다가 ?custom으로 다시 오면 되돌림
+const CKEY="mjrb.custom.v1";
+function customGate(){try{const on=/[?&]custom\b/.test(location.search),has=F.groups&&F.groups.length;
+  if(on){if(!has){const c=JSON.parse(localStorage.getItem(CKEY)||"null");if(c&&c.groups&&c.groups.length){F.groups=c.groups;F.abbr=c.abbr||null;F.bid=c.bid||"";}}}
+  else if(has){localStorage.setItem(CKEY,JSON.stringify({groups:F.groups,abbr:F.abbr,bid:F.bid}));F.groups=null;F.abbr=null;F.bid="";}}catch(e){}}
 const $=id=>document.getElementById(id);
 const fmt=n=>(+n||0).toLocaleString("ko-KR");
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1092,7 +1097,7 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
     F.banned=k(F.banned);F.liked=k(F.liked);F.spJobs=k(F.spJobs);F.spMore=(Array.isArray(F.spMore)?F.spMore:[]).map(g=>({...g,jobs:k(g&&g.jobs)}));
     show();};
   $("cusApply").onclick=()=>{const t=txt.value.trim();
-    if(!t){F.groups=null;F.abbr=null;F.bid="";fill();refresh();say("기본 직업 목록으로 돌아갔어요.");return;}
+    if(!t){F.groups=null;F.abbr=null;F.bid="";try{localStorage.removeItem("mjrb.custom.v1")}catch(e){}fill();refresh();say("기본 직업 목록으로 돌아갔어요.");return;}
     const id=idI.value.trim();
     if(!id){say("판 id를 먼저 적어 주세요(필수).",1);idI.focus();return;}
     if(!ID_RX.test(id)){say("판 id는 영문 소문자·숫자·-만, 12자까지예요.",1);idI.focus();return;}
