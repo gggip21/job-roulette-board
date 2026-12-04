@@ -6,7 +6,7 @@ html,body{margin:0;background:transparent;color:var(--txt);font-family:'Noto San
 body{overflow:hidden}
 .wrap{transform-origin:top left;width:calc(var(--w) + 20px);padding:10px}
 .board{position:relative;width:var(--w);background:rgba(var(--bg-rgb),var(--bg-a,.75));border-radius:20px;padding:16px 16px 14px;
-  border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.5);overflow:hidden}
+  border:1px solid var(--line);box-shadow:0 2px 7px rgba(0,0,0,calc(0.5*var(--bg-a,.75)));overflow:hidden} /* 그림자는 판 둘레 여백(10px) 안에서 끝나게, 판 바탕 진하기만큼 옅어지게 */
 .board.see{--sub:#c9c5da;text-shadow:0 1px 3px rgba(0,0,0,.75)}
 .board:before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--acc),var(--hi) 55%,var(--pt))}
 .head{display:flex;align-items:center;gap:12px}
