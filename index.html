@@ -200,6 +200,7 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 
 .vh{font-size:13px;font-weight:900;color:var(--hi);margin:26px 0 10px}.vh.first{margin-top:6px}
 .tg.c{display:inline-flex;flex:none;margin:0;padding:7px 10px;gap:7px;font-size:13.5px}.row:has(>.tg.c){gap:7px}.row:has(>.tg.c)>label.k{margin-right:3px}
+.agr{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--sub);cursor:pointer;flex:none}.agr input{margin:0}.lnk{flex:none;background:none;border:0;padding:0;font:inherit;font-size:12.5px;color:var(--hi);text-decoration:underline;cursor:pointer}.plr .b.dim{opacity:.45}.agrMsg{flex-basis:100%;margin:0;color:#ffb3bb}.terms{flex-basis:100%;margin:2px 0 0;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.18);border:1px solid var(--line);font-size:12.5px;line-height:1.65;color:var(--sub)}.terms p{margin:0 0 6px}.terms p:last-child{margin:6px 0 0}.terms dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}.terms dt{color:var(--txt,#fff);font-weight:700}.terms dd{margin:0}
 /* shared official-style */
 .pb.aw,.pb.gd{min-height:176px;border:0}
 .pb.aw .tx,.pb.gd .tx{max-width:60%;padding:20px 22px;gap:5px}
@@ -395,11 +396,11 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
             <div class="crow"><span class="ck">리롤</span><span class="cc" id="cmdRr"></span><input type="text" id="cmdRrIn" maxlength="12" placeholder="+ 명령어"><button type="button" class="b s sm" id="cmdRrAdd">추가</button></div>
             <button type="button" class="b s sm" id="cmdReset" style="display:none">기본값으로</button></div>
           <p class="note" style="margin:-2px 0 10px">직업 이름은 줄여 써도 읽어요(예: 닥나, 소마). 띄어쓰기는 상관없어요.</p>
-          <div class="plr"><svg class="pl" viewBox="0 0 24 24" role="img" aria-label="치지직"><rect width="24" height="24" rx="6" fill="#00ffa3"/><path d="M13.8 3.8L6.6 13.4h4.3L9.8 20.2l7.6-9.9h-4.5z" fill="#0b0d10"/></svg><b>치지직</b><span class="hint" id="chzInfo"></span><button type="button" class="b sm" id="chzLogin">연결</button><button type="button" class="b s sm" id="chzOut" style="display:none">끊기</button></div>
-          <div class="plr" title="별풍선에는 글이 없어서, 같은 사람이 채팅에 명령을 쓰고 60초 안에 별풍선을 보내면 짝을 맞춰요(1개 = 100원)"><svg class="pl wide" viewBox="0 0 34 24" role="img" aria-label="SOOP"><path d="M17 12C14.5 7.5 12.3 5.5 9.5 5.5a6.5 6.5 0 0 0 0 13c2.8 0 5-2 7.5-6.5s4.7-6.5 7.5-6.5a6.5 6.5 0 0 1 0 13c-2.8 0-5-2-7.5-6.5z" fill="none" stroke="url(#soopg)" stroke-width="4.6" stroke-linejoin="round"/></svg><b>SOOP</b><span class="hint" id="soopInfo"></span><button type="button" class="b sm" id="soopLogin">연결</button><button type="button" class="b s sm" id="soopOut" style="display:none">끊기</button></div>
-          <div class="plr" style="flex-wrap:wrap" title="슈퍼챗(글이 있는 것)만 읽어요. 슈퍼스티커·멤버십은 글이 없어서 안 읽어요. 외화는 대략 환율로 원으로 바꿔요"><img class="pl wide yt" src="img/youtube.png" alt="유튜브"><b>YouTube</b><span class="hint" id="ytInfo"></span><button type="button" class="b sm" id="ytLogin">연결</button><button type="button" class="b s sm" id="ytOut" style="display:none">끊기</button><p class="note" id="ytNote" style="display:none;flex-basis:100%;margin:0">유튜브를 연결할 때 <b>미확인 앱</b>(Google에서 확인하지 않은 앱)이라고 뜨면 <b>고급</b> → <b>gggip21.github.io(으)로 이동</b>을 눌러 연결하세요.</p></div>
+          <div class="plr" style="flex-wrap:wrap"><svg class="pl" viewBox="0 0 24 24" role="img" aria-label="치지직"><rect width="24" height="24" rx="6" fill="#00ffa3"/><path d="M13.8 3.8L6.6 13.4h4.3L9.8 20.2l7.6-9.9h-4.5z" fill="#0b0d10"/></svg><b>치지직</b><span class="hint" id="chzInfo"></span><label class="agr" id="chzAgreeBox"><input type="checkbox" id="chzAgree"> ID 조회·저장 동의</label><button type="button" class="lnk" id="chzTermsBtn" aria-expanded="false" aria-controls="chzTerms">전문 보기</button><button type="button" class="b sm" id="chzLogin">연결</button><button type="button" class="b s sm" id="chzOut" style="display:none">끊기</button><p class="note agrMsg" id="chzAgreeMsg" style="display:none">자동 집계를 쓰려면 ID 조회·저장에 동의해 주세요.</p><div class="terms" id="chzTerms" style="display:none"><p>치지직에서 채널 ID를 조회해 아래 목적으로 저장·이용하는 데 동의합니다.</p><dl><dt>받는 정보</dt><dd>채널 ID (채널 이름은 화면 표시에만 쓰고 보내지 않아요)</dd><dt>쓰는 곳</dt><dd>연결 오류 확인, 문의하셨을 때 내 판 찾기, 부정 사용 확인 · 사이트 이용 기록과는 연결하지 않아요</dd><dt>보관</dt><dd>끊기를 누르면 7일 안에, 아니면 연결 후 6개월이 지나면 삭제</dd><dt>거부할 때</dt><dd>동의하지 않아도 수동 집계로 모든 투표 기능을 쓸 수 있어요</dd></dl><p><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div></div>
+          <div class="plr" style="flex-wrap:wrap" title="별풍선에는 글이 없어서, 같은 사람이 채팅에 명령을 쓰고 60초 안에 별풍선을 보내면 짝을 맞춰요(1개 = 100원)"><svg class="pl wide" viewBox="0 0 34 24" role="img" aria-label="SOOP"><path d="M17 12C14.5 7.5 12.3 5.5 9.5 5.5a6.5 6.5 0 0 0 0 13c2.8 0 5-2 7.5-6.5s4.7-6.5 7.5-6.5a6.5 6.5 0 0 1 0 13c-2.8 0-5-2-7.5-6.5z" fill="none" stroke="url(#soopg)" stroke-width="4.6" stroke-linejoin="round"/></svg><b>SOOP</b><span class="hint" id="soopInfo"></span><label class="agr" id="soopAgreeBox"><input type="checkbox" id="soopAgree"> ID 조회·저장 동의</label><button type="button" class="lnk" id="soopTermsBtn" aria-expanded="false" aria-controls="soopTerms">전문 보기</button><button type="button" class="b sm" id="soopLogin">연결</button><button type="button" class="b s sm" id="soopOut" style="display:none">끊기</button><p class="note agrMsg" id="soopAgreeMsg" style="display:none">자동 집계를 쓰려면 ID 조회·저장에 동의해 주세요.</p><div class="terms" id="soopTerms" style="display:none"><p>SOOP에서 방송국 ID를 조회해 아래 목적으로 저장·이용하는 데 동의합니다.</p><dl><dt>받는 정보</dt><dd>방송국 ID (이름·프로필은 받지 않아요)</dd><dt>쓰는 곳</dt><dd>연결 오류 확인, 문의하셨을 때 내 판 찾기, 부정 사용 확인 · 사이트 이용 기록과는 연결하지 않아요</dd><dt>보관</dt><dd>끊기를 누르면 7일 안에, 아니면 연결 후 6개월이 지나면 삭제</dd><dt>거부할 때</dt><dd>동의하지 않아도 수동 집계로 모든 투표 기능을 쓸 수 있어요</dd></dl><p><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div></div>
+          <div class="plr" style="flex-wrap:wrap" title="슈퍼챗(글이 있는 것)만 읽어요. 슈퍼스티커·멤버십은 글이 없어서 안 읽어요. 외화는 대략 환율로 원으로 바꿔요"><img class="pl wide yt" src="img/youtube.png" alt="유튜브"><b>YouTube</b><span class="hint" id="ytInfo"></span><label class="agr" id="ytAgreeBox"><input type="checkbox" id="ytAgree"> ID 조회·저장 동의</label><button type="button" class="lnk" id="ytTermsBtn" aria-expanded="false" aria-controls="ytTerms">전문 보기</button><button type="button" class="b sm" id="ytLogin">연결</button><button type="button" class="b s sm" id="ytOut" style="display:none">끊기</button><p class="note agrMsg" id="ytAgreeMsg" style="display:none">자동 집계를 쓰려면 ID 조회·저장에 동의해 주세요.</p><div class="terms" id="ytTerms" style="display:none"><p>유튜브에서 채널 ID를 조회해 아래 목적으로 저장·이용하는 데 동의합니다.</p><dl><dt>받는 정보</dt><dd>채널 ID (채널 이름은 화면 표시에만 쓰고 보내지 않아요)</dd><dt>쓰는 곳</dt><dd>연결 오류 확인, 문의하셨을 때 내 판 찾기, 부정 사용 확인 · 사이트 이용 기록과는 연결하지 않아요</dd><dt>보관</dt><dd>끊기를 누르면 7일 안에, 아니면 연결 후 6개월이 지나면 삭제</dd><dt>거부할 때</dt><dd>동의하지 않아도 수동 집계로 모든 투표 기능을 쓸 수 있어요</dd></dl><p><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div><p class="note" id="ytNote" style="display:none;flex-basis:100%;margin:0">유튜브를 연결할 때 <b>미확인 앱</b>(Google에서 확인하지 않은 앱)이라고 뜨면 <b>고급</b> → <b>gggip21.github.io(으)로 이동</b>을 눌러 연결하세요.</p></div>
           <div class="row" id="chzModeRow" style="display:none"><label class="k">반영 방식</label><select id="chzMode" style="max-width:240px"><option value="auto">자동 적용 (예외면 확인)</option><option value="queue">확인 후 적용</option></select></div>
-          <p class="note">연결 정보가 든 <b>주소·파일은 남에게 주지 마세요</b>.</p>
+          <p class="note">연결 정보가 든 <b>주소·파일은 방송 계정 권한과 같아요</b>. 남에게 주거나 커뮤니티에 올리거나 방송 화면에 보이게 하지 마세요. 파일은 OBS에서 쓰는 곳 한 군데에만 두고(클라우드 공유 폴더 X), 노출되면 바로 <b>끊기</b>를 눌러 주세요.</p>
         </div>
 
         <div class="card">
@@ -548,6 +549,17 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
               <li>크기 <b class="obsRec"></b></li>
               <li>설정을 바꾸면 주소도 바뀌어요. <b>URL만 새로 바꾸면</b> 표는 그대로예요.</li></ol>
             <p class="hint">파일 판의 표는 넘어오지 않아요.</p>
+    </div>
+  </div>
+</div>
+<div class="modal hide" id="outModal" role="dialog" aria-modal="true" aria-labelledby="outT">
+  <div class="mbox">
+    <div class="mhead"><b id="outT"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span id="outName">SOOP</span> 연결을 끊었어요</b><button type="button" id="outX">닫기</button></div>
+    <div class="mbody">
+      <p class="hint" id="outIdMsg">채널(방송국) ID 기록은 7일 안에 지워요.</p>
+      <p>이미 만든 주소·파일에는 연결 정보가 남아 있으니 이것도 정리해 주세요.</p>
+      <ol><li><span class="pn">OBS</span>(프릭샷)에서 현황판 소스를 지우거나 저장한 파일을 삭제하세요.</li>
+        <li id="outRevoke">SOOP 계정 설정에서 <b>메이플 직업 룰렛 현황판</b> 앱 연결을 해제하세요. 남은 주소·파일도 더는 작동하지 않아요.</li></ol>
     </div>
   </div>
 </div>
@@ -830,14 +842,17 @@ const SUGGEST={form:"https://docs.google.com/forms/d/e/1FAIpQLSdI-HoDqe6KhqFZQgy
 // 사용 통계: 구글 폼에 익명 한 줄만 보냄. 형식 "이벤트 | 키=값 | 키=값" (이벤트 이름이 맨 앞이라 예전 "방문"·"파일 저장" 줄과 함께 셀 수 있음).
 // 모으는 것: 무작위 방문자 번호(localStorage mjrb.vid), 유입 도메인(주소·검색어 아님), 기기 종류·화면 너비 구간·브라우저 종류, 재방문 횟수, 머문 시간 구간,
 // 저장·시작 때 고른 선택값(프로그램·스킨·켠 표시 항목·마감·연동 여부). IP·위치·닉네임·제목·직업 표 내용은 보내지 않음. form이 비어 있으면 아무것도 안 함
-const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlSDohkgcvwmj3x0xkf_gHG2w-AcNlag/formResponse",ev:"entry.913694668",id:"entry.141047171",aw:"entry.350023809",gd:"entry.914638308"};
+// ch: 채널 ID 칸(구글 폼 "채널 ID" 질문의 entry). 비어 있으면 이벤트 글 뒤에 " | id=…"로 붙임
+const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlSDohkgcvwmj3x0xkf_gHG2w-AcNlag/formResponse",ev:"entry.913694668",id:"entry.141047171",aw:"entry.350023809",gd:"entry.914638308",ch:""};
 (function(){
   const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}return null;};
   const had=!!ls("mjrb.vid");
   const vid=()=>{let v=ls("mjrb.vid");if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);ls("mjrb.vid",v);}return v||"";};
   const off=()=>!STATS.form||!STATS.ev||/^(localhost|127\.|\[::1\])/.test(location.hostname)||location.protocol==="file:";
-  const send=(k,f)=>{if(off())return;
-    try{fetch(STATS.form,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({[f||STATS.ev]:k,[STATS.id]:vid()})}).catch(()=>{});}catch(e){}};
+  // o.anon: 방문자 번호를 넣지 않음(채널 ID와 이용 기록을 잇지 않으려고), o.ch: 채널 ID
+  const send=(k,f,o)=>{if(off())return;o=o||{};
+    const b={};if(o.ch&&!STATS.ch)k+=" | id="+String(o.ch).slice(0,60);b[f||STATS.ev]=k;if(!o.anon)b[STATS.id]=vid();if(o.ch&&STATS.ch)b[STATS.ch]=String(o.ch).slice(0,60);
+    try{fetch(STATS.form,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams(b)}).catch(()=>{});}catch(e){}};
   // 같은 방문자가 같은 버튼을 30초 안에 또 누르면 한 번만 셈
   const once=(k,ms)=>{const t=Date.now(),key="mjrb.t."+k,p=+ls(key)||0;if(t-p<(ms||30000))return false;ls(key,String(t));return true;};
   const line=(ev,o)=>ev+(o?Object.keys(o).filter(k=>o[k]!==""&&o[k]!=null).map(k=>" | "+k+"="+o[k]).join(""):"");
@@ -850,7 +865,7 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
   const br=()=>{const u=navigator.userAgent;return /Whale/i.test(u)?"웨일":/Edg\//.test(u)?"엣지":/SamsungBrowser/i.test(u)?"삼성":/Firefox/i.test(u)?"파이어폭스":/Chrome|CriOS/.test(u)?"크롬":/Safari/.test(u)?"사파리":"기타";};
   const sel=()=>{try{const c=typeof F==="object"?F:{},on=Object.keys(c.show||{}).filter(k=>c.show[k]).join(",");
     return {prog:document.body.classList.contains("fs")?"프릭샷":"OBS",skin:c.skin||"기본",show:on,only:c.page&&c.page.only?"Y":"",dday:c.dday&&c.dday.on?"Y":"",link:["chz","soop","yt"].filter(k=>c[k]).join(",")};}catch(e){return {};}};
-  window.mjrbStat=send; // 치지직·유튜브·SOOP 연결 때 한 줄 보냄(chzzk.js)
+  window.mjrbStat=(k,o)=>send(k,null,o); // 치지직·유튜브·SOOP 연결·해제 때 한 줄 보냄(chzzk.js)
 
   const t0=Date.now();let acted="";
   const n=(+ls("mjrb.n")||0)+1;
@@ -891,31 +906,56 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
 })();
 // 후원 자동 집계 연결(BETA): 여기서 치지직·SOOP에 로그인해 토큰을 받아 설정(F.chz·F.soop)에 넣으면, 바로 시작하기 주소·저장 파일에 같이 들어가 현황판이 후원을 받음.
 // 토큰 교환은 비밀 키를 가진 Cloudflare 함수(CHZ_W)가 대신함.
-// SOOP_CID는 SOOP 앱 심사(Consent) 승인 뒤 채우면 SOOP 연결 버튼이 열림.
+// SOOP_CID는 SOOP 앱 심사(Consent) 승인 뒤 채우면 SOOP 연결 버튼이 열림. 승인 전에도 동의 체크·전문 보기는 보임(심사자 확인용).
+// 세 플랫폼 모두 "ID 조회·저장 동의"를 체크해야 연결됨. 동의 시각은 localStorage mjrb.<플랫폼>.agree.
+// 통계 폼에는 연결·해제 때 채널 ID만(이름 X, 방문자 번호 X) 보냄.
 (function(){
-  const CID="54cf8564-fe50-4637-8ebf-182971ac2e89",SOOP_CID="",YT_CID="172670290554-k9sfd1bsi610tb3rkn9r3gshv0pjc5q0.apps.googleusercontent.com",CHZ_W="https://roulette-token.gggip21.workers.dev",RED="https://gggip21.github.io/job-roulette-board/",SK="mjrb.chz.state",PK="mjrb.chz.plat",GATE="mjrb.chz";
+  const CID="54cf8564-fe50-4637-8ebf-182971ac2e89",SOOP_CID="",YT_CID="172670290554-k9sfd1bsi610tb3rkn9r3gshv0pjc5q0.apps.googleusercontent.com",CHZ_W="https://roulette-token.gggip21.workers.dev",RED="https://gggip21.github.io/job-roulette-board/",SK="mjrb.chz.state",PK="mjrb.chz.plat",GATE="mjrb.chz",AG=k=>"mjrb."+k+".agree";
   let gate=false;try{gate=true;}catch(e){}
   const show=(id,on)=>{$(id).style.display=on?"":"none";};
   window.chzRender=()=>{const c=F.chz,so=F.soop,yt=F.yt;show("chzCard",gate||!!c||!!so||!!yt);if(!(gate||c||so||yt))return;
     const ytOpen=!!YT_CID;
-    $("ytLogin").textContent=yt?"다시 연결":"연결";show("ytLogin",ytOpen);show("ytOut",!!yt);show("ytNote",ytOpen);
+    $("ytLogin").textContent=!ytOpen?"심사 중":yt?"다시 연결":"연결";show("ytLogin",ytOpen||!yt);show("ytOut",!!yt);show("ytNote",ytOpen&&!yt);
+    $("ytLogin").classList.toggle("dim",!ytOpen||!$("ytAgree").checked);show("ytAgreeBox",!yt||!$("ytAgree").checked);
+    $("chzLogin").classList.toggle("dim",!$("chzAgree").checked);show("chzAgreeBox",!c||!$("chzAgree").checked);
     $("ytInfo").innerHTML=yt?yt.name||"연결됨":ytOpen?"연결 안 됨":'<span class="soon">심사 중</span> API 사용 심사 진행 중';
     $("chzLogin").textContent=c?"다시 연결":"연결";show("chzOut",!!c);$("chzInfo").textContent=c?c.name||"연결됨":"연결 안 됨";
-    $("soopLogin").textContent=so?"다시 연결":"연결";show("soopLogin",!!SOOP_CID);show("soopOut",!!so);
-    $("soopInfo").innerHTML=so?"연결됨":SOOP_CID?"연결 안 됨":'<span class="soon">심사 중</span> API 사용 심사 진행 중';
+    $("soopLogin").textContent=!SOOP_CID?"심사 중":so?"다시 연결":"연결";show("soopLogin",!!SOOP_CID||!so);show("soopOut",!!so);
+    $("soopLogin").classList.toggle("dim",!SOOP_CID||!$("soopAgree").checked);show("soopAgreeBox",!so||!$("soopAgree").checked);
+    $("soopInfo").innerHTML=so?"연결됨":SOOP_CID?"연결 안 됨":"API 사용 심사 진행 중";
     show("chzModeRow",!!(c||so||yt));if(c||so||yt)$("chzMode").value=((c||so||yt).mode)==="queue"?"queue":"auto";};
   // 로그인 결과를 저장: 설정 불러오기(loadF)보다 먼저 끝날 수도 있어서 저장된 설정에도 직접 넣음
   const put=(key,v)=>{try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");s[key]=v;localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}F[key]=v;if(TEMPLATE)refresh();else chzRender();};
   const mark=p=>{try{sessionStorage.setItem(PK,p);}catch(e){}};
-  $("chzLogin").onclick=()=>{const st=Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");try{sessionStorage.setItem(SK,st);}catch(e){}mark("chz");
+  // 동의: 체크 상태를 기억하고, 전문 보기는 펼치기/접기
+  const agreed=k=>{if($(k+"Agree").checked)return true;show(k+"AgreeMsg",true);return false;};
+  const agreedAt=k=>{try{return +localStorage.getItem(AG(k))||0;}catch(e){return 0;}};
+  ["chz","soop","yt"].forEach(k=>{
+    try{$(k+"Agree").checked=!!localStorage.getItem(AG(k));}catch(e){}
+    $(k+"Agree").onchange=e=>{try{e.target.checked?localStorage.setItem(AG(k),String(Date.now())):localStorage.removeItem(AG(k));}catch(x){}show(k+"AgreeMsg",false);chzRender();};
+    $(k+"TermsBtn").onclick=()=>{const o=$(k+"Terms").style.display==="none";show(k+"Terms",o);$(k+"TermsBtn").textContent=o?"접기":"전문 보기";$(k+"TermsBtn").setAttribute("aria-expanded",o?"true":"false");};
+  });
+  $("chzLogin").onclick=()=>{if(!agreed("chz"))return;const st=Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");try{sessionStorage.setItem(SK,st);}catch(e){}mark("chz");
     location.href="https://chzzk.naver.com/account-interlock?clientId="+encodeURIComponent(CID)+"&redirectUri="+encodeURIComponent(RED)+"&state="+encodeURIComponent(st);};
-  $("soopLogin").onclick=()=>{if(!SOOP_CID)return;mark("soop");location.href="https://openapi.sooplive.com/auth/code?client_id="+encodeURIComponent(SOOP_CID)+"&scope="+encodeURIComponent("broad_access_chatinfo");};
-  $("ytLogin").onclick=()=>{if(!YT_CID)return;const st=Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");try{sessionStorage.setItem(SK,st);}catch(e){}mark("yt");
+  $("soopLogin").onclick=()=>{if(!agreed("soop"))return;
+    if(!SOOP_CID)return toast("SOOP API 사용 심사 중이라 아직 연결할 수 없어요",3200);mark("soop");location.href="https://openapi.sooplive.com/auth/code?client_id="+encodeURIComponent(SOOP_CID)+"&scope="+encodeURIComponent("broad_access_chatinfo");};
+  $("ytLogin").onclick=()=>{if(!agreed("yt"))return;if(!YT_CID)return toast("유튜브 API 사용 심사 중이라 아직 연결할 수 없어요",3200);const st=Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");try{sessionStorage.setItem(SK,st);}catch(e){}mark("yt");
     location.href="https://accounts.google.com/o/oauth2/v2/auth?response_type=code&access_type=offline&prompt=consent&client_id="+encodeURIComponent(YT_CID)+"&redirect_uri="+encodeURIComponent(RED)+"&scope="+encodeURIComponent("https://www.googleapis.com/auth/youtube.readonly")+"&state="+encodeURIComponent(st);};
-  const out=(k,n)=>()=>{put(k,null);toast(`${n} 연결을 끊었어요 · 이미 만든 주소·파일에는 연결 정보가 남아 있어요. 새로 만들어 쓰세요`,4200);};
+  // 끊기: 삭제 요청 줄(채널 ID만, 방문자 번호 없이)을 먼저 보내고 토큰을 지운 뒤, 남은 주소·파일 정리 안내 창을 띄움
+  const REVOKE={chz:"치지직 계정 설정에서 <b>메이플 직업 룰렛 현황판</b> 앱 연결을 해제하세요. 남은 주소·파일도 더는 작동하지 않아요.",
+    soop:"SOOP 계정 설정에서 <b>메이플 직업 룰렛 현황판</b> 앱 연결을 해제하세요. 남은 주소·파일도 더는 작동하지 않아요.",
+    yt:"구글 계정의 <b>보안 → 서드 파티 앱 및 서비스</b>에서 이 앱의 접근 권한을 삭제하세요. 남은 주소·파일도 더는 작동하지 않아요."};
+  const outOpen=o=>{$("outModal").classList.toggle("hide",!o);document.body.style.overflow=o?"hidden":"";};
+  $("outX").onclick=()=>outOpen(false);$("outModal").onclick=e=>{if(e.target===$("outModal"))outOpen(false);};
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("outModal").classList.contains("hide"))outOpen(false);});
+  const out=(k,n)=>()=>{const v=F[k];
+    if(window.mjrbStat)window.mjrbStat(n+" 해제",{ch:(v&&v.id)||"",anon:true});
+    put(k,null);$("outName").textContent=n;$("outRevoke").innerHTML=REVOKE[k];outOpen(true);};
   $("chzOut").onclick=out("chz","치지직");$("soopOut").onclick=out("soop","SOOP");$("ytOut").onclick=out("yt","유튜브");
   $("chzMode").onchange=e=>{const v=e.target.value;if(F.chz){F.chz.mode=v;put("chz",F.chz);}if(F.soop){F.soop.mode=v;put("soop",F.soop);}if(F.yt){F.yt.mode=v;put("yt",F.yt);}}; // 방식은 판 하나에 하나라 같이 바꿈
   const post=async(path,body)=>{const r=await fetch(CHZ_W+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(path+" "+r.status);return j.content||j;};
+  // SOOP 방송국 ID 조회(이름은 받지 않음). TODO: SOOP 승인 전에 방송국 정보 API 확인해서 채우기 — 지금은 빈 값
+  const soopId=async tok=>"";
   const sharedMode=()=>((F.chz||F.soop||F.yt||{}).mode)==="queue"?"queue":"auto"; // 기본은 자동 적용(예외는 확인)
   (async()=>{
     const q=new URLSearchParams(location.search),code=q.get("code");if(!code)return;
@@ -931,8 +971,8 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
         if(!r.ok||!ch)throw new Error("channel "+r.status);
         if(!t.refresh_token)throw new Error("no refresh");
         const prev=F.yt&&F.yt.id===ch.id?F.yt.mode:sharedMode();
-        put("yt",{cid:YT_CID,id:ch.id,name:(ch.snippet||{}).title||"",mode:prev,at:Date.now(),tok:{a:t.access_token,r:t.refresh_token,e:Date.now()+(+t.expires_in||3600)*1000}});
-        if(window.mjrbStat)window.mjrbStat("유튜브 연결 | "+((ch.snippet||{}).title||"")+" | "+ch.id);
+        put("yt",{cid:YT_CID,id:ch.id,name:(ch.snippet||{}).title||"",mode:prev,at:Date.now(),agreeAt:agreedAt("yt"),tok:{a:t.access_token,r:t.refresh_token,e:Date.now()+(+t.expires_in||3600)*1000}});
+        if(window.mjrbStat)window.mjrbStat("유튜브 연결",{ch:ch.id,anon:true});
         toast("유튜브에 연결했어요 · 바로 시작하기 주소나 파일을 새로 받아 쓰세요",4200);
       }catch(e){toast("유튜브 연결에 실패했어요. 채널이 있는 계정인지 확인하고 다시 시도해 주세요",4200);}
       return;
@@ -940,8 +980,9 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
     if(plat==="soop"){ // SOOP: 인증 코드만 돌아옴
       try{
         const t=await post("/soop-token",{code});
-        put("soop",{cid:SOOP_CID,name:"",mode:sharedMode(),at:Date.now(),rate:100,tok:{a:t.access_token,r:t.refresh_token,e:Date.now()+(+t.expires_in||28800)*1000}});
-        if(window.mjrbStat)window.mjrbStat("SOOP 연결");
+        const id=await soopId(t.access_token).catch(()=>"");
+        put("soop",{cid:SOOP_CID,id,name:"",mode:sharedMode(),at:Date.now(),agreeAt:agreedAt("soop"),rate:100,tok:{a:t.access_token,r:t.refresh_token,e:Date.now()+(+t.expires_in||28800)*1000}});
+        if(window.mjrbStat)window.mjrbStat("SOOP 연결",{ch:id,anon:true});
         toast("SOOP에 연결했어요 · 바로 시작하기 주소나 파일을 새로 받아 쓰세요",4200);
       }catch(e){toast("SOOP 연결에 실패했어요. 잠시 뒤 다시 시도해 주세요",4000);}
       return;
@@ -953,8 +994,8 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
       const r=await fetch(CHZ_W+"/me",{headers:{Authorization:"Bearer "+t.accessToken}}),j=await r.json().catch(()=>({})),me=j.content||j;
       if(!r.ok||!me.channelId)throw new Error("me "+r.status);
       const prev=F.chz&&F.chz.id===me.channelId?F.chz.mode:sharedMode();
-      put("chz",{id:me.channelId,name:me.channelName||"",mode:prev,at:Date.now(),tok:{a:t.accessToken,r:t.refreshToken,e:Date.now()+(+t.expiresIn||86400)*1000}});
-      if(window.mjrbStat)window.mjrbStat("치지직 연결 | "+(me.channelName||"")+" | "+me.channelId);
+      put("chz",{id:me.channelId,name:me.channelName||"",mode:prev,at:Date.now(),agreeAt:agreedAt("chz"),tok:{a:t.accessToken,r:t.refreshToken,e:Date.now()+(+t.expiresIn||86400)*1000}});
+      if(window.mjrbStat)window.mjrbStat("치지직 연결",{ch:me.channelId,anon:true});
       toast("치지직에 연결했어요 · 바로 시작하기 주소나 파일을 새로 받아 쓰세요",4200);
     }catch(e){toast("치지직 연결에 실패했어요. 잠시 뒤 다시 시도해 주세요",4000);}
   })();
