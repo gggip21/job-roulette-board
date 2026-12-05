@@ -1,7 +1,7 @@
 /* shared official-style */
 .pb.aw,.pb.gd{min-height:176px;border:0}
 .pb.aw .tx,.pb.gd .tx{max-width:60%;padding:20px 22px;gap:5px}
-.pb .s1{font-size:13.5px;color:#ffe08a;font-weight:900}
+.pb .s1{font-size:13.5px;color:var(--hi);font-weight:900}
 .pb.aw .h,.pb.gd .h{font-family:'Noto Sans KR';font-weight:900;font-size:22px;line-height:1.28;color:#fff;letter-spacing:-.3px}
 .pb.aw .m,.pb.gd .m{color:#e2e4f4;font-size:12px;font-weight:700}
 /* awards */
@@ -48,7 +48,7 @@ footer{padding:26px 0 40px;color:var(--sub);font-size:12.5px;border-top:1px soli
 .sit .h{display:flex;gap:8px;align-items:baseline;font-size:12.5px;color:var(--sub);font-weight:700}.sit .h b{color:var(--txt);font-size:13.5px}
 .sit .h em{font-style:normal;color:var(--acc);font-size:11.5px}
 .sit p{margin:4px 0 0;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
-.sit .rep{margin-top:7px;padding:7px 10px;border-left:3px solid var(--acc);background:rgba(255,138,31,.08);border-radius:0 8px 8px 0;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.sit .rep{margin-top:7px;padding:7px 10px;border-left:3px solid var(--acc);background:rgba(var(--acc-rgb),.08);border-radius:0 8px 8px 0;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 .sit .rep small{display:block;color:var(--acc);font-weight:900;font-size:11.5px;margin-bottom:2px}
 .sit.mine{opacity:.75}
 @media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}.side .stick{position:static}.steps,.steps.wide{grid-template-columns:1fr 1fr}h1{font-size:34px}.colors{grid-template-columns:repeat(2,1fr)}}
@@ -82,7 +82,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 .cmds .cl small{font-weight:500;opacity:.8}.cmds .crow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 6px}.cmds .ck{flex:0 0 34px;font-size:12px;font-weight:900;color:var(--hi)}
 .cmds .crow .cc{display:contents}.cmds code .cx{border:0;background:none;color:#1a0e00;font:900 14px/1 sans-serif;padding:0 0 0 6px;margin-right:-4px;cursor:pointer;opacity:.7}.cmds code .cx:hover{opacity:1}
 .cmds .crow input{width:92px;min-width:0;padding:4px 9px;border-radius:8px;font-size:13px}
-.initBox{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(255,138,31,.08);border:1px solid rgba(255,138,31,.35)}.initBox .cl{font-size:12.5px;font-weight:700;color:var(--hi);margin-bottom:6px}
+.initBox{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(var(--acc-rgb),.08);border:1px solid rgba(var(--acc-rgb),.35)}.initBox .cl{font-size:12.5px;font-weight:700;color:var(--hi);margin-bottom:6px}
 .initBox textarea{width:100%;box-sizing:border-box;min-width:0;resize:vertical;padding:8px 10px;border-radius:8px;font:inherit;font-size:13px}.initBar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}.initMsg{font-size:12px;font-weight:700}
 .save .two.three{gap:6px}.save .two.three .b{padding:8px 6px;font-size:12px;gap:4px;white-space:nowrap}
 .initBar{justify-content:center}.initBar .b{padding:6px 14px;font-size:12.5px;flex:0 0 auto}.initBar .initMsg{flex:1 0 100%;text-align:center}
