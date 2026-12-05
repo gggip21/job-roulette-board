@@ -3,7 +3,7 @@
   const card=$("customCard"),txt=$("cusTxt"),idI=$("cusId"),msg=$("cusMsg");
   const say=(h,bad)=>{msg.textContent=h;msg.style.color=bad?"var(--bad,#ff8b96)":"var(--hi)";};
   const ID_RX=/^[a-z0-9-]{1,12}$/;
-  const show=()=>{card.style.display=/[?&]custom\b/.test(location.search)||(F.groups&&F.groups.length)?"":"none";};
+  const show=()=>{card.style.display=window.CUSTOM_PAGE||/[?&]custom\b/.test(location.search)||(F.groups&&F.groups.length)?"":"none";};
   // 커스텀 모드면 페이지 제목·머리말·색을 직업 룰렛 대신 커스텀용으로
   const M0=[$("mesoUnitLbl").textContent,$("featMeso").textContent,$("mesoLbl").textContent],T0=document.title,H0=$("heroH").innerHTML,L0=$("heroLead").innerHTML;
   const theme=()=>{const on=card.style.display!=="none";document.body.classList.toggle("cus",on);

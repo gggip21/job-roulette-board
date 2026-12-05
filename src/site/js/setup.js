@@ -17,7 +17,7 @@ const merge=(base,o)=>{for(const k in o){if(o[k]&&typeof o[k]==="object"&&!Array
 let F=DEFAULT(); const loadF=()=>{F=DEFAULT(); try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s){ if(s.avatarText==="🍁"){ if(!("opacity" in s)&&!s.avatarImg) s.avatarImg=LEAF; if(s.avatarImg===LEAF) s.avatarText="룰"; } F=merge(DEFAULT(),s);} }catch(e){} customGate();};
 // 항목 직접 정하기(?custom) 값은 ?custom 주소에서만 씀. 기본 주소로 오면 기본 화면으로 보이고, 값은 따로 보관했다가 ?custom으로 다시 오면 되돌림
 const CKEY="mjrb.custom.v1";
-function customGate(){try{const on=/[?&]custom\b/.test(location.search),has=F.groups&&F.groups.length;
+function customGate(){try{const on=window.CUSTOM_PAGE||/[?&]custom\b/.test(location.search),has=F.groups&&F.groups.length;
   if(on){if(!has){const c=JSON.parse(localStorage.getItem(CKEY)||"null");if(c&&c.groups&&c.groups.length){F.groups=c.groups;F.abbr=c.abbr||null;F.bid=c.bid||"";}}}
   else if(has){localStorage.setItem(CKEY,JSON.stringify({groups:F.groups,abbr:F.abbr,bid:F.bid}));F.groups=null;F.abbr=null;F.bid="";}}catch(e){}}
 const $=id=>document.getElementById(id);

@@ -11,7 +11,7 @@ src/<이름>/page.html의 <!--#include 경로--> 자리에 같은 폴더 안 파
 import io, os, re, sys, zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TARGETS = {"board": "roulette-board.html", "site": "index.html"}
+TARGETS = {"board": "roulette-board.html", "site": "index.html", "custom": "custom.html"}
 ZIP = os.path.join(ROOT, "download", "job-roulette-board.zip")
 INC = re.compile(r"<!--#include ([\w./-]+)-->")
 
@@ -20,7 +20,22 @@ def read(p):
     return io.open(p, encoding="utf-8", newline="").read()
 
 
+def custom_page(html):
+    """index.html과 같은 소스에서 커스텀 전용 페이지(custom.html)를 뽑음: 처음부터 커스텀 모드, 리디렉션 제거"""
+    html = re.sub(r"<!--redir-->.*?<!--/redir-->\r?\n?", "", html, flags=re.S)
+    html = html.replace("<head>", "<head>\n<script>window.CUSTOM_PAGE=1</script>", 1)
+    html = html.replace("<body>", '<body class="cus">', 1)
+    html = re.sub(r"<title>.*?</title>", "<title>커스텀 후원 집계 대시보드 — 방송용 (무료)</title>", html, count=1)
+    html = re.sub(r'(<meta name="description" content=")[^"]*"', lambda m: m.group(1) + '내가 정한 항목으로 후원을 집계해 방송 화면(OBS)에 띄우는 커스텀 후원 집계 대시보드. 설정하고 파일 하나로 바로 사용하세요."', html, count=1)
+    html = re.sub(r'(<meta property="og:title" content=")[^"]*"', lambda m: m.group(1) + '커스텀 후원 집계 대시보드"', html, count=1)
+    html = re.sub(r'(<meta property="og:description" content=")[^"]*"', lambda m: m.group(1) + '내가 정한 항목으로 후원을 집계해 OBS에 띄우는 대시보드 · 무료"', html, count=1)
+    html = html.replace('property="og:url" content="https://gggip21.github.io/job-roulette-board/"', 'property="og:url" content="https://gggip21.github.io/job-roulette-board/custom.html"', 1)
+    return html
+
+
 def build(name="board"):
+    if name == "custom":
+        return custom_page(build("site"))
     src = os.path.join(ROOT, "src", name)
 
     def part(m):
