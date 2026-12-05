@@ -45,7 +45,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.9.0",BOARD_BUILD=62;
+var BOARD_VER="2.9.0",BOARD_BUILD=63;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -1397,6 +1397,18 @@ async function runFx(){
 // 최근 입력의 "같은 입력"(D65): 같은 연출 칩에 합쳐진 입력(편집창·자동)과 같은 연출 세션의 판 직접 입력은 한 칸, 연출이 끝난 뒤 들어온 입력은 새 칸
 let inpSeq=0,cpInp=null;const newInp=()=>"i"+Date.now().toString(36)+(inpSeq++).toString(36);
 let addSrc=null; // 자동 후원이 넣는 표에 붙는 출처({n:닉네임,p:플랫폼}). 입력 기록에 남겨 자동 탭에서 그 후원만 되돌림
+// 직접(수동) 뺀 표: 판에 바로 반영하고, 화면을 어둡게 하며 회색 칩을 가운데 잠깐 띄움(토스트처럼). 같은 순간에 뺀 것은 한 줄에 모음
+let dfList=[],dfT=null,dfBox=null,dfDim=null;
+function decFlash(job,amt,kind){
+  const n=amt/(kind==="m"?MU:unitOf(job)),e=dfList.find(x=>x.job===job);if(e)e.n+=n;else dfList.push({job,n});
+  const bd=$("board");
+  if(!dfBox){dfDim=document.createElement("div");dfDim.className="fxdim";bd.appendChild(dfDim);dfDim.animate([{opacity:0},{opacity:1}],{duration:200,fill:"forwards"});
+    dfBox=document.createElement("div");dfBox.className="fxchips";bd.appendChild(dfBox);}
+  dfBox.className="fxchips"+(dfList.length>6?" m2":dfList.length>2?" m":"");
+  dfBox.innerHTML=dfList.map(x=>`<div class="fxchip neg" style="opacity:1"><b>${esc(disp(x.job))}</b><span>−${fmt(+x.n.toFixed(1))}표</span></div>`).join("");
+  clearTimeout(dfT);dfT=setTimeout(()=>{const b=dfBox,d=dfDim;dfBox=dfDim=null;dfList=[];
+    [b,d].forEach(el=>{if(el){const an=el.animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards"});an.onfinish=()=>el.remove();}});},1100);
+}
 function add(job,amt,silent,kind){
   kind=kind||"c"; amt=Math.round(+amt||0); if(!job||!amt) return;
   if(amt>0&&EX.includes(job)) return toast(`${disp(job)}는 투표 불가 직업`,1);
@@ -1417,6 +1429,7 @@ function add(job,amt,silent,kind){
   render();clearTimeout(fxKick);fxKick=setTimeout(runFx,30);} // 한꺼번에(여러 개) 들어온 표를 묶어서 시작
   else{const idx=ordered().findIndex(x=>x[0]===job); if(idx>=0){page=Math.floor(idx/opt("top")); restartTimer();}
   render(job); if(amt>0&&job!==PICK) burst(job,vOf(job)-oldV);}
+  if(amt<0&&!addSrc&&!noFx&&!PREVIEW)decFlash(job,-amt,kind);
   if(!silent&&amt>0&&!fx&&!noFx) toast(`${disp(job)} +${kind==="m"?Math.floor(amt/MU):Math.floor(amt/unitOf(job))}표`);
 }
 // 편집창 "최근 입력": 입력 기록(S.log)에서 바로 계산. 지금 득표수가 아니라 그때 넣은 표만, 같은 직업을 RC_GAP 안에 연달아 누른 건 한 칸으로 합침(타이머·별도 저장 없음)
@@ -1437,7 +1450,7 @@ function recentIn(){
 }
 let page=0,timer=null;
 const cV=j=>Math.floor((S.data[j]||0)/unitOf(j)), mV=j=>MESO?Math.floor((S.meso[j]||0)/MU):0, vOf=j=>cV(j)+mV(j);
-const sorted=real=>[...new Set([...Object.keys(S.data),...Object.keys(S.meso),...(real?[]:Object.keys(fxOrd))])] // 0표로 빠지는 직업도 연출이 끝날 때까지 칸을 남김.filter(j=>!EX.includes(j)&&JOBS.includes(j))
+const sorted=real=>[...new Set([...Object.keys(S.data),...Object.keys(S.meso),...(real?[]:Object.keys(fxOrd))])].filter(j=>!EX.includes(j)&&JOBS.includes(j)) // 0표로 빠지는 직업도 연출이 끝날 때까지 칸을 남김(fxOrd)
   .map(j=>[j,!real&&j in fxOrd?fxOrd[j]:vOf(j)]).sort((a,b)=>(!real&&fxPos?(fxPos[a[0]]??1e9)-(fxPos[b[0]]??1e9):0)||b[1]-a[1]||(S.data[b[0]]||0)-(S.data[a[0]]||0));
 // 핀볼(추첨) 입력 형식: 아란*6,에반*4 — 1표 이상, 투표 불가 직업 제외
 // 마우스가 판 위에 있는 동안은 순서와 순위 숫자를 고정(누르는 줄이 움직이지 않게). 마우스를 치우면 다시 정렬
