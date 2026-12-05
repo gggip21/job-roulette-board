@@ -174,7 +174,7 @@ EDGE = next((p for p in (r"C:\Program Files (x86)\Microsoft\Edge\Application\mse
 HARNESS = """<!doctype html><meta charset="utf-8"><body><script>
 (async()=>{const q=location.search.slice(1);let h=await (await fetch("roulette-board.html")).text();localStorage.clear();
 const ver=q==="stale"?"0.0.1":"99.0.0";h=h.replace(/var BOARD_VER="[\d.]+",BOARD_BUILD=\d+;/,'var BOARD_VER="'+ver+'",BOARD_BUILD=1;');
-if(q==="broken")h=h.replace('const KEY="mapleJobRouletteBoard.v1";','throw new Error("t");const KEY="mapleJobRouletteBoard.v1";');
+if(q==="broken")h=h.replace('const KEY="mapleJobRouletteBoard.v1"+KSUF;','throw new Error("t");const KEY="mapleJobRouletteBoard.v1"+KSUF;');
 localStorage.setItem("mapleJobRouletteBoard.code",JSON.stringify({v:ver,b:1,html:h,at:Date.now()}));
 const f=document.createElement("iframe");f.name="t";f.src="roulette-board.html";document.body.appendChild(f);
 setTimeout(()=>{let d={};try{const w=f.contentWindow.document;const li=w.querySelector('iframe[name^="mjrb-live"]');d={live:!!li,list:!!(li?li.contentDocument:w).getElementById("list")};}catch(e){d={err:String(e)}}

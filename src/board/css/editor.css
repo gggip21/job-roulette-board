@@ -174,3 +174,4 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
 .line.redoBar{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:10px;padding:8px 8px 0 0;min-width:0}.line.redoBar>.redoBox{min-width:0;flex:0 1 auto}.line.redoBar .redoMore{flex:none}
 .line.redoBar .redoB{padding:7px 9px;font-size:12.5px}
 .line.redoBar .redoB.on{background:var(--acc);color:var(--on-acc)}.line.redoBar .redoOk{flex:0 0 64px;padding:7px 4px;font-size:12.5px}.line.redoBar .redoOk:disabled{opacity:.35;cursor:default}
+.jg .chips.rc button .v.neg{color:#ff8b96}

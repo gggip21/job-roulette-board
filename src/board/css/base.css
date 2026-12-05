@@ -145,6 +145,7 @@ body{overflow:hidden}
 .fxchips.m2 .fxchip{padding:4px 10px}.fxchips.m2 .fxchip b{font-size:14px}.fxchips.m2 .fxchip span{font-size:16px}
 .fxchip{position:relative;display:flex;align-items:baseline;gap:10px;padding:12px 24px;border-radius:999px;background:var(--acc);color:var(--on-acc);font-family:'Black Han Sans',sans-serif;white-space:nowrap;box-shadow:0 8px 28px rgba(0,0,0,.55);pointer-events:none;opacity:0;will-change:transform}
 .fxchip b{font-size:30px;font-weight:400}.fxchip span{font-size:34px}
+.fxchip.neg{background:#e0455a;color:#fff}
 .cpop small{font-size:1em;margin-left:6px;color:var(--hi)}
 .row.dl .val .p{display:none}.row .val .c small{font-size:1em;margin-left:3px;color:var(--hi)}
 .cpop b{font-weight:400;margin-right:8px;color:var(--hi)}

@@ -9,7 +9,7 @@ let fxQ=[],fxBusy=false,fxHold={},fxOrd={},fxShow=[],fxKick=null,fxPos=null; // 
 // 순위·순서 변화는 연출이 모두 끝난 뒤에 한 번에 반영
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function runFx(){
-  if(fxBusy)return;fxBusy=true;const bd=$("board");let dim=null;const sc=opt("scale")||1,dl=it=>Math.max(1,it.nw-it.old);
+  if(fxBusy)return;fxBusy=true;const bd=$("board");let dim=null;const sc=opt("scale")||1,dl=it=>{const d=it.nw-it.old;return d<0?d:Math.max(1,d);},sg=n=>n<0?"−":"+";
   try{while(fxQ.length){
     const batch=fxQ.splice(0),ord=ordered(),groups=new Map();
     batch.forEach(it=>{const i=ord.findIndex(x=>x[0]===it.job);it.np=i>=0?Math.floor(i/opt("top")):page;if(!groups.has(it.np))groups.set(it.np,[]);groups.get(it.np).push(it);});
@@ -19,8 +19,8 @@ async function runFx(){
       if(!dim){dim=document.createElement("div");dim.className="fxdim";bd.appendChild(dim);}
       dim.animate([{opacity:+getComputedStyle(dim).opacity||0},{opacity:1}],{duration:250,fill:"forwards"});
       const box=document.createElement("div");box.className="fxchips"+(items.length>6?" m2":items.length>2?" m":"");bd.appendChild(box);
-      items.forEach(it=>{const chip=document.createElement("div");chip.className="fxchip";chip.innerHTML=`<b>${esc(disp(it.job))}</b><span>+${fmt(dl(it))}표</span>`;box.appendChild(chip);
-        it.chip=chip;it.show=true;it.upd=()=>{chip.querySelector("span").textContent="+"+fmt(dl(it))+"표";};fxShow.push(it);}); // 떠 있는 동안 같은 직업이 들어오면 여기에 합쳐짐
+      items.forEach(it=>{const chip=document.createElement("div");chip.className="fxchip";chip.innerHTML=`<b>${esc(disp(it.job))}</b><span>${sg(dl(it))}${fmt(Math.abs(dl(it)))}표</span>`;chip.classList.toggle("neg",dl(it)<0);box.appendChild(chip);
+        it.chip=chip;it.show=true;it.upd=()=>{chip.querySelector("span").textContent=sg(dl(it))+fmt(Math.abs(dl(it)))+"표";chip.classList.toggle("neg",dl(it)<0);};fxShow.push(it);}); // 떠 있는 동안 같은 직업이 들어오면 여기에 합쳐짐
       const pops=items.map(it=>it.chip.animate([{transform:"scale(.85)",opacity:0},{transform:"scale(1)",opacity:1}],{duration:380,easing:"ease-out",fill:"forwards"}).finished);
       // 칩이 떠 있는 동안 뒤에서(어두운 판 아래) 미리 그 페이지로 넘어가 둠. 표시는 올라가기 전 득표수로
       const pg0=page;
@@ -28,7 +28,7 @@ async function runFx(){
       render();if(np!==pg0){$("list").classList.remove("fade");await sleep(350);}
       await Promise.all(pops);do{items.forEach(it=>it.touched=false);await sleep(np!==pg0?300:650);}while(items.some(it=>it.touched)); // 마지막 입력 뒤 잠깐 더 머문 다음 날아감
       items.forEach(it=>it.show=false);fxShow=fxShow.filter(x=>!items.includes(x));
-      const rows=items.map(it=>{const row=[...document.querySelectorAll("#list .row")].find(r=>r.dataset.j===it.job);return{it,row,c:row&&row.querySelector(".val .c")}});
+      const rows=items.map(it=>{const pk=it.job===PICK,row=pk?($("pickBox").classList.contains("hide")?null:$("pickBox")):[...document.querySelectorAll("#list .row")].find(r=>r.dataset.j===it.job);return{it,row,c:pk?(row&&$("pickN")):row&&row.querySelector(".val .c")}});
       rows.forEach(o=>{if(o.c)o.c.textContent=fmt(o.it.old)+"표";});
       dim.animate([{opacity:1},{opacity:0}],{duration:560,fill:"forwards"}); // 칩이 들어갈 때부터는 화면을 밝게(다음 칩이 뜰 때 다시 어두워짐)
       // 모든 칩이 동시에 자기 칸으로 날아감
@@ -36,10 +36,10 @@ async function runFx(){
         return o.it.chip.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.42)`,opacity:1,offset:.85},{transform:`translate(${dx}px,${dy}px) scale(.3)`,opacity:0}],{duration:560,easing:"cubic-bezier(.5,0,.3,1)",fill:"forwards"}).finished;}));
       box.remove();
       // 모든 칸이 동시에 득표수가 올라감 (각각 최대 1초)
-      await Promise.all(rows.map(async o=>{const it=o.it,dlt=dl(it);
-        if(o.row&&o.row.isConnected){o.row.classList.add("flash","dl");if(o.c){const t0=performance.now(),D=Math.min(1000,dlt*150);
-          await new Promise(res=>{const f=t=>{const k=Math.min(1,(t-t0)/D),st=Math.floor(dlt*k);o.c.innerHTML=`${fmt(it.old+st)}표${st?` <small>(+${st})</small>`:""}`;k<1?requestAnimationFrame(f):res();};f(t0);});
-          o.c.innerHTML=`${fmt(it.nw)}표 <small>(+${dlt})</small>`;}burst(it.job,dlt);}}));
+      await Promise.all(rows.map(async o=>{const it=o.it,dlt=dl(it),ad=Math.abs(dlt),sn=sg(dlt);
+        if(o.row&&o.row.isConnected){o.row.classList.add("flash","dl");if(o.c){const t0=performance.now(),D=Math.min(1000,ad*150);
+          await new Promise(res=>{const f=t=>{const k=Math.min(1,(t-t0)/D),st=Math.floor(ad*k);o.c.innerHTML=`${fmt(it.old+(dlt<0?-st:st))}표${st?` <small>(${sn}${st})</small>`:""}`;k<1?requestAnimationFrame(f):res();};f(t0);});
+          o.c.innerHTML=`${fmt(it.nw)}표 <small>(${sn}${ad})</small>`;}if(dlt>0&&it.job!==PICK)burst(it.job,dlt);}}));
       await sleep(1000); // 표가 들어간 뒤 1초 동안 괄호를 보여 주며 멈춤(%는 숨김)
       rows.forEach(o=>{fxHold[o.it.job]=o.it.nw;if(o.row){o.row.classList.remove("dl");if(o.c&&o.row.isConnected)o.c.textContent=fmt(o.it.nw)+"표";}});
     }
@@ -52,15 +52,16 @@ function add(job,amt,silent,kind){
   kind=kind||"c"; amt=Math.round(+amt||0); if(!job||!amt) return;
   if(amt>0&&EX.includes(job)) return toast(`${disp(job)}는 투표 불가 직업`,1);
   if(amt>0&&!JOBS.includes(job)&&job!==PICK) return toast(`'${job}' 직업을 못 찾았어요`,1);
-  if(!fxPos&&amt>0&&!noFx&&!PREVIEW&&job!==PICK){fxPos={};sorted(true).forEach((x,i)=>fxPos[x[0]]=i);} // 연출이 끝날 때까지 지금 순서를 고정(동점 순서까지)
+  const fxAllow=!noFx&&!PREVIEW&&(amt>0||(amt<0&&!!addSrc)); // 연출: 들어오는 표, 그리고 자동 후원이 빼는 표(감소)
+  if(!fxPos&&fxAllow){fxPos={};sorted(true).forEach((x,i)=>fxPos[x[0]]=i);} // 연출이 끝날 때까지 지금 순서를 고정(동점 순서까지)
   if(typeof redoStack!=="undefined"&&redoStack.length&&amt>0)redoStack=[]; // 새 입력이 들어오면 다시 입력할 것은 비움
-  const fxOn=amt>0&&job!==PICK&&!noFx&&!PREVIEW;let inp;
-  if(fxOn){const q0=fxShow.find(x=>x.job===job)||fxQ.find(x=>x.job===job);if(q0&&!q0.id)q0.id=newInp();inp=q0?q0.id:newInp();if(addGrp)inp=undefined;} // 여러 개 고르기 묶음은 입력 번호 없이 묶음 번호로만 구분(되돌리기가 서로 안 엮이게)
+  const fxOn=fxAllow;let inp;
+  if(fxOn){const q0=fxShow.find(x=>x.job===job)||fxQ.find(x=>x.job===job);if(q0&&amt>0&&!q0.id)q0.id=newInp();inp=q0&&amt>0?q0.id:newInp();if(addGrp)inp=undefined;} // 감소(음수)는 같은 칩의 +표와 합치지 않고 따로 한 칸 // 여러 개 고르기 묶음은 입력 번호 없이 묶음 번호로만 구분(되돌리기가 서로 안 엮이게)
   else if(amt>0&&noFx&&job!==PICK){inp=cpJ===job&&cpInp?cpInp:newInp();cpInp=inp;}
   const oldV=vOf(job),box=kind==="m"?S.meso:S.data;
   box[job]=(box[job]||0)+amt; if(box[job]<=0) delete box[job];
   S.log.push([job,amt,kind,Date.now(),addSrc,addGrp||undefined,inp]); S.log=S.log.slice(-300); save();
-  const fx=amt>0&&job!==PICK&&!noFx&&!PREVIEW;
+  const fx=fxAllow;
   if(fx){// 연출 중인 칩(날아가기 전)이 같은 직업이면 그 칩에 합쳐서 +n표를 올림. 아직 시작 안 한 같은 직업 대기도 합침
   const q=fxShow.find(x=>x.job===job)||fxQ.find(x=>x.job===job);
   if(q){q.nw=vOf(job);q.touched=true;if(q.upd)q.upd();}else{if(!(job in fxHold))fxHold[job]=oldV;if(!(job in fxOrd))fxOrd[job]=oldV;fxQ.push({job,old:oldV,nw:vOf(job),id:inp});}
@@ -82,12 +83,12 @@ function recentIn(){
     // 같은 입력 번호(같은 연출에 합쳐진 것)는 사이에 다른 직업이 끼어 있어도 한 칸. 번호 없는 예전 기록은 예전처럼 4초 안에 연달아 누른 것만
     if(id){const k=id+"|"+j+"|"+m,f=byId.get(k);if(f){f.v+=v;continue;}cur={j,m,v,t};byId.set(k,cur);out.push(cur);continue;}
     if(cur&&cur.noid&&cur.j===j&&cur.m===m&&cur.t&&t&&cur.t-t<=RC_GAP){cur.v+=v;cur.t=t;}else{cur={j,m,v,t,noid:true};out.push(cur);}}
-  const fin=g=>({j:g.j,m:g.m,n:g.v>=1?Math.floor(g.v+1e-9):+g.v.toFixed(1)});
-  return out.map(g=>g.list?{list:g.list.filter(o=>o.v>0).map(fin)}:(g.v>0?fin(g):null)).filter(g=>g&&(!g.list||g.list.length));
+  const fin=g=>{const a=Math.abs(g.v),n=a>=1?Math.floor(a+1e-9):+a.toFixed(1);return {j:g.j,m:g.m,n:g.v<0?-n:n};}; // 음수(감소)도 −n으로
+  return out.map(g=>g.list?{list:g.list.filter(o=>o.v!==0).map(fin)}:(g.v!==0?fin(g):null)).filter(g=>g&&(!g.list||g.list.length));
 }
 let page=0,timer=null;
 const cV=j=>Math.floor((S.data[j]||0)/unitOf(j)), mV=j=>MESO?Math.floor((S.meso[j]||0)/MU):0, vOf=j=>cV(j)+mV(j);
-const sorted=real=>[...new Set([...Object.keys(S.data),...Object.keys(S.meso)])].filter(j=>!EX.includes(j)&&JOBS.includes(j))
+const sorted=real=>[...new Set([...Object.keys(S.data),...Object.keys(S.meso),...(real?[]:Object.keys(fxOrd))])] // 0표로 빠지는 직업도 연출이 끝날 때까지 칸을 남김.filter(j=>!EX.includes(j)&&JOBS.includes(j))
   .map(j=>[j,!real&&j in fxOrd?fxOrd[j]:vOf(j)]).sort((a,b)=>(!real&&fxPos?(fxPos[a[0]]??1e9)-(fxPos[b[0]]??1e9):0)||b[1]-a[1]||(S.data[b[0]]||0)-(S.data[a[0]]||0));
 // 핀볼(추첨) 입력 형식: 아란*6,에반*4 — 1표 이상, 투표 불가 직업 제외
 // 마우스가 판 위에 있는 동안은 순서와 순위 숫자를 고정(누르는 줄이 움직이지 않게). 마우스를 치우면 다시 정렬
@@ -139,7 +140,8 @@ function render(flash){
   const total=Object.entries(S.data).filter(([j])=>!EX.includes(j)).reduce((s,x)=>s+x[1],0);
   const mesoTotal=Object.entries(S.meso).filter(([j])=>!EX.includes(j)).reduce((s,x)=>s+x[1],0);
   const votes=arr.reduce((s,x)=>s+x[1],0), max=arr.length&&arr[0][1]?arr[0][1]:1;
-  const pv=vOf(PICK);$("pickBox").classList.toggle("hide",!pv);$("pickN").textContent=fmt(pv)+"표";
+  const pv=PICK in fxHold?fxHold[PICK]:vOf(PICK);$("pickBox").classList.toggle("hide",!pv&&!(PICK in fxHold)); // 0표에서 들어오는/0표로 빠지는 연출 중에는 칸을 보여 둠
+  $("pickN").textContent=fmt(pv)+"표";
   $("votes").textContent=fmt(votes)+"표";
   const T=curShow("total"), sumRow=(c,k,v,t)=>`<span class="k ${c}">${esc(k)}</span><span class="v ${c}">${fmt(v)}표</span>${T?`<span>${t}</span>`:""}`;
   $("sum").classList.toggle("amt3",T);
@@ -181,7 +183,7 @@ function render(flash){
   const pkv=vOf(PICK),pkC=`<div class="g pk">스트리머 픽 <small>"원하는 직업" 후원을 모아 두는 칸</small></div><div class="chips pk"><button data-pick="${PICK}" class="pkb${picked===PICK?" on":""}">스트리머 픽${pkv?`<span class="v">${pkv}</span>`:""}</button></div>`;
   const rcJ=recentIn(),rcFlat=rcJ.flatMap(g=>g.list?g.list.slice(0,6):[g]);
   if(rpickedI>=0&&!(rcFlat[rpickedI]&&rcFlat[rpickedI].j===rpicked)){rpicked=null;rpickedI=-1;ract=false;} // 목록이 바뀌어 그 칩이 없어졌으면 선택 해제
-  let rci=0;const rcB=g=>{const k=rci++;return `<button data-rpick="${g.j}" data-ri="${k}" class="${rpickedI===k?"on":""}" title="${g.m?"메소 ":""}${g.n}표 입력">${full(g.j)}${LK.includes(g.j)?HEART:""}<span class="v">+${g.n}${g.m?"억":""}</span></button>`;};
+  let rci=0;const rcB=g=>{const k=rci++;return `<button data-rpick="${g.j}" data-ri="${k}" class="${rpickedI===k?"on":""}" title="${g.m?"메소 ":""}${g.n}표 입력">${full(g.j)}${LK.includes(g.j)?HEART:""}<span class="v${g.n<0?" neg":""}">${g.n<0?"−"+(-g.n):"+"+g.n}${g.m?"억":""}</span></button>`;};
   $("rcBox").innerHTML=(rcJ.length?`<div class="g rc">최근 입력</div><div class="chips rc">${rcJ.map(g=>g.list?`<span class="rbox">${g.list.slice(0,6).map(rcB).join("")}${g.list.length>6?`<span class="more">외 ${g.list.length-6}개</span>`:""}</span>`:rcB(g)).join("")}</div>`:"");
   const hasSel=!!targets().length,selC=`<div class="line selBar" id="selBar"><button class="btn ${multi&&!allLock?"y":"s"}" data-sel="multi">여러 개 고르기</button><button class="btn ${allLock?"y":"s"}" data-sel="all">모두 선택</button><button class="btn s" data-sel="clr"${hasSel?"":" disabled"}>선택 해제</button><span class="selN">${multi?msel.size+"개 선택":""}</span></div>`;
   $("rcBox").classList.toggle("idle",!ract);$("jg").classList.toggle("idle",ract);
