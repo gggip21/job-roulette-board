@@ -34,7 +34,7 @@ const chzAl=()=>CHZ_AL||(CHZ_AL=JOBS.filter(j=>!EX.includes(j)).flatMap(j=>[...n
 function chzParse(text,k){
   k=k||"vote";const vr=cmdRx(k,true),m=vr?vr.exec(text):null,rest=chzNz(m?m[1]:text);
   if(!rest)return {job:"",why:"직업이 없어요"};
-  if(k==="dec"&&(rest==="픽"||rest==="스트리머픽"))return {job:PICK};
+  if(k==="dec"&&cmdCfg().pick.some(w=>chzNz(w)===rest))return {job:PICK}; // 픽은 스트리머 픽 명령어와 같은 이름일 때만(예: !감소 아무개픽)
   const al=chzAl(),exact=[...new Set(al.filter(([a])=>a===rest).map(x=>x[1]))];
   if(exact.length===1)return {job:exact[0]};
   if(exact.length>1)return {job:"",why:"직업이 둘 이상이에요"};
