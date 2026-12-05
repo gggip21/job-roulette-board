@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/png" href="img/favicon.png">
+<!--redir--><script>if(/[?&]custom(?=[&=#]|$)/.test(location.search))location.replace("custom.html"+location.search.replace(/([?&])custom=?&?/,"$1").replace(/[?&]$/,"")+location.hash);</script><!--/redir-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>메이플 직업 룰렛 현황판 — 방송용 후원 투표 현황판 (무료)</title>
 <meta name="description" content="방송 화면(OBS)에 띄우는 메이플스토리 직업 룰렛 후원 투표 현황판. 내 방송에 맞게 설정하고 파일 하나로 바로 사용하세요.">
@@ -16,12 +17,12 @@
 <meta property="og:description" content="OBS에 띄우는 직업 룰렛 후원 투표 현황판 · 무료 · 설정해서 바로 다운로드">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--acc:#ff8a1f;--hi:#ffe08a;--bg:#14121c;--card:#1d1a28;--line:rgba(255,255,255,.09);--txt:#f3f1f8;--sub:#a09cb4;--red:#ff4d5e;--pt:#8fd3ff}
+:root{--acc:#ff8a1f;--hi:#ffe08a;--bg:#14121c;--card:#1d1a28;--line:rgba(255,255,255,.09);--txt:#f3f1f8;--sub:#a09cb4;--red:#ff4d5e;--pt:#8fd3ff;--acc-rgb:255,138,31;--hi-rgb:255,224,138}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--txt);font-family:'Noto Sans KR',sans-serif;line-height:1.6}
 a{color:var(--hi)}
 .in{max-width:1120px;margin:0 auto;padding:0 20px}
-header{padding:56px 0 36px;background:radial-gradient(900px 300px at 20% 0,rgba(255,138,31,.18),transparent),radial-gradient(700px 260px at 90% 10%,rgba(143,211,255,.12),transparent)}
+header{padding:56px 0 36px;background:radial-gradient(900px 300px at 20% 0,rgba(var(--acc-rgb),.18),transparent),radial-gradient(700px 260px at 90% 10%,rgba(143,211,255,.12),transparent)}
 h1{font-family:'Black Han Sans';font-weight:400;font-size:44px;line-height:1.15;margin:0 0 10px}
 h1 span{color:var(--acc)}
 .lead{font-size:17px;color:#d6d2e4;margin:0 0 22px;max-width:640px}
@@ -40,7 +41,7 @@ h2{font-family:'Black Han Sans';font-weight:400;font-size:28px;margin:0 0 6px}
 .desc{color:var(--sub);margin:0 0 20px}
 /* 2.0 소개 띠 */
 .v2box{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:center;margin:0 0 22px;padding:16px 18px;border-radius:18px;
-  background:linear-gradient(120deg,rgba(255,138,31,.16),rgba(143,211,255,.1) 60%,rgba(20,18,31,.75));border:1px solid rgba(255,138,31,.45);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  background:linear-gradient(120deg,rgba(var(--acc-rgb),.16),rgba(143,211,255,.1) 60%,rgba(20,18,31,.75));border:1px solid rgba(var(--acc-rgb),.45);box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .v2t{display:flex;align-items:center;gap:10px;margin:0 0 6px}
 .v2b{background:var(--acc);color:#1a0e00;font-weight:900;font-size:13px;padding:3px 10px;border-radius:999px}
 .v2t strong{font-family:'Black Han Sans';font-weight:400;font-size:26px;line-height:1.1;color:#fff}
@@ -57,7 +58,7 @@ h2{font-family:'Black Han Sans';font-weight:400;font-size:28px;margin:0 0 6px}
 @media(max-width:860px){.v2box{grid-template-columns:1fr}.v2how{order:-1;margin-top:-6px}.v2l{order:-2}.v2r{height:110px}.v2r i{background-size:auto 110px;animation-name:v2sm}}
 @keyframes v2sm{to{background-position:-1637px 50%}}
 .new2{display:inline-block;vertical-align:middle;margin:-6px 0 0 12px;font-family:'Noto Sans KR',sans-serif;font-style:normal;font-weight:900;font-size:13px;letter-spacing:.5px;color:#1a0e00;padding:4px 10px;border-radius:999px;
-  background:linear-gradient(100deg,var(--acc) 30%,#ffe08a 50%,var(--acc) 70%) 0 0/250% 100%;box-shadow:0 0 14px rgba(255,138,31,.55);animation:new2 3s linear infinite}
+  background:linear-gradient(100deg,var(--acc) 30%,var(--hi) 50%,var(--acc) 70%) 0 0/250% 100%;box-shadow:0 0 14px rgba(var(--acc-rgb),.55);animation:new2 3s linear infinite}
 @keyframes new2{to{background-position:-250% 0}}
 @keyframes skPick{0%,100%{transform:none}40%{transform:translateY(-4px);border-color:var(--hi)}}
 .skins.wow button{animation:skPick .55s ease both}
@@ -72,7 +73,7 @@ h2{font-family:'Black Han Sans';font-weight:400;font-size:28px;margin:0 0 6px}
 .ver .log h4{margin:0;font-size:14px;color:var(--txt)}.ver .log h4 b{color:var(--acc);margin-right:6px}.ver .log h4 small{color:var(--sub);font-weight:700;margin-left:6px}
 .ver .log ul{margin:4px 0 12px;padding-left:20px;color:#d6d2e4}.ver .log div:last-child ul{margin-bottom:0}
 .ver .log .how{margin:0 0 12px;padding:8px 11px;border-radius:10px;background:rgba(143,211,255,.08);border:1px solid rgba(143,211,255,.3);font-size:12.5px;color:#d6d2e4}.ver .log .how b{color:var(--txt)}
-.today{font-style:normal;font-weight:900;color:#ff8a1f;border:1.5px solid #ff8a1f;border-radius:999px;padding:0 7px;margin-left:1px;background:rgba(255,138,31,.12);white-space:nowrap}
+.today{font-style:normal;font-weight:900;color:var(--acc);border:1.5px solid var(--acc);border-radius:999px;padding:0 7px;margin-left:1px;background:rgba(var(--acc-rgb),.12);white-space:nowrap}
 /* OBS / 프릭샷 구분: .pn = 프로그램 이름, .po = OBS 때만, .pf = 프릭샷 때만 */
 .pf{display:none}body.fs .po{display:none}body.fs .pf{display:revert}
 /* 프로그램 아이콘: 태그(.pIc)는 고른 프로그램을 따라 바뀜, 고르기 버튼(.pImg) */
@@ -91,7 +92,7 @@ h2{font-family:'Black Han Sans';font-weight:400;font-size:28px;margin:0 0 6px}
 .howRow{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 12px;font-size:13.5px;font-weight:700;color:var(--sub)}.howSw button{font-size:13.5px;padding:6px 14px}.howRow .pdf{margin-left:auto;font-size:12.5px;color:var(--sub)}
 .hm{margin:0 0 12px}
 /* 사용법 아래 번호 없는 팁 카드 */
-.tipcard{display:flex;align-items:flex-start;gap:12px;margin:0 0 10px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px dashed rgba(255,224,138,.45)}
+.tipcard{display:flex;align-items:flex-start;gap:12px;margin:0 0 10px;padding:12px 16px;border-radius:14px;background:var(--card);border:1px dashed rgba(var(--hi-rgb),.45)}
 .tipcard .tg3{flex:none;font-size:12px;font-weight:900;color:#1a1206;background:var(--hi);border-radius:999px;padding:3px 10px;margin-top:2px}.tipcard h3{margin:0 0 3px;font-size:15px}.tipcard p{margin:0;font-size:14px;color:#d0cce0}
 .warn{display:flex;align-items:center;gap:8px;margin:0 0 16px;padding:8px 12px;border-radius:10px;font-size:13.5px;font-weight:700;color:#ffd0d5;background:rgba(255,77,94,.1);border:1px solid rgba(255,77,94,.4)}.warn .i{flex:none;color:var(--red)}.warn b{color:#fff}.hm .hint{margin:10px 0 0}
 .steps{align-items:start}.steps.wide{grid-template-columns:1fr 1.75fr 1.25fr 1.1fr}
@@ -117,7 +118,7 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .colors label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);font-weight:700}
 /* 체크 칸: 한 줄씩 칸으로, 켜진 줄은 주황 테두리 */
 .tg{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;cursor:pointer;user-select:none;padding:9px 12px;margin:0 0 6px;border-radius:10px;background:#211d30;border:1px solid #3b3652;transition:border-color .15s,background .15s}
-.tg:hover{border-color:#5a5680}.tg:has(input:checked){border-color:rgba(255,138,31,.65);background:rgba(255,138,31,.09)}
+.tg:hover{border-color:#5a5680}.tg:has(input:checked){border-color:rgba(var(--acc-rgb),.65);background:rgba(var(--acc-rgb),.09)}
 .tg input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--acc)}.tg small{display:block;font-weight:500;margin-top:1px}
 .jobs .g{font-size:12px;color:var(--sub);font-weight:900;margin:8px 0 5px}
 .jobs .chips{display:flex;flex-wrap:wrap;gap:5px}
@@ -126,13 +127,13 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .jobs.ban button.lk{background:rgba(255,111,163,.16);border-color:rgba(255,111,163,.85);color:#ffd0e2}
 .jobs.ban button svg{width:12px;height:12px;vertical-align:-1px;margin-right:4px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 6px;font-size:12.5px;color:var(--sub);font-weight:700}.legend span{display:inline-flex;align-items:center;gap:5px}.legend svg{width:13px;height:13px}
-.gtabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.gtabs button{font:inherit;font-size:13px;font-weight:700;color:var(--sub);background:#28243a;border:1px solid #3b3652;border-radius:9px;padding:6px 11px;cursor:pointer}.gtabs button.on{color:var(--hi);border-color:var(--hi);background:rgba(255,224,138,.12)}.gtabs button.add{border-style:dashed}
+.gtabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.gtabs button{font:inherit;font-size:13px;font-weight:700;color:var(--sub);background:#28243a;border:1px solid #3b3652;border-radius:9px;padding:6px 11px;cursor:pointer}.gtabs button.on{color:var(--hi);border-color:var(--hi);background:rgba(var(--hi-rgb),.12)}.gtabs button.add{border-style:dashed}
 .jobs.sp button.oth{border-style:dashed;border-color:#7a7396;color:var(--sub)}.jobs.sp button sup{font-size:10px;margin-left:4px;line-height:0;color:var(--hi)}
-.jobs.sp button.on{background:rgba(255,224,138,.16);border-color:var(--hi);color:var(--hi)}
+.jobs.sp button.on{background:rgba(var(--hi-rgb),.16);border-color:var(--hi);color:var(--hi)}
 .jobs button:disabled{opacity:.3;cursor:not-allowed}
 .hint{font-size:12.5px;color:var(--sub);margin:4px 0 0}
 /* 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있는 설정 표시 */
-.ed{display:inline-flex;align-items:center;gap:3px;flex:none;margin-left:6px;padding:1px 7px 1px 5px;border-radius:999px;font-style:normal;font-size:11px;font-weight:700;line-height:1.6;color:var(--acc);background:rgba(255,138,31,.12);border:1px solid rgba(255,138,31,.4);white-space:nowrap;vertical-align:middle}
+.ed{display:inline-flex;align-items:center;gap:3px;flex:none;margin-left:6px;padding:1px 7px 1px 5px;border-radius:999px;font-style:normal;font-size:11px;font-weight:700;line-height:1.6;color:var(--acc);background:rgba(var(--acc-rgb),.12);border:1px solid rgba(var(--acc-rgb),.4);white-space:nowrap;vertical-align:middle}
 .ed .i{width:12px;height:12px}.ed.sm{display:flex;width:max-content;margin:3px 0 0;font-size:10.5px;padding:0 7px 0 4px}
 .sub-opts{margin:6px 0 0 26px}
 .sub-opts.off{display:none}
@@ -181,7 +182,7 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .promo{padding:0}
 .promo .in{display:grid;grid-template-columns:1fr 1fr;gap:0}
 .pb{position:relative;display:flex;align-items:stretch;min-height:132px;border-radius:0;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--txt);background:var(--card);transition:transform .15s,border-color .15s}
-.pb:hover{transform:translateY(-2px);border-color:rgba(255,224,138,.45)}
+.pb:hover{transform:translateY(-2px);border-color:rgba(var(--hi-rgb),.45)}
 .pb .tx{position:relative;z-index:1;flex:1;min-width:0;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px}
 .pb .h{font-family:'Black Han Sans';font-weight:400;font-size:22px;line-height:1.2}
 .pb .m{font-size:11.5px;color:var(--sub);margin-top:2px}
@@ -189,7 +190,7 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .plr{display:flex;align-items:center;gap:9px;margin:0 0 8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
 .plr .pl{width:38px;height:22px;flex:none;object-fit:contain}.plr b{font-size:14.5px;width:68px;flex:none}.plr .hint{flex:1;margin:0}.plr .note b{font-size:inherit;width:auto}.plr .b{flex:none}
 .soon{font-weight:900;color:#1a0e00;background:var(--hi);border-radius:6px;padding:0 6px;margin-right:4px;font-size:11.5px}
-.cmds{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(255,138,31,.1);border:1px solid rgba(255,138,31,.45)}
+.cmds{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(var(--acc-rgb),.1);border:1px solid rgba(var(--acc-rgb),.45)}
 .cmds .cl{display:block;font-size:12.5px;font-weight:700;color:var(--hi);margin-bottom:6px}
 .cmds .cc{display:flex;flex-wrap:wrap;gap:6px}.cmds code{font:900 14.5px 'Noto Sans KR',sans-serif;color:#1a0e00;background:var(--acc);border-radius:8px;padding:3px 10px}
 .cshot figure.ph{min-height:110px;border:1px dashed var(--line);border-radius:8px;background:rgba(255,255,255,.02)}
@@ -204,10 +205,16 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .agrs{flex-basis:100%;display:flex;flex-direction:column;gap:5px;margin:6px 0 0 47px}.agrs .ln{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.agr small{font-size:11.5px;color:var(--sub);opacity:.85}.agrs .terms{margin:0}
 .agrs .agr{flex:0 1 auto;min-width:0;flex-wrap:wrap;column-gap:5px;row-gap:0}.agrs .agr small{flex-basis:auto}@media(max-width:600px){.agrs{margin-left:0}}
 .cusSub{font-size:14px;font-weight:700;color:var(--hi);margin:12px 0 6px}.cusSub em{font-style:normal;font-weight:500;color:var(--sub);font-size:12.5px}
+
+#cusApply.on{box-shadow:0 0 0 2px var(--hi,#ffb347)}
+body.cus header{background:radial-gradient(900px 300px at 20% 0,rgba(143,211,255,.2),transparent),radial-gradient(700px 260px at 90% 10%,rgba(176,140,255,.18),transparent)}
+body.cus .flow,body.cus #promo,body.cus #heroZip{display:none!important}
+body.cus{--acc:#4aa8f0;--hi:#bfe4ff;--acc-rgb:74,168,240;--hi-rgb:191,228,255}
+body.cus h1 span{color:var(--hi)}
 /* shared official-style */
 .pb.aw,.pb.gd{min-height:176px;border:0}
 .pb.aw .tx,.pb.gd .tx{max-width:60%;padding:20px 22px;gap:5px}
-.pb .s1{font-size:13.5px;color:#ffe08a;font-weight:900}
+.pb .s1{font-size:13.5px;color:var(--hi);font-weight:900}
 .pb.aw .h,.pb.gd .h{font-family:'Noto Sans KR';font-weight:900;font-size:22px;line-height:1.28;color:#fff;letter-spacing:-.3px}
 .pb.aw .m,.pb.gd .m{color:#e2e4f4;font-size:12px;font-weight:700}
 /* awards */
@@ -254,7 +261,7 @@ footer{padding:26px 0 40px;color:var(--sub);font-size:12.5px;border-top:1px soli
 .sit .h{display:flex;gap:8px;align-items:baseline;font-size:12.5px;color:var(--sub);font-weight:700}.sit .h b{color:var(--txt);font-size:13.5px}
 .sit .h em{font-style:normal;color:var(--acc);font-size:11.5px}
 .sit p{margin:4px 0 0;font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
-.sit .rep{margin-top:7px;padding:7px 10px;border-left:3px solid var(--acc);background:rgba(255,138,31,.08);border-radius:0 8px 8px 0;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.sit .rep{margin-top:7px;padding:7px 10px;border-left:3px solid var(--acc);background:rgba(var(--acc-rgb),.08);border-radius:0 8px 8px 0;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 .sit .rep small{display:block;color:var(--acc);font-weight:900;font-size:11.5px;margin-bottom:2px}
 .sit.mine{opacity:.75}
 @media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}.side .stick{position:static}.steps,.steps.wide{grid-template-columns:1fr 1fr}h1{font-size:34px}.colors{grid-template-columns:repeat(2,1fr)}}
@@ -288,7 +295,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 .cmds .cl small{font-weight:500;opacity:.8}.cmds .crow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 6px}.cmds .ck{flex:0 0 34px;font-size:12px;font-weight:900;color:var(--hi)}
 .cmds .crow .cc{display:contents}.cmds code .cx{border:0;background:none;color:#1a0e00;font:900 14px/1 sans-serif;padding:0 0 0 6px;margin-right:-4px;cursor:pointer;opacity:.7}.cmds code .cx:hover{opacity:1}
 .cmds .crow input{width:92px;min-width:0;padding:4px 9px;border-radius:8px;font-size:13px}
-.initBox{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(255,138,31,.08);border:1px solid rgba(255,138,31,.35)}.initBox .cl{font-size:12.5px;font-weight:700;color:var(--hi);margin-bottom:6px}
+.initBox{margin-top:8px;padding:10px 12px;border-radius:12px;background:rgba(var(--acc-rgb),.08);border:1px solid rgba(var(--acc-rgb),.35)}.initBox .cl{font-size:12.5px;font-weight:700;color:var(--hi);margin-bottom:6px}
 .initBox textarea{width:100%;box-sizing:border-box;min-width:0;resize:vertical;padding:8px 10px;border-radius:8px;font:inherit;font-size:13px}.initBar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}.initMsg{font-size:12px;font-weight:700}
 .save .two.three{gap:6px}.save .two.three .b{padding:8px 6px;font-size:12px;gap:4px;white-space:nowrap}
 .initBar{justify-content:center}.initBar .b{padding:6px 14px;font-size:12.5px;flex:0 0 auto}.initBar .initMsg{flex:1 0 100%;text-align:center}
@@ -335,14 +342,14 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
           <p><em>v1.5 이하</em> <b>파일 설정 불러오기</b> → <b>파일 저장</b>으로 덮어쓰기 → 편집창(E) <b>판 새로 고침</b>. 한 번만 하면 돼요.</p>
           <p class="v2s">버전은 편집창(E) 화면 탭 맨 아래에 있어요. 안 보이면 v1.5 이하예요.</p></div>
     </div>
-    <h1>메이플 <span>직업 룰렛</span> 현황판<em class="new2">NEW 2.0</em></h1>
-    <p class="lead">후원으로 고른 직업의 표와 확률을 방송 화면에 실시간으로 보여줘요. 설정하고, 파일 하나를 OBS나 프릭샷에 넣으면 끝.</p>
+    <h1 id="heroH">메이플 <span>직업 룰렛</span> 현황판<em class="new2">NEW 2.0</em></h1>
+    <p class="lead" id="heroLead">후원으로 고른 직업의 표와 확률을 방송 화면에 실시간으로 보여줘요. 설정하고, 파일 하나를 OBS나 프릭샷에 넣으면 끝.</p>
     <div class="cta">
       <a class="b" href="#setup"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg>내 방송에 맞게 설정하고 다운받기</a>
-      <a class="b s" href="download/job-roulette-board.zip" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>기본 설정 그대로 받기 (.zip)</a>
+      <a class="b s" id="heroZip" href="download/job-roulette-board.zip" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>기본 설정 그대로 받기 (.zip)</a>
       <a class="b s" href="GUIDE.pdf" target="_blank"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg>상세 가이드 (PDF)</a>
     </div>
-    <div class="feat"><span>무료</span><span>설치 없음 · html 파일 하나</span><span class="multi"><em><svg class="pi" viewBox="0 0 24 24" role="img" aria-label="치지직"><rect width="24" height="24" rx="6" fill="#00ffa3"/><path d="M13.8 3.8L6.6 13.4h4.3L9.8 20.2l7.6-9.9h-4.5z" fill="#0b0d10"/></svg>치지직</em><em><svg class="pi wide" viewBox="0 0 34 24" role="img" aria-label="SOOP"><defs><linearGradient id="soopg" x1="0" x2="1"><stop offset="0" stop-color="#0a5cff"/><stop offset="1" stop-color="#1fe3ff"/></linearGradient></defs><path d="M17 12C14.5 7.5 12.3 5.5 9.5 5.5a6.5 6.5 0 0 0 0 13c2.8 0 5-2 7.5-6.5s4.7-6.5 7.5-6.5a6.5 6.5 0 0 1 0 13c-2.8 0-5-2-7.5-6.5z" fill="none" stroke="url(#soopg)" stroke-width="4.6" stroke-linejoin="round"/></svg>SOOP</em><em><img class="pi wide" src="img/youtube.png" alt="유튜브">유튜브</em></span><span class="multi"><em><svg class="i" aria-hidden="true"><use href="#i-meso"/></svg>메소 투표</em><em><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg>리롤</em><em><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>디데이</em></span><span>방송 껐다 켜도 기록 유지</span><span class="multi"><em><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>집계 복사해 핀볼 추첨에 바로 붙여넣기</em></span></div>
+    <div class="feat"><span>무료</span><span>설치 없음 · html 파일 하나</span><span class="multi"><em><svg class="pi" viewBox="0 0 24 24" role="img" aria-label="치지직"><rect width="24" height="24" rx="6" fill="#00ffa3"/><path d="M13.8 3.8L6.6 13.4h4.3L9.8 20.2l7.6-9.9h-4.5z" fill="#0b0d10"/></svg>치지직</em><em><svg class="pi wide" viewBox="0 0 34 24" role="img" aria-label="SOOP"><defs><linearGradient id="soopg" x1="0" x2="1"><stop offset="0" stop-color="#0a5cff"/><stop offset="1" stop-color="#1fe3ff"/></linearGradient></defs><path d="M17 12C14.5 7.5 12.3 5.5 9.5 5.5a6.5 6.5 0 0 0 0 13c2.8 0 5-2 7.5-6.5s4.7-6.5 7.5-6.5a6.5 6.5 0 0 1 0 13c-2.8 0-5-2-7.5-6.5z" fill="none" stroke="url(#soopg)" stroke-width="4.6" stroke-linejoin="round"/></svg>SOOP</em><em><img class="pi wide" src="img/youtube.png" alt="유튜브">유튜브</em></span><span class="multi"><em><svg class="i" aria-hidden="true"><use href="#i-meso"/></svg><span id="featMeso">메소 투표</span></em><em><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg>리롤</em><em><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>디데이</em></span><span>방송 껐다 켜도 기록 유지</span><span class="multi"><em><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>집계 복사해 핀볼 추첨에 바로 붙여넣기</em></span></div>
   <div class="by">만든 사람 <a class="yt" href="https://www.youtube.com/@GGG-w1q9l" target="_blank" rel="noopener"><img class="ic" src="img/youtube.png" alt="유튜브"><b>gggip</b></a> <i>·</i> <img class="ic lf" src="img/leaf.png" alt="메이플"><a class="kk" href="https://open.kakao.com/o/syLx3Tfi" target="_blank" rel="noopener" title="카카오톡 오픈채팅"><img class="ic kk" src="img/kakao.png" alt="카카오톡"></a><b>스카@<a class="kd" href="https://open.kakao.com/o/syLx3Tfi" target="_blank" rel="noopener" title="카카오톡 오픈채팅">콤보드레인</a></b> <i>·</i> <span class="yt"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><b>gggip21@gmail.com</b></span><button type="button" class="sugBtn" id="sugOpen"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>건의하기</button></div>
 </div>
 </header>
@@ -397,9 +404,9 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
           <p class="hint">다른 소스의 판과 표 수를 나누는 이름이에요. 영문 소문자·숫자·-, 12자까지. 바꾸면 쌓인 표가 안 보여요.</p>
           <div class="cusSub" style="margin-top:16px">항목 목록</div>
           <textarea class="f" id="cusTxt" rows="8" spellcheck="false" aria-label="항목 목록" placeholder="#물욕템&#10;뇌전 수리검(뇌전)&#10;고드름" style="width:100%;font:inherit;font-size:13px;line-height:1.55;padding:9px 11px;background:#28243a;color:var(--txt);border:1px solid #3b3652;border-radius:9px;resize:vertical"></textarea>
-          <div class="jobs" id="cusPv" style="margin-top:8px"></div>
           <p class="hint">한 줄에 하나, <b>이름(줄임말)</b>. <b>#그룹이름</b> 줄로 묶음을 나눠요. 비우고 적용하면 기본 직업 목록이에요.</p>
           <div class="row" style="margin-top:8px"><button class="b s sm" id="cusApply">적용</button><span class="hint" id="cusMsg" style="margin:0"></span></div>
+          <div class="jobs" id="cusPv" style="margin-top:8px"></div>
           <p class="hint">자동 집계는 한 판에만 연결하세요. 다른 판 설정을 만들 땐 "처음 설정으로"를 먼저 누르세요.</p>
         </div>
 
@@ -410,8 +417,10 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
             <div class="dsample" aria-label="후원 글 예시"><div class="dsn"><span class="dsi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z" fill="#fff"/></svg></span>콤보드레인</div><div class="dsm" id="dsm">!룰렛 아란</div><div class="dsa">1,000</div></div>
             <div class="crow"><span class="ck">투표</span><span class="cc" id="cmdVote"></span><input type="text" id="cmdVoteIn" maxlength="12" placeholder="+ 명령어"><button type="button" class="b s sm" id="cmdVoteAdd">추가</button></div>
             <div class="crow"><span class="ck">리롤</span><span class="cc" id="cmdRr"></span><input type="text" id="cmdRrIn" maxlength="12" placeholder="+ 명령어"><button type="button" class="b s sm" id="cmdRrAdd">추가</button></div>
+            <div class="crow"><span class="ck">감소</span><span class="cc" id="cmdDec"></span><input type="text" id="cmdDecIn" maxlength="12" placeholder="+ 명령어"><button type="button" class="b s sm" id="cmdDecAdd">추가</button></div>
+            <div class="crow"><span class="ck" title="스트리머 픽">픽</span><span class="cc" id="cmdPick"></span><input type="text" id="cmdPickIn" maxlength="12" placeholder="+ 스트리머 이름"><button type="button" class="b s sm" id="cmdPickAdd">추가</button></div>
             <button type="button" class="b s sm" id="cmdReset" style="display:none">기본값으로</button></div>
-          <p class="note" style="margin:-2px 0 10px">직업 이름은 줄여 써도 읽어요(예: 닥나, 소마). 띄어쓰기는 상관없어요.</p>
+          <p class="note" style="margin:-2px 0 10px">직업 이름은 줄여 써도 읽어요(예: 닥나, 소마). 띄어쓰기는 상관없어요. <b>감소</b>는 후원 금액만큼 표를 빼요(예: <code>!감소 아란</code>, <code>!감소 픽</code>). 가진 표보다 많으면 0에서 멈추고 후원 총액은 그대로예요. <b>스트리머 픽</b>은 이름을 넣으면 <code>!이름픽</code>으로 받아요(예: 아무개 → <code>!아무개픽</code>). 비워 두면 꺼져요.</p>
           <div class="plr" style="flex-wrap:wrap"><svg class="pl" viewBox="0 0 24 24" role="img" aria-label="치지직"><rect width="24" height="24" rx="6" fill="#00ffa3"/><path d="M13.8 3.8L6.6 13.4h4.3L9.8 20.2l7.6-9.9h-4.5z" fill="#0b0d10"/></svg><b>치지직</b><span class="hint" id="chzInfo"></span><button type="button" class="b sm" id="chzLogin">연결</button><button type="button" class="b s sm" id="chzOut" style="display:none">끊기</button><div class="agrs" id="chzAgreeBox"><div class="ln"><label class="agr"><input type="checkbox" id="chzUse"> 자동 집계 이용 안내 확인 <small>(채팅·치즈 조회, 연결 정보 보관)</small></label><button type="button" class="lnk" id="chzUseBtn" aria-expanded="false" aria-controls="chzUseTerms">전문 보기</button></div><div class="terms" id="chzUseTerms" style="display:none"><p>치지직 자동 집계가 아래처럼 동작하는 것을 확인합니다.</p><dl><dt>읽는 것</dt><dd>연결한 내 방송의 채팅, 치즈 금액과 글, 보낸 사람 닉네임</dd><dt>쓰는 곳</dt><dd>명령어(!룰렛·!핀볼·!리롤)를 찾아 표로 바꾸기. 채팅 전송이나 방송 관리는 하지 않아요</dd><dt>남는 곳</dt><dd>표 수와 최근 후원 기록(되돌리기용)은 내 방송 프로그램 안에만 남고 운영자에게 보내지 않아요</dd><dt>연결 정보</dt><dd>바로 시작하기 주소·저장 파일에 들어가며 방송 계정 권한과 같아요. 남에게 주거나 화면에 보이지 않게 하고, 노출되면 끊기를 누른 뒤 플랫폼에서 앱 연결을 해제해 주세요</dd></dl><p><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div><div class="ln"><label class="agr"><input type="checkbox" id="chzAgree"> 채널명 조회·보관 동의</label><button type="button" class="lnk" id="chzTermsBtn" aria-expanded="false" aria-controls="chzTerms">전문 보기</button></div><div class="terms" id="chzTerms" style="display:none"><p>치지직에서 채널명을 조회해 아래 목적으로 보관·이용하는 데 동의합니다.</p><dl><dt>받는 정보</dt><dd>채널명 (채널 ID는 보내지 않아요)</dd><dt>쓰는 곳</dt><dd>연결 오류 확인, 문의하셨을 때 내 판 찾기, 부정 사용 확인 · 사이트 이용 기록과는 연결하지 않아요</dd><dt>보관</dt><dd>끊기를 누르면 7일 안에, 아니면 연결 후 6개월이 지나면 삭제</dd><dt>거부할 때</dt><dd>동의하지 않아도 수동 집계로 모든 투표 기능을 쓸 수 있어요</dd></dl><p><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div><p class="note agrMsg" id="chzAgreeMsg" style="display:none"></p></div></div>
           <div class="plr" style="flex-wrap:wrap" title="별풍선에는 글이 없어서, 같은 사람이 채팅에 명령을 쓰고 60초 안에 별풍선을 보내면 짝을 맞춰요(1개 = 100원)"><svg class="pl wide" viewBox="0 0 34 24" role="img" aria-label="SOOP"><path d="M17 12C14.5 7.5 12.3 5.5 9.5 5.5a6.5 6.5 0 0 0 0 13c2.8 0 5-2 7.5-6.5s4.7-6.5 7.5-6.5a6.5 6.5 0 0 1 0 13c-2.8 0-5-2-7.5-6.5z" fill="none" stroke="url(#soopg)" stroke-width="4.6" stroke-linejoin="round"/></svg><b>SOOP</b><span class="hint" id="soopInfo"></span><button type="button" class="b sm" id="soopLogin">연결</button><button type="button" class="b s sm" id="soopOut" style="display:none">끊기</button><div class="agrs" id="soopAgreeBox"><div class="ln"><label class="agr"><input type="checkbox" id="soopUse"> 자동 집계 이용 안내 확인 <small>(채팅·별풍선 조회, 연결 정보 보관)</small></label><button type="button" class="lnk" id="soopUseBtn" aria-expanded="false" aria-controls="soopUseTerms">전문 보기</button></div><div class="terms" id="soopUseTerms" style="display:none"><p>SOOP 자동 집계가 아래처럼 동작하는 것을 확인합니다.</p><dl><dt>읽는 것</dt><dd>연결한 내 방송의 채팅, 별풍선 금액과 글, 보낸 사람 닉네임</dd><dt>쓰는 곳</dt><dd>명령어(!룰렛·!핀볼·!리롤)를 찾아 표로 바꾸기. 채팅 전송이나 방송 관리는 하지 않아요</dd><dt>남는 곳</dt><dd>표 수와 최근 후원 기록(되돌리기용)은 내 방송 프로그램 안에만 남고 운영자에게 보내지 않아요</dd><dt>연결 정보</dt><dd>바로 시작하기 주소·저장 파일에 들어가며 방송 계정 권한과 같아요. 남에게 주거나 화면에 보이지 않게 하고, 노출되면 끊기를 누른 뒤 플랫폼에서 앱 연결을 해제해 주세요</dd></dl><p><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div><div class="ln"><label class="agr"><input type="checkbox" id="soopAgree"> 방송국명 조회·보관 동의</label><button type="button" class="lnk" id="soopTermsBtn" aria-expanded="false" aria-controls="soopTerms">전문 보기</button></div><div class="terms" id="soopTerms" style="display:none"><p>SOOP에서 방송국명을 조회해 아래 목적으로 보관·이용하는 데 동의합니다.</p><dl><dt>받는 정보</dt><dd>방송국명 (ID·프로필·애청자 수 등은 보관하지 않아요)</dd><dt>쓰는 곳</dt><dd>연결 오류 확인, 문의하셨을 때 내 판 찾기, 부정 사용 확인 · 사이트 이용 기록과는 연결하지 않아요</dd><dt>보관</dt><dd>끊기를 누르면 7일 안에, 아니면 연결 후 6개월이 지나면 삭제</dd><dt>거부할 때</dt><dd>동의하지 않아도 수동 집계로 모든 투표 기능을 쓸 수 있어요</dd></dl><p><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div><p class="note agrMsg" id="soopAgreeMsg" style="display:none"></p></div></div>
           <div class="plr" style="flex-wrap:wrap" title="슈퍼챗(글이 있는 것)만 읽어요. 슈퍼스티커·멤버십은 글이 없어서 안 읽어요. 외화는 대략 환율로 원으로 바꿔요"><img class="pl wide yt" src="img/youtube.png" alt="유튜브"><b>YouTube</b><span class="hint" id="ytInfo"></span><button type="button" class="b sm" id="ytLogin">연결</button><button type="button" class="b s sm" id="ytOut" style="display:none">끊기</button><div class="agrs" id="ytAgreeBox"><div class="ln"><label class="agr"><input type="checkbox" id="ytUse"> 자동 집계 이용 안내 확인 <small>(채팅·슈퍼챗 조회, 연결 정보 보관)</small></label><button type="button" class="lnk" id="ytUseBtn" aria-expanded="false" aria-controls="ytUseTerms">전문 보기</button></div><div class="terms" id="ytUseTerms" style="display:none"><p>유튜브 자동 집계가 아래처럼 동작하는 것을 확인합니다.</p><dl><dt>읽는 것</dt><dd>연결한 내 방송의 채팅, 슈퍼챗 금액과 글, 보낸 사람 닉네임</dd><dt>쓰는 곳</dt><dd>명령어(!룰렛·!핀볼·!리롤)를 찾아 표로 바꾸기. 채팅 전송이나 방송 관리는 하지 않아요</dd><dt>남는 곳</dt><dd>표 수와 최근 후원 기록(되돌리기용)은 내 방송 프로그램 안에만 남고 운영자에게 보내지 않아요</dd><dt>연결 정보</dt><dd>바로 시작하기 주소·저장 파일에 들어가며 방송 계정 권한과 같아요. 남에게 주거나 화면에 보이지 않게 하고, 노출되면 끊기를 누른 뒤 플랫폼에서 앱 연결을 해제해 주세요</dd></dl><p><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div><div class="ln"><label class="agr"><input type="checkbox" id="ytAgree"> 채널명 조회·보관 동의</label><button type="button" class="lnk" id="ytTermsBtn" aria-expanded="false" aria-controls="ytTerms">전문 보기</button></div><div class="terms" id="ytTerms" style="display:none"><p>유튜브에서 채널명을 조회해 아래 목적으로 보관·이용하는 데 동의합니다.</p><dl><dt>받는 정보</dt><dd>채널명 (채널 ID는 보내지 않아요)</dd><dt>쓰는 곳</dt><dd>연결 오류 확인, 문의하셨을 때 내 판 찾기, 부정 사용 확인 · 사이트 이용 기록과는 연결하지 않아요</dd><dt>보관</dt><dd>끊기를 누르면 7일 안에, 아니면 연결 후 6개월이 지나면 삭제</dd><dt>거부할 때</dt><dd>동의하지 않아도 수동 집계로 모든 투표 기능을 쓸 수 있어요</dd></dl><p><a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p></div><p class="note agrMsg" id="ytAgreeMsg" style="display:none"></p></div><p class="note" id="ytNote" style="display:none;flex-basis:100%;margin:0">유튜브를 연결할 때 <b>미확인 앱</b>(Google에서 확인하지 않은 앱)이라고 뜨면 <b>고급</b> → <b>gggip21.github.io(으)로 이동</b>을 눌러 연결하세요.</p></div>
@@ -472,9 +481,9 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
             <p class="hint">고른 직업은 판에 금액 배지가 붙어요.</p>
           </div>
           <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
-          <label class="tg"><input type="checkbox" id="mesoOn"> <svg class="i" aria-hidden="true"><use href="#i-meso"/></svg>메소 후원도 표로 받기</label>
+          <label class="tg"><input type="checkbox" id="mesoOn"> <svg class="i" aria-hidden="true"><use href="#i-meso"/></svg><span id="mesoLbl">메소 후원도 표로 받기</span></label>
           <div class="sub-opts" id="mesoOpts">
-            <div class="row"><label class="k">1표 메소</label><input class="f" type="number" id="mesoUnit" min="1" style="max-width:120px"> 억</div>
+            <div class="row"><label class="k" id="mesoUnitLbl">1표 메소</label><input class="f" type="number" id="mesoUnit" min="1" style="max-width:120px"> 억</div>
           </div>
         </div>
 
@@ -605,7 +614,7 @@ const BANNERS={
 /* ================================================================================== */
 /* 현황판 setup.js의 DEF(기본 설정)와 똑같이 둘 것 (tools/check.py가 비교). 바로 시작하기 주소에 기본값과 다른 항목만 넣어 짧게 만들 때 씀 */
 const BOARD_DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",theme:{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"},opacity:100,rowOpacity:50,txtBg:50,grad:true,currency:"원",unit:2000,spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],
-  meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"]}};
+  meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:[]}};
 // 직업·스킨 목록과 기본 단풍잎은 현황판 파일(roulette-board.html의 board-data·board-config)에서 읽음 → loadBoard()
 let GROUPS=[],SHORT={},SKINS=[],LEAF="",BASE_G=[],BASE_S={};
 const disp=j=>SHORT[j]||j;
@@ -619,13 +628,13 @@ const todayPlus=n=>{const d=new Date(Date.now()+n*864e5);return d.toISOString().
 /* 기본 프로필(단풍잎) */
 const DEFAULT=()=>({v:1,title:"직업 룰렛 현황",sub:"원하는 직업에 투표!",avatarText:"룰",avatarImg:LEAF,theme:{...PRESETS[0][1]},opacity:100,rowOpacity:50,txtBg:50,grad:true,currency:"원",unit:2000,
   spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},
-  dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",groups:null,abbr:null,bid:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"]}});
+  dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",groups:null,abbr:null,bid:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:[]}});
 const KEY="mjrb.setup.v1";
 const merge=(base,o)=>{for(const k in o){if(o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k])&&base[k]&&typeof base[k]==="object")merge(base[k],o[k]);else if(k in base)base[k]=o[k];}return base;};
 let F=DEFAULT(); const loadF=()=>{F=DEFAULT(); try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s){ if(s.avatarText==="🍁"){ if(!("opacity" in s)&&!s.avatarImg) s.avatarImg=LEAF; if(s.avatarImg===LEAF) s.avatarText="룰"; } F=merge(DEFAULT(),s);} }catch(e){} customGate();};
 // 항목 직접 정하기(?custom) 값은 ?custom 주소에서만 씀. 기본 주소로 오면 기본 화면으로 보이고, 값은 따로 보관했다가 ?custom으로 다시 오면 되돌림
 const CKEY="mjrb.custom.v1";
-function customGate(){try{const on=/[?&]custom\b/.test(location.search),has=F.groups&&F.groups.length;
+function customGate(){try{const on=window.CUSTOM_PAGE||/[?&]custom\b/.test(location.search),has=F.groups&&F.groups.length;
   if(on){if(!has){const c=JSON.parse(localStorage.getItem(CKEY)||"null");if(c&&c.groups&&c.groups.length){F.groups=c.groups;F.abbr=c.abbr||null;F.bid=c.bid||"";}}}
   else if(has){localStorage.setItem(CKEY,JSON.stringify({groups:F.groups,abbr:F.abbr,bid:F.bid}));F.groups=null;F.abbr=null;F.bid="";}}catch(e){}}
 const $=id=>document.getElementById(id);
@@ -1033,22 +1042,21 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
 })();
 // 후원 명령어 편집(F.cmd): 투표(기본 !룰렛·!핀볼)·리롤(기본 !리롤)을 각각 추가·삭제. 앞의 "!"와 띄어쓰기는 판에서 무시
 (function(){
-  const DEF={vote:["룰렛","핀볼"],rr:["리롤"]},esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const DEF={vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:[]},KS=["vote","rr","dec","pick"],ID={vote:"Vote",rr:"Rr",dec:"Dec",pick:"Pick"},esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const norm=(a,d)=>Array.isArray(a)?[...new Set(a.map(x=>String(x==null?"":x).replace(/^[!！\s]+/,"").replace(/\s+/g,"")).filter(x=>x&&x.length<=12))].slice(0,10):d.slice();
-  const cur=()=>{F.cmd={vote:norm((F.cmd||{}).vote,DEF.vote),rr:norm((F.cmd||{}).rr,DEF.rr)};return F.cmd;};
+  const cur=()=>{const o={};KS.forEach(k=>o[k]=norm((F.cmd||{})[k],DEF[k]));F.cmd=o;return o;};
   window.cmdRender=()=>{
-    const c=cur(),chip=(k,suf)=>c[k].map((x,i)=>`<code>!${esc(x)}${suf}<button type="button" class="cx" data-k="${k}" data-i="${i}" title="빼기" aria-label="${esc(x)} 빼기">×</button></code>`).join("");
-    $("cmdVote").innerHTML=chip("vote","");$("cmdRr").innerHTML=chip("rr","");
+    const c=cur(),chip=k=>c[k].map((x,i)=>`<code>!${esc(x)}<button type="button" class="cx" data-k="${k}" data-i="${i}" title="빼기" aria-label="${esc(x)} 빼기">×</button></code>`).join("");
+    KS.forEach(k=>$("cmd"+ID[k]).innerHTML=chip(k));
     $("cmdReset").style.display=JSON.stringify(c)===JSON.stringify(DEF)?"none":"";
     const d=$("dsm");if(d)d.textContent="!"+(c.vote[0]||"룰렛")+" 아란";
   };
-  const add=k=>{const inp=$(k==="vote"?"cmdVoteIn":"cmdRrIn"),v=norm([inp.value],[])[0];if(!v)return;const c=cur();
+  const add=k=>{const inp=$("cmd"+ID[k]+"In");let v=norm([inp.value],[])[0];if(!v)return;if(k==="pick"&&!/픽$/.test(v))v+="픽";const c=cur();
     if(c[k].includes(v))return toast("이미 있는 명령어예요");if(c[k].length>=10)return toast("명령어는 10개까지예요");
     c[k].push(v);inp.value="";refresh();};
-  $("cmdVoteAdd").onclick=()=>add("vote");$("cmdRrAdd").onclick=()=>add("rr");
-  [["cmdVoteIn","vote"],["cmdRrIn","rr"]].forEach(([id,k])=>$(id).onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add(k);}});
-  $("cmdVote").onclick=$("cmdRr").onclick=e=>{const b=e.target.closest(".cx");if(!b)return;cur()[b.dataset.k].splice(+b.dataset.i,1);refresh();};
-  $("cmdReset").onclick=()=>{F.cmd={vote:DEF.vote.slice(),rr:DEF.rr.slice()};refresh();};
+  KS.forEach(k=>{$("cmd"+ID[k]+"Add").onclick=()=>add(k);$("cmd"+ID[k]+"In").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add(k);}};
+    $("cmd"+ID[k]).onclick=e=>{const b=e.target.closest(".cx");if(!b)return;cur()[b.dataset.k].splice(+b.dataset.i,1);refresh();};});
+  $("cmdReset").onclick=()=>{F.cmd={vote:DEF.vote.slice(),rr:DEF.rr.slice(),dec:DEF.dec.slice(),pick:[]};refresh();};
   cmdRender();
 })();
 // 시작 표(F.init={text,id}): 핀볼 형식 글을 설정에 넣어 두면, 판이 처음 열릴 때 한 번만 그 표로 시작함(읽기는 미리보기 판의 impParse가 함)
@@ -1073,7 +1081,27 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
   const card=$("customCard"),txt=$("cusTxt"),idI=$("cusId"),msg=$("cusMsg");
   const say=(h,bad)=>{msg.textContent=h;msg.style.color=bad?"var(--bad,#ff8b96)":"var(--hi)";};
   const ID_RX=/^[a-z0-9-]{1,12}$/;
-  const show=()=>{card.style.display=/[?&]custom\b/.test(location.search)||(F.groups&&F.groups.length)?"":"none";};
+  const show=()=>{card.style.display=window.CUSTOM_PAGE||/[?&]custom\b/.test(location.search)||(F.groups&&F.groups.length)?"":"none";};
+  // 커스텀 모드면 페이지 제목·머리말·색을 직업 룰렛 대신 커스텀용으로
+  const M0=[$("mesoUnitLbl").textContent,$("featMeso").textContent,$("mesoLbl").textContent],T0=document.title,H0=$("heroH").innerHTML,L0=$("heroLead").innerHTML;
+  const theme=()=>{const on=card.style.display!=="none";document.body.classList.toggle("cus",on);
+    document.title=on?"커스텀 후원 집계 대시보드 — 방송용 (무료)":T0;
+    $("heroH").innerHTML=on?'<span>커스텀</span> 후원 집계 대시보드':H0;
+    $("featMeso").textContent=on?"재화별 투표":M0[1];
+    $("mesoLbl").textContent=on?"다른 재화 후원도 표로 받기":M0[2];
+    $("mesoUnitLbl").textContent=on?"1표 재화량":M0[0];
+    swap(sec);
+    $("heroLead").innerHTML=on?"후원 금액과 채팅 명령으로 내가 정한 항목(아이템·메뉴·후보 무엇이든)의 표를 모아 방송 화면에 실시간으로 보여줘요. 항목을 적고, 파일 하나를 OBS나 프릭샷에 넣으면 끝.":L0;};
+  // 커스텀이면 설정 영역 글자의 직업→항목, 메소→재화 (항목 이름이 든 칩·버튼·입력칸은 건드리지 않음)
+  const WORDS=[["직업","항목"],["메소","재화"]],SKIP=".jobs,button,textarea,input,select,option,script,style,#customCard,.log";
+  const swap=root=>{if(!card||card.style.display==="none")return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const list=[];
+    while((n=w.nextNode()))list.push(n);
+    for(const t of list){const p=t.parentElement;if(!p||p.closest(SKIP))continue;
+      let v=t.nodeValue;for(const [a,b] of WORDS)v=v.split(a).join(b);
+      if(v!==t.nodeValue)t.nodeValue=v;}};
+  let busy=false;const sec=document.getElementById("setup");
+  if(sec&&window.MutationObserver)new MutationObserver(()=>{if(busy)return;busy=true;setTimeout(()=>{swap(sec);busy=false;},0);}).observe(sec,{childList:true,subtree:true,characterData:true});
   const toText=()=>F.groups&&F.groups.length?F.groups.map(([g,l])=>"#"+g+"\n"+l.map(j=>(F.abbr&&F.abbr[j])?j+"("+F.abbr[j]+")":j).join("\n")).join("\n"):"";
   const parse=(t,keep)=>{const groups=[],abbr={},seen=new Set();let cur=null;
     for(const raw of t.split(/\r?\n/)){const s=raw.trim();if(!s)continue;
@@ -1090,12 +1118,17 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
   const pv=()=>{const box=$("cusPv"),v=txt.value.trim();if(!v){box.innerHTML="";return;}
     const r=parse(v,true);if(r.err){box.innerHTML=`<span class="hint" style="color:var(--bad,#ff8b96)">${esc(r.err)}</span>`;return;}
     box.innerHTML=r.groups.map(([g,l])=>`<div class="g">${esc(g)}</div>`+(l.length?`<div class="chips">${l.map(j=>`<button type="button" tabindex="-1" style="pointer-events:none">${esc(r.abbr[j]||j)}</button>`).join("")}</div>`:"")).join("");};
-  txt.addEventListener("input",pv);
+  // 적용 전 변경이 있으면 알림(판은 적용을 눌러야 바뀜)
+  const dirty=()=>{const ap=F.groups&&F.groups.length;
+    const d=ap?(txt.value.trim()!==toText().trim()||idI.value.trim()!==(F.bid||"")):(txt.value.trim()!==""||idI.value.trim()!=="");
+    $("cusApply").classList.toggle("on",d);
+    if(d)say("아직 적용 전이에요. 적용을 눌러야 오른쪽 판에 반영돼요.");else if(msg.textContent.startsWith("아직 적용 전"))say("");};
+  txt.addEventListener("input",()=>{pv();dirty();});idI.addEventListener("input",dirty);
   window.listSync=()=>{
     GROUPS=F.groups&&F.groups.length?F.groups:BASE_G;SHORT=F.groups&&F.groups.length?(F.abbr||{}):BASE_S;
     const all=new Set(GROUPS.flatMap(g=>g[1])),k=a=>(Array.isArray(a)?a:[]).filter(j=>all.has(j));
     F.banned=k(F.banned);F.liked=k(F.liked);F.spJobs=k(F.spJobs);F.spMore=(Array.isArray(F.spMore)?F.spMore:[]).map(g=>({...g,jobs:k(g&&g.jobs)}));
-    show();};
+    show();theme();};
   $("cusApply").onclick=()=>{const t=txt.value.trim();
     if(!t){F.groups=null;F.abbr=null;F.bid="";try{localStorage.removeItem("mjrb.custom.v1")}catch(e){}fill();refresh();say("기본 직업 목록으로 돌아갔어요.");return;}
     const id=idI.value.trim();
@@ -1106,7 +1139,7 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
     F.groups=r.groups;F.abbr=r.abbr;F.bid=id;fill();refresh();txt.value=toText();pv();
     say(`${r.groups.reduce((a,g)=>a+g[1].length,0)}개 항목을 적용했어요.`+(chg?" id를 바꿔서 이 판의 기존 표는 안 보여요.":""));};
   let first=true;const f0=fill;window.fill=function(){f0.apply(this,arguments);if(first&&F.groups&&F.groups.length){txt.value=toText();idI.value=F.bid||"";first=false;pv();}};
-  show();
+  show();theme();
 })();
 </script>
 </body>
