@@ -7,7 +7,7 @@
     const c=cur(),chip=k=>c[k].map((x,i)=>`<code>!${esc(x)}<button type="button" class="cx" data-k="${k}" data-i="${i}" title="빼기" aria-label="${esc(x)} 빼기">×</button></code>`).join("");
     KS.forEach(k=>$("cmd"+ID[k]).innerHTML=chip(k));
     $("cmdReset").style.display=JSON.stringify(c)===JSON.stringify(DEF)?"none":"";
-    const multi=spG().some(g=>g.jobs.length&&g.unit!==(+F.unit||2000)),m=multi&&F.decM==="grp"?"grp":"fix",nn=+F.decN>0?+F.decN:2,cu=F.currency||"원",un=+F.unit||2000;
+    const multi=spG().some(g=>g.jobs.length&&g.unit!==(+F.unit||2000)),m=multi&&F.decM==="grp"?"grp":"fix",nn=+F.decN>0?+F.decN:1,cu=F.currency||"원",un=+F.unit||2000;
     $("decFix").style.display=$("decGrp").style.display=multi?"":"none";$("decFix").style.outline=m==="fix"?"2px solid currentColor":"";$("decGrp").style.outline=m==="grp"?"2px solid currentColor":"";if(document.activeElement!==$("decNIn"))$("decNIn").value=nn;
     $("decHint").textContent=m==="fix"?`감소 후원 ${fmt(Math.round(un*nn))}${cu}(일반 1표 ${fmt(un)}${cu} × ${nn})당 1표를 빼요.`:`감소 후원 그 직업이 속한 금액 그룹의 1표 금액 × ${nn}당 1표를 빼요.`;
     const d=$("dsm");if(d)d.textContent="!"+(c.vote[0]||"룰렛")+" 아란";

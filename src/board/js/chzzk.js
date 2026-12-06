@@ -68,9 +68,9 @@ function chzAdd(job,amt,nick,plat){
   if(!ok){chzNote(`${nick||"익명"} · ${plat||"치지직"} ${fmt(amt)}${CUR} → 1표 미만이라 버림`,plat);return;}
   amt=ok;addSrc={n:nick||"익명",p:plat||"치지직"};try{add(job,amt)}finally{addSrc=null}}
 // 감소: 후원 금액÷1표 금액만큼 그 직업(또는 스트리머 픽) 표를 뺌. 가진 표보다 많으면 0에서 멈춤. 후원 총액은 그대로
-const decNorm=(m,n)=>({m:m==="grp"?"grp":"fix",n:Number.isFinite(+n)&&+n>0?Math.min(100,Math.round(+n*10)/10):2});
+const decNorm=(m,n)=>({m:m==="grp"?"grp":"fix",n:Number.isFinite(+n)&&+n>0?Math.min(100,Math.round(+n*10)/10):1});
 const decKey=()=>JSON.stringify(decNorm(CFG.decM,CFG.decN));
-const decCfg=()=>S.decU&&S.decU.base===decKey()&&S.decU.v?decNorm(S.decU.v.m,S.decU.v.n):decNorm(CFG.decM,CFG.decN); // 감소 1표 금액: fix=일반 1표 금액×n, grp=그 직업 1표 금액×n (기본 fix ×2)
+const decCfg=()=>S.decU&&S.decU.base===decKey()&&S.decU.v?decNorm(S.decU.v.m,S.decU.v.n):decNorm(CFG.decM,CFG.decN); // 감소 1표 금액: fix=일반 1표 금액×n, grp=그 직업 1표 금액×n (기본 fix ×1)
 const decPrice=job=>{const d=decCfg();return Math.max(1,Math.round((d.m==="grp"?unitOf(job):UNIT)*d.n));};
 function chzDec(job,amt,nick,plat){
   const u=unitOf(job),n=Math.floor(amt/decPrice(job)+1e-9),have=Math.floor((S.data[job]||0)/u+1e-9),who=`${nick||"익명"} · ${plat||"치지직"} ${fmt(amt)}${CUR}`;
