@@ -72,7 +72,7 @@ function chzDec(job,amt,nick,plat){
 function chzLogHtml(plat){
   const rows=[];for(let i=S.log.length-1;i>=0&&rows.length<8;i--){const l=S.log[i];if(!l[4]||!l[4].n||l[2]==="x"||(l[4].p||"치지직")!==plat)continue;rows.push(l);}
   return rows.length?`<div class="g">최근 반영 <small>잘못 읽었으면 취소</small></div>`+rows.map(l=>{const ng=l[1]<0,v=(l[2]==="m"?l[1]/MU:l[1]/unitOf(l[0]))*(ng?-1:1),n=v>=1?Math.floor(v+1e-9):+v.toFixed(1);
-    return `<div class="chzL" data-t="${l[3]}" data-j="${esc(l[0])}"><span><b>${esc(l[4].n)}</b> · ${esc(l[4].p||"")} · ${fmt(Math.abs(l[1]))}${l[2]==="m"?"억":esc(CUR)} → ${esc(disp(l[0]))} ${ng?"−":"+"}${n}표</span><button class="btn s" data-cx>취소</button></div>`;}).join(""):"";
+    return `<div class="chzL" data-t="${l[3]}" data-j="${esc(l[0])}"><span><b>${esc(l[4].n)}</b> · ${esc(l[4].p||"")} · ${fmt(Math.abs(l[1]))}${l[2]==="m"?esc(MUN):esc(CUR)} → ${esc(disp(l[0]))} ${ng?"−":"+"}${n}표</span><button class="btn s" data-cx>취소</button></div>`;}).join(""):"";
 }
 function chzItem(x,rrOk){const rr=x.kind==="rr",dc=x.kind==="dec",open=chzOpen===x.id;
   return `<div class="chzI" data-id="${x.id}"><div class="t"><b>${esc(x.nick||"익명")}</b>${x.p?`<small>${esc(x.p)}</small>`:""}${dc?`<small>감소</small>`:""}<span>${fmt(x.amt)}${esc(CUR)}</span></div><div class="x">${esc(x.text)}${x.why?` <em>${esc(x.why)}</em>`:""}</div>`+

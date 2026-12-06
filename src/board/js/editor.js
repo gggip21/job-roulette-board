@@ -2,15 +2,15 @@
 let kind="c";
 const stepOf=()=>kind==="m"?MU:!effMulti()&&effPicked()?unitOf(effPicked()):UNIT;
 function renderAmt(){
-  {const mm=kind==="m"&&MESO;$("curLbl").textContent=mm?"메소":CUR;$("curLbl").classList.toggle("m",mm);document.querySelectorAll(".editor [data-v]").forEach(b=>b.classList.toggle("y",mm));}
+  {const mm=kind==="m"&&MESO;$("curLbl").textContent=mm?MNM:CUR;$("curLbl").classList.toggle("m",mm);document.querySelectorAll(".editor [data-v]").forEach(b=>b.classList.toggle("y",mm));}
   if(typeof stgCheck==="function")stgCheck();
-  $("kindRow").classList.toggle("hide",!MESO); $("kindC").textContent=CUR;
+  $("kindRow").classList.toggle("hide",!MESO); $("kindC").textContent=CUR;$("kindM").textContent=MNM+(MUN?" ("+MUN+")":"");
   document.querySelectorAll("#kindRow button").forEach(b=>b.classList.toggle("on",b.dataset.k===kind));
-  $("addCustom").textContent=kind==="m"?"메소 추가":"금액 추가"; $("addCustom").classList.toggle("y",kind==="m");
-  {const tip=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?"억 메소":CUR}${!effMulti()&&effPicked()?` (${full(effPicked())} 1표)`:""} · 꾹 누르면 빨라져요`;$("amtTip").textContent=tip;$("amt").title=tip;$("amt").placeholder=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?"억":CUR} · 꾹 누르면 빨라져요`;} // 안내는 금액 칸 안(칸이 비어 있을 때)에
+  $("addCustom").textContent=kind==="m"?MNM+" 추가":"금액 추가"; $("addCustom").classList.toggle("y",kind==="m");
+  {const tip=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?MUN+" "+MNM:CUR}${!effMulti()&&effPicked()?` (${full(effPicked())} 1표)`:""} · 꾹 누르면 빨라져요`;$("amtTip").textContent=tip;$("amt").title=tip;$("amt").placeholder=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?MUN:CUR} · 꾹 누르면 빨라져요`;} // 안내는 금액 칸 안(칸이 비어 있을 때)에
   // −표 줄: 고른 직업(1표 금액). 원/메소 선택을 따라 그 표에서 뺌
   const m=kind==="m"&&MESO,T=targets();$("pk").className="pk"+(T.length?"":" none");
-  $("pk").innerHTML=effMulti()?(msel.size?`<b>${msel.size}개 직업</b>(각 1표씩)`:"직업을 먼저 골라요"):effPicked()?`<b>${esc(full(effPicked()))}</b>(1표 ${m?fmt(MU)+"억 메소":fmt(unitOf(effPicked()))+esc(CUR)})`:"직업을 먼저 골라요";
+  $("pk").innerHTML=effMulti()?(msel.size?`<b>${msel.size}개 직업</b>(각 1표씩)`:"직업을 먼저 골라요"):effPicked()?`<b>${esc(full(effPicked()))}</b>(1표 ${m?fmt(MU)+esc(MUN)+" "+esc(MNM):fmt(unitOf(effPicked()))+esc(CUR)})`:"직업을 먼저 골라요";
   const pkv=vOf(PICK),pm=!effMulti()&&effPicked()&&effPicked()!==PICK&&pkv>0;$("pkMove").classList.toggle("hide",!pm);if(pm)$("pkLeft").textContent=fmt(pkv)+"표";
   document.querySelectorAll(".editor [data-dv]").forEach(b=>{b.disabled=!T.some(j=>m?S.meso[j]:S.data[j]);});
 }
@@ -104,7 +104,7 @@ window.addEventListener("pointerup",rrHoldEnd);
 let redoStack=[]; // 취소한 입력들(최근 것이 뒤). 새 입력이 들어오면 비움. 저장하지 않음(새로 고치면 사라짐)
 const applyEntry=(l,sign)=>{if(l[2]==="x"){pickMove(l[0],sign*l[3],sign*l[4]);}else{const box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)+sign*l[1];if(box[l[0]]<=0)delete box[l[0]];}};
 function entrySummary(es,sign,compact){const m=new Map();es.forEach(l=>{if(l[2]==="x")return;const k=l[0]+"|"+l[2],v=(l[2]==="m"?l[1]/MU:l[1]/unitOf(l[0]))*sign;m.set(k,(m.get(k)||0)+v);});
-  const parts=[...m].map(([k,v])=>{const[j,kd]=k.split("|");const n=Math.abs(v);return `${compact&&j===PICK?"픽":compact?disp(j):full(j)} ${v>0?"+":"−"}${n>=1?Math.round(n):+n.toFixed(1)}${kd==="m"?"억":"표"}`;});
+  const parts=[...m].map(([k,v])=>{const[j,kd]=k.split("|");const n=Math.abs(v);return `${compact&&j===PICK?"픽":compact?disp(j):full(j)} ${v>0?"+":"−"}${n>=1?Math.round(n):+n.toFixed(1)}${kd==="m"?MUN:"표"}`;});
   if(compact&&parts.length>1)return `${parts.length}개 직업`;
   return parts.length>3?parts.slice(0,3).join(", ")+` … 외 ${parts.length-3}개`:parts.join(", ")||"스트리머 픽 이동";}
 $("undo").onclick=()=>{const l0=S.log[S.log.length-1];if(!l0)return;const g=typeof l0[5]==="string"?l0[5]:null,id=!g&&l0[6]?l0[6]:null,es=[];

@@ -45,7 +45,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.9.1",BOARD_BUILD=64;
+var BOARD_VER="2.9.1",BOARD_BUILD=65;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -1132,7 +1132,7 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
     <div class="line dec"><span class="cur">빼기</span><button class="btn s" data-dv="10">−10표</button><button class="btn s" data-dv="5">−5표</button><button class="btn s" data-dv="1">−1표</button><button class="btn s" id="stgClr" title="만든 표수 지우기">비우기</button></div>
   <div class="line"><span class="cur" id="curLbl">원</span>
     <button class="btn" data-v="10">+10표</button><button class="btn" data-v="5">+5표</button><button class="btn" data-v="1">+1표</button><button class="btn y" id="stgOk">확인</button></div>
-  <div class="line seg" id="kindRow"><button data-k="c" id="kindC"></button><button data-k="m">메소 (억)</button></div>
+  <div class="line seg" id="kindRow"><button data-k="c" id="kindC"></button><button data-k="m" id="kindM">메소 (억)</button></div>
   <div class="line amt"><input id="amt" type="number" min="0"><div class="pm"><button class="btn s st" id="amtDec" aria-label="금액 줄이기">−</button><button class="btn s st" id="amtInc" aria-label="금액 늘리기">+</button></div><button class="btn s ic" id="amtClr" title="금액 지우기" aria-label="금액 지우기"></button><button class="btn" id="addCustom"></button></div>
   <div class="amtTip" id="amtTip"></div>
   <div class="line redoBar hide" id="redoBar"></div>
@@ -1193,7 +1193,7 @@ if(WEB&&!WEB_BAD){const img=CFG.avatarImg;CFG={};for(const k in BOARD_WEB)if(k[0
 // 2.0 전에 받은 파일에는 skin 설정이 없음 → 크리스마스 이벤트는 이런 예전 파일(업데이트한 판)에만 씌움
 const OLD_FILE=!Object.prototype.hasOwnProperty.call(CFG,"skin");
 const DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",theme:{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"},opacity:100,rowOpacity:50,txtBg:50,grad:true,currency:"원",unit:2000,spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],
-  meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:["스트리머픽"]}};
+  meso:{on:false,unit:1,u:"억",nm:"메소"},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:["스트리머픽"]}};
 for(const k in DEF){ if(CFG[k]===undefined) CFG[k]=DEF[k]; else if(DEF[k]&&typeof DEF[k]==="object"&&!Array.isArray(DEF[k])) CFG[k]=Object.assign({},DEF[k],CFG[k]); }
 const PREVIEW=!!CFG._preview;
 const SIM=!!CFG._sim; // 후원 시뮬레이션 페이지(simulate.html)용: 저장·실제 연결 없이 가짜 후원만 받음(저장된 표를 건드리지 않음)
@@ -1226,7 +1226,7 @@ const PICK="__pick";
 const full=j=>j===PICK?"스트리머 픽":SHORT[j]||j;
 const disp=j=>(curShow("abbr")&&ABBR[j])||full(j);
 const CUR=CFG.currency||"원";
-const UNIT=Math.max(1,+CFG.unit||1), MU=Math.max(1,+CFG.meso.unit||1);
+const UNIT=Math.max(1,+CFG.unit||1), MU=Math.max(1,+CFG.meso.unit||1), MUN=String(CFG.meso.u==null?"억":CFG.meso.u).slice(0,6), MNM=String(CFG.meso.nm||"메소").slice(0,8);
 const MESO=!!CFG.meso.on, RR=!!CFG.reroll.on, RRN=Math.min(3,Math.max(1,+CFG.reroll.n||3));
 const unitOf=j=>SP_U[j]||UNIT;
 // 리롤 칸: 추첨 모드에서는 항상, 투표 중에는 "판에 리롤 표시"를 켰을 때만
@@ -1495,7 +1495,7 @@ function render(flash){
   $("title").textContent=S.draw?"추첨 시작":curTitle(); $("sub").textContent=curSub(); $("sub").classList.toggle("hide",!curSub());
   $("ava").style.backgroundImage=CFG.avatarImg?`url(${CFG.avatarImg})`:""; $("ava").textContent=CFG.avatarImg?"":(CFG.avatarText||"");
   const rrA=S.rr.slice(0,RRN),used=rrA.filter(Boolean).length,nextI=rrA.indexOf(false);
-  $("rule").innerHTML=`<span class="pill"><b>${fmt(UNIT)}</b>${esc(CUR)}${MESO?` · <b>${fmt(MU)}억</b> 메소`:""} = 1표</span>`+
+  $("rule").innerHTML=`<span class="pill"><b>${fmt(UNIT)}</b>${esc(CUR)}${MESO?` · <b>${fmt(MU)}${esc(MUN)}</b> ${esc(MNM)}`:""} = 1표</span>`+
     SPG.filter(g=>g.unit!==UNIT).map(g=>`<span class="pill y"><b>${g.jobs.map(disp).join("·<wbr>")}</b> <b>${fmt(g.unit)}</b>${esc(CUR)}</span>`).join("")+
     (rrShow()?`<span class="pill m">리롤 <b>${RRN-used}</b>회 남음</span>`:"");
   const arr=ordered(); if(page>=pages()) page=0;
@@ -1507,7 +1507,7 @@ function render(flash){
   $("votes").textContent=fmt(votes)+"표";
   const T=curShow("total"), sumRow=(c,k,v,t)=>`<span class="k ${c}">${esc(k)}</span><span class="v ${c}">${fmt(v)}표</span>${T?`<span>${t}</span>`:""}`;
   $("sum").classList.toggle("amt3",T);
-  $("sum").innerHTML=!T&&!MESO?`<span>참여 직업</span><span class="v">${arr.filter(x=>x[1]>0).length}개</span>`:sumRow("","후원",arr.reduce((n,x)=>n+cV(x[0]),0),fmt(total)+CUR)+(MESO?sumRow("m","메소",arr.reduce((n,x)=>n+mV(x[0]),0),fmt(mesoTotal)+"억"):"");
+  $("sum").innerHTML=!T&&!MESO?`<span>참여 직업</span><span class="v">${arr.filter(x=>x[1]>0).length}개</span>`:sumRow("","후원",arr.reduce((n,x)=>n+cV(x[0]),0),fmt(total)+CUR)+(MESO?sumRow("m",MNM,arr.reduce((n,x)=>n+mV(x[0]),0),fmt(mesoTotal)+MUN):"");
   const off=page*top, more=opt("only")?arr.slice(top-1):[], moreN=more.filter(x=>x[1]>0).length, hasMore=opt("only")&&arr.slice(top).some(x=>x[1]>0), moreV=more.reduce((n,x)=>n+x[1],0), shown=hasMore?arr.slice(0,top-1):arr.slice(off,off+top), rows=Math.ceil(top/2), isBan=banPage()&&page===pages()-1;
   $("list").style.setProperty("--rows",rows); $("list").style.height=Math.max(rows*42+(rows-1)*5,banPage()?30+Math.ceil(EX.length/3)*35:0)+"px";
   $("list").classList.toggle("banpage",!!isBan);
@@ -1516,7 +1516,7 @@ function render(flash){
     return `<div class="row${rk===1&&vt?" first":""}${j===flash?" flash":""}${j===hovJ?" hv":""}" data-j="${j}"><div class="bar" style="width:${vt/max*100}%"></div>
       <div class="rank">${rk}</div><div class="name">${disp(j)}${LKROW.includes(j)?HEART:""}</div>
       <div class="val"><span class="c">${fmt(j in fxHold?fxHold[j]:vt)}표</span><span class="hbw"><button class="hb" data-hj="${j}" data-hd="-1" title="1표 빼기">−</button><button class="hb" data-hj="${j}" data-hd="1" title="1표 더하기">+</button></span><span class="p">${pct}%</span></div></div>`;}).join("")+(hasMore?`<div class="row more"><div class="rank">…</div><div class="name">외 ${moreN}개</div><div class="val"><span class="p">${votes?(moreV/votes*100).toFixed(1):"0.0"}%</span></div></div>`:"")
-    :`<div class="empty">아직 투표가 없어요<br><b>${fmt(UNIT)}${esc(CUR)}</b>${MESO?` 또는 <b>${fmt(MU)}억 메소</b>`:""} 후원 + 원하는 직업으로 참여!<button class="eAdd" data-open="1" title="편집창 열기 (E)" aria-label="편집창 열기">+</button></div>`;
+    :`<div class="empty">아직 투표가 없어요<br><b>${fmt(UNIT)}${esc(CUR)}</b>${MESO?` 또는 <b>${fmt(MU)}${esc(MUN)} ${esc(MNM)}</b>`:""} 후원 + 원하는 직업으로 참여!<button class="eAdd" data-open="1" title="편집창 열기 (E)" aria-label="편집창 열기">+</button></div>`;
   const P=pages();
   $("pager").innerHTML=(P>1?Array.from({length:P},(_,i)=>`<i class="${i===page?"on":""}"></i>`).join(""):"")+
     `<span>${isBan?"투표 불가 직업":arr.length?`${rankOf(arr,off)}~${rankOf(arr,hasMore?top-2:Math.min(off+top,arr.length)-1)}위 / ${arr.length}개 직업`:"투표 현황"}</span>`;
@@ -1545,7 +1545,7 @@ function render(flash){
   const pkv=vOf(PICK),pkC=`<div class="g pk">스트리머 픽 <small>"원하는 직업" 후원을 모아 두는 칸</small></div><div class="chips pk"><button data-pick="${PICK}" class="pkb${picked===PICK?" on":""}">스트리머 픽${pkv?`<span class="v">${pkv}</span>`:""}</button></div>`;
   const rcJ=recentIn(),rcFlat=rcJ.flatMap(g=>g.list?g.list.slice(0,6):[g]);
   if(rpickedI>=0&&!(rcFlat[rpickedI]&&rcFlat[rpickedI].j===rpicked)){rpicked=null;rpickedI=-1;ract=false;} // 목록이 바뀌어 그 칩이 없어졌으면 선택 해제
-  let rci=0;const rcB=g=>{const k=rci++;return `<button data-rpick="${g.j}" data-ri="${k}" class="${rpickedI===k?"on":""}" title="${g.m?"메소 ":""}${g.n}표 입력">${full(g.j)}${LK.includes(g.j)?HEART:""}<span class="v${g.n<0?" neg":""}">${g.n<0?"−"+(-g.n):"+"+g.n}${g.m?"억":""}</span></button>`;};
+  let rci=0;const rcB=g=>{const k=rci++;return `<button data-rpick="${g.j}" data-ri="${k}" class="${rpickedI===k?"on":""}" title="${g.m?esc(MNM)+" ":""}${g.n}표 입력">${full(g.j)}${LK.includes(g.j)?HEART:""}<span class="v${g.n<0?" neg":""}">${g.n<0?"−"+(-g.n):"+"+g.n}${g.m?esc(MUN):""}</span></button>`;};
   $("rcBox").innerHTML=(rcJ.length?`<div class="g rc">최근 입력</div><div class="chips rc">${rcJ.map(g=>g.list?`<span class="rbox">${g.list.slice(0,6).map(rcB).join("")}${g.list.length>6?`<span class="more">외 ${g.list.length-6}개</span>`:""}</span>`:rcB(g)).join("")}</div>`:"");
   const hasSel=!!targets().length,selC=`<div class="line selBar" id="selBar"><button class="btn ${multi&&!allLock?"y":"s"}" data-sel="multi">여러 개 고르기</button><button class="btn ${allLock?"y":"s"}" data-sel="all">모두 선택</button><button class="btn s" data-sel="clr"${hasSel?"":" disabled"}>선택 해제</button><span class="selN">${multi?msel.size+"개 선택":""}</span></div>`;
   $("rcBox").classList.toggle("idle",!ract);$("jg").classList.toggle("idle",ract);
@@ -1623,7 +1623,7 @@ const need=()=>{if(!targets().length){toast("먼저 직업을 눌러주세요",1
 let stg={c:0,m:0},stgKey="";
 function stgRender(){const el=$("stg"),parts=[];
   if(stg.c)parts.push(`<span>${esc(CUR)}</span><b class="${stg.c<0?"neg":""}">${stg.c>0?"+":"−"}${fmt(Math.abs(stg.c))}표</b>`);
-  if(stg.m)parts.push(`<span>메소</span><b class="m${stg.m<0?" neg":""}">${stg.m>0?"+":"−"}${fmt(Math.abs(stg.m))}표</b>`);
+  if(stg.m)parts.push(`<span>${esc(MNM)}</span><b class="m${stg.m<0?" neg":""}">${stg.m>0?"+":"−"}${fmt(Math.abs(stg.m))}표</b>`);
   el.innerHTML=parts.length?parts.join(""):"버튼으로 표수를 만들어요";el.classList.toggle("on",!!parts.length);
   $("stgOk").disabled=!stg[curKind()];$("stgClr").disabled=!parts.length;} // 확인은 지금 고른 재화(원/메소) 표수만 넣음
 function stgCheck(){const k=ract?"r:"+(rpicked||""):multi?[...msel].sort().join(","):picked||"";if(k!==stgKey){stgKey=k;stg={c:0,m:0};}stgRender();} // 고른 직업이 바뀌면 만들던 표수는 지움(엉뚱한 직업에 들어가지 않게)
@@ -1634,7 +1634,7 @@ const stgGo=which=>{if(!need())return;const T=targets(),c=which==="c"?stg.c:0,m=
   addGrp=T.length>1?"g"+Date.now():null;let n=0;const rm=[];
   T.forEach(j=>{
     const ac=c>0?c*unitOf(j):c<0?(S.data[j]?-Math.min(S.data[j],-c*unitOf(j)):0):0,am=m>0?m*MU:m<0?(S.meso[j]?-Math.min(S.meso[j],-m*MU):0):0;
-    if(ac){add(j,ac,true,"c");n++;if(ac<0)rm.push(`${full(j)} −${+(-ac/unitOf(j)).toFixed(1)}표`);}if(am&&MESO){add(j,am,true,"m");n++;if(am<0)rm.push(`${full(j)} −${+(-am/MU).toFixed(1)}억`);}});
+    if(ac){add(j,ac,true,"c");n++;if(ac<0)rm.push(`${full(j)} −${+(-ac/unitOf(j)).toFixed(1)}표`);}if(am&&MESO){add(j,am,true,"m");n++;if(am<0)rm.push(`${full(j)} −${+(-am/MU).toFixed(1)}${MUN}`);}});
   if(rm.length)toast(rm.length>1?(T.length>1?`${T.length}개 직업에서 뺐어요`:rm.join(", ")):rm[0]); // 표를 뺄 때는 오른쪽 위 토스트로 알림
   addGrp=null;if(which==="c")stg.c=0;else stg.m=0;if(n&&T.length>1&&!rm.length)toast(`${T.length}개 직업에 입력했어요`);
   picked=null;rpicked=null;rpickedI=-1;ract=false;multi=false;allLock=false;msel=new Set();stg={c:0,m:0};render();}; // 확인을 누르면 직업 선택도 풀림(다음 입력은 직업을 새로 고름)
@@ -1713,7 +1713,7 @@ function chzDec(job,amt,nick,plat){
 function chzLogHtml(plat){
   const rows=[];for(let i=S.log.length-1;i>=0&&rows.length<8;i--){const l=S.log[i];if(!l[4]||!l[4].n||l[2]==="x"||(l[4].p||"치지직")!==plat)continue;rows.push(l);}
   return rows.length?`<div class="g">최근 반영 <small>잘못 읽었으면 취소</small></div>`+rows.map(l=>{const ng=l[1]<0,v=(l[2]==="m"?l[1]/MU:l[1]/unitOf(l[0]))*(ng?-1:1),n=v>=1?Math.floor(v+1e-9):+v.toFixed(1);
-    return `<div class="chzL" data-t="${l[3]}" data-j="${esc(l[0])}"><span><b>${esc(l[4].n)}</b> · ${esc(l[4].p||"")} · ${fmt(Math.abs(l[1]))}${l[2]==="m"?"억":esc(CUR)} → ${esc(disp(l[0]))} ${ng?"−":"+"}${n}표</span><button class="btn s" data-cx>취소</button></div>`;}).join(""):"";
+    return `<div class="chzL" data-t="${l[3]}" data-j="${esc(l[0])}"><span><b>${esc(l[4].n)}</b> · ${esc(l[4].p||"")} · ${fmt(Math.abs(l[1]))}${l[2]==="m"?esc(MUN):esc(CUR)} → ${esc(disp(l[0]))} ${ng?"−":"+"}${n}표</span><button class="btn s" data-cx>취소</button></div>`;}).join(""):"";
 }
 function chzItem(x,rrOk){const rr=x.kind==="rr",dc=x.kind==="dec",open=chzOpen===x.id;
   return `<div class="chzI" data-id="${x.id}"><div class="t"><b>${esc(x.nick||"익명")}</b>${x.p?`<small>${esc(x.p)}</small>`:""}${dc?`<small>감소</small>`:""}<span>${fmt(x.amt)}${esc(CUR)}</span></div><div class="x">${esc(x.text)}${x.why?` <em>${esc(x.why)}</em>`:""}</div>`+
@@ -1972,15 +1972,15 @@ if(YT){
 let kind="c";
 const stepOf=()=>kind==="m"?MU:!effMulti()&&effPicked()?unitOf(effPicked()):UNIT;
 function renderAmt(){
-  {const mm=kind==="m"&&MESO;$("curLbl").textContent=mm?"메소":CUR;$("curLbl").classList.toggle("m",mm);document.querySelectorAll(".editor [data-v]").forEach(b=>b.classList.toggle("y",mm));}
+  {const mm=kind==="m"&&MESO;$("curLbl").textContent=mm?MNM:CUR;$("curLbl").classList.toggle("m",mm);document.querySelectorAll(".editor [data-v]").forEach(b=>b.classList.toggle("y",mm));}
   if(typeof stgCheck==="function")stgCheck();
-  $("kindRow").classList.toggle("hide",!MESO); $("kindC").textContent=CUR;
+  $("kindRow").classList.toggle("hide",!MESO); $("kindC").textContent=CUR;$("kindM").textContent=MNM+(MUN?" ("+MUN+")":"");
   document.querySelectorAll("#kindRow button").forEach(b=>b.classList.toggle("on",b.dataset.k===kind));
-  $("addCustom").textContent=kind==="m"?"메소 추가":"금액 추가"; $("addCustom").classList.toggle("y",kind==="m");
-  {const tip=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?"억 메소":CUR}${!effMulti()&&effPicked()?` (${full(effPicked())} 1표)`:""} · 꾹 누르면 빨라져요`;$("amtTip").textContent=tip;$("amt").title=tip;$("amt").placeholder=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?"억":CUR} · 꾹 누르면 빨라져요`;} // 안내는 금액 칸 안(칸이 비어 있을 때)에
+  $("addCustom").textContent=kind==="m"?MNM+" 추가":"금액 추가"; $("addCustom").classList.toggle("y",kind==="m");
+  {const tip=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?MUN+" "+MNM:CUR}${!effMulti()&&effPicked()?` (${full(effPicked())} 1표)`:""} · 꾹 누르면 빨라져요`;$("amtTip").textContent=tip;$("amt").title=tip;$("amt").placeholder=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?MUN:CUR} · 꾹 누르면 빨라져요`;} // 안내는 금액 칸 안(칸이 비어 있을 때)에
   // −표 줄: 고른 직업(1표 금액). 원/메소 선택을 따라 그 표에서 뺌
   const m=kind==="m"&&MESO,T=targets();$("pk").className="pk"+(T.length?"":" none");
-  $("pk").innerHTML=effMulti()?(msel.size?`<b>${msel.size}개 직업</b>(각 1표씩)`:"직업을 먼저 골라요"):effPicked()?`<b>${esc(full(effPicked()))}</b>(1표 ${m?fmt(MU)+"억 메소":fmt(unitOf(effPicked()))+esc(CUR)})`:"직업을 먼저 골라요";
+  $("pk").innerHTML=effMulti()?(msel.size?`<b>${msel.size}개 직업</b>(각 1표씩)`:"직업을 먼저 골라요"):effPicked()?`<b>${esc(full(effPicked()))}</b>(1표 ${m?fmt(MU)+esc(MUN)+" "+esc(MNM):fmt(unitOf(effPicked()))+esc(CUR)})`:"직업을 먼저 골라요";
   const pkv=vOf(PICK),pm=!effMulti()&&effPicked()&&effPicked()!==PICK&&pkv>0;$("pkMove").classList.toggle("hide",!pm);if(pm)$("pkLeft").textContent=fmt(pkv)+"표";
   document.querySelectorAll(".editor [data-dv]").forEach(b=>{b.disabled=!T.some(j=>m?S.meso[j]:S.data[j]);});
 }
@@ -2074,7 +2074,7 @@ window.addEventListener("pointerup",rrHoldEnd);
 let redoStack=[]; // 취소한 입력들(최근 것이 뒤). 새 입력이 들어오면 비움. 저장하지 않음(새로 고치면 사라짐)
 const applyEntry=(l,sign)=>{if(l[2]==="x"){pickMove(l[0],sign*l[3],sign*l[4]);}else{const box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)+sign*l[1];if(box[l[0]]<=0)delete box[l[0]];}};
 function entrySummary(es,sign,compact){const m=new Map();es.forEach(l=>{if(l[2]==="x")return;const k=l[0]+"|"+l[2],v=(l[2]==="m"?l[1]/MU:l[1]/unitOf(l[0]))*sign;m.set(k,(m.get(k)||0)+v);});
-  const parts=[...m].map(([k,v])=>{const[j,kd]=k.split("|");const n=Math.abs(v);return `${compact&&j===PICK?"픽":compact?disp(j):full(j)} ${v>0?"+":"−"}${n>=1?Math.round(n):+n.toFixed(1)}${kd==="m"?"억":"표"}`;});
+  const parts=[...m].map(([k,v])=>{const[j,kd]=k.split("|");const n=Math.abs(v);return `${compact&&j===PICK?"픽":compact?disp(j):full(j)} ${v>0?"+":"−"}${n>=1?Math.round(n):+n.toFixed(1)}${kd==="m"?MUN:"표"}`;});
   if(compact&&parts.length>1)return `${parts.length}개 직업`;
   return parts.length>3?parts.slice(0,3).join(", ")+` … 외 ${parts.length-3}개`:parts.join(", ")||"스트리머 픽 이동";}
 $("undo").onclick=()=>{const l0=S.log[S.log.length-1];if(!l0)return;const g=typeof l0[5]==="string"?l0[5]:null,id=!g&&l0[6]?l0[6]:null,es=[];

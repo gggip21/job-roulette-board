@@ -176,7 +176,7 @@
           <div class="row"><label class="k" for="rowOpacity">직업 칸 투명도</label><span class="hint" style="margin:0">투명</span><input type="range" id="rowOpacity" min="0" max="100" step="5" style="flex:1;min-width:120px;accent-color:var(--acc)"><span class="hint" style="margin:0">진하게</span><b id="rowOpacityV" style="width:46px;text-align:right"></b></div>
           <div class="row"><label class="k" for="txtBg">글씨 뒤 배경</label><span class="hint" style="margin:0">없음</span><input type="range" id="txtBg" min="0" max="100" step="5" style="flex:1;min-width:120px;accent-color:var(--acc)"><span class="hint" style="margin:0">진하게</span><b id="txtBgV" style="width:46px;text-align:right"></b></div>
           <div class="vh">판에 표시할 것</div>
-          <div class="row"><label class="k">직업 이름</label><div class="seg2" id="abbrSeg"><button type="button" data-ab="1">줄여 쓰기</button><button type="button" data-ab="0">원본으로</button></div><span class="hint" style="margin:0">데슬·엔버·나로 등</span></div>
+          <div class="row"><label class="k">직업 이름</label><div class="seg2" id="abbrSeg"><button type="button" data-ab="1">줄여 쓰기</button><button type="button" data-ab="0">원본으로</button></div><span class="hint" id="abbrHint" style="margin:0">데슬·엔버·나로 등</span></div>
           <div class="row"><label class="k">아래에 표시</label><label class="tg c"><input type="checkbox" id="showBanned"> <span>투표 불가</span></label><label class="tg c"><input type="checkbox" id="showLiked"> <span>선호 직업</span></label></div>
           <div class="row"><label class="k">그 외</label><label class="tg c"><input type="checkbox" id="showTotal"> <span>총 후원 금액</span></label><label class="tg c" title="오른쪽 아래 작은 제작 표시(Maple Job Roulette Board)와 왼쪽 아래 버전"><input type="checkbox" id="showCredit"> <span>제작·버전</span></label></div>
         </div>
@@ -199,7 +199,8 @@
           <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
           <label class="tg"><input type="checkbox" id="mesoOn"> <svg class="i" aria-hidden="true"><use href="#i-meso"/></svg><span id="mesoLbl">메소 후원도 표로 받기</span></label>
           <div class="sub-opts" id="mesoOpts">
-            <div class="row"><label class="k" id="mesoUnitLbl">1표 메소</label><input class="f" type="number" id="mesoUnit" min="1" style="max-width:120px"> 억</div>
+            <div class="row"><label class="k" id="mesoUnitLbl">1표 메소</label><input class="f" type="number" id="mesoUnit" min="1" style="max-width:120px"><span id="mesoUTxt"> 억</span><input class="f" type="text" id="mesoU" maxlength="6" placeholder="단위" title="단위(예: 억, 만, 개)" style="max-width:80px;margin-left:6px" hidden></div>
+            <div class="row" id="mesoNmRow" hidden><label class="k">재화 이름</label><input class="f" type="text" id="mesoNm" maxlength="8" placeholder="재화" style="max-width:120px"></div>
           </div>
         </div>
 

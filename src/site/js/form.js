@@ -32,7 +32,7 @@ function fill(){
   $("unit").value=F.unit; document.querySelectorAll(".curE").forEach(e=>e.textContent=F.currency); $("curEcho").textContent=F.currency;
   $("spOn").checked=spG().some(g=>g.jobs.length)||!!F._spOpen; $("spOpts").classList.toggle("off",!$("spOn").checked); fillSp(); banChips();
   $("banCnt").textContent=[F.banned.length?`투표 불가 ${F.banned.length}개`:"투표 불가 없음",F.liked.length?`선호 ${F.liked.length}개`:"선호 없음"].join(" · ");
-  $("mesoOn").checked=F.meso.on;$("mesoOpts").classList.toggle("off",!F.meso.on);$("mesoUnit").value=F.meso.unit;
+  $("mesoOn").checked=F.meso.on;$("mesoOpts").classList.toggle("off",!F.meso.on);$("mesoUnit").value=F.meso.unit;$("mesoU").value=F.meso.u;$("mesoNm").value=F.meso.nm;$("mesoUTxt").textContent=" "+F.meso.u;
   $("rrOn").checked=F.reroll.on;$("rrOpts").classList.toggle("off",!F.reroll.on);$("rrN").value=F.reroll.n;
   $("rrCosts").innerHTML=Array.from({length:F.reroll.n},(_,i)=>`<div class="row"><label class="k">${i+1}회 금액</label><input type="number" data-rc="${i}" min="0" value="${F.reroll.costs[i]||0}" style="max-width:160px"> <span class="curE">${F.currency}</span></div>`).join("");
   $("ddOn").checked=F.dday.on;$("ddOpts").classList.toggle("off",!F.dday.on);$("ddDate").value=F.dday.date;$("ddLabel").value=F.dday.label;
@@ -90,6 +90,8 @@ $("banJobs").onclick=e=>{const b=e.target.closest("[data-j]");if(!b)return;const
     else if(F.liked.includes(j)) F.liked=F.liked.filter(x=>x!==j); else F.banned=[...F.banned,j];},true);};
 $("banClear").onclick=()=>upd(()=>{F.banned=[];F.liked=[];},true);
 $("mesoOn").onchange=e=>upd(()=>F.meso.on=e.target.checked,true);
+$("mesoU").onchange=e=>upd(()=>F.meso.u=e.target.value.trim().slice(0,6),true);
+$("mesoNm").onchange=e=>upd(()=>F.meso.nm=e.target.value.trim().slice(0,8)||"메소",true);
 $("mesoUnit").onchange=e=>upd(()=>F.meso.unit=Math.max(1,+e.target.value||1),true);
 $("rrOn").onchange=e=>upd(()=>F.reroll.on=e.target.checked,true);
 $("rrN").onchange=e=>upd(()=>F.reroll.n=+e.target.value,true);

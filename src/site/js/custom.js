@@ -5,13 +5,15 @@
   const ID_RX=/^[a-z0-9-]{1,12}$/;
   const show=()=>{card.style.display=window.CUSTOM_PAGE||/[?&]custom\b/.test(location.search)||(F.groups&&F.groups.length)?"":"none";};
   // 커스텀 모드면 페이지 제목·머리말·색을 직업 룰렛 대신 커스텀용으로
-  const M0=[$("mesoUnitLbl").textContent,$("featMeso").textContent,$("mesoLbl").textContent],T0=document.title,H0=$("heroH").innerHTML,L0=$("heroLead").innerHTML;
+  const M0=[$("mesoUnitLbl").textContent,$("featMeso").textContent,$("mesoLbl").textContent],AH0=$("abbrHint").textContent,T0=document.title,H0=$("heroH").innerHTML,L0=$("heroLead").innerHTML;
   const theme=()=>{const on=card.style.display!=="none";document.body.classList.toggle("cus",on);
     document.title=on?"커스텀 후원 집계 대시보드 — 방송용 (무료)":T0;
     $("heroH").innerHTML=on?'<span>커스텀</span> 후원 집계 대시보드':H0;
     $("featMeso").textContent=on?"재화별 투표":M0[1];
     $("mesoLbl").textContent=on?"다른 재화 후원도 표로 받기":M0[2];
     $("mesoUnitLbl").textContent=on?"1표 재화량":M0[0];
+    $("abbrHint").textContent=on?"적은 줄임말대로 표시":AH0;
+    $("mesoU").hidden=!on;$("mesoUTxt").hidden=on;$("mesoNmRow").hidden=!on;
     swap(sec);
     $("heroLead").innerHTML=on?"후원 금액과 채팅 명령으로 내가 정한 항목(아이템·메뉴·후보 무엇이든)의 표를 모아 방송 화면에 실시간으로 보여줘요. 항목을 적고, 파일 하나를 OBS나 프릭샷에 넣으면 끝.":L0;};
   // 커스텀이면 설정 영역 글자의 직업→항목, 메소→재화 (항목 이름이 든 칩·버튼·입력칸은 건드리지 않음)
