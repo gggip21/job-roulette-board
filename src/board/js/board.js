@@ -60,6 +60,12 @@ function decFlash(job,amt,kind){
   clearTimeout(dfT);dfT=setTimeout(()=>{const b=dfBox,d=dfDim;dfBox=dfDim=null;dfList=[];
     [b,d].forEach(el=>{if(el){const an=el.animate([{opacity:1},{opacity:0}],{duration:300,fill:"forwards"});an.onfinish=()=>el.remove();}});},1100);
 }
+// 감소(!감소)로 뺀 표·금액: 직업 표는 줄어도 총 득표·후원 합계·총액에는 그대로 더해 둠(S.gh). 취소·되돌리기·다시 입력도 같이 맞춤
+const GH=()=>{if(!S.gh||typeof S.gh!=="object"){S.gh={c:0,v:0,mc:0,mv:0};S.log.forEach(l=>ghAdj(l,1));}return S.gh;}; // 이 기능 전에 감소를 받은 판: 처음 한 번 최근 입력 기록(최대 300건)에서 감소 합계를 되살림
+function ghAdj(l,sg){if(!(l[1]<0&&(l[4]||l[7])&&(l[2]==="c"||l[2]==="m")))return;const g=GH(),a=-l[1],m=l[2]==="m",kc=m?"mc":"c",kv=m?"mv":"v",un=m?MU:unitOf(l[0]),pr=+l[8]>0?+l[8]:un;
+  g[kc]=Math.max(0,(g[kc]||0)+sg*(a+a*pr/un));if(l[0]!==PICK)g[kv]=Math.max(0,(g[kv]||0)+sg*2*a/un);} // 감소표도 들어온 표라 총 득표·합계는 줄지 않고(빠진 만큼 되살림) 감소로 들어온 표만큼 오히려 늘어남. 금액은 되살림 + 낸 금액(l[8]=감소 1표 금액). 자동 감소(!감소)와 편집창 후원 입력의 −만, 판 줄의 −버튼은 제외
+let ghMark=0,ghPr=0;
+GH();
 function add(job,amt,silent,kind){
   kind=kind||"c"; amt=Math.round(+amt||0); if(!job||!amt) return;
   if(amt>0&&EX.includes(job)) return toast(`${disp(job)}는 투표 불가 ${WD}`,1);
@@ -72,7 +78,8 @@ function add(job,amt,silent,kind){
   else if(amt>0&&noFx&&job!==PICK){inp=cpJ===job&&cpInp?cpInp:newInp();cpInp=inp;}
   const oldV=vOf(job),box=kind==="m"?S.meso:S.data;
   box[job]=(box[job]||0)+amt; if(box[job]<=0) delete box[job];
-  S.log.push([job,amt,kind,Date.now(),addSrc,addGrp||undefined,inp]); S.log=S.log.slice(-300); save();
+  ghAdj([job,amt,kind,0,addSrc,0,0,ghMark||undefined,ghPr||undefined],1);
+  S.log.push([job,amt,kind,Date.now(),addSrc,addGrp||undefined,inp,ghMark||undefined,ghPr||undefined]); S.log=S.log.slice(-300); save();
   const fx=fxAllow;
   if(fx){// 연출 중인 칩(날아가기 전)이 같은 직업이면 그 칩에 합쳐서 +n표를 올림. 아직 시작 안 한 같은 직업 대기도 합침
   const q=fxShow.find(x=>x.job===job)||fxQ.find(x=>x.job===job);
@@ -155,10 +162,10 @@ function render(flash){
   const votes=arr.reduce((s,x)=>s+x[1],0), max=arr.length&&arr[0][1]?arr[0][1]:1;
   const pv=PICK in fxHold?fxHold[PICK]:vOf(PICK);$("pickBox").classList.toggle("hide",!pv&&!(PICK in fxHold)); // 0표에서 들어오는/0표로 빠지는 연출 중에는 칸을 보여 둠
   $("pickN").textContent=fmt(pv)+"표";
-  $("votes").textContent=fmt(votes)+"표";
+  $("votes").textContent=fmt(votes+Math.floor(GH().v+1e-9)+Math.floor((GH().mv||0)+1e-9))+"표";
   const T=curShow("total"), sumRow=(c,k,v,t)=>`<span class="k ${c}">${esc(k)}</span><span class="v ${c}">${fmt(v)}표</span>${T?`<span>${t}</span>`:""}`;
   $("sum").classList.toggle("amt3",T);
-  $("sum").innerHTML=!T&&!MESO?`<span>참여 ${WD}</span><span class="v">${arr.filter(x=>x[1]>0).length}개</span>`:sumRow("","후원",arr.reduce((n,x)=>n+cV(x[0]),0),fmt(total)+CUR)+(MESO?sumRow("m",MNM,arr.reduce((n,x)=>n+mV(x[0]),0),fmt(mesoTotal)+MUN):"");
+  $("sum").innerHTML=!T&&!MESO?`<span>참여 ${WD}</span><span class="v">${arr.filter(x=>x[1]>0).length}개</span>`:sumRow("","후원",arr.reduce((n,x)=>n+cV(x[0]),0)+Math.floor(GH().v+1e-9),fmt(total+GH().c)+CUR)+(MESO?sumRow("m",MNM,arr.reduce((n,x)=>n+mV(x[0]),0)+Math.floor((GH().mv||0)+1e-9),fmt(mesoTotal+(GH().mc||0))+MUN):"");
   const off=page*top, more=opt("only")?arr.slice(top-1):[], moreN=more.filter(x=>x[1]>0).length, hasMore=opt("only")&&arr.slice(top).some(x=>x[1]>0), moreV=more.reduce((n,x)=>n+x[1],0), shown=hasMore?arr.slice(0,top-1):arr.slice(off,off+top), rows=Math.ceil(top/2), isBan=banPage()&&page===pages()-1;
   $("list").style.setProperty("--rows",rows); $("list").style.height=Math.max(rows*42+(rows-1)*5,banPage()?30+Math.ceil(EX.length/3)*35:0)+"px";
   $("list").classList.toggle("banpage",!!isBan);
@@ -282,10 +289,10 @@ const curKind=()=>kind==="m"&&MESO?"m":"c"; // +1·+5·+10 / 확인은 아래 �
 document.querySelectorAll(".editor [data-v]").forEach(b=>b.onclick=()=>{if(need()){stg[curKind()]+=+b.dataset.v;stgRender();}});
 $("stgClr").onclick=()=>{stg={c:0,m:0};stgRender();};
 const stgGo=which=>{if(!need())return;const T=targets(),c=which==="c"?stg.c:0,m=which==="m"?stg.m:0;if(!c&&!m)return;
-  addGrp=T.length>1?"g"+Date.now():null;let n=0;const rm=[];
+  addGrp=T.length>1?"g"+Date.now():null;let n=0;const rm=[];ghMark=1;try{
   T.forEach(j=>{
     const ac=c>0?c*unitOf(j):c<0?(S.data[j]?-Math.min(S.data[j],-c*unitOf(j)):0):0,am=m>0?m*MU:m<0?(S.meso[j]?-Math.min(S.meso[j],-m*MU):0):0;
-    if(ac){add(j,ac,true,"c");n++;if(ac<0)rm.push(`${full(j)} −${+(-ac/unitOf(j)).toFixed(1)}표`);}if(am&&MESO){add(j,am,true,"m");n++;if(am<0)rm.push(`${full(j)} −${+(-am/MU).toFixed(1)}${MUN}`);}});
+    if(ac){add(j,ac,true,"c");n++;if(ac<0)rm.push(`${full(j)} −${+(-ac/unitOf(j)).toFixed(1)}표`);}if(am&&MESO){add(j,am,true,"m");n++;if(am<0)rm.push(`${full(j)} −${+(-am/MU).toFixed(1)}${MUN}`);}});}finally{ghMark=0;}
   if(rm.length)toast(rm.length>1?(T.length>1?`${T.length}개 ${WD}에서 뺐어요`:rm.join(", ")):rm[0]); // 표를 뺄 때는 오른쪽 위 토스트로 알림
   addGrp=null;if(which==="c")stg.c=0;else stg.m=0;if(n&&T.length>1&&!rm.length)toast(`${T.length}개 ${WD}에 입력했어요`);
   picked=null;rpicked=null;rpickedI=-1;ract=false;multi=false;allLock=false;msel=new Set();stg={c:0,m:0};render();}; // 확인을 누르면 직업 선택도 풀림(다음 입력은 직업을 새로 고름)

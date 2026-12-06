@@ -68,11 +68,15 @@ function chzAdd(job,amt,nick,plat){
   if(!ok){chzNote(`${nick||"익명"} · ${plat||"치지직"} ${fmt(amt)}${CUR} → 1표 미만이라 버림`,plat);return;}
   amt=ok;addSrc={n:nick||"익명",p:plat||"치지직"};try{add(job,amt)}finally{addSrc=null}}
 // 감소: 후원 금액÷1표 금액만큼 그 직업(또는 스트리머 픽) 표를 뺌. 가진 표보다 많으면 0에서 멈춤. 후원 총액은 그대로
+const decNorm=(m,n)=>({m:m==="grp"?"grp":"fix",n:Number.isFinite(+n)&&+n>0?Math.min(100,Math.round(+n*10)/10):2});
+const decKey=()=>JSON.stringify(decNorm(CFG.decM,CFG.decN));
+const decCfg=()=>S.decU&&S.decU.base===decKey()&&S.decU.v?decNorm(S.decU.v.m,S.decU.v.n):decNorm(CFG.decM,CFG.decN); // 감소 1표 금액: fix=일반 1표 금액×n, grp=그 직업 1표 금액×n (기본 fix ×2)
+const decPrice=job=>{const d=decCfg();return Math.max(1,Math.round((d.m==="grp"?unitOf(job):UNIT)*d.n));};
 function chzDec(job,amt,nick,plat){
-  const u=unitOf(job),n=Math.floor(amt/u+1e-9),have=Math.floor((S.data[job]||0)/u+1e-9),who=`${nick||"익명"} · ${plat||"치지직"} ${fmt(amt)}${CUR}`;
+  const u=unitOf(job),n=Math.floor(amt/decPrice(job)+1e-9),have=Math.floor((S.data[job]||0)/u+1e-9),who=`${nick||"익명"} · ${plat||"치지직"} ${fmt(amt)}${CUR}`;
   if(n<1){chzNote(`${who} → 1표 미만이라 버림`,plat);return;}
   if(have<1){chzNote(`${who} → ${disp(job)} 표가 없어 뺄 게 없어요`,plat);toast(`${disp(job)} 표가 없어요`,1);return;}
-  const k=Math.min(n,have);addSrc={n:nick||"익명",p:plat||"치지직"};try{add(job,-k*u,true)}finally{addSrc=null}
+  const k=Math.min(n,have);addSrc={n:nick||"익명",p:plat||"치지직"};ghPr=decPrice(job);try{add(job,-k*u,true)}finally{addSrc=null;ghPr=0}
   chzNote(`${who} → ${disp(job)} −${k}표${k<n?` (표가 모자라 ${n-k}표는 못 뺌)`:""}`,plat);toast(`${disp(job)} −${k}표`);}
 function chzLogHtml(plat){
   const rows=[];for(let i=S.log.length-1;i>=0&&rows.length<8;i--){const l=S.log[i];if(!l[4]||!l[4].n||l[2]==="x"||(l[4].p||"치지직")!==plat)continue;rows.push(l);}
@@ -114,9 +118,11 @@ function chzDraw(){
   chzStatus();
 }
 // 명령어 편집(편집창): 투표·리롤 각각 추가/빼기. 바꾸면 S.cmd에 저장(파일 설정이 바뀌면 파일 쪽이 이김)
+function decRowHtml(){const d=decCfg(),multi=Object.keys(SP_U).some(j=>SP_U[j]!==UNIT); // 금액이 다른 그룹이 있을 때만 고정/그룹별 선택을 보임
+  return `<div class="cr dcr" style="flex-wrap:nowrap;white-space:nowrap"><b>감소 1표</b><input data-dn type="number" min="0.1" max="100" step="any" value="${d.n}" style="width:54px"><span>배</span>${multi?`<button class="cadd" data-dm="fix" title="일반 1표 금액 × n"${d.m==="fix"?' style="outline:2px solid currentColor"':""}>고정</button><button class="cadd" data-dm="grp" title="그 직업이 속한 금액 그룹의 1표 금액 × n"${d.m==="grp"?' style="outline:2px solid currentColor"':""}>그룹별</button>`:""}</div>`;}
 function chzCmdDraw(){
   const b=$("chzCmd");if(!b)return;const c=cmdCfg(),isDef=JSON.stringify(c)===JSON.stringify(CMD_DEF);
-  b.innerHTML=[["vote","투표"],["dec","감소"],["pick","픽"],["rr","리롤"]].map(([k,l])=>`<div class="cr"><b>${l}</b>${c[k].map((x,i)=>`<span class="cc">!${esc(x)}<button data-cd="${k}" data-i="${i}" title="빼기">×</button></span>`).join("")}<input data-ci="${k}" maxlength="12" placeholder="${k==="pick"?"+ 스트리머 이름":"+ 명령어"}"><button class="cadd" data-ca="${k}">추가</button></div>`).join("")+`<div class="cr"><button class="crst" data-cr="1"${isDef?" hidden":""}>기본값으로</button></div>`;
+  b.innerHTML=[["vote","투표"],["dec","감소"],["pick","픽"],["rr","리롤"]].map(([k,l])=>`<div class="cr"><b>${l}</b>${c[k].map((x,i)=>`<span class="cc">!${esc(x)}<button data-cd="${k}" data-i="${i}" title="빼기">×</button></span>`).join("")}<input data-ci="${k}" maxlength="12" placeholder="${k==="pick"?"+ 스트리머 이름":"+ 명령어"}"><button class="cadd" data-ca="${k}">추가</button></div>`+(k==="dec"?decRowHtml():"")).join("")+`<div class="cr"><button class="crst" data-cr="1"${isDef?" hidden":""}>기본값으로</button></div>`;
 }
 function chzCmdSet(c){S.cmd={v:c,base:cmdBase(cmdFile())};save();chzCmdDraw();}
 function chzCmdAdd(k){const inp=document.querySelector(`#chzCmd [data-ci="${k}"]`);let v=cmdNorm([inp.value],[])[0];if(!v)return;if(k==="pick")v=pickWord(v);const c=cmdCfg();
@@ -162,11 +168,13 @@ if(CHZ_ANY){
   $("chzTest").style.display=(CHZ_DEMO||SIM)?"":"none"; // 시험용 버튼은 설정 페이지 미리보기·시뮬레이션에서만(실제 OBS 판에는 없음)
   $("chzQ").addEventListener("click",e=>{const r=e.target.closest(".chzL");if(!r||!e.target.closest("[data-cx]"))return;
     const i=S.log.findIndex(l=>String(l[3])===r.dataset.t&&l[0]===r.dataset.j&&l[4]);if(i<0)return;
-    const l=S.log.splice(i,1)[0],box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)-l[1];if(box[l[0]]<=0)delete box[l[0]];save();render();chzDraw();toast(`${l[4].n} 후원 반영을 취소했어요`);});
+    const l=S.log.splice(i,1)[0];ghAdj(l,-1);const box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)-l[1];if(box[l[0]]<=0)delete box[l[0]];save();render();chzDraw();toast(`${l[4].n} 후원 반영을 취소했어요`);});
   $("chzCmd").onclick=e=>{const d=e.target.closest("[data-cd]"),ad=e.target.closest("[data-ca]");
     if(d){const c=cmdCfg();c[d.dataset.cd].splice(+d.dataset.i,1);chzCmdSet(c);return;}
     if(ad){chzCmdAdd(ad.dataset.ca);return;}
+    const dm=e.target.closest("[data-dm]");if(dm){const d=decCfg();S.decU={v:{m:dm.dataset.dm,n:d.n},base:decKey()};save();chzCmdDraw();return;}
     if(e.target.closest("[data-cr]")){delete S.cmd;save();chzCmdDraw();}};
+  $("chzCmd").onchange=e=>{const i=e.target.closest("[data-dn]");if(!i)return;const d=decCfg(),v=+i.value;if(!(v>0)){toast("0보다 큰 숫자로 적어 주세요");chzCmdDraw();return;}S.decU={v:decNorm(d.m,v),base:decKey()};save();chzCmdDraw();};
   $("chzCmd").onkeydown=e=>{const i=e.target.closest("[data-ci]");if(i&&e.key==="Enter"){e.preventDefault();chzCmdAdd(i.dataset.ci);}e.stopPropagation();};
   chzCmdDraw();
   $("chzMode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b||b.dataset.m===chzMode())return;S.chzMode={v:b.dataset.m,base:CHZ_ANY.mode};save();chzStatus();

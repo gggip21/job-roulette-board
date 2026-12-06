@@ -102,7 +102,7 @@ document.querySelectorAll("[data-ra]").forEach(b=>{const dir=+b.dataset.ra;
 window.addEventListener("pointerup",rrHoldEnd);
 // 되돌리기·다시 입력(D65): 한 번에 한 "입력" 단위. 여러 개 고르기로 넣은 묶음, 같은 연출 칩에 합쳐진 입력(입력 번호)은 모두 한꺼번에. 취소하면 취소된 직업을 모두 알려 줌
 let redoStack=[]; // 취소한 입력들(최근 것이 뒤). 새 입력이 들어오면 비움. 저장하지 않음(새로 고치면 사라짐)
-const applyEntry=(l,sign)=>{if(l[2]==="x"){pickMove(l[0],sign*l[3],sign*l[4]);}else{const box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)+sign*l[1];if(box[l[0]]<=0)delete box[l[0]];}};
+const applyEntry=(l,sign)=>{ghAdj(l,sign);if(l[2]==="x"){pickMove(l[0],sign*l[3],sign*l[4]);}else{const box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)+sign*l[1];if(box[l[0]]<=0)delete box[l[0]];}};
 function entrySummary(es,sign,compact){const m=new Map();es.forEach(l=>{if(l[2]==="x")return;const k=l[0]+"|"+l[2],v=(l[2]==="m"?l[1]/MU:l[1]/unitOf(l[0]))*sign;m.set(k,(m.get(k)||0)+v);});
   const parts=[...m].map(([k,v])=>{const[j,kd]=k.split("|");const n=Math.abs(v);return `${compact&&j===PICK?"픽":compact?disp(j):full(j)} ${v>0?"+":"−"}${n>=1?Math.round(n):+n.toFixed(1)}${kd==="m"?MUN:"표"}`;});
   if(compact&&parts.length>1)return `${parts.length}개 ${WD}`;
@@ -164,7 +164,7 @@ $("impOpen").onclick=impShow;$("impClose").onclick=impHide;$("impGo").onclick=im
 $("impTxt").onkeydown=e=>e.stopPropagation();
 let armed=false;
 $("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="한 번 더 누르면 초기화";setTimeout(()=>{armed=false;$("reset").textContent="투표 전체 초기화"},3000);return;}
-  redoStack=[];S.data={};S.meso={};S.log=[];S.rr=[false,false,false];S.rrAmt=0;S.draw=false;armed=false;$("reset").textContent="투표 전체 초기화";save();render();};
+  redoStack=[];S.data={};S.meso={};S.gh=null;S.log=[];S.rr=[false,false,false];S.rrAmt=0;S.draw=false;armed=false;$("reset").textContent="투표 전체 초기화";save();render();};
 ["sTop","sSec","sScale"].forEach(id=>$(id).onchange=()=>{
   S.top=Math.max(2,Math.round(+$("sTop").value/2)*2||10);S.sec=Math.max(2,+$("sSec").value||6);S.scale=Math.min(2.5,Math.max(.5,+$("sScale").value||1));
   page=0;restartTimer();save();render();});
