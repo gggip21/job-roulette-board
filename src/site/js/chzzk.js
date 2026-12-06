@@ -22,7 +22,7 @@
     show("chzModeRow",!!(c||so||yt));if(c||so||yt)$("chzMode").value=((c||so||yt).mode)==="queue"?"queue":"auto";};
   // 로그인 결과를 저장: 설정 불러오기(loadF)보다 먼저 끝날 수도 있어서 저장된 설정에도 직접 넣음
   const put=(key,v)=>{try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");s[key]=v;localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}F[key]=v;if(TEMPLATE)refresh();else chzRender();};
-  const mark=p=>{try{sessionStorage.setItem(PK,p);}catch(e){}};
+  const mark=p=>{try{sessionStorage.setItem(PK,p);window.CUSTOM_PAGE?sessionStorage.setItem("mjrb.ret","custom.html"):sessionStorage.removeItem("mjrb.ret");}catch(e){}}; // 로그인은 돌아오는 주소가 첫 화면 하나뿐이라, 커스텀에서 시작했으면 돌아와서 custom.html로 보냄(index.html 머리의 redir)
   // 동의: 체크 상태를 기억하고, 전문 보기는 펼치기/접기
   const NAMEW={chz:"채널명",soop:"방송국명",yt:"채널명"};
   const agreed=k=>{const m=!$(k+"Use").checked?"자동 집계를 쓰려면 자동 집계 이용 안내를 확인해 주세요.":!$(k+"Agree").checked?`자동 집계를 쓰려면 ${NAMEW[k]} 조회·보관에 동의해 주세요.`:"";

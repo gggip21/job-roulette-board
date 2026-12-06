@@ -90,3 +90,29 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 .by{flex-wrap:wrap;row-gap:6px}
 @media(max-width:1000px){.steps.s2{grid-template-columns:330px minmax(0,450px)}}@media(max-width:760px){.steps.s2{grid-template-columns:1fr}}
 .cmds .dsample{margin:8px 0 8px}
+
+/* 왼쪽 위 메뉴(BETA): 직업판 ↔ 커스텀 */
+.mbtn{position:fixed;top:0;left:0;z-index:95;width:60px;height:60px;border:0;background:rgba(40,38,52,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;backdrop-filter:blur(4px)}
+.mbtn span{display:block;width:26px;height:3px;border-radius:1px;background:#fff}
+.mbtn:hover{background:rgba(70,66,92,.95)}
+.mback{position:fixed;inset:0;z-index:96;background:rgba(0,0,0,.55)}
+.mnav{position:fixed;top:0;left:0;bottom:0;z-index:97;width:280px;max-width:84vw;background:#222;overflow:auto;box-shadow:6px 0 24px rgba(0,0,0,.5)}
+.mnav[hidden],.mback[hidden]{display:none}
+.mnav .mx{position:absolute;top:0;left:280px;width:46px;height:46px;border:0;background:#333;cursor:pointer;display:none}
+.mnav .mx svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.mnav.open .mx{display:block;position:fixed;left:min(280px,84vw)}
+.mlogo{padding:34px 24px 26px;font-size:22px;font-weight:900;color:#fff;border-bottom:1px solid #333}
+.mlogo b{color:var(--acc)}
+.mnav a{display:flex;align-items:center;gap:14px;padding:22px 20px;border-bottom:1px solid #333;color:#9a9aa4;text-decoration:none;font-weight:800;font-size:15.5px;line-height:1.35}
+.mnav a:hover{background:#2c2c30;color:#fff}
+.mnav a.cur{background:#3a3a40;color:#fff}
+.mth{flex:none;width:52px;height:52px;border-radius:6px;background:#3b3b3f;display:grid;place-items:center;overflow:hidden}
+.mth img{width:34px;height:34px;filter:grayscale(1);opacity:.85}
+.mth svg{width:30px;height:30px;fill:none;stroke:#9a9aa4;stroke-width:1.8}
+.mnav a:hover .mth img,.mnav a.cur .mth img{filter:none;opacity:1}
+.mnav a:hover .mth svg,.mnav a.cur .mth svg{stroke:var(--hi)}
+.mtx small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#7d7d86}
+.mtx em{font-style:normal;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--acc);color:#111;font-size:10.5px;font-weight:900;vertical-align:1px}
+.mbtn .mn{position:absolute;top:6px;right:6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ff4d5e;color:#fff;font:900 11px/18px sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px rgba(40,38,52,.9);animation:mnp 1.6s ease-in-out infinite}
+@keyframes mnp{50%{transform:scale(1.18)}}
+.mbtn .mn.hide{display:none}

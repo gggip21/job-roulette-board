@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<!--redir--><script>if(/[?&]custom(?=[&=#]|$)/.test(location.search))location.replace("custom.html"+location.search.replace(/([?&])custom=?&?/,"$1").replace(/[?&]$/,"")+location.hash);</script><!--/redir-->
+<!--redir--><script>try{var _r=sessionStorage.getItem("mjrb.ret");if(_r&&/[?&]code=/.test(location.search)){sessionStorage.removeItem("mjrb.ret");location.replace(_r+location.search+location.hash);}}catch(e){}if(/[?&]custom(?=[&=#]|$)/.test(location.search))location.replace("custom.html"+location.search.replace(/([?&])custom=?&?/,"$1").replace(/[?&]$/,"")+location.hash);</script><!--/redir-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>메이플 직업 룰렛 현황판 — 방송용 후원 투표 현황판 (무료)</title>
 <meta name="description" content="방송 화면(OBS)에 띄우는 메이플스토리 직업 룰렛 후원 투표 현황판. 내 방송에 맞게 설정하고 파일 하나로 바로 사용하세요.">
@@ -23,6 +23,13 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".9"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".9"/><circle cx="4.5" cy="12" r=".9"/><circle cx="4.5" cy="18" r=".9"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5V4.5A1.5 1.5 0 0 1 4.5 3H13.5A1.5 1.5 0 0 1 15 4.5V5"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h6M16 18h4"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="13" cy="18" r="2.2"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 19.5h16"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 17.2V6.5A2.5 2.5 0 0 1 7.5 4H19v16H7.8A2.8 2.8 0 0 1 5 17.2a2.8 2.8 0 0 1 2.8-2.7H19"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5 19.5 8 8.5 19zM13.5 7l3.5 3.5"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7.5" ry="3"/><path d="M4.5 7v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V7M4.5 12v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3.5l3 3-3 3M4 11V9.5a3 3 0 0 1 3-3h13M7 20.5l-3-3 3-3M20 13v1.5a3 3 0 0 1-3 3H4"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M12 16v4M8 20h8"/></symbol><symbol id="i-size" viewBox="0 0 24 24"><path d="M9 4H4v5M15 20h5v-5M4 4l6 6M20 20l-6-6"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2L3.5 8.3M3.5 3.5v4.8h4.8"/></symbol><symbol id="i-meso" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 15.5V8.8l3.7 4.3 3.7-4.3v6.7"/></symbol></defs></svg>
+<div class="mback" id="mBack" hidden></div>
+<nav class="mnav" id="mNav" aria-label="메뉴" hidden>
+  <button type="button" class="mx" id="mX" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="mlogo">직업 룰렛 <b>현황판</b></div>
+  <a href="index.html" id="mHome"><span class="mth"><img src="img/leaf.png" alt=""></span><span class="mtx">직업 룰렛 현황판<small>메이플 직업 투표 · 기본</small></span></a>
+  <a href="custom.html" id="mCus"><span class="mth"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 13.5v7M13.5 17h7"/></svg></span><span class="mtx">커스텀 후원 집계 대시보드<em>BETA</em><small>내가 정한 항목으로 후원 집계</small></span></a>
+</nav>
 <section class="promo hide" id="promo"><div class="in">
   <a class="pb aw hide" id="pbAw" target="_blank" rel="noopener">
     <video class="vid" data-src="assets/banner-aran.mp4" data-poster="assets/banner-aran-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
@@ -41,7 +48,7 @@
       </div>
   </a>
 </div></section>
-<header><div class="flow" aria-hidden="true"><i></i></div>
+<header><button type="button" class="mbtn" id="mBtn" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span><i class="mn" id="mNew">N</i></button><div class="flow" aria-hidden="true"><i></i></div>
   <div class="in">
     <div class="v2box" id="v2box">
       <div class="v2l">
@@ -335,6 +342,7 @@
 <!--#include js/cmds.js-->
 <!--#include js/init.js-->
 <!--#include js/custom.js-->
+<!--#include js/menu.js-->
 </script>
 </body>
 </html>

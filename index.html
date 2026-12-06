@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<!--redir--><script>if(/[?&]custom(?=[&=#]|$)/.test(location.search))location.replace("custom.html"+location.search.replace(/([?&])custom=?&?/,"$1").replace(/[?&]$/,"")+location.hash);</script><!--/redir-->
+<!--redir--><script>try{var _r=sessionStorage.getItem("mjrb.ret");if(_r&&/[?&]code=/.test(location.search)){sessionStorage.removeItem("mjrb.ret");location.replace(_r+location.search+location.hash);}}catch(e){}if(/[?&]custom(?=[&=#]|$)/.test(location.search))location.replace("custom.html"+location.search.replace(/([?&])custom=?&?/,"$1").replace(/[?&]$/,"")+location.hash);</script><!--/redir-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>메이플 직업 룰렛 현황판 — 방송용 후원 투표 현황판 (무료)</title>
 <meta name="description" content="방송 화면(OBS)에 띄우는 메이플스토리 직업 룰렛 후원 투표 현황판. 내 방송에 맞게 설정하고 파일 하나로 바로 사용하세요.">
@@ -303,10 +303,43 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 .by{flex-wrap:wrap;row-gap:6px}
 @media(max-width:1000px){.steps.s2{grid-template-columns:330px minmax(0,450px)}}@media(max-width:760px){.steps.s2{grid-template-columns:1fr}}
 .cmds .dsample{margin:8px 0 8px}
+
+/* 왼쪽 위 메뉴(BETA): 직업판 ↔ 커스텀 */
+.mbtn{position:fixed;top:0;left:0;z-index:95;width:60px;height:60px;border:0;background:rgba(40,38,52,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;backdrop-filter:blur(4px)}
+.mbtn span{display:block;width:26px;height:3px;border-radius:1px;background:#fff}
+.mbtn:hover{background:rgba(70,66,92,.95)}
+.mback{position:fixed;inset:0;z-index:96;background:rgba(0,0,0,.55)}
+.mnav{position:fixed;top:0;left:0;bottom:0;z-index:97;width:280px;max-width:84vw;background:#222;overflow:auto;box-shadow:6px 0 24px rgba(0,0,0,.5)}
+.mnav[hidden],.mback[hidden]{display:none}
+.mnav .mx{position:absolute;top:0;left:280px;width:46px;height:46px;border:0;background:#333;cursor:pointer;display:none}
+.mnav .mx svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.mnav.open .mx{display:block;position:fixed;left:min(280px,84vw)}
+.mlogo{padding:34px 24px 26px;font-size:22px;font-weight:900;color:#fff;border-bottom:1px solid #333}
+.mlogo b{color:var(--acc)}
+.mnav a{display:flex;align-items:center;gap:14px;padding:22px 20px;border-bottom:1px solid #333;color:#9a9aa4;text-decoration:none;font-weight:800;font-size:15.5px;line-height:1.35}
+.mnav a:hover{background:#2c2c30;color:#fff}
+.mnav a.cur{background:#3a3a40;color:#fff}
+.mth{flex:none;width:52px;height:52px;border-radius:6px;background:#3b3b3f;display:grid;place-items:center;overflow:hidden}
+.mth img{width:34px;height:34px;filter:grayscale(1);opacity:.85}
+.mth svg{width:30px;height:30px;fill:none;stroke:#9a9aa4;stroke-width:1.8}
+.mnav a:hover .mth img,.mnav a.cur .mth img{filter:none;opacity:1}
+.mnav a:hover .mth svg,.mnav a.cur .mth svg{stroke:var(--hi)}
+.mtx small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#7d7d86}
+.mtx em{font-style:normal;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--acc);color:#111;font-size:10.5px;font-weight:900;vertical-align:1px}
+.mbtn .mn{position:absolute;top:6px;right:6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ff4d5e;color:#fff;font:900 11px/18px sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px rgba(40,38,52,.9);animation:mnp 1.6s ease-in-out infinite}
+@keyframes mnp{50%{transform:scale(1.18)}}
+.mbtn .mn.hide{display:none}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".9"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".9"/><circle cx="4.5" cy="12" r=".9"/><circle cx="4.5" cy="18" r=".9"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5V4.5A1.5 1.5 0 0 1 4.5 3H13.5A1.5 1.5 0 0 1 15 4.5V5"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h6M16 18h4"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="13" cy="18" r="2.2"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 19.5h16"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 17.2V6.5A2.5 2.5 0 0 1 7.5 4H19v16H7.8A2.8 2.8 0 0 1 5 17.2a2.8 2.8 0 0 1 2.8-2.7H19"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5 19.5 8 8.5 19zM13.5 7l3.5 3.5"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7.5" ry="3"/><path d="M4.5 7v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V7M4.5 12v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3.5l3 3-3 3M4 11V9.5a3 3 0 0 1 3-3h13M7 20.5l-3-3 3-3M20 13v1.5a3 3 0 0 1-3 3H4"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M12 16v4M8 20h8"/></symbol><symbol id="i-size" viewBox="0 0 24 24"><path d="M9 4H4v5M15 20h5v-5M4 4l6 6M20 20l-6-6"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2L3.5 8.3M3.5 3.5v4.8h4.8"/></symbol><symbol id="i-meso" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 15.5V8.8l3.7 4.3 3.7-4.3v6.7"/></symbol></defs></svg>
+<div class="mback" id="mBack" hidden></div>
+<nav class="mnav" id="mNav" aria-label="메뉴" hidden>
+  <button type="button" class="mx" id="mX" aria-label="메뉴 닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="mlogo">직업 룰렛 <b>현황판</b></div>
+  <a href="index.html" id="mHome"><span class="mth"><img src="img/leaf.png" alt=""></span><span class="mtx">직업 룰렛 현황판<small>메이플 직업 투표 · 기본</small></span></a>
+  <a href="custom.html" id="mCus"><span class="mth"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 13.5v7M13.5 17h7"/></svg></span><span class="mtx">커스텀 후원 집계 대시보드<em>BETA</em><small>내가 정한 항목으로 후원 집계</small></span></a>
+</nav>
 <section class="promo hide" id="promo"><div class="in">
   <a class="pb aw hide" id="pbAw" target="_blank" rel="noopener">
     <video class="vid" data-src="assets/banner-aran.mp4" data-poster="assets/banner-aran-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
@@ -325,7 +358,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
       </div>
   </a>
 </div></section>
-<header><div class="flow" aria-hidden="true"><i></i></div>
+<header><button type="button" class="mbtn" id="mBtn" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span><span></span><i class="mn" id="mNew">N</i></button><div class="flow" aria-hidden="true"><i></i></div>
   <div class="in">
     <div class="v2box" id="v2box">
       <div class="v2l">
@@ -460,7 +493,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
           <div class="row"><label class="k" for="rowOpacity">직업 칸 투명도</label><span class="hint" style="margin:0">투명</span><input type="range" id="rowOpacity" min="0" max="100" step="5" style="flex:1;min-width:120px;accent-color:var(--acc)"><span class="hint" style="margin:0">진하게</span><b id="rowOpacityV" style="width:46px;text-align:right"></b></div>
           <div class="row"><label class="k" for="txtBg">글씨 뒤 배경</label><span class="hint" style="margin:0">없음</span><input type="range" id="txtBg" min="0" max="100" step="5" style="flex:1;min-width:120px;accent-color:var(--acc)"><span class="hint" style="margin:0">진하게</span><b id="txtBgV" style="width:46px;text-align:right"></b></div>
           <div class="vh">판에 표시할 것</div>
-          <div class="row"><label class="k">직업 이름</label><div class="seg2" id="abbrSeg"><button type="button" data-ab="1">줄여 쓰기</button><button type="button" data-ab="0">원본으로</button></div><span class="hint" style="margin:0">데슬·엔버·나로 등</span></div>
+          <div class="row"><label class="k">직업 이름</label><div class="seg2" id="abbrSeg"><button type="button" data-ab="1">줄여 쓰기</button><button type="button" data-ab="0">원본으로</button></div><span class="hint" id="abbrHint" style="margin:0">데슬·엔버·나로 등</span></div>
           <div class="row"><label class="k">아래에 표시</label><label class="tg c"><input type="checkbox" id="showBanned"> <span>투표 불가</span></label><label class="tg c"><input type="checkbox" id="showLiked"> <span>선호 직업</span></label></div>
           <div class="row"><label class="k">그 외</label><label class="tg c"><input type="checkbox" id="showTotal"> <span>총 후원 금액</span></label><label class="tg c" title="오른쪽 아래 작은 제작 표시(Maple Job Roulette Board)와 왼쪽 아래 버전"><input type="checkbox" id="showCredit"> <span>제작·버전</span></label></div>
         </div>
@@ -471,6 +504,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
             <select class="f" id="curSel" style="max-width:160px"><option>원</option><option>치즈</option><option>별풍선</option><option value="_">직접 입력</option></select>
             <input type="text" id="curTxt" maxlength="6" placeholder="예: 포인트" style="max-width:140px"></div>
           <div class="row"><label class="k">표 금액</label><input class="f" type="number" id="unit" min="1" style="max-width:160px"><span id="curEcho"></span></div>
+          <p class="note" style="margin:-2px 0 10px">SOOP 별풍선은 1개를 100원(치즈)으로 환산해요. 단위가 별풍선이면 개수 그대로예요.</p>
           <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
           <label class="tg"><input type="checkbox" id="spOn"> 표 금액이 다른 직업이 있어요</label>
           <div class="sub-opts" id="spOpts">
@@ -483,7 +517,8 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
           <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
           <label class="tg"><input type="checkbox" id="mesoOn"> <svg class="i" aria-hidden="true"><use href="#i-meso"/></svg><span id="mesoLbl">메소 후원도 표로 받기</span></label>
           <div class="sub-opts" id="mesoOpts">
-            <div class="row"><label class="k" id="mesoUnitLbl">1표 메소</label><input class="f" type="number" id="mesoUnit" min="1" style="max-width:120px"> 억</div>
+            <div class="row"><label class="k" id="mesoUnitLbl">1표 메소</label><input class="f" type="number" id="mesoUnit" min="1" style="max-width:120px"><span id="mesoUTxt"> 억</span><input class="f" type="text" id="mesoU" maxlength="6" placeholder="단위" title="단위(예: 억, 만, 개)" style="max-width:80px;margin-left:6px" hidden></div>
+            <div class="row" id="mesoNmRow" hidden><label class="k">재화 이름</label><input class="f" type="text" id="mesoNm" maxlength="8" placeholder="재화" style="max-width:120px"></div>
           </div>
         </div>
 
@@ -614,7 +649,7 @@ const BANNERS={
 /* ================================================================================== */
 /* 현황판 setup.js의 DEF(기본 설정)와 똑같이 둘 것 (tools/check.py가 비교). 바로 시작하기 주소에 기본값과 다른 항목만 넣어 짧게 만들 때 씀 */
 const BOARD_DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",theme:{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"},opacity:100,rowOpacity:50,txtBg:50,grad:true,currency:"원",unit:2000,spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],
-  meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:["스트리머픽"]}};
+  meso:{on:false,unit:1,u:"억",nm:"메소"},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:["스트리머픽"]}};
 // 직업·스킨 목록과 기본 단풍잎은 현황판 파일(roulette-board.html의 board-data·board-config)에서 읽음 → loadBoard()
 let GROUPS=[],SHORT={},SKINS=[],LEAF="",BASE_G=[],BASE_S={};
 const disp=j=>SHORT[j]||j;
@@ -627,7 +662,7 @@ const SKIN_IC={"":'<rect x="3" y="4" width="18" height="16" rx="3" fill="#2c2840
 const todayPlus=n=>{const d=new Date(Date.now()+n*864e5);return d.toISOString().slice(0,10)};
 /* 기본 프로필(단풍잎) */
 const DEFAULT=()=>({v:1,title:"직업 룰렛 현황",sub:"원하는 직업에 투표!",avatarText:"룰",avatarImg:LEAF,theme:{...PRESETS[0][1]},opacity:100,rowOpacity:50,txtBg:50,grad:true,currency:"원",unit:2000,
-  spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],meso:{on:false,unit:1},reroll:{on:false,n:3,costs:[50000,100000,200000]},
+  spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],meso:{on:false,unit:1,u:"억",nm:"메소"},reroll:{on:false,n:3,costs:[50000,100000,200000]},
   dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",groups:null,abbr:null,bid:"",chz:null,soop:null,init:null,yt:null,cmd:{vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:["스트리머픽"]}});
 const KEY="mjrb.setup.v1";
 const merge=(base,o)=>{for(const k in o){if(o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k])&&base[k]&&typeof base[k]==="object")merge(base[k],o[k]);else if(k in base)base[k]=o[k];}return base;};
@@ -688,7 +723,7 @@ function fill(){
   $("unit").value=F.unit; document.querySelectorAll(".curE").forEach(e=>e.textContent=F.currency); $("curEcho").textContent=F.currency;
   $("spOn").checked=spG().some(g=>g.jobs.length)||!!F._spOpen; $("spOpts").classList.toggle("off",!$("spOn").checked); fillSp(); banChips();
   $("banCnt").textContent=[F.banned.length?`투표 불가 ${F.banned.length}개`:"투표 불가 없음",F.liked.length?`선호 ${F.liked.length}개`:"선호 없음"].join(" · ");
-  $("mesoOn").checked=F.meso.on;$("mesoOpts").classList.toggle("off",!F.meso.on);$("mesoUnit").value=F.meso.unit;
+  $("mesoOn").checked=F.meso.on;$("mesoOpts").classList.toggle("off",!F.meso.on);$("mesoUnit").value=F.meso.unit;$("mesoU").value=F.meso.u;$("mesoNm").value=F.meso.nm;$("mesoUTxt").textContent=" "+F.meso.u;
   $("rrOn").checked=F.reroll.on;$("rrOpts").classList.toggle("off",!F.reroll.on);$("rrN").value=F.reroll.n;
   $("rrCosts").innerHTML=Array.from({length:F.reroll.n},(_,i)=>`<div class="row"><label class="k">${i+1}회 금액</label><input type="number" data-rc="${i}" min="0" value="${F.reroll.costs[i]||0}" style="max-width:160px"> <span class="curE">${F.currency}</span></div>`).join("");
   $("ddOn").checked=F.dday.on;$("ddOpts").classList.toggle("off",!F.dday.on);$("ddDate").value=F.dday.date;$("ddLabel").value=F.dday.label;
@@ -746,6 +781,8 @@ $("banJobs").onclick=e=>{const b=e.target.closest("[data-j]");if(!b)return;const
     else if(F.liked.includes(j)) F.liked=F.liked.filter(x=>x!==j); else F.banned=[...F.banned,j];},true);};
 $("banClear").onclick=()=>upd(()=>{F.banned=[];F.liked=[];},true);
 $("mesoOn").onchange=e=>upd(()=>F.meso.on=e.target.checked,true);
+$("mesoU").onchange=e=>upd(()=>F.meso.u=e.target.value.trim().slice(0,6),true);
+$("mesoNm").onchange=e=>upd(()=>F.meso.nm=e.target.value.trim().slice(0,8)||"메소",true);
 $("mesoUnit").onchange=e=>upd(()=>F.meso.unit=Math.max(1,+e.target.value||1),true);
 $("rrOn").onchange=e=>upd(()=>F.reroll.on=e.target.checked,true);
 $("rrN").onchange=e=>upd(()=>F.reroll.n=+e.target.value,true);
@@ -960,7 +997,7 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
     show("chzModeRow",!!(c||so||yt));if(c||so||yt)$("chzMode").value=((c||so||yt).mode)==="queue"?"queue":"auto";};
   // 로그인 결과를 저장: 설정 불러오기(loadF)보다 먼저 끝날 수도 있어서 저장된 설정에도 직접 넣음
   const put=(key,v)=>{try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");s[key]=v;localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}F[key]=v;if(TEMPLATE)refresh();else chzRender();};
-  const mark=p=>{try{sessionStorage.setItem(PK,p);}catch(e){}};
+  const mark=p=>{try{sessionStorage.setItem(PK,p);window.CUSTOM_PAGE?sessionStorage.setItem("mjrb.ret","custom.html"):sessionStorage.removeItem("mjrb.ret");}catch(e){}}; // 로그인은 돌아오는 주소가 첫 화면 하나뿐이라, 커스텀에서 시작했으면 돌아와서 custom.html로 보냄(index.html 머리의 redir)
   // 동의: 체크 상태를 기억하고, 전문 보기는 펼치기/접기
   const NAMEW={chz:"채널명",soop:"방송국명",yt:"채널명"};
   const agreed=k=>{const m=!$(k+"Use").checked?"자동 집계를 쓰려면 자동 집계 이용 안내를 확인해 주세요.":!$(k+"Agree").checked?`자동 집계를 쓰려면 ${NAMEW[k]} 조회·보관에 동의해 주세요.`:"";
@@ -1083,13 +1120,15 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
   const ID_RX=/^[a-z0-9-]{1,12}$/;
   const show=()=>{card.style.display=window.CUSTOM_PAGE||/[?&]custom\b/.test(location.search)||(F.groups&&F.groups.length)?"":"none";};
   // 커스텀 모드면 페이지 제목·머리말·색을 직업 룰렛 대신 커스텀용으로
-  const M0=[$("mesoUnitLbl").textContent,$("featMeso").textContent,$("mesoLbl").textContent],T0=document.title,H0=$("heroH").innerHTML,L0=$("heroLead").innerHTML;
+  const M0=[$("mesoUnitLbl").textContent,$("featMeso").textContent,$("mesoLbl").textContent],AH0=$("abbrHint").textContent,T0=document.title,H0=$("heroH").innerHTML,L0=$("heroLead").innerHTML;
   const theme=()=>{const on=card.style.display!=="none";document.body.classList.toggle("cus",on);
     document.title=on?"커스텀 후원 집계 대시보드 — 방송용 (무료)":T0;
     $("heroH").innerHTML=on?'<span>커스텀</span> 후원 집계 대시보드':H0;
     $("featMeso").textContent=on?"재화별 투표":M0[1];
     $("mesoLbl").textContent=on?"다른 재화 후원도 표로 받기":M0[2];
     $("mesoUnitLbl").textContent=on?"1표 재화량":M0[0];
+    $("abbrHint").textContent=on?"적은 줄임말대로 표시":AH0;
+    $("mesoU").hidden=!on;$("mesoUTxt").hidden=on;$("mesoNmRow").hidden=!on;
     swap(sec);
     $("heroLead").innerHTML=on?"후원 금액과 채팅 명령으로 내가 정한 항목(아이템·메뉴·후보 무엇이든)의 표를 모아 방송 화면에 실시간으로 보여줘요. 항목을 적고, 파일 하나를 OBS나 프릭샷에 넣으면 끝.":L0;};
   // 커스텀이면 설정 영역 글자의 직업→항목, 메소→재화 (항목 이름이 든 칩·버튼·입력칸은 건드리지 않음)
@@ -1140,6 +1179,15 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
     say(`${r.groups.reduce((a,g)=>a+g[1].length,0)}개 항목을 적용했어요.`+(chg?" id를 바꿔서 이 판의 기존 표는 안 보여요.":""));};
   let first=true;const f0=fill;window.fill=function(){f0.apply(this,arguments);if(first&&F.groups&&F.groups.length){txt.value=toText();idI.value=F.bid||"";first=false;pv();}};
   show();theme();
+})();
+// 왼쪽 위 메뉴: 직업판(index.html) ↔ 커스텀 후원 집계 대시보드(custom.html, BETA)
+(function(){
+  const b=$("mBtn"),n=$("mNav"),k=$("mBack");
+  const set=o=>{n.hidden=k.hidden=!o;n.classList.toggle("open",o);b.setAttribute("aria-expanded",o);};
+  const NK="mjrb.menu.seen",nw=$("mNew");try{if(localStorage.getItem(NK))nw.classList.add("hide");}catch(e){}
+  b.onclick=()=>{set(true);nw.classList.add("hide");try{localStorage.setItem(NK,"1");}catch(e){}};k.onclick=$("mX").onclick=()=>set(false);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")set(false);});
+  $(window.CUSTOM_PAGE?"mCus":"mHome").classList.add("cur");
 })();
 </script>
 </body>
