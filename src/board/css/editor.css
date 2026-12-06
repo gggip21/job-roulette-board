@@ -175,3 +175,42 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
 .line.redoBar .redoB{padding:7px 9px;font-size:12.5px}
 .line.redoBar .redoB.on{background:var(--acc);color:var(--on-acc)}.line.redoBar .redoOk{flex:0 0 64px;padding:7px 4px;font-size:12.5px}.line.redoBar .redoOk:disabled{opacity:.35;cursor:default}
 .jg .chips.rc button .v.neg{color:#ff8b96}
+.chzI .nwB{margin:0 0 6px;padding:7px;border-radius:8px;background:rgba(var(--acc-rgb),.1);border:1px dashed var(--acc)}
+.chzI .nwT{font-size:12px;font-weight:800;color:var(--acc)}.chzI .nwT small{display:block;margin-top:1px;font-size:10.5px;font-weight:600;color:var(--sub)}
+.chzI .nwR{display:flex;gap:5px;margin-top:5px}.chzI .nwIn{flex:1;min-width:0;padding:6px 8px;border-radius:8px;border:1px solid #3d3a5a;background:#14121c;color:#f3f1f8;font:inherit;font-size:13px}
+.chzI .nwR .btn{flex:0 0 auto;padding:6px 12px;font-size:12px}
+.chzI .nwG{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.chzI .nwG button{padding:3px 8px;font-size:11.5px}
+.chzI .nwG button{font:inherit;font-size:11.5px;font-weight:700;border:1px solid #3d3a5a;background:#2a2844;color:var(--txt);border-radius:7px;cursor:pointer}.chzI .nwG button.on{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+
+.chzGuide{margin:10px 0;padding:11px 12px;border-radius:12px;background:rgba(var(--acc-rgb),.1);border:1px dashed var(--acc);font-size:12.5px;line-height:1.55}
+.chzGuide b:first-child{color:var(--acc);font-size:13px}.chzGuide p{margin:5px 0}.chzGuide .gUrl{margin-top:4px;word-break:break-all;color:var(--hi);font-weight:700;font-size:12px}
+.oCur{margin-left:6px;color:var(--sub);font-size:12px}
+.oJobs .g{margin:10px 0 4px;font-size:12px;font-weight:800;color:var(--sub)}.oJobs .chips{display:flex;flex-wrap:wrap;gap:4px}
+.oJobs button{font:inherit;font-size:12px;font-weight:700;border:1px solid #3d3a5a;background:#2a2844;color:var(--txt);border-radius:7px;padding:5px 8px;cursor:pointer}
+.oJobs button i{font-style:normal;font-size:10px;margin-left:4px;opacity:.9}
+.oJobs button.b{border-color:#ff8b96;color:#ff8b96;background:rgba(255,139,150,.12);text-decoration:line-through}
+.oJobs button.l{border-color:var(--acc);background:var(--acc);color:var(--on-acc)}
+
+.chzRe{margin-left:auto}
+
+.pli{width:20px;height:20px;flex:none;display:block}.chzP2 .ph{gap:6px}.chzGuide .gIc{display:flex;gap:6px;margin-bottom:5px}.chzGuide p{margin:0}
+.oDd{flex-wrap:wrap;gap:5px}.oDd b{min-width:92px;text-align:center;color:var(--hi);font-size:13px}.oDd .btn{padding:5px 9px}
+.oDd .btn{white-space:nowrap;padding:5px 7px;flex:0 0 auto}.oDd b{min-width:78px;flex:0 0 auto;white-space:nowrap}.oDd label{flex:0 0 auto;width:auto;margin-right:2px}
+
+.oSp{position:relative;display:inline-flex;align-items:center;flex:1;max-width:190px}.oSp input{width:100%;padding-right:62px;-moz-appearance:textfield}.oSp input::-webkit-outer-spin-button,.oSp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.oPm{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:none;gap:3px}.oSp:hover .oPm,.oSp:focus-within .oPm{display:flex}.oPm .btn{padding:2px 8px;min-width:26px;line-height:1.2}
+
+.oRc{flex-wrap:wrap;gap:6px}.oRc label{flex:0 0 auto}.oRc input{flex:1 1 90px;min-width:90px;max-width:none;width:auto;margin:0;-moz-appearance:textfield}.oRc input::-webkit-outer-spin-button,.oRc input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+.oSeg{display:flex;flex:1;gap:4px}.oSeg button{flex:1;font:inherit;font-size:13px;font-weight:800;padding:8px 0;border:1px solid #3d3a5a;background:#2a2844;color:var(--sub);border-radius:9px;cursor:pointer}.oSeg button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+
+.oBar{position:sticky;bottom:-14px;z-index:2;margin:12px -14px 0;padding:10px 14px 6px;background:#1d1b2a;border-top:1px solid var(--line);box-shadow:0 -10px 18px -8px rgba(0,0,0,.55)}.oBar .amtTip:empty{display:none}
+
+.etabs button{white-space:nowrap;min-width:0;padding:8px 2px;font-size:13px}.oSp{min-width:150px}.oSp input{padding-right:10px}.oSp:hover input,.oSp input:focus{padding-right:64px}
+
+.oTabs{display:flex;gap:4px;margin:0 0 6px}.oTabs button{flex:1;font:inherit;font-size:12.5px;font-weight:800;white-space:nowrap;padding:7px 2px;border:1px solid #3d3a5a;background:#2a2844;color:var(--sub);border-radius:8px;cursor:pointer}.oTabs button.on{background:rgba(var(--acc-rgb),.18);border-color:var(--acc);color:var(--acc)}
+
+.oLg{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}.oLg svg{flex:none}#oJobsTip b{color:var(--txt)}
+
+#oCurT,#oMsU,#oMsUt,#oMsNm,#oSpU{flex:1;min-width:0;max-width:200px}.oSpT{margin:6px 0}.oSpT button{font-size:12px;padding:6px 0}.oJobs button i{font-style:normal}
+.oTg button[data-v="0"].on{background:#3d3a5a;border-color:#5a5680;color:var(--txt)}

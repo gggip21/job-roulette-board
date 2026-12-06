@@ -45,7 +45,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.10.0",BOARD_BUILD=66;
+var BOARD_VER="2.11.0",BOARD_BUILD=67;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -1074,6 +1074,45 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
 .line.redoBar .redoB{padding:7px 9px;font-size:12.5px}
 .line.redoBar .redoB.on{background:var(--acc);color:var(--on-acc)}.line.redoBar .redoOk{flex:0 0 64px;padding:7px 4px;font-size:12.5px}.line.redoBar .redoOk:disabled{opacity:.35;cursor:default}
 .jg .chips.rc button .v.neg{color:#ff8b96}
+.chzI .nwB{margin:0 0 6px;padding:7px;border-radius:8px;background:rgba(var(--acc-rgb),.1);border:1px dashed var(--acc)}
+.chzI .nwT{font-size:12px;font-weight:800;color:var(--acc)}.chzI .nwT small{display:block;margin-top:1px;font-size:10.5px;font-weight:600;color:var(--sub)}
+.chzI .nwR{display:flex;gap:5px;margin-top:5px}.chzI .nwIn{flex:1;min-width:0;padding:6px 8px;border-radius:8px;border:1px solid #3d3a5a;background:#14121c;color:#f3f1f8;font:inherit;font-size:13px}
+.chzI .nwR .btn{flex:0 0 auto;padding:6px 12px;font-size:12px}
+.chzI .nwG{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.chzI .nwG button{padding:3px 8px;font-size:11.5px}
+.chzI .nwG button{font:inherit;font-size:11.5px;font-weight:700;border:1px solid #3d3a5a;background:#2a2844;color:var(--txt);border-radius:7px;cursor:pointer}.chzI .nwG button.on{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+
+.chzGuide{margin:10px 0;padding:11px 12px;border-radius:12px;background:rgba(var(--acc-rgb),.1);border:1px dashed var(--acc);font-size:12.5px;line-height:1.55}
+.chzGuide b:first-child{color:var(--acc);font-size:13px}.chzGuide p{margin:5px 0}.chzGuide .gUrl{margin-top:4px;word-break:break-all;color:var(--hi);font-weight:700;font-size:12px}
+.oCur{margin-left:6px;color:var(--sub);font-size:12px}
+.oJobs .g{margin:10px 0 4px;font-size:12px;font-weight:800;color:var(--sub)}.oJobs .chips{display:flex;flex-wrap:wrap;gap:4px}
+.oJobs button{font:inherit;font-size:12px;font-weight:700;border:1px solid #3d3a5a;background:#2a2844;color:var(--txt);border-radius:7px;padding:5px 8px;cursor:pointer}
+.oJobs button i{font-style:normal;font-size:10px;margin-left:4px;opacity:.9}
+.oJobs button.b{border-color:#ff8b96;color:#ff8b96;background:rgba(255,139,150,.12);text-decoration:line-through}
+.oJobs button.l{border-color:var(--acc);background:var(--acc);color:var(--on-acc)}
+
+.chzRe{margin-left:auto}
+
+.pli{width:20px;height:20px;flex:none;display:block}.chzP2 .ph{gap:6px}.chzGuide .gIc{display:flex;gap:6px;margin-bottom:5px}.chzGuide p{margin:0}
+.oDd{flex-wrap:wrap;gap:5px}.oDd b{min-width:92px;text-align:center;color:var(--hi);font-size:13px}.oDd .btn{padding:5px 9px}
+.oDd .btn{white-space:nowrap;padding:5px 7px;flex:0 0 auto}.oDd b{min-width:78px;flex:0 0 auto;white-space:nowrap}.oDd label{flex:0 0 auto;width:auto;margin-right:2px}
+
+.oSp{position:relative;display:inline-flex;align-items:center;flex:1;max-width:190px}.oSp input{width:100%;padding-right:62px;-moz-appearance:textfield}.oSp input::-webkit-outer-spin-button,.oSp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.oPm{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:none;gap:3px}.oSp:hover .oPm,.oSp:focus-within .oPm{display:flex}.oPm .btn{padding:2px 8px;min-width:26px;line-height:1.2}
+
+.oRc{flex-wrap:wrap;gap:6px}.oRc label{flex:0 0 auto}.oRc input{flex:1 1 90px;min-width:90px;max-width:none;width:auto;margin:0;-moz-appearance:textfield}.oRc input::-webkit-outer-spin-button,.oRc input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+.oSeg{display:flex;flex:1;gap:4px}.oSeg button{flex:1;font:inherit;font-size:13px;font-weight:800;padding:8px 0;border:1px solid #3d3a5a;background:#2a2844;color:var(--sub);border-radius:9px;cursor:pointer}.oSeg button.on{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+
+.oBar{position:sticky;bottom:-14px;z-index:2;margin:12px -14px 0;padding:10px 14px 6px;background:#1d1b2a;border-top:1px solid var(--line);box-shadow:0 -10px 18px -8px rgba(0,0,0,.55)}.oBar .amtTip:empty{display:none}
+
+.etabs button{white-space:nowrap;min-width:0;padding:8px 2px;font-size:13px}.oSp{min-width:150px}.oSp input{padding-right:10px}.oSp:hover input,.oSp input:focus{padding-right:64px}
+
+.oTabs{display:flex;gap:4px;margin:0 0 6px}.oTabs button{flex:1;font:inherit;font-size:12.5px;font-weight:800;white-space:nowrap;padding:7px 2px;border:1px solid #3d3a5a;background:#2a2844;color:var(--sub);border-radius:8px;cursor:pointer}.oTabs button.on{background:rgba(var(--acc-rgb),.18);border-color:var(--acc);color:var(--acc)}
+
+.oLg{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}.oLg svg{flex:none}#oJobsTip b{color:var(--txt)}
+
+#oCurT,#oMsU,#oMsUt,#oMsNm,#oSpU{flex:1;min-width:0;max-width:200px}.oSpT{margin:6px 0}.oSpT button{font-size:12px;padding:6px 0}.oJobs button i{font-style:normal}
+.oTg button[data-v="0"].on{background:#3d3a5a;border-color:#5a5680;color:var(--txt)}
 </style>
 </head>
 <body>
@@ -1118,8 +1157,9 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
   <div class="upd hide" id="upd"></div>
   <div class="draw"><div class="dbar"><div class="dcol"><button class="btn y" id="drawBtn"></button><div class="dcap" id="drawCap"></div></div><div class="dcol dr"><button class="btn g" id="pinOpen">핀볼 텍스트 복사</button><div class="dcap">필요할 때 누르세요</div></div></div><div class="amtTip" id="drawTip"></div></div>
   <div class="evLine hide" id="evLine"></div>
-  <div class="etabs" id="etabs"><button data-tab="auto" id="tabAuto" class="hide">자동<span class="chzN hide" id="chzBadge"></span></button><button data-tab="in" class="on">후원 입력</button><button data-tab="view">화면</button><button data-tab="look">꾸미기</button></div>
+  <div class="etabs" id="etabs"><button data-tab="auto" id="tabAuto" class="hide">자동<span class="chzN hide" id="chzBadge"></span></button><button data-tab="in" class="on">후원 입력</button><button data-tab="view">화면</button><button data-tab="look">꾸미기</button><button data-tab="set" id="tabSet">설정</button></div>
   <div class="tab hide" data-tab="auto">
+  <div class="chzGuide hide" id="chzGuide"><div class="gIc" id="chzIcs"></div><p>설정 페이지에서 연결하고 <b>새 주소를 받아</b> 넣으면 돼요. 표는 그대로예요.</p><div class="gUrl" id="chzSite"></div></div>
   <div class="chz hide" id="chzBox"><div class="chzH"><b id="chzTitle">후원 자동 집계</b><span class="chzB"><button class="btn s" id="chzTest" title="가짜 후원을 하나 받아 봐요(눌러 볼 때마다 다른 예시). 반영된 표는 마지막 입력 취소로 되돌려요">테스트</button></span></div><div class="line seg" id="chzMode"><button data-m="auto">자동 적용 <small>(예외면 확인)</small></button><button data-m="queue">확인 후 적용</button></div><div class="chzC" id="chzCmd"></div><div id="chzQ"></div></div>
   </div>
   <div class="tab" data-tab="in">
@@ -1163,6 +1203,39 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
   <div class="tip">버전 <b id="verNow"></b></div>
   </div>
   </div>
+  <div class="tab hide vt" data-tab="set">
+  <div class="amtTip">값을 바꾼 뒤 맨 아래 <b>적용</b>을 누르면 판이 새로 고침돼요. 표는 그대로예요.</div>
+  <div class="oTabs" id="oTabs"><button data-s="rule" class="on">후원 규칙</button><button data-s="ban">밴 · 선호</button><button data-s="rr">리롤 · 디데이</button></div>
+  <div class="oPane" data-s="rule">
+  <div class="vh first">1표 금액</div>
+  <div class="line"><label for="oUnit">1표</label><span class="oSp"><input id="oUnit" type="number" min="1" step="100"><span class="oPm"><button type="button" class="btn s st" id="oUnitDec" aria-label="100 줄이기">−</button><button type="button" class="btn s st" id="oUnitInc" aria-label="100 늘리기">+</button></span></span><span class="oCur" id="oCur"></span></div>
+  <div class="vh">후원 단위</div>
+  <div class="line"><label>단위</label><div class="oSeg" id="oCurB"><button data-c="원">원</button><button data-c="치즈">치즈</button><button data-c="별풍선">별풍선</button></div></div>
+  <div class="line"><label for="oCurT">직접 입력</label><input id="oCurT" type="text" maxlength="6" placeholder="예: 포인트" spellcheck="false"></div>
+  <div class="amtTip">한글이 안 쳐지면 다른 곳에서 복사해 붙여 넣어요.</div>
+  <div class="vh" id="oSpH">표 금액이 다른 항목</div>
+  <div class="line"><label>다른 금액 그룹</label><div class="oSeg oTg" data-for="oSpOn"><button type="button" data-v="0">끄기</button><button type="button" data-v="1">켜기</button></div><input id="oSpOn" type="checkbox" hidden></div>
+  <div id="oSpBox"><div class="oSeg oSpT" id="oSpTabs"></div><div class="line"><label for="oSpU">이 그룹 1표</label><input id="oSpU" type="number" min="1" inputmode="numeric"><button class="btn s" id="oSpDel" type="button">그룹 삭제</button></div><div class="oJobs" id="oSpJobs"></div></div>
+  <div class="vh" id="oMsH">재화 후원</div>
+  <div class="line"><label>재화 후원</label><div class="oSeg oTg" data-for="oMsOn"><button type="button" data-v="0">끄기</button><button type="button" data-v="1">켜기</button></div><input id="oMsOn" type="checkbox" hidden></div>
+  <div id="oMsBox"><div class="line"><label for="oMsU">1표 재화량</label><input id="oMsU" type="number" min="1" inputmode="numeric"></div><div class="line"><label for="oMsUt">단위 글자</label><input id="oMsUt" type="text" maxlength="6" placeholder="예: 억" spellcheck="false"></div><div class="line"><label for="oMsNm">재화 이름</label><input id="oMsNm" type="text" maxlength="8" placeholder="예: 메소" spellcheck="false"></div></div>
+  </div>
+  <div class="oPane hide" data-s="ban">
+  <div class="vh first" id="oJobsH">투표 불가 · 선호</div>
+  <div class="amtTip" id="oJobsTip">누를 때마다 보통 → 투표 불가 → 선호로 바뀌어요.</div>
+  <div class="oJobs" id="oJobs"></div>
+  </div>
+  <div class="oPane hide" data-s="rr">
+  <div class="vh first">리롤</div>
+  <div class="line"><label>리롤 받기</label><div class="oSeg oTg" data-for="oRrOn"><button type="button" data-v="0">끄기</button><button type="button" data-v="1">켜기</button></div><input id="oRrOn" type="checkbox" hidden></div>
+  <div id="oRrBox"><div class="line"><label>횟수</label><div class="oSeg" id="oRrN"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button></div></div><div class="line oRc"><label>모금 금액</label><input id="oRc0" type="number" min="0" inputmode="numeric"><input id="oRc1" type="number" min="0" inputmode="numeric"><input id="oRc2" type="number" min="0" inputmode="numeric"></div></div>
+  <div class="vh">디데이</div>
+  <div class="line"><label>디데이 표시</label><div class="oSeg oTg" data-for="oDdOn"><button type="button" data-v="0">끄기</button><button type="button" data-v="1">켜기</button></div><input id="oDdOn" type="checkbox" hidden></div>
+  <div class="line oDd" id="oDdRow"><label>마감일</label><button class="btn s" data-dd="-7">−7</button><button class="btn s" data-dd="-1">−1</button><b id="oDdTxt"></b><button class="btn s" data-dd="1">+1</button><button class="btn s" data-dd="7">+7</button><button class="btn s" data-dd="0" title="오늘로 맞춰요">오늘</button></div>
+  </div>
+  <div class="amtTip">이름·제목·연결(로그인)·프로필 그림·표 금액이 다른 항목은 설정 페이지에서 바꿔요.</div>
+  <div class="oBar"><div class="line"><button class="btn s" id="oCancel">되돌리기</button><button class="btn y" id="oApply" style="flex:1">적용</button></div><div class="amtTip" id="oMsg"></div></div>
+  </div>
   <div class="tab hide vt" data-tab="look">
   <div class="amtTip hide" id="evTip"><b>크리스마스 이벤트 스킨</b>을 끄려면 아래 스킨을 <b>기본</b>(또는 다른 스킨)으로 바꾸세요.</div>
   <div class="vh first">스킨</div>
@@ -1205,12 +1278,26 @@ const CUSTOM=CG.length>0&&new Set(CG.flatMap(g=>g[1])).size===CG.flatMap(g=>g[1]
 const GROUPS_ALL=CUSTOM?CG:BD.groups;
 // 판 id(설정 bid): 커스텀 판은 표 기록·자동 집계 연결을 id별로 따로 저장. 없거나 규칙(영문 소문자·숫자·-, 12자)에 안 맞으면 "custom"(직업판 기본 키는 쓰지 않음)
 const BID=CUSTOM?(/^[a-z0-9-]{1,12}$/.test(String(CFG.bid||""))?CFG.bid:"custom"):"",KSUF=BID?"."+BID:"";
+const KEY="mapleJobRouletteBoard.v1"+KSUF;
+let S={data:{},meso:{},log:[],rr:[false,false,false]};
+if(!PREVIEW&&!SIM){try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}}
+// 추첨 모드: 편집창 맨 위 "집계 완료 · 추첨 시작"을 누르면 켜짐(리롤 칸이 판에 나오고 눌러서 사용 처리). 예전 파일에서 이미 쓴 리롤이 있으면 켜진 상태로 이어감
+if(!Array.isArray(S.rr)) S.rr=[false,false,false];
+if(typeof S.draw!=="boolean") S.draw=S.rr.some(Boolean);
+const save=()=>{if(PREVIEW||SIM)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// 편집창 "설정" 탭에서 바꾼 값(S.ov): 설정 파일 값 대신 씀. 설정 페이지에서 받은 새 파일에서 이 항목들의 값이 달라지면(base가 달라지면) 파일 값이 이김
+const OVK=["unit","banned","liked","reroll","dday","currency","spJobs","spUnit","spMore","meso"];
+const OVB=JSON.stringify(OVK.map(k=>CFG[k])); // 파일(바꾸기 전) 값의 모양. 두 번째 적용부터는 CFG가 이미 덮어쓴 값이라 이 값을 써야 함
+if(S.ov&&(!S.ov.v||typeof S.ov.v!=="object"||S.ov.base!==OVB))delete S.ov;
+if(S.ov)OVK.forEach(k=>{if(S.ov.v[k]!==undefined)CFG[k]=S.ov.v[k];});
 const JOBS=GROUPS_ALL.flatMap(g=>g[1]);
+const WD=CUSTOM?"항목":"직업"; // 판 화면 문구의 "직업"(커스텀 판은 항목)
+const EXA=()=>CUSTOM&&JOBS.length>1?`${JOBS[0]}*6,${JOBS[1]}*4`:"아란*6,에반*4";
 const EX0=(CFG.banned||[]).filter(j=>JOBS.includes(j));
 const LK0=[...new Set(Array.isArray(CFG.liked)?CFG.liked:[])].filter(j=>JOBS.includes(j)&&!EX0.includes(j));
 // 설정 페이지 미리보기: 아직 고른 직업이 없으면 어디에 나오는지 보이도록 예시 이름을 넣음(저장 파일에는 없음)
 const DEMO_EX=!!(CFG._preview&&CFG._demo&&CFG._demoEx!==false&&!EX0.length&&!LK0.length),DEMO_LK=DEMO_EX; // 투표 불가·선호 중 하나라도 고르면 예시는 모두 사라짐(설정 페이지가 "처음 설정으로" 전까지 다시 안 띄움)
-const EX=DEMO_EX?["투표 불가 직업","투표 불가 직업"]:EX0, LK=DEMO_LK?["선호 직업","선호 직업"]:LK0;
+const EX=DEMO_EX?["투표 불가 "+WD,"투표 불가 "+WD]:EX0, LK=DEMO_LK?["선호 "+WD,"선호 "+WD]:LK0;
 const LKROW=DEMO_LK?(CUSTOM?JOBS.slice(0,2):["에반","카데나"]):LK; // 순위 줄의 하트(미리보기 예시는 예시 표가 있는 직업 두 개)
 // 표 금액이 다른 직업: 첫 그룹은 spJobs·spUnit, 나머지 그룹은 spMore. 한 직업이 여러 그룹에 있으면 앞 그룹
 const SPG=[],SP_U={};
@@ -1250,13 +1337,20 @@ const OP=(v=>Number.isFinite(v)?Math.min(100,Math.max(0,v)):100)(+CFG.opacity);
 const setOp=v=>{document.documentElement.style.setProperty("--bg-a",v/100);document.getElementById("board").classList.toggle("see",v<90);};
 document.getElementById("board").classList.toggle("solid",CFG.grad===false);
 
-const KEY="mapleJobRouletteBoard.v1"+KSUF;
-let S={data:{},meso:{},log:[],rr:[false,false,false]};
-if(!PREVIEW&&!SIM){try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}}
-// 추첨 모드: 편집창 맨 위 "집계 완료 · 추첨 시작"을 누르면 켜짐(리롤 칸이 판에 나오고 눌러서 사용 처리). 예전 파일에서 이미 쓴 리롤이 있으면 켜진 상태로 이어감
-if(!Array.isArray(S.rr)) S.rr=[false,false,false];
-if(typeof S.draw!=="boolean") S.draw=S.rr.some(Boolean);
-const save=()=>{if(PREVIEW||SIM)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// 편집창에서 추가한 항목(커스텀 판 전용): S.xi={g:[[그룹,[이름…]]…],ab:{이름:줄임말},al:{다른 표기:이름}}. 설정 파일 목록 뒤에 끼워 넣음(같은 이름이 파일에 이미 있으면 무시). 목록 배열을 직접 늘려서 다시 불러오지 않아도 바로 쓰임
+if(CUSTOM){ // 판 뼈대(page.html)의 고정 문구: 직업 → 항목
+  const sw=(q,f)=>{const e=document.querySelector(q);if(!e)return;const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())n.nodeValue=f(n.nodeValue);};
+  const r=t=>t.replace(/직업/g,"항목");
+  ["#lkBox .sec","#exBox .sec","#sBanPageBox span",'label[for="sRowOp"]',"#sAbbrSeg span","#sLkBox"].forEach(q=>sw(q,r));
+  const ab=document.getElementById("sAbbrSeg");if(ab)ab.title="긴 이름을 줄임말로 보여요 (편집창 버튼·추첨용 텍스트는 그대로)";
+  document.title=document.title.replace("메이플 직업 룰렛 현황판","커스텀 후원 집계 현황판");
+}
+const XI_MAX=80;
+function xiPut(g,name,ab){if(!CUSTOM||!name||JOBS.includes(name)||JOBS.length>=XI_MAX)return false;
+  let a=GROUPS_ALL.find(x=>x[0]===g);if(!a){a=[g,[]];GROUPS_ALL.push(a);}a[1].push(name);
+  let b=GROUPS.find(x=>x[0]===g);if(!b){b=[g,[]];GROUPS.push(b);}b[1].push(name);
+  JOBS.push(name);if(ab&&ab!==name)ABBR[name]=ab;return true;}
+if(CUSTOM&&S.xi&&typeof S.xi==="object"&&Array.isArray(S.xi.g))S.xi.g.forEach(e=>{if(!Array.isArray(e)||!Array.isArray(e[1]))return;const g=String(e[0]||"항목").slice(0,20);e[1].forEach(n=>{n=String(n||"").trim().slice(0,20);xiPut(g,n,S.xi.ab&&S.xi.ab[n]);});});
 // 편집창에서 바꾼 투명도·투표 불가 표시. 설정 페이지에서 그 값을 바꿔 새로 저장하면(base가 달라지면) 새 파일 값을 씀
 const clamp100=(v,d)=>Number.isFinite(+v)&&v!==null&&v!==""?Math.min(100,Math.max(0,+v)):d;
 const ROWOP=clamp100(CFG.rowOpacity,50),TXB=clamp100(CFG.txtBg,50); // 직업 칸 배경 진하기 / 글씨 뒤 배경 진하기 (설정 페이지·편집창 화면 탭). 기본은 둘 다 50
@@ -1411,8 +1505,8 @@ function decFlash(job,amt,kind){
 }
 function add(job,amt,silent,kind){
   kind=kind||"c"; amt=Math.round(+amt||0); if(!job||!amt) return;
-  if(amt>0&&EX.includes(job)) return toast(`${disp(job)}는 투표 불가 직업`,1);
-  if(amt>0&&!JOBS.includes(job)&&job!==PICK) return toast(`'${job}' 직업을 못 찾았어요`,1);
+  if(amt>0&&EX.includes(job)) return toast(`${disp(job)}는 투표 불가 ${WD}`,1);
+  if(amt>0&&!JOBS.includes(job)&&job!==PICK) return toast(`'${job}' ${WD}을 못 찾았어요`,1);
   const fxAllow=!noFx&&!PREVIEW&&(amt>0||(amt<0&&!!addSrc)); // 연출: 들어오는 표, 그리고 자동 후원이 빼는 표(감소)
   if(!fxPos&&fxAllow){fxPos={};sorted(true).forEach((x,i)=>fxPos[x[0]]=i);} // 연출이 끝날 때까지 지금 순서를 고정(동점 순서까지)
   if(typeof redoStack!=="undefined"&&redoStack.length&&amt>0)redoStack=[]; // 새 입력이 들어오면 다시 입력할 것은 비움
@@ -1474,7 +1568,7 @@ const targets=()=>ract?(rpicked?[rpicked]:[]):multi?[...msel]:picked?[picked]:[]
 const selOn=j=>multi?msel.has(j):j===picked;
 function addMany(js,amtOf,kind){
   if(js.length===1)add(js[0],amtOf(js[0]),false,kind);
-  else{addGrp="g"+Date.now();let n=0;js.forEach(j=>{const a=amtOf(j);if(a){add(j,a,true,kind);n++;}});addGrp=null;if(n)toast(`${n}개 직업에 입력했어요`);}
+  else{addGrp="g"+Date.now();let n=0;js.forEach(j=>{const a=amtOf(j);if(a){add(j,a,true,kind);n++;}});addGrp=null;if(n)toast(`${n}개 ${WD}에 입력했어요`);}
   if(multi){multi=false;allLock=false;msel=new Set();render();} // 여러 개 고르기·모두 선택 모두 한 번 수행하면 선택과 모드가 함께 풀림
 }
 
@@ -1507,19 +1601,19 @@ function render(flash){
   $("votes").textContent=fmt(votes)+"표";
   const T=curShow("total"), sumRow=(c,k,v,t)=>`<span class="k ${c}">${esc(k)}</span><span class="v ${c}">${fmt(v)}표</span>${T?`<span>${t}</span>`:""}`;
   $("sum").classList.toggle("amt3",T);
-  $("sum").innerHTML=!T&&!MESO?`<span>참여 직업</span><span class="v">${arr.filter(x=>x[1]>0).length}개</span>`:sumRow("","후원",arr.reduce((n,x)=>n+cV(x[0]),0),fmt(total)+CUR)+(MESO?sumRow("m",MNM,arr.reduce((n,x)=>n+mV(x[0]),0),fmt(mesoTotal)+MUN):"");
+  $("sum").innerHTML=!T&&!MESO?`<span>참여 ${WD}</span><span class="v">${arr.filter(x=>x[1]>0).length}개</span>`:sumRow("","후원",arr.reduce((n,x)=>n+cV(x[0]),0),fmt(total)+CUR)+(MESO?sumRow("m",MNM,arr.reduce((n,x)=>n+mV(x[0]),0),fmt(mesoTotal)+MUN):"");
   const off=page*top, more=opt("only")?arr.slice(top-1):[], moreN=more.filter(x=>x[1]>0).length, hasMore=opt("only")&&arr.slice(top).some(x=>x[1]>0), moreV=more.reduce((n,x)=>n+x[1],0), shown=hasMore?arr.slice(0,top-1):arr.slice(off,off+top), rows=Math.ceil(top/2), isBan=banPage()&&page===pages()-1;
   $("list").style.setProperty("--rows",rows); $("list").style.height=Math.max(rows*42+(rows-1)*5,banPage()?30+Math.ceil(EX.length/3)*35:0)+"px";
   $("list").classList.toggle("banpage",!!isBan);
-  if(isBan) $("list").innerHTML=`<div class="bhead">${BAN} 투표 불가 직업 <small>이 직업들은 투표할 수 없어요</small></div>`+EX.map(j=>`<div class="brow ban"><span>${BAN}${disp(j)}</span></div>`).join("");
+  if(isBan) $("list").innerHTML=`<div class="bhead">${BAN} 투표 불가 ${WD} <small>이 ${WD}들은 투표할 수 없어요</small></div>`+EX.map(j=>`<div class="brow ban"><span>${BAN}${disp(j)}</span></div>`).join("");
   else $("list").innerHTML=shown.length?shown.map(([j,vt],k)=>{const rk=frozen&&frozenR[j]?frozenR[j]:rankOf(arr,off+k),pct=votes?(vt/votes*100).toFixed(1):"0.0";
     return `<div class="row${rk===1&&vt?" first":""}${j===flash?" flash":""}${j===hovJ?" hv":""}" data-j="${j}"><div class="bar" style="width:${vt/max*100}%"></div>
       <div class="rank">${rk}</div><div class="name">${disp(j)}${LKROW.includes(j)?HEART:""}</div>
       <div class="val"><span class="c">${fmt(j in fxHold?fxHold[j]:vt)}표</span><span class="hbw"><button class="hb" data-hj="${j}" data-hd="-1" title="1표 빼기">−</button><button class="hb" data-hj="${j}" data-hd="1" title="1표 더하기">+</button></span><span class="p">${pct}%</span></div></div>`;}).join("")+(hasMore?`<div class="row more"><div class="rank">…</div><div class="name">외 ${moreN}개</div><div class="val"><span class="p">${votes?(moreV/votes*100).toFixed(1):"0.0"}%</span></div></div>`:"")
-    :`<div class="empty">아직 투표가 없어요<br><b>${fmt(UNIT)}${esc(CUR)}</b>${MESO?` 또는 <b>${fmt(MU)}${esc(MUN)} ${esc(MNM)}</b>`:""} 후원 + 원하는 직업으로 참여!<button class="eAdd" data-open="1" title="편집창 열기 (E)" aria-label="편집창 열기">+</button></div>`;
+    :`<div class="empty">아직 투표가 없어요<br><b>${fmt(UNIT)}${esc(CUR)}</b>${MESO?` 또는 <b>${fmt(MU)}${esc(MUN)} ${esc(MNM)}</b>`:""} 후원 + 원하는 ${WD}으로 참여!<button class="eAdd" data-open="1" title="편집창 열기 (E)" aria-label="편집창 열기">+</button></div>`;
   const P=pages();
   $("pager").innerHTML=(P>1?Array.from({length:P},(_,i)=>`<i class="${i===page?"on":""}"></i>`).join(""):"")+
-    `<span>${isBan?"투표 불가 직업":arr.length?`${rankOf(arr,off)}~${rankOf(arr,hasMore?top-2:Math.min(off+top,arr.length)-1)}위 / ${arr.length}개 직업`:"투표 현황"}</span>`;
+    `<span>${isBan?"투표 불가 "+WD:arr.length?`${rankOf(arr,off)}~${rankOf(arr,hasMore?top-2:Math.min(off+top,arr.length)-1)}위 / ${arr.length}개 ${WD}`:"투표 현황"}</span>`;
   $("rr").style.setProperty("--rrn",RRN);$("rr").style.setProperty("--rrw",RRN>=3?"1fr":RRN===2?"calc((100% - 12px)/3)":"calc((100% - 6px)/2)");
   const rrGot=S.draw&&nextI>=0?Math.max(0,+S.rrAmt||0):0,rrCost=nextI>=0?Math.max(0,+CFG.reroll.costs[nextI]||0):0;
   $("rr").innerHTML=rrA.map((u,i)=>`<div class="${u?"used":(i===nextI?"next":"")}${i===popI?" pop":""}">${i===nextI&&rrGot?`<i class="fill" style="width:${rrCost?Math.min(100,rrGot/rrCost*100):0}%"></i>`:""}<div class="n">${i+1}회${i===nextI&&rrGot?`<span class="got"> · ${fmt(rrGot)} 모임</span>`:""}</div><div class="a">${fmt(CFG.reroll.costs[i]||0)}${esc(CUR)}</div></div>`).join("");
@@ -1542,7 +1636,7 @@ function render(flash){
     $("redoBar").innerHTML=(rs>show?`<span class="redoMore">… ${rs-show}</span>`:"")+Array.from({length:show},(_,k)=>{const i=rs-show+k;return `<span class="redoBox"><button class="btn s redoB" data-rd="${i}" data-tip="누르면 이 입력을 다시 넣어요"><svg class="i flip" aria-hidden="true"><use href="#i-undo"/></svg><span class="redoTxt">${esc(entrySummary(redoStack[i],1,true))}</span></button></span>`;}).join("")+`<button class="btn y redoOk" id="redoOk" data-tip="되돌리기를 확정하고 이 창을 닫아요">확인</button>`;} // 취소한 입력이 한 줄 칩으로 쌓임(최근 것이 맨 오른쪽)
   // 직업 버튼: 맨 위에 최근 입력한 직업(최신순, 지금 표가 있는 직업만) → 그 아래 직업군별 전체
   const jb=j=>{const vt=vOf(j);return `<button data-pick="${j}" class="${selOn(j)?"on":""}">${full(j)}${LK.includes(j)?HEART:""}${vt?`<span class="v">${vt}</span>`:""}</button>`};
-  const pkv=vOf(PICK),pkC=`<div class="g pk">스트리머 픽 <small>"원하는 직업" 후원을 모아 두는 칸</small></div><div class="chips pk"><button data-pick="${PICK}" class="pkb${picked===PICK?" on":""}">스트리머 픽${pkv?`<span class="v">${pkv}</span>`:""}</button></div>`;
+  const pkv=vOf(PICK),pkC=`<div class="g pk">스트리머 픽 <small>"원하는 ${WD}" 후원을 모아 두는 칸</small></div><div class="chips pk"><button data-pick="${PICK}" class="pkb${picked===PICK?" on":""}">스트리머 픽${pkv?`<span class="v">${pkv}</span>`:""}</button></div>`;
   const rcJ=recentIn(),rcFlat=rcJ.flatMap(g=>g.list?g.list.slice(0,6):[g]);
   if(rpickedI>=0&&!(rcFlat[rpickedI]&&rcFlat[rpickedI].j===rpicked)){rpicked=null;rpickedI=-1;ract=false;} // 목록이 바뀌어 그 칩이 없어졌으면 선택 해제
   let rci=0;const rcB=g=>{const k=rci++;return `<button data-rpick="${g.j}" data-ri="${k}" class="${rpickedI===k?"on":""}" title="${g.m?esc(MNM)+" ":""}${g.n}표 입력">${full(g.j)}${LK.includes(g.j)?HEART:""}<span class="v${g.n<0?" neg":""}">${g.n<0?"−"+(-g.n):"+"+g.n}${g.m?esc(MUN):""}</span></button>`;};
@@ -1618,7 +1712,7 @@ const recSize=z=>({w:Math.ceil((sideX()+ED_W*edScale()+8)/10)*10,h:Math.max(z.h,
 function renderSize(){const z=needSize(),r=recSize(z),bad=!PREVIEW&&(innerWidth<z.w||innerHeight<z.h),wide=innerWidth>=wideW();
   $("sizeTip").innerHTML=`OBS 소스 크기 <b>너비 ${r.w} · 높이 ${r.h}</b>`+
     (bad?` <em>지금 ${innerWidth}×${innerHeight}라 잘려요</em>`:"");}
-const need=()=>{if(!targets().length){toast("먼저 직업을 눌러주세요",1);return false}return true};
+const need=()=>{if(!targets().length){toast(`먼저 ${WD}을 눌러주세요`,1);return false}return true};
 // 표 넣기(D64): +1·+5·+10(원/메소)·−1·−5·−10 버튼은 바로 넣지 않고 직업 옆 빈칸(stg)에 표수를 만든 뒤 "확인"을 눌러야 들어감
 let stg={c:0,m:0},stgKey="";
 function stgRender(){const el=$("stg"),parts=[];
@@ -1635,8 +1729,8 @@ const stgGo=which=>{if(!need())return;const T=targets(),c=which==="c"?stg.c:0,m=
   T.forEach(j=>{
     const ac=c>0?c*unitOf(j):c<0?(S.data[j]?-Math.min(S.data[j],-c*unitOf(j)):0):0,am=m>0?m*MU:m<0?(S.meso[j]?-Math.min(S.meso[j],-m*MU):0):0;
     if(ac){add(j,ac,true,"c");n++;if(ac<0)rm.push(`${full(j)} −${+(-ac/unitOf(j)).toFixed(1)}표`);}if(am&&MESO){add(j,am,true,"m");n++;if(am<0)rm.push(`${full(j)} −${+(-am/MU).toFixed(1)}${MUN}`);}});
-  if(rm.length)toast(rm.length>1?(T.length>1?`${T.length}개 직업에서 뺐어요`:rm.join(", ")):rm[0]); // 표를 뺄 때는 오른쪽 위 토스트로 알림
-  addGrp=null;if(which==="c")stg.c=0;else stg.m=0;if(n&&T.length>1&&!rm.length)toast(`${T.length}개 직업에 입력했어요`);
+  if(rm.length)toast(rm.length>1?(T.length>1?`${T.length}개 ${WD}에서 뺐어요`:rm.join(", ")):rm[0]); // 표를 뺄 때는 오른쪽 위 토스트로 알림
+  addGrp=null;if(which==="c")stg.c=0;else stg.m=0;if(n&&T.length>1&&!rm.length)toast(`${T.length}개 ${WD}에 입력했어요`);
   picked=null;rpicked=null;rpickedI=-1;ract=false;multi=false;allLock=false;msel=new Set();stg={c:0,m:0};render();}; // 확인을 누르면 직업 선택도 풀림(다음 입력은 직업을 새로 고름)
 $("stgOk").onclick=()=>stgGo(curKind());
 // 치지직 후원 자동 집계 (설정 chz가 있을 때만 켜짐): 설정 페이지에서 연결한 로그인으로 치지직에 붙어 후원을 받고,
@@ -1650,6 +1744,11 @@ const CHZ_DEMO=PREVIEW&&CFG._demoChz?{mode:CFG._demoChz.mode==="queue"?"queue":"
 const CHZ_YT=CFG.yt&&CFG.yt.cid&&CFG.yt.tok&&CFG.yt.tok.r&&!PREVIEW&&!WEB_BAD?CFG.yt:null; // 유튜브 연결(youtube.js)
 const CHZ_ANY=CHZ||SOOP||CHZ_YT||CHZ_DEMO;
 const CHZ_PLATS=CHZ_DEMO?CHZ_DEMO.p:[CHZ&&"치지직",SOOP&&"SOOP",CHZ_YT&&"YouTube"].filter(Boolean); // 연결된 플랫폼 이름(편집창 제목·상태 줄) // 후원 자동 집계를 쓰는 판(플랫폼이 하나라도 연결됨)
+// 플랫폼 아이콘(설정 페이지와 같은 모양, 파일 하나로 돌아가도록 그림은 코드 안에)
+const PLI={"치지직":'<svg class="pli" viewBox="0 0 24 24" role="img" aria-label="치지직"><rect width="24" height="24" rx="6" fill="#00ffa3"/><path d="M13.8 3.8L6.6 13.4h4.3L9.8 20.2l7.6-9.9h-4.5z" fill="#0b0d10"/></svg>',
+  "SOOP":'<svg class="pli" viewBox="0 0 24 24" role="img" aria-label="SOOP"><rect width="24" height="24" rx="6" fill="#0b1b3a"/><defs><linearGradient id="pliS" x1="0" x2="1"><stop offset="0" stop-color="#0a5cff"/><stop offset="1" stop-color="#1fe3ff"/></linearGradient></defs><path d="M12 12c-1.5-2.7-2.8-3.9-4.4-3.9a3.9 3.9 0 0 0 0 7.8c1.6 0 2.9-1.200 4.400-3.900s2.800-3.900 4.400-3.900a3.900 3.900 0 0 1 0 7.800c-1.600 0-2.900-1.200-4.400-3.900z" fill="none" stroke="url(#pliS)" stroke-width="2.600" stroke-linejoin="round"/></svg>',
+  "YouTube":'<svg class="pli" viewBox="0 0 24 24" role="img" aria-label="YouTube"><rect width="24" height="24" rx="6" fill="#ff0033"/><path d="M9.800 7.600v8.800l7.200-4.400z" fill="#fff"/></svg>'};
+const chzRe={}; // 플랫폼별 "다시 연결" 함수(연결 코드가 등록)
 const chzStat={}; // 플랫폼별 연결 상태 {치지직:{t,bad}}
 // 명령어: 설정 cmd(투표 기본 !룰렛·!핀볼, 리롤 기본 !리롤, 감소 기본 !감소, 픽 기본 !스트리머픽(스트리머가 !이름픽으로 바꿔 쓸 수 있음)). 편집창에서 바꾸면 S.cmd(파일 설정이 바뀌면 파일 쪽이 이김). 앞의 "!"와 띄어쓰기는 무시
 const CMD_DEF={vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:["스트리머픽"]},CMD_KEYS=["vote","rr","dec","pick"];
@@ -1671,19 +1770,19 @@ const chzMode=()=>S.chzMode&&S.chzMode.base===CHZ_ANY.mode?S.chzMode.v:(CHZ_ANY.
 const chzNz=s=>String(s||"").toLowerCase().replace(/[\s​.,~!?"'`·]/g,"");
 let CHZ_AL=null;
 const CHZ_ALT={"다크나이트":["닼나"]}; // 자주 쓰는 다른 줄임 표기(닥나/닼나 둘 다 읽음)
-const chzAl=()=>CHZ_AL||(CHZ_AL=JOBS.filter(j=>!EX.includes(j)).flatMap(j=>[...new Set([j,SHORT[j],ABBR[j],j.replace(/\(.*?\)/g,""),...(CHZ_ALT[j]||[])].filter(Boolean).map(chzNz).filter(a=>a.length>=1))].map(a=>[a,j])));
+const chzAl=()=>CHZ_AL||(CHZ_AL=JOBS.filter(j=>!EX.includes(j)).flatMap(j=>[...new Set([j,SHORT[j],ABBR[j],j.replace(/\(.*?\)/g,""),...(CHZ_ALT[j]||[])].filter(Boolean).map(chzNz).filter(a=>a.length>=1))].map(a=>[a,j])).concat(Object.entries(CUSTOM&&S.xi&&S.xi.al||{}).filter(([a,j])=>JOBS.includes(j)&&!EX.includes(j)&&chzNz(a)).map(([a,j])=>[chzNz(a),j]))); // 커스텀 판은 편집창에서 "기억"해 둔 다른 표기(S.xi.al)도 같은 항목으로 읽음
 function chzParse(text,k){
   k=k||"vote";const vr=cmdRx(k,true),m=vr?vr.exec(text):null,rest=chzNz(m?m[1]:text);
-  if(!rest)return {job:"",why:"직업이 없어요"};
+  if(!rest)return {job:"",why:WD+"이 없어요"};
   if(k==="dec"&&cmdCfg().pick.some(w=>chzNz(w)===rest))return {job:PICK}; // 픽은 스트리머 픽 명령어와 같은 이름일 때만(예: !감소 아무개픽)
   const al=chzAl(),exact=[...new Set(al.filter(([a])=>a===rest).map(x=>x[1]))];
   if(exact.length===1)return {job:exact[0]};
-  if(exact.length>1)return {job:"",why:"직업이 둘 이상이에요"};
+  if(exact.length>1)return {job:"",why:WD+"이 둘 이상이에요"};
   // 한 글자 이름(예: 렌)은 글 맨 앞에 올 때만 인정(다른 말 속에 우연히 들어간 글자를 직업으로 읽지 않게)
   let hit=al.filter(([a])=>a.length===1?rest.startsWith(a):rest.includes(a));
   hit=hit.filter(([a,j])=>!hit.some(([b,k])=>k!==j&&b.length>a.length&&b.includes(a)));
   const js=[...new Set(hit.map(x=>x[1]))];
-  return js.length===1?{job:js[0]}:{job:"",why:js.length?"직업이 둘 이상이에요":"직업을 못 찾았어요"};
+  return js.length===1?{job:js[0]}:{job:"",why:js.length?WD+"이 둘 이상이에요":WD+"을 못 찾았어요"};
 }
 // ── 리롤 모금: 추첨 모드에서 금액을 리롤 칸에 더함. 회차 금액이 차면 사용 처리(남는 금액은 다음 회차로)
 const chzRrOk=()=>RR&&S.draw&&S.rr.slice(0,RRN).indexOf(false)>=0;
@@ -1715,18 +1814,36 @@ function chzLogHtml(plat){
   return rows.length?`<div class="g">최근 반영 <small>잘못 읽었으면 취소</small></div>`+rows.map(l=>{const ng=l[1]<0,v=(l[2]==="m"?l[1]/MU:l[1]/unitOf(l[0]))*(ng?-1:1),n=v>=1?Math.floor(v+1e-9):+v.toFixed(1);
     return `<div class="chzL" data-t="${l[3]}" data-j="${esc(l[0])}"><span><b>${esc(l[4].n)}</b> · ${esc(l[4].p||"")} · ${fmt(Math.abs(l[1]))}${l[2]==="m"?esc(MUN):esc(CUR)} → ${esc(disp(l[0]))} ${ng?"−":"+"}${n}표</span><button class="btn s" data-cx>취소</button></div>`;}).join(""):"";
 }
+// ── 새 항목 후보(커스텀 판): 후원 글에서 명령어 뒤 말을 후보로 두고, 스트리머가 입력칸에서 고쳐(지워서) 추가. 키보드 한글 입력이 안 되는 OBS 창에서도 지우기(Backspace)만으로 됨
+const xiCand=t=>{const r=cmdRx("vote",true),m=r?r.exec(t):null;return (m?m[1]:"").replace(/^[\s!！]+/,"").trim().slice(0,40);};
+const xiS=()=>{const x=S.xi&&typeof S.xi==="object"?S.xi:(S.xi={});if(!Array.isArray(x.g))x.g=[];if(!x.ab||typeof x.ab!=="object")x.ab={};if(!x.al||typeof x.al!=="object")x.al={};return x;};
+const ngi=x=>Number.isInteger(x.ng)&&x.ng>=0&&x.ng<GROUPS_ALL.length?x.ng:GROUPS_ALL.length-1;
+function chzRetry(){const q=chzQ(),auto=chzMode()==="auto";for(let i=q.length-1;i>=0;i--){const x=q[i];if(x.kind||x.job||x.nw===undefined)continue;const r=chzParse(x.text);if(!r.job)continue; // 새로 생긴 항목·기억한 표기로 읽히게 된 대기 후원은 바로 정리
+    if(auto){q.splice(i,1);chzAdd(r.job,x.amt,x.nick,x.p);}else{x.job=r.job;x.why="";delete x.nw;}}}
+function chzNew(x){const raw=String(x.nw||"").trim(),m=/^(.*?)\s*\(([^()]*)\)\s*$/.exec(raw),name=(m?m[1]:raw).trim(),ab=m?m[2].trim().slice(0,12):"";
+  if(!name)return toast("항목 이름을 적어 주세요",1);
+  if(name.length>20)return toast("이름은 20자까지예요. 뒤를 더 지워 주세요",1);
+  if(JOBS.includes(name))return toast("이미 있는 이름이에요. '항목 고르기'로 합쳐 주세요",1);
+  if(JOBS.length>=XI_MAX)return toast(`항목은 ${XI_MAX}개까지예요`,1);
+  const g=GROUPS_ALL[ngi(x)]?GROUPS_ALL[ngi(x)][0]:"항목";if(!xiPut(g,name,ab))return toast("추가하지 못했어요",1);
+  const xi=xiS();let e=xi.g.find(a=>a[0]===g);if(!e)xi.g.push(e=[g,[]]);e[1].push(name);if(ab&&ab!==name)xi.ab[name]=ab;CHZ_AL=null;
+  const q=chzQ(),i=q.findIndex(y=>y.id===x.id);if(i>=0)q.splice(i,1);if(chzOpen===x.id)chzOpen=null;
+  picked=name;chzAdd(name,x.amt,x.nick,x.p);chzRetry();save();render();chzDraw();toast(`새 항목 '${name}' 추가`);}
 function chzItem(x,rrOk){const rr=x.kind==="rr",dc=x.kind==="dec",open=chzOpen===x.id;
   return `<div class="chzI" data-id="${x.id}"><div class="t"><b>${esc(x.nick||"익명")}</b>${x.p?`<small>${esc(x.p)}</small>`:""}${dc?`<small>감소</small>`:""}<span>${fmt(x.amt)}${esc(CUR)}</span></div><div class="x">${esc(x.text)}${x.why?` <em>${esc(x.why)}</em>`:""}</div>`+
-  `<div class="a">${rr?"":`<button class="btn s chzJ${x.job?" has":""}" data-pk>${x.job?esc(full(x.job)):"직업 고르기"}</button><button class="btn" data-ap>${dc?"빼기":"적용"}</button>`}${rr||rrOk?`<button class="btn y" data-rr ${rrOk?"":"disabled"} title="${rrOk?"리롤 모금에 더해요":"추첨 모드에서 리롤을 켜 두면 쓸 수 있어요"}">리롤</button>`:""}<button class="btn s" data-ig>무시</button></div>`+
+  (x.nw!==undefined&&!rr&&!dc?`<div class="nwB"><div class="nwT">새 항목으로 추가 <small>입력칸에서 뒤에 붙은 말을 지워 이름만 남겨요</small></div><div class="nwR"><input class="nwIn" data-nw maxlength="40" value="${esc(x.nw)}" spellcheck="false" aria-label="새 항목 이름"><button class="btn" data-nadd>추가</button></div>${GROUPS_ALL.length>1?`<div class="chips nwG">${GROUPS_ALL.map(([g],i)=>`<button data-ng="${i}" class="${i===ngi(x)?"on":""}">${esc(g)}</button>`).join("")}</div>`:""}</div>`:"")+
+  `<div class="a">${rr?"":`<button class="btn s chzJ${x.job?" has":""}" data-pk>${x.job?esc(full(x.job)):WD+" 고르기"}</button><button class="btn" data-ap>${dc?"빼기":"적용"}</button>${x.nw!==undefined&&x.job?`<button class="btn s" data-nal title="입력칸의 말을 이 항목의 다른 이름으로 기억하고 적용해요">이 표기 기억</button>`:""}`}${rr||rrOk?`<button class="btn y" data-rr ${rrOk?"":"disabled"} title="${rrOk?"리롤 모금에 더해요":"추첨 모드에서 리롤을 켜 두면 쓸 수 있어요"}">리롤</button>`:""}<button class="btn s" data-ig>무시</button></div>`+
   (open&&!rr?`<div class="jg chzP"><div class="g">스트리머 픽</div><div class="chips"><button data-pj="${PICK}" class="${x.job===PICK?"on":""}">${esc(full(PICK))}</button></div>${GROUPS.map(([g,l])=>`<div class="g">${esc(g)}</div><div class="chips">${l.map(j=>`<button data-pj="${esc(j)}" class="${j===x.job?"on":""}">${esc(full(j))}</button>`).join("")}</div>`).join("")}</div>`:"")+`</div>`;}
 // 자동 탭: 연결된 플랫폼마다 박스 하나씩(최대 3개)을 세로로 쌓음. 박스 안에 연결 상태·대기 후원·최근 반영
 function chzDraw(){
   const b=$("chzBox");if(!b)return;b.classList.toggle("hide",!CHZ_ANY);if(!CHZ_ANY)return;
   const q=chzQ(),rrOk=chzRrOk();
+  const ae=document.activeElement,fid=ae&&ae.matches&&ae.matches("[data-nw]")&&ae.closest(".chzI")?ae.closest(".chzI").dataset.id:null,fs=fid?[ae.selectionStart,ae.selectionEnd]:null; // 입력 중에 새 후원이 와서 다시 그려져도 커서를 지킴
   $("chzQ").innerHTML=(CHZ_PLATS.length?CHZ_PLATS:["치지직"]).map(p=>{const qv=q.filter(x=>chzPOf(x)===p),rec=chzRecent.filter(r=>r.p===p),lg=chzLogHtml(p);
-    return `<section class="chzP2"><div class="ph"><b>${esc(p)}</b>${qv.length?`<span class="pn">${qv.length}</span>`:""}${p==="YouTube"&&CHZ_YT?`<button class="btn s" data-ytre style="margin-left:auto" title="진행 중인 방송을 다시 찾아 연결해요">다시 찾기</button>`:""}</div><div class="chzS" data-sp="${esc(p)}"></div>`+
+    return `<section class="chzP2"><div class="ph">${PLI[p]||""}<b>${esc(p)}</b>${qv.length?`<span class="pn">${qv.length}</span>`:""}${p==="YouTube"&&CHZ_YT?`<button class="btn s chzRe" data-ytre title="진행 중인 방송을 다시 찾아 연결해요">다시 찾기</button>`:chzRe[p]?`<button class="btn s chzRe" data-re="${esc(p)}" title="연결이 끊겼거나 멈췄을 때 눌러 다시 연결해요">다시 연결</button>`:""}</div><div class="chzS" data-sp="${esc(p)}"></div>`+
       (qv.length?qv.map(x=>chzItem(x,rrOk)).join(""):`<div class="amtTip">대기 중인 후원이 없어요</div>`)+
       (rec.length?`<div class="chzR">${rec.map(r=>`<div>${esc(r.t)}</div>`).join("")}</div>`:"")+(lg?`<div class="chzLg">${lg}</div>`:"")+`</section>`;}).join("");
+  if(fid){const n=$("chzQ").querySelector(`.chzI[data-id="${fid}"] [data-nw]`);if(n){n.focus();try{n.setSelectionRange(fs[0],fs[1]);}catch(e){}}}
   $("tabAuto").classList.toggle("hide",false);$("tabAuto").firstChild.nodeValue="자동";$("chzBadge").textContent=q.length?String(q.length):"";$("chzBadge").classList.toggle("hide",!q.length);
   document.querySelector('#etabs [data-tab="in"]').textContent="수동";
   chzStatus();
@@ -1755,13 +1872,14 @@ function chzOn(m,plat){plat=plat||"치지직";
     if(auto&&chzRr(amt)){chzNote(`${nick||"익명"} · ${plat} ${fmt(amt)}${CUR} → 리롤 모금`,plat);chzDraw();return;}
     chzQ().unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,6),nick,p:plat,amt,text,job:"",kind:"rr",why:chzRrOk()?"":"리롤은 추첨 모드에서만 받아요"});S.chzQ=chzQ().slice(0,30);save();chzDraw();toast(`리롤 후원 대기 ${fmt(amt)}${CUR}`);return;
   }
-  const kind=isDec?"dec":"",r=isDec?chzParse(text,"dec"):isPk&&!isVote?{job:PICK}:isPk?{job:"",why:"픽과 직업이 같이 있어요"}:chzParse(text);
+  const kind=isDec?"dec":"",r=isDec?chzParse(text,"dec"):isPk&&!isVote?{job:PICK}:isPk?{job:"",why:"픽과 "+WD+"이 같이 있어요"}:chzParse(text);
   if(r.job&&amt<unitOf(r.job)){chzNote(`${nick||"익명"} · ${plat} ${fmt(amt)}${CUR} → 1표 미만이라 버림`,plat);chzDraw();return;} // 한 번에 들어온 후원이 1표 금액보다 적으면 넣지 않고 버림(0.5표가 남아 0표로 뜨는 것 방지)
   if(r.job&&auto){isDec?chzDec(r.job,amt,nick,plat):chzAdd(r.job,amt,nick,plat);chzDraw();return;}
   if(r.job&&amt<unitOf(r.job)){chzNote(`${nick||"익명"} · ${plat} ${fmt(amt)}${CUR} → 1표 미만이라 버림`,plat);chzDraw();return;} // 한 번에 들어온 후원이 1표 금액보다 적으면 넣지 않고 버림(0.5표가 남아 0표로 뜨는 것 방지)
   if(r.job&&auto){chzAdd(r.job,amt,nick,plat);chzDraw();return;}
-  chzQ().unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,6),nick,p:plat,amt,text,job:r.job||"",kind:kind||undefined,why:r.job?"":r.why});S.chzQ=chzQ().slice(0,30);save();chzDraw();
-  toast(`${isDec?"감소 ":""}후원 확인 필요 ${fmt(amt)}${CUR}${r.job?` · ${disp(r.job)}`:""}`);
+  const nw=CUSTOM&&!r.job&&!kind&&isVote&&!isPk&&r.why===WD+"을 못 찾았어요"?xiCand(text):""; // 커스텀 판: 어떤 항목과도 안 맞는 투표 글은 새 항목 후보(뒤에 붙은 말을 지우고 이름만 남겨 추가)
+  chzQ().unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,6),nick,p:plat,amt,text,job:r.job||"",kind:kind||undefined,why:r.job?"":nw?"새 항목 후보예요":r.why,nw:nw||undefined});S.chzQ=chzQ().slice(0,30);save();chzDraw();
+  toast(nw?`새 항목 후보 '${nw}' · ${fmt(amt)}${CUR}`:`${isDec?"감소 ":""}후원 확인 필요 ${fmt(amt)}${CUR}${r.job?` · ${disp(r.job)}`:""}`);
 }
 // 테스트 후원: 눌러 볼 때마다 다른 예시(줄임말·전체 이름·애매함·못 찾음·리롤·명령어 없음)를 진짜 후원처럼 처리
 let chzTi=0;
@@ -1787,13 +1905,20 @@ if(CHZ_ANY){
   $("chzCmd").onkeydown=e=>{const i=e.target.closest("[data-ci]");if(i&&e.key==="Enter"){e.preventDefault();chzCmdAdd(i.dataset.ci);}e.stopPropagation();};
   chzCmdDraw();
   $("chzMode").onclick=e=>{const b=e.target.closest("[data-m]");if(!b||b.dataset.m===chzMode())return;S.chzMode={v:b.dataset.m,base:CHZ_ANY.mode};save();chzStatus();
-    toast(b.dataset.m==="auto"?"자동 적용: 직업이 하나로 정해진 후원은 바로 반영, 애매한 것만 확인해요":"확인 후 적용: 후원이 목록에 뜨고 직접 적용해요");};
+    toast(b.dataset.m==="auto"?`자동 적용: ${WD}이 하나로 정해진 후원은 바로 반영, 애매한 것만 확인해요`:"확인 후 적용: 후원이 목록에 뜨고 직접 적용해요");};
+  $("chzQ").addEventListener("click",e=>{const b=e.target.closest("[data-re]");if(!b||!chzRe[b.dataset.re])return;chzRe[b.dataset.re]();toast(`${b.dataset.re} 다시 연결해요`);});
+  $("chzQ").addEventListener("input",e=>{const t=e.target.closest("[data-nw]");if(!t)return;const it=t.closest(".chzI"),x=it&&chzQ().find(y=>y.id===it.dataset.id);if(x){x.nw=t.value;save();}});
+  $("chzQ").addEventListener("keydown",e=>{const t=e.target.closest("[data-nw]");if(!t)return;e.stopPropagation();if(e.key==="Enter"&&!e.isComposing){e.preventDefault();const b=t.closest(".chzI").querySelector("[data-nadd]");if(b)b.click();}});
   $("chzQ").onclick=e=>{const it=e.target.closest(".chzI");if(!it)return;const q=chzQ(),i=q.findIndex(x=>x.id===it.dataset.id);if(i<0)return;const x=q[i];
+    if(e.target.closest("[data-nw]"))return;
+    const ng=e.target.closest("[data-ng]");if(ng){x.ng=+ng.dataset.ng;save();chzDraw();return;}
+    if(e.target.closest("[data-nadd]")){chzNew(x);return;}
+    const nal=e.target.closest("[data-nal]");if(nal){const k=String(x.nw||"").trim().slice(0,20);if(!x.job||!chzNz(k))return toast("기억할 이름을 적어 주세요",1);xiS().al[k]=x.job;CHZ_AL=null;delete x.nw;}
     if(e.target.closest("[data-ig]")){q.splice(i,1);if(chzOpen===x.id)chzOpen=null;save();chzDraw();return;}
     if(e.target.closest("[data-pk]")){chzOpen=chzOpen===x.id?null:x.id;chzDraw();return;}
     const pj=e.target.closest("[data-pj]");if(pj){x.job=pj.dataset.pj;chzOpen=null;save();chzDraw();return;}
     if(e.target.closest("[data-rr]")){if(!chzRr(x.amt))return toast("추첨 모드에서 리롤을 켜 두면 쓸 수 있어요",1);chzNote(`${x.nick||"익명"} ${fmt(x.amt)}${CUR} → 리롤 모금`,chzPOf(x));q.splice(i,1);save();chzDraw();return;}
-    if(e.target.closest("[data-ap]")){if(!x.job){chzOpen=x.id;chzDraw();return toast("직업을 먼저 골라 주세요",1);}
+    if(e.target.closest("[data-ap]")||nal){if(!x.job){chzOpen=x.id;chzDraw();return toast(`${WD}을 먼저 골라 주세요`,1);}
       picked=x.job;x.kind==="dec"?chzDec(x.job,x.amt,x.nick,x.p):chzAdd(x.job,x.amt,x.nick,x.p);q.splice(i,1);if(chzOpen===x.id)chzOpen=null;save();chzDraw();}};
   if(SIM)chzSet("시뮬레이션 중 · 가짜 후원이에요");
   if(CHZ_DEMO){ // 미리보기: 처음부터 예시 후원 몇 개가 떠 있게(실제 판에는 없음)
@@ -1832,7 +1957,12 @@ if(CHZ&&!SIM){
       again();
     }
   }
+  chzRe["치지직"]=()=>{clearTimeout(timer);timer=0;stop=false;retry=0;forced=false;try{sock&&sock.close()}catch(e){}sock=null;connect();};
   connect();
+}
+if(!CHZ_ANY){ // 연결이 없어도 자동 탭은 보이고, 연결하는 방법을 안내함
+  $("tabAuto").classList.remove("hide");$("tabAuto").firstChild.nodeValue="자동";$("chzGuide").classList.remove("hide");$("chzIcs").innerHTML=["치지직","SOOP","YouTube"].map(p=>PLI[p]).join("");
+  $("chzSite").textContent="https://gggip21.github.io/job-roulette-board/"+(CUSTOM?"custom.html":"");
 }
 // SOOP 별풍선 자동 집계 (설정 soop가 있을 때만 켜짐, chzzk.js의 대기 목록·인식을 같이 씀).
 // 별풍선 이벤트(BALLOON_GIFTED)에는 후원 글이 없어서, 같은 사람이 채팅에 쓴 "!룰렛 직업"·"!핀볼 직업"·"!리롤"과 60초 안에 짝지음(채팅이 먼저든 별풍선이 먼저든).
@@ -1877,6 +2007,7 @@ if(SOOP){
       again();
     }
   }
+  chzRe["SOOP"]=()=>{clearTimeout(timer);timer=0;stop=false;retry=0;try{chat&&chat.disconnect()}catch(e){}chat=null;connect();};
   chzDraw();connect();
 }
 // 유튜브 슈퍼챗 자동 집계 (설정 yt가 있을 때만 켜짐, chzzk.js의 대기 목록·인식을 같이 씀).
@@ -1980,7 +2111,7 @@ function renderAmt(){
   {const tip=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?MUN+" "+MNM:CUR}${!effMulti()&&effPicked()?` (${full(effPicked())} 1표)`:""} · 꾹 누르면 빨라져요`;$("amtTip").textContent=tip;$("amt").title=tip;$("amt").placeholder=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?MUN:CUR} · 꾹 누르면 빨라져요`;} // 안내는 금액 칸 안(칸이 비어 있을 때)에
   // −표 줄: 고른 직업(1표 금액). 원/메소 선택을 따라 그 표에서 뺌
   const m=kind==="m"&&MESO,T=targets();$("pk").className="pk"+(T.length?"":" none");
-  $("pk").innerHTML=effMulti()?(msel.size?`<b>${msel.size}개 직업</b>(각 1표씩)`:"직업을 먼저 골라요"):effPicked()?`<b>${esc(full(effPicked()))}</b>(1표 ${m?fmt(MU)+esc(MUN)+" "+esc(MNM):fmt(unitOf(effPicked()))+esc(CUR)})`:"직업을 먼저 골라요";
+  $("pk").innerHTML=effMulti()?(msel.size?`<b>${msel.size}개 ${WD}</b>(각 1표씩)`:`${WD}을 먼저 골라요`):effPicked()?`<b>${esc(full(effPicked()))}</b>(1표 ${m?fmt(MU)+esc(MUN)+" "+esc(MNM):fmt(unitOf(effPicked()))+esc(CUR)})`:`${WD}을 먼저 골라요`;
   const pkv=vOf(PICK),pm=!effMulti()&&effPicked()&&effPicked()!==PICK&&pkv>0;$("pkMove").classList.toggle("hide",!pm);if(pm)$("pkLeft").textContent=fmt(pkv)+"표";
   document.querySelectorAll(".editor [data-dv]").forEach(b=>{b.disabled=!T.some(j=>m?S.meso[j]:S.data[j]);});
 }
@@ -2075,7 +2206,7 @@ let redoStack=[]; // 취소한 입력들(최근 것이 뒤). 새 입력이 들�
 const applyEntry=(l,sign)=>{if(l[2]==="x"){pickMove(l[0],sign*l[3],sign*l[4]);}else{const box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)+sign*l[1];if(box[l[0]]<=0)delete box[l[0]];}};
 function entrySummary(es,sign,compact){const m=new Map();es.forEach(l=>{if(l[2]==="x")return;const k=l[0]+"|"+l[2],v=(l[2]==="m"?l[1]/MU:l[1]/unitOf(l[0]))*sign;m.set(k,(m.get(k)||0)+v);});
   const parts=[...m].map(([k,v])=>{const[j,kd]=k.split("|");const n=Math.abs(v);return `${compact&&j===PICK?"픽":compact?disp(j):full(j)} ${v>0?"+":"−"}${n>=1?Math.round(n):+n.toFixed(1)}${kd==="m"?MUN:"표"}`;});
-  if(compact&&parts.length>1)return `${parts.length}개 직업`;
+  if(compact&&parts.length>1)return `${parts.length}개 ${WD}`;
   return parts.length>3?parts.slice(0,3).join(", ")+` … 외 ${parts.length-3}개`:parts.join(", ")||"스트리머 픽 이동";}
 $("undo").onclick=()=>{const l0=S.log[S.log.length-1];if(!l0)return;const g=typeof l0[5]==="string"?l0[5]:null,id=!g&&l0[6]?l0[6]:null,es=[];
   if(g){while(S.log.length&&S.log[S.log.length-1][5]===g)es.push(S.log.pop());}
@@ -2099,7 +2230,7 @@ $("pinTxt").onfocus=e=>e.target.select();
 const pinNote=(h,bad)=>{$("pinMsg").innerHTML=h;$("pinMsg").classList.toggle("bad",!!bad);};
 // 누른 순간(같은 클릭 안)에 복사해야 OBS·브라우저가 막지 않음
 async function pinCopy(){const t=pinText(),i=$("pinTxt");i.value=t;
-  if(!t){pinNote("1표 이상 받은 직업이 없어 복사할 내용이 없어요.",1);return;}
+  if(!t){pinNote(`1표 이상 받은 ${WD}이 없어 복사할 내용이 없어요.`,1);return;}
   i.focus();i.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
   if(!ok){try{await navigator.clipboard.writeText(t);ok=true}catch(e){}}
   if(ok){i.blur();pinMsg(PIN_OK);pinNote("추첨(핀볼)용 텍스트가 복사되었습니다.<br>핀볼 사이트에 붙여넣기(Ctrl+V) 해주세요.");}
@@ -2111,7 +2242,7 @@ $("pinPop").onclick=e=>{if(e.target===$("pinPop"))pinHide();};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pinPop").classList.contains("hide"))pinHide();if(e.key==="Escape"&&!$("impPop").classList.contains("hide"))impHide();});
 // 표 수 불러오기(핀볼 형식의 반대 방향): "아란*6,에반*4"를 읽어 직업별 표로 더함. 직업 이름은 전체 이름·줄임말 모두 읽음. 한 번에 넣은 것은 한 묶음이라 취소 한 번으로 되돌아감
 const impNote=(h,bad)=>{$("impMsg").innerHTML=h;$("impMsg").classList.toggle("bad",!!bad);};
-const impShow=()=>{$("editor").scrollTop=0;$("impPop").classList.remove("hide");impNote("핀볼 형식(예: 아란*6,에반*4)을 붙여넣으면 직업별 표를 지금 표에 더해 줘요.");$("impTxt").focus();};
+const impShow=()=>{$("editor").scrollTop=0;$("impPop").classList.remove("hide");impNote(`핀볼 형식(예: ${EXA()})을 붙여넣으면 ${WD}별 표를 지금 표에 더해 줘요.`);$("impTxt").focus();};
 const impHide=()=>{$("impPop").classList.add("hide");document.body.classList.add("edit");fitEditor();};
 // 핀볼 형식 글 → {list:[[직업,표],…], bad:[못 읽은 조각]} (설정 페이지의 시작 표도 이걸 불러 씀)
 function impParse(text){
@@ -2124,10 +2255,10 @@ function impParse(text){
 function impRun(){
   if(!$("impTxt").value.trim()){impNote("붙여넣은 내용이 없어요.",1);return;}
   const {list,bad}=impParse($("impTxt").value);
-  if(!list.length){impNote(`읽을 수 있는 직업이 없어요. 형식: 아란*6,에반*4${bad.length?`<br>못 읽은 것: ${esc(bad.join(", "))}`:""}`,1);return;}
+  if(!list.length){impNote(`읽을 수 있는 ${WD}이 없어요. 형식: ${EXA()}${bad.length?`<br>못 읽은 것: ${esc(bad.join(", "))}`:""}`,1);return;}
   addGrp=list.length>1?"g"+Date.now():null;list.forEach(([j,v])=>add(j,v*unitOf(j),true));addGrp=null;
-  const tot=list.reduce((a,[,v])=>a+v,0);toast(`${list.length}개 직업 ${tot}표를 불러왔어요`);
-  if(bad.length){$("impTxt").value=bad.join(",");impNote(`${list.length}개 직업 ${tot}표를 더했어요.<br>못 읽은 것(투표 불가·이름 오류): ${esc(bad.join(", "))}`,1);}
+  const tot=list.reduce((a,[,v])=>a+v,0);toast(`${list.length}개 ${WD} ${tot}표를 불러왔어요`);
+  if(bad.length){$("impTxt").value=bad.join(",");impNote(`${list.length}개 ${WD} ${tot}표를 더했어요.<br>못 읽은 것(투표 불가·이름 오류): ${esc(bad.join(", "))}`,1);}
   else{$("impTxt").value="";impHide();}
 }
 $("impOpen").onclick=impShow;$("impClose").onclick=impHide;$("impGo").onclick=impRun;$("impPop").onclick=e=>{if(e.target===$("impPop"))impHide();};
@@ -2165,7 +2296,7 @@ $("evLine").onclick=e=>{if(!e.target.closest("#evOff"))return;showTab("look");$(
 [["sTitle","title"],["sSub","sub"]].forEach(([id,k])=>{$(id).oninput=e=>{S[k]={v:e.target.value,base:CFG[k]};render();clearTimeout(window.__tSave);window.__tSave=setTimeout(save,400);};$(id).onkeydown=e=>{if(e.key==="Enter")e.target.blur();};});
 // 편집창 탭: 열 때마다 후원 입력부터
 // 새로 생긴 탭(화면·꾸미기)에는 한 번 열어 볼 때까지 NEW 표시
-const NEW_TABS=["view","look"];
+const NEW_TABS=["view","look","set"];
 function markNewTabs(){const seen=S.tabSeen||{};document.querySelectorAll("#etabs button").forEach(b=>{const on=NEW_TABS.includes(b.dataset.tab)&&!seen[b.dataset.tab];let n=b.querySelector(".nw");if(on&&!n){n=document.createElement("span");n.className="nw";n.textContent="NEW";b.appendChild(n);}if(!on&&n)n.remove();});}
 function showTab(t){if(NEW_TABS.includes(t)&&!(S.tabSeen&&S.tabSeen[t])){S.tabSeen={...(S.tabSeen||{}),[t]:1};save();}markNewTabs();document.querySelectorAll("#etabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));document.querySelectorAll(".editor .tab").forEach(d=>d.classList.toggle("hide",d.dataset.tab!==t));$("editor").scrollTop=0;}
 $("etabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab);};
@@ -2186,6 +2317,91 @@ if(CFG.init&&CFG.init.text&&!SIM&&(PREVIEW||S.initId!==CFG.init.id)){const r=imp
     if(!PREVIEW){S.log=S.log.slice(-300);S.initId=CFG.init.id;save();}}}
 render();restartTimer();setInterval(renderDday,60000);
 if(!PREVIEW&&evActive()&&S.evSeen!==EVENT.id){S.evSeen=EVENT.id;save();setTimeout(()=>toast("크리스마스 이벤트 스킨 · 편집창 꾸미기에서 끌 수 있어요"),1200);}
+// 편집창 "설정" 탭: 설정 페이지에만 있던 값 중 클릭·숫자로 되는 것(1표 금액·투표 불가/선호·리롤·디데이)을 판에서 바꿈.
+// 바꾼 값은 S.ov(설정 파일 값 대신 씀)에 저장하고, 적용하면 판을 새로 고침(setup.js가 맨 처음에 씌움). 설정 페이지에서 새 파일을 받아 이 항목 값이 달라지면 파일 값이 이김.
+(function(){
+  if(SIM){$("tabSet").classList.add("hide");return;} // 설정 페이지 미리보기에서는 보이되 적용은 안 됨
+  const cp=o=>JSON.parse(JSON.stringify(o));
+  const spFromCfg=()=>{const a=[{jobs:(CFG.spJobs||[]).filter(j=>JOBS.includes(j)),unit:Math.max(1,+CFG.spUnit||1)}].concat((Array.isArray(CFG.spMore)?CFG.spMore:[]).map(g=>({jobs:(g&&g.jobs||[]).filter(j=>JOBS.includes(j)),unit:Math.max(1,+(g&&g.unit)||1)})));return a.filter(g=>g.jobs.length);};
+  const cur=()=>({unit:CFG.unit,banned:cp(CFG.banned||[]),liked:cp(CFG.liked||[]),reroll:cp(CFG.reroll),dday:cp(CFG.dday),currency:CFG.currency||"원",meso:cp(CFG.meso),sp:spFromCfg()});
+  let D=cur(),dirty=false;
+  // 디데이 마감일은 달력 대신 "오늘 기준 ±일" 버튼으로(OBS 창에서는 달력 팝업이 안 뜸)
+  const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const day0=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate());};
+  const ddDate=()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(D.dday.date||"");return m?new Date(+m[1],m[2]-1,+m[3]):null;};
+  const ddShow=()=>{const d=ddDate();$("oDdRow").classList.toggle("hide",!D.dday.on);
+    if(!d){$("oDdTxt").textContent="날짜를 골라요";return;}
+    const n=Math.round((d-day0())/864e5);$("oDdTxt").textContent=`${d.getMonth()+1}/${d.getDate()} (${n===0?"오늘":n>0?"D-"+n:"D+"+(-n)})`;};
+  const mark=()=>{dirty=true;$("oMsg").textContent="아직 적용 전이에요. 적용을 눌러야 판에 반영돼요.";};
+  const st=j=>D.banned.includes(j)?"b":D.liked.includes(j)?"l":"";
+  $("oJobsTip").innerHTML=`누를 때마다 <b>없음</b> → <span class="oLg">${BAN} <b>투표 불가</b></span> → <span class="oLg">${HEART} <b>선호</b></span> → <b>없음</b>`; // 설정 페이지와 같은 안내(아이콘 포함)
+  function jobs(){
+    $("oJobsH").textContent=`투표 불가 · 선호 ${WD}`;
+    $("oJobs").innerHTML=GROUPS_ALL.map(([g,l])=>`<div class="g">${esc(g)}</div><div class="chips">${l.map(j=>`<button data-oj="${esc(j)}" class="${st(j)}">${esc(full(j))}${st(j)==="b"?"<i>불가</i>":st(j)==="l"?"<i>선호</i>":""}</button>`).join("")}</div>`).join("");}
+  const rrN=()=>{const n=Math.min(3,Math.max(1,+D.reroll.n||3));document.querySelectorAll("#oRrN [data-n]").forEach(b=>b.classList.toggle("on",+b.dataset.n===n));[0,1,2].forEach(i=>$("oRc"+i).hidden=i>=n);};
+
+  // ── 후원 규칙: 후원 단위·표 금액이 다른 항목 그룹·재화(메소) 후원
+  let spCur=0;
+  const spOf=j=>D.sp.findIndex(g=>g.jobs.includes(j));
+  function spDraw(){
+    $("oSpOn").checked=D.sp.length>0;$("oSpBox").classList.toggle("hide",!D.sp.length);if(!D.sp.length)return;
+    spCur=Math.min(spCur,D.sp.length-1);
+    $("oSpTabs").innerHTML=D.sp.map((g,i)=>`<button data-g="${i}" class="${i===spCur?"on":""}">그룹 ${i+1}</button>`).join("")+(D.sp.length<5?`<button data-g="new" title="그룹 추가">+</button>`:"");
+    $("oSpU").value=D.sp[spCur].unit;
+    $("oSpJobs").innerHTML=GROUPS_ALL.map(([g,l])=>`<div class="g">${esc(g)}</div><div class="chips">${l.map(j=>{const k=spOf(j);return `<button data-sj="${esc(j)}" class="${k===spCur?"l":""}">${esc(full(j))}${k>=0&&k!==spCur?`<i>그룹${k+1}</i>`:""}</button>`;}).join("")}</div>`).join("");}
+  function curDraw(){document.querySelectorAll("#oCurB [data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c===D.currency));$("oCurT").value=D.currency;}
+  function msDraw(){$("oMsH").textContent="재화 후원";$("oMsOn").checked=!!D.meso.on;$("oMsBox").classList.toggle("hide",!D.meso.on);$("oMsU").value=D.meso.unit||1;$("oMsUt").value=D.meso.u==null?"억":D.meso.u;$("oMsNm").value=D.meso.nm||"메소";}
+  $("oSpH").textContent=`표 금액이 다른 ${WD}`;
+  const ruleDraw=()=>{D.sp=D.sp||[];curDraw();spDraw();msDraw();};
+  $("oCurB").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;D.currency=b.dataset.c;curDraw();mark();};
+  $("oCurT").oninput=()=>{D.currency=$("oCurT").value.trim().slice(0,6)||"원";document.querySelectorAll("#oCurB [data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c===D.currency));mark();};
+  $("oSpOn").onchange=()=>{if($("oSpOn").checked){if(!D.sp.length)D.sp=[{jobs:[],unit:Math.max(1,(+D.unit||1)*2)}];spCur=0;}else D.sp=[];spDraw();mark();};
+  $("oSpTabs").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;if(b.dataset.g==="new"){D.sp.push({jobs:[],unit:Math.max(1,(+D.unit||1)*2)});spCur=D.sp.length-1;}else spCur=+b.dataset.g;spDraw();mark();};
+  $("oSpU").onchange=()=>{D.sp[spCur].unit=Math.max(1,Math.round(+$("oSpU").value)||1);$("oSpU").value=D.sp[spCur].unit;mark();};
+  $("oSpDel").onclick=()=>{D.sp.splice(spCur,1);spCur=0;spDraw();mark();};
+  $("oSpJobs").onclick=e=>{const b=e.target.closest("[data-sj]");if(!b)return;const j=b.dataset.sj,k=spOf(j);D.sp.forEach(g=>g.jobs=g.jobs.filter(x=>x!==j));if(k!==spCur)D.sp[spCur].jobs.push(j);spDraw();mark();};
+  $("oMsOn").onchange=()=>{D.meso.on=$("oMsOn").checked;$("oMsBox").classList.toggle("hide",!D.meso.on);mark();};
+  $("oMsU").onchange=()=>{D.meso.unit=Math.max(1,Math.round(+$("oMsU").value)||1);$("oMsU").value=D.meso.unit;mark();};
+  $("oMsUt").oninput=()=>{D.meso.u=$("oMsUt").value.slice(0,6);mark();};
+  $("oMsNm").oninput=()=>{D.meso.nm=($("oMsNm").value.trim()||"메소").slice(0,8);mark();};
+
+  function fill(){
+    $("oCur").textContent=CUR;$("oUnit").value=D.unit;
+    $("oRrOn").checked=!!D.reroll.on;rrN();[0,1,2].forEach(i=>{$("oRc"+i).value=D.reroll.costs[i]||0;});$("oRrBox").classList.toggle("hide",!D.reroll.on);
+    $("oDdOn").checked=!!D.dday.on;ddShow();
+    jobs();ruleDraw();syncTg();$("oMsg").textContent="";dirty=false;}
+  $("oUnit").onchange=()=>{D.unit=Math.max(1,Math.round(+$("oUnit").value)||1);$("oUnit").value=D.unit;mark();};
+  const unitBy=n=>{D.unit=Math.max(1,(Math.round(+$("oUnit").value)||D.unit)+n);$("oUnit").value=D.unit;mark();};
+  $("oUnitDec").onclick=()=>unitBy(-100);$("oUnitInc").onclick=()=>unitBy(100);
+  $("oJobs").onclick=e=>{const b=e.target.closest("[data-oj]");if(!b)return;const j=b.dataset.oj,s=st(j);
+    D.banned=D.banned.filter(x=>x!==j);D.liked=D.liked.filter(x=>x!==j);
+    if(s==="")D.banned.push(j);else if(s==="b")D.liked.push(j);
+    jobs();mark();};
+  $("oRrOn").onchange=()=>{D.reroll.on=$("oRrOn").checked;$("oRrBox").classList.toggle("hide",!D.reroll.on);mark();};
+  $("oRrN").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;D.reroll.n=+b.dataset.n;rrN();mark();};
+  [0,1,2].forEach(i=>$("oRc"+i).onchange=()=>{D.reroll.costs=[0,1,2].map(k=>Math.max(0,Math.round(+$("oRc"+k).value)||0));mark();});
+  $("oDdOn").onchange=()=>{D.dday.on=$("oDdOn").checked;if(D.dday.on&&!ddDate())D.dday.date=iso(day0());ddShow();mark();};
+  $("oDdRow").onclick=e=>{const b=e.target.closest("[data-dd]");if(!b)return;const n=+b.dataset.dd,base=n===0||!ddDate()?day0():ddDate();base.setDate(base.getDate()+n);D.dday.date=iso(base);ddShow();mark();};
+  $("oTabs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;
+    document.querySelectorAll("#oTabs button").forEach(x=>x.classList.toggle("on",x===b));
+    document.querySelectorAll(".oPane").forEach(p=>p.classList.toggle("hide",p.dataset.s!==b.dataset.s));};
+  // 켜기/끄기 버튼(숨은 체크박스와 같이 움직임)
+  const syncTg=()=>document.querySelectorAll(".oTg").forEach(t=>{const on=$(t.dataset.for).checked;t.querySelectorAll("button").forEach(b=>b.classList.toggle("on",(b.dataset.v==="1")===on));});
+  document.querySelectorAll(".oTg").forEach(t=>t.onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=$(t.dataset.for),v=b.dataset.v==="1";if(c.checked===v)return;c.checked=v;c.dispatchEvent(new Event("change",{bubbles:true}));});
+  document.querySelector('.tab[data-tab="set"]').addEventListener("change",syncTg);
+  $("oCancel").onclick=()=>{D=cur();fill();toast("바꾼 값을 되돌렸어요");};
+  $("oApply").onclick=()=>{
+    if(PREVIEW){toast("미리보기에서는 적용되지 않아요. 실제 판에서 눌러 주세요",1);return;}
+    if(D.dday.on&&!D.dday.date){toast("디데이 마감일을 골라 주세요",1);return;}
+    D.liked=D.liked.filter(j=>!D.banned.includes(j));
+    const sg=D.sp.filter(g=>g.jobs.length),ov=cp(D);delete ov.sp;
+    ov.spJobs=sg[0]?sg[0].jobs.slice():[];ov.spUnit=sg[0]?sg[0].unit:CFG.spUnit;ov.spMore=sg.slice(1).map(g=>({jobs:g.jobs.slice(),unit:g.unit}));
+    S.ov={v:ov,base:OVB};save();toast("설정을 적용해요 · 판을 새로 고쳐요");setTimeout(()=>$("reload").onclick(),500);};
+  $("etabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b&&b.dataset.tab==="set"&&!dirty)fill();});
+  $("oMsg").addEventListener("input",()=>{});
+  ["oUnit","oRc0","oRc1","oRc2","oCurT","oSpU","oMsU","oMsUt","oMsNm"].forEach(id=>$(id).onkeydown=e=>e.stopPropagation()); // 입력 중 키가 편집창 단축키로 가지 않게
+  fill();
+})();
 // 버전: 설정 페이지의 version.json과 비교해 새 버전이 있으면 판 위 큰 알림 창 + 편집창 맨 위에 변경 내용
 const VER=BOARD_VER,SITE="https://gggip21.github.io/job-roulette-board/";
 // 버튼 업데이트로 실행 중이면 LIVE = 원래 파일 버전, HOST = 다시 읽을 바깥 창(원래 파일)

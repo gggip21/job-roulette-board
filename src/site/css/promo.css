@@ -116,3 +116,23 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 .mbtn .mn{position:absolute;top:6px;right:6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ff4d5e;color:#fff;font:900 11px/18px sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px rgba(40,38,52,.9);animation:mnp 1.6s ease-in-out infinite}
 @keyframes mnp{50%{transform:scale(1.18)}}
 .mbtn .mn.hide{display:none}
+
+/* 커스텀 항목 칩 편집 */
+#cusChipBox .cg{margin:0 0 12px;padding:10px 12px;border:1px solid #3b3652;border-radius:12px;background:rgba(40,36,58,.5)}
+#cusChipBox .cgh{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+#cusChipBox .cgn{flex:1;min-width:0;font:inherit;font-size:13px;font-weight:900;color:var(--hi);background:transparent;border:1px solid transparent;border-radius:8px;padding:5px 8px}
+#cusChipBox .cgn:hover,#cusChipBox .cgn:focus{border-color:#3b3652;background:#28243a;outline:0}
+#cusChipBox .cx{font:inherit;font-size:12px;font-weight:700;color:var(--sub);background:transparent;border:0;cursor:pointer;padding:4px 6px;border-radius:6px}
+#cusChipBox .cx:hover{color:#ff8b96;background:rgba(255,77,94,.12)}
+#cusChipBox .cchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#cusChipBox .cchip{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:700;border:1px solid #3b3652;background:#28243a;color:var(--txt);border-radius:8px;padding:3px 3px 3px 10px}
+#cusChipBox .cchip small{color:var(--sub);font-weight:600;margin-left:3px}
+#cusChipBox .cchip button{font:inherit;line-height:1;font-size:15px;color:var(--sub);background:transparent;border:0;cursor:pointer;padding:3px 6px;border-radius:6px}
+#cusChipBox .cchip button:hover{color:#ff8b96;background:rgba(255,77,94,.15)}
+#cusChipBox .cadd{display:flex;gap:6px}
+#cusChipBox .cadd input{flex:1;min-width:0;font:inherit;font-size:13px;color:var(--txt);background:#28243a;border:1px dashed #5a5680;border-radius:8px;padding:6px 10px}
+#cusChipBox .cadd input:focus{outline:0;border-style:solid;border-color:var(--acc)}
+#cusChipBox .cgadd{margin-top:2px}
+#cusChipBox .cnone{margin:0 0 10px}
+
+.cusOnly{display:none}body.cus .cusOnly{display:block}body.cus .jobOnly{display:none}

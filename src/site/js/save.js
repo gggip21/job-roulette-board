@@ -32,5 +32,6 @@ $("saveBtn").onclick=async()=>{ if(!TEMPLATE) return toast("파일을 아직 불
 $("loadFile").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const m=t.match(/<script id="board-config" type="application\/json">([\s\S]*?)<\/script>/);
   if(!m) return toast("현황판 파일이 아니에요"); try{F=merge(DEFAULT(),JSON.parse(m[1]));fill();refresh();toast("설정을 불러왔어요");}catch(err){toast("설정을 읽지 못했어요");}});e.target.value="";};
 const RESET=$("resetBtn").innerHTML;let armed=false;$("resetBtn").onclick=()=>{if(!armed){armed=true;$("resetBtn").textContent="한 번 더 누르면 초기화";setTimeout(()=>{armed=false;$("resetBtn").innerHTML=RESET},3000);return;}
-  armed=false;$("resetBtn").innerHTML=RESET;F=DEFAULT();demoOff=false;try{localStorage.removeItem(DEMO_KEY)}catch(e){}fill();refresh();};
+  armed=false;$("resetBtn").innerHTML=RESET;F=DEFAULT();demoOff=false;try{localStorage.removeItem(DEMO_KEY)}catch(e){}if(window.CUSTOM_PAGE){try{localStorage.removeItem(CKEY)}catch(e){}cusSeed();if(window.cusReset)cusReset();} // 커스텀 페이지는 처음 설정도 분식 예시로
+fill();refresh();};
 

@@ -41,5 +41,6 @@ if(SOOP){
       again();
     }
   }
+  chzRe["SOOP"]=()=>{clearTimeout(timer);timer=0;stop=false;retry=0;try{chat&&chat.disconnect()}catch(e){}chat=null;connect();};
   chzDraw();connect();
 }

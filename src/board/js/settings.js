@@ -1,0 +1,85 @@
+// 편집창 "설정" 탭: 설정 페이지에만 있던 값 중 클릭·숫자로 되는 것(1표 금액·투표 불가/선호·리롤·디데이)을 판에서 바꿈.
+// 바꾼 값은 S.ov(설정 파일 값 대신 씀)에 저장하고, 적용하면 판을 새로 고침(setup.js가 맨 처음에 씌움). 설정 페이지에서 새 파일을 받아 이 항목 값이 달라지면 파일 값이 이김.
+(function(){
+  if(SIM){$("tabSet").classList.add("hide");return;} // 설정 페이지 미리보기에서는 보이되 적용은 안 됨
+  const cp=o=>JSON.parse(JSON.stringify(o));
+  const spFromCfg=()=>{const a=[{jobs:(CFG.spJobs||[]).filter(j=>JOBS.includes(j)),unit:Math.max(1,+CFG.spUnit||1)}].concat((Array.isArray(CFG.spMore)?CFG.spMore:[]).map(g=>({jobs:(g&&g.jobs||[]).filter(j=>JOBS.includes(j)),unit:Math.max(1,+(g&&g.unit)||1)})));return a.filter(g=>g.jobs.length);};
+  const cur=()=>({unit:CFG.unit,banned:cp(CFG.banned||[]),liked:cp(CFG.liked||[]),reroll:cp(CFG.reroll),dday:cp(CFG.dday),currency:CFG.currency||"원",meso:cp(CFG.meso),sp:spFromCfg()});
+  let D=cur(),dirty=false;
+  // 디데이 마감일은 달력 대신 "오늘 기준 ±일" 버튼으로(OBS 창에서는 달력 팝업이 안 뜸)
+  const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const day0=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate());};
+  const ddDate=()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(D.dday.date||"");return m?new Date(+m[1],m[2]-1,+m[3]):null;};
+  const ddShow=()=>{const d=ddDate();$("oDdRow").classList.toggle("hide",!D.dday.on);
+    if(!d){$("oDdTxt").textContent="날짜를 골라요";return;}
+    const n=Math.round((d-day0())/864e5);$("oDdTxt").textContent=`${d.getMonth()+1}/${d.getDate()} (${n===0?"오늘":n>0?"D-"+n:"D+"+(-n)})`;};
+  const mark=()=>{dirty=true;$("oMsg").textContent="아직 적용 전이에요. 적용을 눌러야 판에 반영돼요.";};
+  const st=j=>D.banned.includes(j)?"b":D.liked.includes(j)?"l":"";
+  $("oJobsTip").innerHTML=`누를 때마다 <b>없음</b> → <span class="oLg">${BAN} <b>투표 불가</b></span> → <span class="oLg">${HEART} <b>선호</b></span> → <b>없음</b>`; // 설정 페이지와 같은 안내(아이콘 포함)
+  function jobs(){
+    $("oJobsH").textContent=`투표 불가 · 선호 ${WD}`;
+    $("oJobs").innerHTML=GROUPS_ALL.map(([g,l])=>`<div class="g">${esc(g)}</div><div class="chips">${l.map(j=>`<button data-oj="${esc(j)}" class="${st(j)}">${esc(full(j))}${st(j)==="b"?"<i>불가</i>":st(j)==="l"?"<i>선호</i>":""}</button>`).join("")}</div>`).join("");}
+  const rrN=()=>{const n=Math.min(3,Math.max(1,+D.reroll.n||3));document.querySelectorAll("#oRrN [data-n]").forEach(b=>b.classList.toggle("on",+b.dataset.n===n));[0,1,2].forEach(i=>$("oRc"+i).hidden=i>=n);};
+
+  // ── 후원 규칙: 후원 단위·표 금액이 다른 항목 그룹·재화(메소) 후원
+  let spCur=0;
+  const spOf=j=>D.sp.findIndex(g=>g.jobs.includes(j));
+  function spDraw(){
+    $("oSpOn").checked=D.sp.length>0;$("oSpBox").classList.toggle("hide",!D.sp.length);if(!D.sp.length)return;
+    spCur=Math.min(spCur,D.sp.length-1);
+    $("oSpTabs").innerHTML=D.sp.map((g,i)=>`<button data-g="${i}" class="${i===spCur?"on":""}">그룹 ${i+1}</button>`).join("")+(D.sp.length<5?`<button data-g="new" title="그룹 추가">+</button>`:"");
+    $("oSpU").value=D.sp[spCur].unit;
+    $("oSpJobs").innerHTML=GROUPS_ALL.map(([g,l])=>`<div class="g">${esc(g)}</div><div class="chips">${l.map(j=>{const k=spOf(j);return `<button data-sj="${esc(j)}" class="${k===spCur?"l":""}">${esc(full(j))}${k>=0&&k!==spCur?`<i>그룹${k+1}</i>`:""}</button>`;}).join("")}</div>`).join("");}
+  function curDraw(){document.querySelectorAll("#oCurB [data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c===D.currency));$("oCurT").value=D.currency;}
+  function msDraw(){$("oMsH").textContent="재화 후원";$("oMsOn").checked=!!D.meso.on;$("oMsBox").classList.toggle("hide",!D.meso.on);$("oMsU").value=D.meso.unit||1;$("oMsUt").value=D.meso.u==null?"억":D.meso.u;$("oMsNm").value=D.meso.nm||"메소";}
+  $("oSpH").textContent=`표 금액이 다른 ${WD}`;
+  const ruleDraw=()=>{D.sp=D.sp||[];curDraw();spDraw();msDraw();};
+  $("oCurB").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;D.currency=b.dataset.c;curDraw();mark();};
+  $("oCurT").oninput=()=>{D.currency=$("oCurT").value.trim().slice(0,6)||"원";document.querySelectorAll("#oCurB [data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c===D.currency));mark();};
+  $("oSpOn").onchange=()=>{if($("oSpOn").checked){if(!D.sp.length)D.sp=[{jobs:[],unit:Math.max(1,(+D.unit||1)*2)}];spCur=0;}else D.sp=[];spDraw();mark();};
+  $("oSpTabs").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;if(b.dataset.g==="new"){D.sp.push({jobs:[],unit:Math.max(1,(+D.unit||1)*2)});spCur=D.sp.length-1;}else spCur=+b.dataset.g;spDraw();mark();};
+  $("oSpU").onchange=()=>{D.sp[spCur].unit=Math.max(1,Math.round(+$("oSpU").value)||1);$("oSpU").value=D.sp[spCur].unit;mark();};
+  $("oSpDel").onclick=()=>{D.sp.splice(spCur,1);spCur=0;spDraw();mark();};
+  $("oSpJobs").onclick=e=>{const b=e.target.closest("[data-sj]");if(!b)return;const j=b.dataset.sj,k=spOf(j);D.sp.forEach(g=>g.jobs=g.jobs.filter(x=>x!==j));if(k!==spCur)D.sp[spCur].jobs.push(j);spDraw();mark();};
+  $("oMsOn").onchange=()=>{D.meso.on=$("oMsOn").checked;$("oMsBox").classList.toggle("hide",!D.meso.on);mark();};
+  $("oMsU").onchange=()=>{D.meso.unit=Math.max(1,Math.round(+$("oMsU").value)||1);$("oMsU").value=D.meso.unit;mark();};
+  $("oMsUt").oninput=()=>{D.meso.u=$("oMsUt").value.slice(0,6);mark();};
+  $("oMsNm").oninput=()=>{D.meso.nm=($("oMsNm").value.trim()||"메소").slice(0,8);mark();};
+
+  function fill(){
+    $("oCur").textContent=CUR;$("oUnit").value=D.unit;
+    $("oRrOn").checked=!!D.reroll.on;rrN();[0,1,2].forEach(i=>{$("oRc"+i).value=D.reroll.costs[i]||0;});$("oRrBox").classList.toggle("hide",!D.reroll.on);
+    $("oDdOn").checked=!!D.dday.on;ddShow();
+    jobs();ruleDraw();syncTg();$("oMsg").textContent="";dirty=false;}
+  $("oUnit").onchange=()=>{D.unit=Math.max(1,Math.round(+$("oUnit").value)||1);$("oUnit").value=D.unit;mark();};
+  const unitBy=n=>{D.unit=Math.max(1,(Math.round(+$("oUnit").value)||D.unit)+n);$("oUnit").value=D.unit;mark();};
+  $("oUnitDec").onclick=()=>unitBy(-100);$("oUnitInc").onclick=()=>unitBy(100);
+  $("oJobs").onclick=e=>{const b=e.target.closest("[data-oj]");if(!b)return;const j=b.dataset.oj,s=st(j);
+    D.banned=D.banned.filter(x=>x!==j);D.liked=D.liked.filter(x=>x!==j);
+    if(s==="")D.banned.push(j);else if(s==="b")D.liked.push(j);
+    jobs();mark();};
+  $("oRrOn").onchange=()=>{D.reroll.on=$("oRrOn").checked;$("oRrBox").classList.toggle("hide",!D.reroll.on);mark();};
+  $("oRrN").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;D.reroll.n=+b.dataset.n;rrN();mark();};
+  [0,1,2].forEach(i=>$("oRc"+i).onchange=()=>{D.reroll.costs=[0,1,2].map(k=>Math.max(0,Math.round(+$("oRc"+k).value)||0));mark();});
+  $("oDdOn").onchange=()=>{D.dday.on=$("oDdOn").checked;if(D.dday.on&&!ddDate())D.dday.date=iso(day0());ddShow();mark();};
+  $("oDdRow").onclick=e=>{const b=e.target.closest("[data-dd]");if(!b)return;const n=+b.dataset.dd,base=n===0||!ddDate()?day0():ddDate();base.setDate(base.getDate()+n);D.dday.date=iso(base);ddShow();mark();};
+  $("oTabs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;
+    document.querySelectorAll("#oTabs button").forEach(x=>x.classList.toggle("on",x===b));
+    document.querySelectorAll(".oPane").forEach(p=>p.classList.toggle("hide",p.dataset.s!==b.dataset.s));};
+  // 켜기/끄기 버튼(숨은 체크박스와 같이 움직임)
+  const syncTg=()=>document.querySelectorAll(".oTg").forEach(t=>{const on=$(t.dataset.for).checked;t.querySelectorAll("button").forEach(b=>b.classList.toggle("on",(b.dataset.v==="1")===on));});
+  document.querySelectorAll(".oTg").forEach(t=>t.onclick=e=>{const b=e.target.closest("button");if(!b)return;const c=$(t.dataset.for),v=b.dataset.v==="1";if(c.checked===v)return;c.checked=v;c.dispatchEvent(new Event("change",{bubbles:true}));});
+  document.querySelector('.tab[data-tab="set"]').addEventListener("change",syncTg);
+  $("oCancel").onclick=()=>{D=cur();fill();toast("바꾼 값을 되돌렸어요");};
+  $("oApply").onclick=()=>{
+    if(PREVIEW){toast("미리보기에서는 적용되지 않아요. 실제 판에서 눌러 주세요",1);return;}
+    if(D.dday.on&&!D.dday.date){toast("디데이 마감일을 골라 주세요",1);return;}
+    D.liked=D.liked.filter(j=>!D.banned.includes(j));
+    const sg=D.sp.filter(g=>g.jobs.length),ov=cp(D);delete ov.sp;
+    ov.spJobs=sg[0]?sg[0].jobs.slice():[];ov.spUnit=sg[0]?sg[0].unit:CFG.spUnit;ov.spMore=sg.slice(1).map(g=>({jobs:g.jobs.slice(),unit:g.unit}));
+    S.ov={v:ov,base:OVB};save();toast("설정을 적용해요 · 판을 새로 고쳐요");setTimeout(()=>$("reload").onclick(),500);};
+  $("etabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b&&b.dataset.tab==="set"&&!dirty)fill();});
+  $("oMsg").addEventListener("input",()=>{});
+  ["oUnit","oRc0","oRc1","oRc2","oCurT","oSpU","oMsU","oMsUt","oMsNm"].forEach(id=>$(id).onkeydown=e=>e.stopPropagation()); // 입력 중 키가 편집창 단축키로 가지 않게
+  fill();
+})();

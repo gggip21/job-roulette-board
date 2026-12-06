@@ -10,7 +10,7 @@ function renderAmt(){
   {const tip=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?MUN+" "+MNM:CUR}${!effMulti()&&effPicked()?` (${full(effPicked())} 1표)`:""} · 꾹 누르면 빨라져요`;$("amtTip").textContent=tip;$("amt").title=tip;$("amt").placeholder=`− + 한 번에 ${fmt(stepOf())}${kind==="m"?MUN:CUR} · 꾹 누르면 빨라져요`;} // 안내는 금액 칸 안(칸이 비어 있을 때)에
   // −표 줄: 고른 직업(1표 금액). 원/메소 선택을 따라 그 표에서 뺌
   const m=kind==="m"&&MESO,T=targets();$("pk").className="pk"+(T.length?"":" none");
-  $("pk").innerHTML=effMulti()?(msel.size?`<b>${msel.size}개 직업</b>(각 1표씩)`:"직업을 먼저 골라요"):effPicked()?`<b>${esc(full(effPicked()))}</b>(1표 ${m?fmt(MU)+esc(MUN)+" "+esc(MNM):fmt(unitOf(effPicked()))+esc(CUR)})`:"직업을 먼저 골라요";
+  $("pk").innerHTML=effMulti()?(msel.size?`<b>${msel.size}개 ${WD}</b>(각 1표씩)`:`${WD}을 먼저 골라요`):effPicked()?`<b>${esc(full(effPicked()))}</b>(1표 ${m?fmt(MU)+esc(MUN)+" "+esc(MNM):fmt(unitOf(effPicked()))+esc(CUR)})`:`${WD}을 먼저 골라요`;
   const pkv=vOf(PICK),pm=!effMulti()&&effPicked()&&effPicked()!==PICK&&pkv>0;$("pkMove").classList.toggle("hide",!pm);if(pm)$("pkLeft").textContent=fmt(pkv)+"표";
   document.querySelectorAll(".editor [data-dv]").forEach(b=>{b.disabled=!T.some(j=>m?S.meso[j]:S.data[j]);});
 }
@@ -105,7 +105,7 @@ let redoStack=[]; // 취소한 입력들(최근 것이 뒤). 새 입력이 들�
 const applyEntry=(l,sign)=>{if(l[2]==="x"){pickMove(l[0],sign*l[3],sign*l[4]);}else{const box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)+sign*l[1];if(box[l[0]]<=0)delete box[l[0]];}};
 function entrySummary(es,sign,compact){const m=new Map();es.forEach(l=>{if(l[2]==="x")return;const k=l[0]+"|"+l[2],v=(l[2]==="m"?l[1]/MU:l[1]/unitOf(l[0]))*sign;m.set(k,(m.get(k)||0)+v);});
   const parts=[...m].map(([k,v])=>{const[j,kd]=k.split("|");const n=Math.abs(v);return `${compact&&j===PICK?"픽":compact?disp(j):full(j)} ${v>0?"+":"−"}${n>=1?Math.round(n):+n.toFixed(1)}${kd==="m"?MUN:"표"}`;});
-  if(compact&&parts.length>1)return `${parts.length}개 직업`;
+  if(compact&&parts.length>1)return `${parts.length}개 ${WD}`;
   return parts.length>3?parts.slice(0,3).join(", ")+` … 외 ${parts.length-3}개`:parts.join(", ")||"스트리머 픽 이동";}
 $("undo").onclick=()=>{const l0=S.log[S.log.length-1];if(!l0)return;const g=typeof l0[5]==="string"?l0[5]:null,id=!g&&l0[6]?l0[6]:null,es=[];
   if(g){while(S.log.length&&S.log[S.log.length-1][5]===g)es.push(S.log.pop());}
@@ -129,7 +129,7 @@ $("pinTxt").onfocus=e=>e.target.select();
 const pinNote=(h,bad)=>{$("pinMsg").innerHTML=h;$("pinMsg").classList.toggle("bad",!!bad);};
 // 누른 순간(같은 클릭 안)에 복사해야 OBS·브라우저가 막지 않음
 async function pinCopy(){const t=pinText(),i=$("pinTxt");i.value=t;
-  if(!t){pinNote("1표 이상 받은 직업이 없어 복사할 내용이 없어요.",1);return;}
+  if(!t){pinNote(`1표 이상 받은 ${WD}이 없어 복사할 내용이 없어요.`,1);return;}
   i.focus();i.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
   if(!ok){try{await navigator.clipboard.writeText(t);ok=true}catch(e){}}
   if(ok){i.blur();pinMsg(PIN_OK);pinNote("추첨(핀볼)용 텍스트가 복사되었습니다.<br>핀볼 사이트에 붙여넣기(Ctrl+V) 해주세요.");}
@@ -141,7 +141,7 @@ $("pinPop").onclick=e=>{if(e.target===$("pinPop"))pinHide();};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pinPop").classList.contains("hide"))pinHide();if(e.key==="Escape"&&!$("impPop").classList.contains("hide"))impHide();});
 // 표 수 불러오기(핀볼 형식의 반대 방향): "아란*6,에반*4"를 읽어 직업별 표로 더함. 직업 이름은 전체 이름·줄임말 모두 읽음. 한 번에 넣은 것은 한 묶음이라 취소 한 번으로 되돌아감
 const impNote=(h,bad)=>{$("impMsg").innerHTML=h;$("impMsg").classList.toggle("bad",!!bad);};
-const impShow=()=>{$("editor").scrollTop=0;$("impPop").classList.remove("hide");impNote("핀볼 형식(예: 아란*6,에반*4)을 붙여넣으면 직업별 표를 지금 표에 더해 줘요.");$("impTxt").focus();};
+const impShow=()=>{$("editor").scrollTop=0;$("impPop").classList.remove("hide");impNote(`핀볼 형식(예: ${EXA()})을 붙여넣으면 ${WD}별 표를 지금 표에 더해 줘요.`);$("impTxt").focus();};
 const impHide=()=>{$("impPop").classList.add("hide");document.body.classList.add("edit");fitEditor();};
 // 핀볼 형식 글 → {list:[[직업,표],…], bad:[못 읽은 조각]} (설정 페이지의 시작 표도 이걸 불러 씀)
 function impParse(text){
@@ -154,10 +154,10 @@ function impParse(text){
 function impRun(){
   if(!$("impTxt").value.trim()){impNote("붙여넣은 내용이 없어요.",1);return;}
   const {list,bad}=impParse($("impTxt").value);
-  if(!list.length){impNote(`읽을 수 있는 직업이 없어요. 형식: 아란*6,에반*4${bad.length?`<br>못 읽은 것: ${esc(bad.join(", "))}`:""}`,1);return;}
+  if(!list.length){impNote(`읽을 수 있는 ${WD}이 없어요. 형식: ${EXA()}${bad.length?`<br>못 읽은 것: ${esc(bad.join(", "))}`:""}`,1);return;}
   addGrp=list.length>1?"g"+Date.now():null;list.forEach(([j,v])=>add(j,v*unitOf(j),true));addGrp=null;
-  const tot=list.reduce((a,[,v])=>a+v,0);toast(`${list.length}개 직업 ${tot}표를 불러왔어요`);
-  if(bad.length){$("impTxt").value=bad.join(",");impNote(`${list.length}개 직업 ${tot}표를 더했어요.<br>못 읽은 것(투표 불가·이름 오류): ${esc(bad.join(", "))}`,1);}
+  const tot=list.reduce((a,[,v])=>a+v,0);toast(`${list.length}개 ${WD} ${tot}표를 불러왔어요`);
+  if(bad.length){$("impTxt").value=bad.join(",");impNote(`${list.length}개 ${WD} ${tot}표를 더했어요.<br>못 읽은 것(투표 불가·이름 오류): ${esc(bad.join(", "))}`,1);}
   else{$("impTxt").value="";impHide();}
 }
 $("impOpen").onclick=impShow;$("impClose").onclick=impHide;$("impGo").onclick=impRun;$("impPop").onclick=e=>{if(e.target===$("impPop"))impHide();};
@@ -195,7 +195,7 @@ $("evLine").onclick=e=>{if(!e.target.closest("#evOff"))return;showTab("look");$(
 [["sTitle","title"],["sSub","sub"]].forEach(([id,k])=>{$(id).oninput=e=>{S[k]={v:e.target.value,base:CFG[k]};render();clearTimeout(window.__tSave);window.__tSave=setTimeout(save,400);};$(id).onkeydown=e=>{if(e.key==="Enter")e.target.blur();};});
 // 편집창 탭: 열 때마다 후원 입력부터
 // 새로 생긴 탭(화면·꾸미기)에는 한 번 열어 볼 때까지 NEW 표시
-const NEW_TABS=["view","look"];
+const NEW_TABS=["view","look","set"];
 function markNewTabs(){const seen=S.tabSeen||{};document.querySelectorAll("#etabs button").forEach(b=>{const on=NEW_TABS.includes(b.dataset.tab)&&!seen[b.dataset.tab];let n=b.querySelector(".nw");if(on&&!n){n=document.createElement("span");n.className="nw";n.textContent="NEW";b.appendChild(n);}if(!on&&n)n.remove();});}
 function showTab(t){if(NEW_TABS.includes(t)&&!(S.tabSeen&&S.tabSeen[t])){S.tabSeen={...(S.tabSeen||{}),[t]:1};save();}markNewTabs();document.querySelectorAll("#etabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));document.querySelectorAll(".editor .tab").forEach(d=>d.classList.toggle("hide",d.dataset.tab!==t));$("editor").scrollTop=0;}
 $("etabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(b)showTab(b.dataset.tab);};

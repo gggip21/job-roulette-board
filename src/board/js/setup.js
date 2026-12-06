@@ -18,12 +18,26 @@ const CUSTOM=CG.length>0&&new Set(CG.flatMap(g=>g[1])).size===CG.flatMap(g=>g[1]
 const GROUPS_ALL=CUSTOM?CG:BD.groups;
 // 판 id(설정 bid): 커스텀 판은 표 기록·자동 집계 연결을 id별로 따로 저장. 없거나 규칙(영문 소문자·숫자·-, 12자)에 안 맞으면 "custom"(직업판 기본 키는 쓰지 않음)
 const BID=CUSTOM?(/^[a-z0-9-]{1,12}$/.test(String(CFG.bid||""))?CFG.bid:"custom"):"",KSUF=BID?"."+BID:"";
+const KEY="mapleJobRouletteBoard.v1"+KSUF;
+let S={data:{},meso:{},log:[],rr:[false,false,false]};
+if(!PREVIEW&&!SIM){try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}}
+// 추첨 모드: 편집창 맨 위 "집계 완료 · 추첨 시작"을 누르면 켜짐(리롤 칸이 판에 나오고 눌러서 사용 처리). 예전 파일에서 이미 쓴 리롤이 있으면 켜진 상태로 이어감
+if(!Array.isArray(S.rr)) S.rr=[false,false,false];
+if(typeof S.draw!=="boolean") S.draw=S.rr.some(Boolean);
+const save=()=>{if(PREVIEW||SIM)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// 편집창 "설정" 탭에서 바꾼 값(S.ov): 설정 파일 값 대신 씀. 설정 페이지에서 받은 새 파일에서 이 항목들의 값이 달라지면(base가 달라지면) 파일 값이 이김
+const OVK=["unit","banned","liked","reroll","dday","currency","spJobs","spUnit","spMore","meso"];
+const OVB=JSON.stringify(OVK.map(k=>CFG[k])); // 파일(바꾸기 전) 값의 모양. 두 번째 적용부터는 CFG가 이미 덮어쓴 값이라 이 값을 써야 함
+if(S.ov&&(!S.ov.v||typeof S.ov.v!=="object"||S.ov.base!==OVB))delete S.ov;
+if(S.ov)OVK.forEach(k=>{if(S.ov.v[k]!==undefined)CFG[k]=S.ov.v[k];});
 const JOBS=GROUPS_ALL.flatMap(g=>g[1]);
+const WD=CUSTOM?"항목":"직업"; // 판 화면 문구의 "직업"(커스텀 판은 항목)
+const EXA=()=>CUSTOM&&JOBS.length>1?`${JOBS[0]}*6,${JOBS[1]}*4`:"아란*6,에반*4";
 const EX0=(CFG.banned||[]).filter(j=>JOBS.includes(j));
 const LK0=[...new Set(Array.isArray(CFG.liked)?CFG.liked:[])].filter(j=>JOBS.includes(j)&&!EX0.includes(j));
 // 설정 페이지 미리보기: 아직 고른 직업이 없으면 어디에 나오는지 보이도록 예시 이름을 넣음(저장 파일에는 없음)
 const DEMO_EX=!!(CFG._preview&&CFG._demo&&CFG._demoEx!==false&&!EX0.length&&!LK0.length),DEMO_LK=DEMO_EX; // 투표 불가·선호 중 하나라도 고르면 예시는 모두 사라짐(설정 페이지가 "처음 설정으로" 전까지 다시 안 띄움)
-const EX=DEMO_EX?["투표 불가 직업","투표 불가 직업"]:EX0, LK=DEMO_LK?["선호 직업","선호 직업"]:LK0;
+const EX=DEMO_EX?["투표 불가 "+WD,"투표 불가 "+WD]:EX0, LK=DEMO_LK?["선호 "+WD,"선호 "+WD]:LK0;
 const LKROW=DEMO_LK?(CUSTOM?JOBS.slice(0,2):["에반","카데나"]):LK; // 순위 줄의 하트(미리보기 예시는 예시 표가 있는 직업 두 개)
 // 표 금액이 다른 직업: 첫 그룹은 spJobs·spUnit, 나머지 그룹은 spMore. 한 직업이 여러 그룹에 있으면 앞 그룹
 const SPG=[],SP_U={};
@@ -63,13 +77,20 @@ const OP=(v=>Number.isFinite(v)?Math.min(100,Math.max(0,v)):100)(+CFG.opacity);
 const setOp=v=>{document.documentElement.style.setProperty("--bg-a",v/100);document.getElementById("board").classList.toggle("see",v<90);};
 document.getElementById("board").classList.toggle("solid",CFG.grad===false);
 
-const KEY="mapleJobRouletteBoard.v1"+KSUF;
-let S={data:{},meso:{},log:[],rr:[false,false,false]};
-if(!PREVIEW&&!SIM){try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}}
-// 추첨 모드: 편집창 맨 위 "집계 완료 · 추첨 시작"을 누르면 켜짐(리롤 칸이 판에 나오고 눌러서 사용 처리). 예전 파일에서 이미 쓴 리롤이 있으면 켜진 상태로 이어감
-if(!Array.isArray(S.rr)) S.rr=[false,false,false];
-if(typeof S.draw!=="boolean") S.draw=S.rr.some(Boolean);
-const save=()=>{if(PREVIEW||SIM)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// 편집창에서 추가한 항목(커스텀 판 전용): S.xi={g:[[그룹,[이름…]]…],ab:{이름:줄임말},al:{다른 표기:이름}}. 설정 파일 목록 뒤에 끼워 넣음(같은 이름이 파일에 이미 있으면 무시). 목록 배열을 직접 늘려서 다시 불러오지 않아도 바로 쓰임
+if(CUSTOM){ // 판 뼈대(page.html)의 고정 문구: 직업 → 항목
+  const sw=(q,f)=>{const e=document.querySelector(q);if(!e)return;const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())n.nodeValue=f(n.nodeValue);};
+  const r=t=>t.replace(/직업/g,"항목");
+  ["#lkBox .sec","#exBox .sec","#sBanPageBox span",'label[for="sRowOp"]',"#sAbbrSeg span","#sLkBox"].forEach(q=>sw(q,r));
+  const ab=document.getElementById("sAbbrSeg");if(ab)ab.title="긴 이름을 줄임말로 보여요 (편집창 버튼·추첨용 텍스트는 그대로)";
+  document.title=document.title.replace("메이플 직업 룰렛 현황판","커스텀 후원 집계 현황판");
+}
+const XI_MAX=80;
+function xiPut(g,name,ab){if(!CUSTOM||!name||JOBS.includes(name)||JOBS.length>=XI_MAX)return false;
+  let a=GROUPS_ALL.find(x=>x[0]===g);if(!a){a=[g,[]];GROUPS_ALL.push(a);}a[1].push(name);
+  let b=GROUPS.find(x=>x[0]===g);if(!b){b=[g,[]];GROUPS.push(b);}b[1].push(name);
+  JOBS.push(name);if(ab&&ab!==name)ABBR[name]=ab;return true;}
+if(CUSTOM&&S.xi&&typeof S.xi==="object"&&Array.isArray(S.xi.g))S.xi.g.forEach(e=>{if(!Array.isArray(e)||!Array.isArray(e[1]))return;const g=String(e[0]||"항목").slice(0,20);e[1].forEach(n=>{n=String(n||"").trim().slice(0,20);xiPut(g,n,S.xi.ab&&S.xi.ab[n]);});});
 // 편집창에서 바꾼 투명도·투표 불가 표시. 설정 페이지에서 그 값을 바꿔 새로 저장하면(base가 달라지면) 새 파일 값을 씀
 const clamp100=(v,d)=>Number.isFinite(+v)&&v!==null&&v!==""?Math.min(100,Math.max(0,+v)):d;
 const ROWOP=clamp100(CFG.rowOpacity,50),TXB=clamp100(CFG.txtBg,50); // 직업 칸 배경 진하기 / 글씨 뒤 배경 진하기 (설정 페이지·편집창 화면 탭). 기본은 둘 다 50
