@@ -229,9 +229,9 @@ function render(flash){
   $("sum").classList.toggle("amt3",T);
   $("sum").innerHTML=!T&&!MESO?`<span>참여 ${WD}</span><span class="v">${arr.filter(x=>x[1]>0).length}개</span>`:sumRow("","후원",arr.reduce((n,x)=>n+cV(x[0]),0)+Math.floor(GH().v+1e-9),fmt(total+GH().c)+CUR)+(MESO?sumRow("m",MNM,arr.reduce((n,x)=>n+mV(x[0]),0)+Math.floor((GH().mv||0)+1e-9),fmt(mesoTotal+(GH().mc||0))+MUN):"");
   const off=page*top, more=opt("only")?arr.slice(top-1):[], moreN=more.filter(x=>x[1]>0).length, hasMore=opt("only")&&arr.slice(top).some(x=>x[1]>0), moreV=more.reduce((n,x)=>n+x[1],0), shown=hasMore?arr.slice(0,top-1):arr.slice(off,off+top), rows=Math.ceil(top/2), isBan=banPage()&&page===pages()-1;
-  $("list").style.setProperty("--rows",rows); $("list").style.height=Math.max(rows*42+(rows-1)*5,banPage()?30+Math.ceil(EX.length/3)*35:0)+"px";
+  $("list").style.setProperty("--rows",rows); $("list").style.height=Math.max(rows*42+(rows-1)*5,banPage()?banSecs().reduce((n,s)=>n+27+Math.ceil(s.js.length/5)*27,0):0)+"px"; // 불가·선호 페이지: 칸이 22px 아래로는 안 줄게
   $("list").classList.toggle("banpage",!!isBan);
-  if(isBan) $("list").innerHTML=`<div class="bhead">${BAN} 투표 불가 ${WD} <small>이 ${WD}들은 투표할 수 없어요</small></div>`+EX.map(j=>`<div class="brow ban"><span>${BAN}${disp(j)}</span></div>`).join("");
+  if(isBan) $("list").innerHTML=banSecs().map(s=>`<div class="bhead${s.lk?" lk":""}">${s.ic} ${s.t} ${WD}${s.sub?` <small>${s.sub}</small>`:""}</div><div class="bgrid ban${s.lk?" lk":""}">${s.js.map(j=>`<span>${s.ic}<em>${disp(j)}</em></span>`).join("")}</div>`).join("");
   else $("list").innerHTML=shown.length?shown.map(([j,vt],k)=>{const rk=frozen&&frozenR[j]?frozenR[j]:rankOf(arr,off+k),pct=votes?(vt/votes*100).toFixed(1):"0.0";
     return `<div class="row${rk===1&&vt?" first":""}${j===flash?" flash":""}${j===hovJ?" hv":""}" data-j="${j}"><div class="bar" style="width:${vt/max*100}%"></div>
       <div class="rank">${rk}</div><div class="name">${disp(j)}${LKROW.includes(j)?HEART:""}</div>
@@ -239,7 +239,7 @@ function render(flash){
     :`<div class="empty">아직 투표가 없어요<br><b>${fmt(UNIT)}${esc(CUR)}</b>${MESO?` 또는 <b>${fmt(MU)}${esc(MUN)} ${esc(MNM)}</b>`:""} 후원 + 원하는 ${WD}으로 참여!<button class="eAdd" data-open="1" title="편집창 열기 (E)" aria-label="편집창 열기">+</button></div>`;
   const P=pages();
   $("pager").innerHTML=(P>1?Array.from({length:P},(_,i)=>`<i class="${i===page?"on":""}"></i>`).join(""):"")+
-    `<span>${isBan?"투표 불가 "+WD:arr.length?`${rankOf(arr,off)}~${rankOf(arr,hasMore?top-2:Math.min(off+top,arr.length)-1)}위 / ${arr.length}개 ${WD}`:"투표 현황"}</span>`;
+    `<span>${isBan?banSecs().map(s=>s.t).join(" · ")+" "+WD:arr.length?`${rankOf(arr,off)}~${rankOf(arr,hasMore?top-2:Math.min(off+top,arr.length)-1)}위 / ${arr.length}개 ${WD}`:"투표 현황"}</span>`;
   $("rr").style.setProperty("--rrn",RRN);$("rr").style.setProperty("--rrw",RRN>=3?"1fr":RRN===2?"calc((100% - 12px)/3)":"calc((100% - 6px)/2)");
   const rrGot=S.draw&&nextI>=0?Math.max(0,+S.rrAmt||0):0,rrCost=nextI>=0?Math.max(0,+CFG.reroll.costs[nextI]||0):0;
   $("rr").innerHTML=rrA.map((u,i)=>`<div class="${u?"used":(i===nextI?"next":"")}${i===popI?" pop":""}">${i===nextI&&rrGot?`<i class="fill" style="width:${rrCost?Math.min(100,rrGot/rrCost*100):0}%"></i>`:""}<div class="n">${i+1}회${i===nextI&&rrGot?`<span class="got"> · ${fmt(rrGot)} 모임</span>`:""}</div><div class="a">${fmt(CFG.reroll.costs[i]||0)}${esc(CUR)}</div></div>`).join("");
@@ -275,16 +275,25 @@ function render(flash){
   $("drawCap").textContent=S.draw?"추첨을 끝낼 때 눌러요":"D-day에 눌러 주세요";$("drawTip").innerHTML=S.draw&&RR?"리롤 후원이 오면 판의 리롤 칸을 누르세요.":"";$("drawTip").classList.toggle("hide",!$("drawTip").innerHTML);
   $("rrEdit").innerHTML=rrA.map((u,i)=>`<button class="btn ${u?"g":"s"}" data-rr="${i}">${i+1}회 ${u?"사용됨":"미사용"}</button>`).join("");
   $("sTop").value=top;$("sSec").value=opt("sec");$("sSec").disabled=!!opt("only");$("sOnly").checked=!!opt("only");$("sScale").value=opt("scale");$("sOp").value=curOp();$("sOpV").textContent=curOp()+"%";$("sRowOp").value=curRowOp();$("sRowOpV").textContent=curRowOp()+"%";$("sTxtBg").value=curTxtBg();$("sTxtBgV").textContent=curTxtBg()+"%";
-  $("sBanBox").classList.toggle("hide",!EX.length);$("sBanPageBox").classList.toggle("hide",!EX.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");document.querySelectorAll("#sAbbrSeg [data-ab]").forEach(b=>b.classList.toggle("on",(b.dataset.ab==="1")===curShow("abbr")));$("sFx").checked=curShow("fx");document.querySelectorAll("#sSkin [data-sk]").forEach(b=>{const on=b.dataset.sk===curSkin();b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});
+  $("sBanBox").classList.toggle("hide",!EX.length);$("sBanPageBox").classList.toggle("hide",!EX.length&&!LK.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");document.querySelectorAll("#sAbbrSeg [data-ab]").forEach(b=>b.classList.toggle("on",(b.dataset.ab==="1")===curShow("abbr")));$("sFx").checked=curShow("fx");document.querySelectorAll("#sSkin [data-sk]").forEach(b=>{const on=b.dataset.sk===curSkin();b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});
   if(document.activeElement!==$("sTitle"))$("sTitle").value=curTitle();if(document.activeElement!==$("sSub"))$("sSub").value=curSub();
   {const lk=curSkin()!==""&&!evActive();$("sColBox").classList.toggle("hide",lk);$("sGradBox").classList.toggle("hide",lk);document.querySelectorAll("#sGradBox [data-gr]").forEach(b=>b.classList.toggle("on",(b.dataset.gr==="1")===!!curGrad()));$("sColLock").classList.toggle("hide",!lk);const cur=JSON.stringify(S.theme&&S.theme.t?S.theme.t:null);$("sCols").innerHTML=`<button class="sk${cur==="null"?" on":""}" data-col="skin">파일 색</button>`+PRESETS.map(([n,t],i)=>`<button data-col="${i}" title="${n}" class="${JSON.stringify(t)===cur?"on":""}" style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></button>`).join("");}
   $("evLine").classList.toggle("hide",!evActive());$("evLine").innerHTML=`<span>${EVENT.n} 스킨 적용 중</span><button id="evOff">끄기</button>`;$("list").classList.toggle("flip",pages()>1);
   fitRows(); renderSize(); fitEditor();
 }
+// 마지막 페이지(선호 → 투표 불가 순서로 한 화면에): 칸은 모두 같은 크기, 최대는 투표 칸 크기. 많으면 열을 늘려 글씨가 가장 크게 나오는 배치를 고름
+const banSecs=()=>[{js:LK,ic:HEART,t:"선호",lk:1},{js:EX,ic:BAN,t:"투표 불가",sub:`이 ${WD}들은 투표할 수 없어요`}].filter(s=>s.js.length);
+function fitBan(){const L=$("list");if(!L.classList.contains("banpage"))return;const W=L.clientWidth,H=parseFloat(L.style.height),S2=banSecs(),names=[...L.querySelectorAll(".bgrid em")];if(!W||!names.length)return;
+  const len=Math.max(3,...names.map(e=>e.textContent.length));let best=null;
+  for(let n=2;n<=6;n++){const R=S2.reduce((a,s)=>a+Math.ceil(s.js.length/n),0),h=Math.min(42,Math.floor((H-S2.length*22-(R+S2.length-1)*5)/R)),w=(W-(n-1)*6)/n,f=Math.min(20,h*.55,(w-26)/len);
+    if(!best||f>best.f+.4)best={n,h,f};}
+  L.style.setProperty("--bn",best.n);L.style.setProperty("--bh",best.h+"px");L.style.setProperty("--bf",Math.max(9,best.f)+"px");
+  names.forEach(e=>{e.style.fontSize="";const box=e.parentNode;let f=parseFloat(getComputedStyle(e).fontSize);while(box.scrollWidth>box.clientWidth&&f>8){f-=.5;e.style.fontSize=f+"px";}});}
 // 이름이 잘리지 않게: 이름 글자 줄이기 → 이 페이지 표·퍼센트 글자를 조금 줄이기 → 그래도 안 되는 줄만 두 줄
 // 제목·부제: 정해진 크기(스킨별)보다 길면 칸에 맞게 글자를 줄임. 너무 길면 최소 크기에서 …
 function fitTitle(){[["title",12],["sub",9]].forEach(([id,min])=>{const e=$(id);e.style.fontSize="";if(!e.clientWidth)return;let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&f>min){f-=.5;e.style.fontSize=f+"px";}});}
 function fitRows(){
+  fitBan();
   fitTitle();
   // 줄 나누기(D57): 직업 이름 칸 = 한글 3글자 폭으로 고정, 남는 폭은 득표·확률 칸. 득표·확률 글씨는 "99표 99.9%"(표가 더 많으면 그 수)가
   // 그 칸에 꽉 차는 크기로 모든 줄이 똑같이 씀. 3글자보다 긴 이름은 이름 칸 안에서 글씨만 줄어듦(끝까지 안 맞으면 …)

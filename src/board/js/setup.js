@@ -108,7 +108,7 @@ if(!S.show||typeof S.show!=="object") S.show={};
 for(const k of ["banned","banPage","liked","reroll","total","credit","abbr","fx"]) keepBase(S.show,k,"show:"+k,!!CFG.show[k]);
 const curOp=()=>S.op&&Number.isFinite(S.op.v)?Math.min(100,Math.max(0,S.op.v)):OP;
 const curShow=k=>S.show[k]?!!S.show[k].v:!!CFG.show[k];
-const banPage=()=>EX.length>0&&curShow("banPage")&&!opt("only");
+const banPage=()=>EX.length+LK.length>0&&curShow("banPage")&&!opt("only");
 // 직업 칸(투표 줄) 배경 진하기: 판 투명도와 별개. 편집창에서 바꾼 값 S.rowOp
 const setRowOp=v=>document.documentElement.style.setProperty("--row-a",v/100),curRowOp=()=>S.rowOp&&Number.isFinite(S.rowOp.v)?Math.min(100,Math.max(0,S.rowOp.v)):ROWOP;
 // 글씨 뒤 배경(제목·안내·합계·페이지 표시 등, 제작·버전 제외): 편집창 S.txtBg

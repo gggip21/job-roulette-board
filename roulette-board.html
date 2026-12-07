@@ -45,7 +45,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.11.5",BOARD_BUILD=73;
+var BOARD_VER="2.11.6",BOARD_BUILD=74;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -118,13 +118,14 @@ body{overflow:hidden}
 .pill.y{word-break:keep-all}.pill.y b{color:var(--hi)}
 .pill.m b{color:var(--pt)}
 .list{display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--rows,5),42px);gap:5px 6px;transition:opacity .35s;align-content:start}
-.list.banpage{display:flex;flex-wrap:wrap;align-content:flex-start;gap:5px}.list.banpage .bhead{flex:0 0 100%;min-height:26px}
+.list.banpage{display:flex;flex-direction:column;gap:5px}.list.banpage .bhead{flex:none;height:22px}.bhead.lk{color:#ff8fb3}.bhead svg{flex:none}
 .list.fade{opacity:0}
 .bhead{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;color:#ff8b96}
 .bhead small{color:var(--sub);font-weight:700;font-size:11px}
-/* 투표 불가 직업 페이지의 칸: 판 아래 투표 불가 칩(.ban span)과 같은 모양(스킨별 모양도 그대로). 칩은 글자 길이만큼 */
-.brow{display:flex;align-items:center;min-width:0;max-width:100%}
-.brow span{max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden}
+/* 투표 불가·선호 페이지의 칸: 판 아래 칩(.ban span)과 같은 모양(스킨별 모양도 그대로). 크기는 fitBan()이 정함(최대 = 투표 칸) */
+.list.banpage .bgrid{flex:none;display:grid;grid-template-columns:repeat(var(--bn,2),minmax(0,1fr));grid-auto-rows:var(--bh,42px);gap:5px 6px}
+.board .list.banpage .bgrid span{justify-content:center;min-width:0;box-sizing:border-box;overflow:hidden;white-space:nowrap;padding:0 4px;font-size:var(--bf,20px)!important}
+.bgrid span em{font-style:normal}.board .list.banpage .bgrid span svg{width:.85em;height:.85em;margin:0}
 .empty{grid-column:1/-1;grid-row:1/-1;text-align:center;color:var(--sub);padding:18px 0;font-size:14px;font-weight:700;line-height:1.7}
 .empty b{color:var(--acc)}
 .empty .eAdd{display:grid;place-items:center;width:40px;height:40px;margin:8px auto 0;border-radius:50%;border:1.5px solid var(--acc);background:rgba(var(--acc-rgb),.16);color:var(--acc);font:900 24px/1 sans-serif;cursor:pointer;opacity:0;transition:opacity .2s,background .2s}
@@ -233,7 +234,7 @@ body{overflow:hidden}
 .board.tb .hl{flex:0 1 auto;padding:6px 20px 6px 8px;border-radius:999px;background:rgba(var(--bg-rgb),var(--tb))} /* 프로필·부제·제목을 알약 하나로 */
 .board.tb .sec,.board.tb .rrBig{padding:3px 9px;border-radius:10px;background:rgba(var(--bg-rgb),var(--tb))}
 .board.tb .pill,.board.tb .ban span{background:linear-gradient(rgba(var(--bg-rgb),var(--tb)),rgba(var(--bg-rgb),var(--tb))),var(--panel)}
-.board.tb .sec{width:fit-content}
+.board.tb .sec{width:fit-content}.board.tb .bhead{width:fit-content;box-sizing:border-box;padding:0 9px;border-radius:10px;background:rgba(var(--bg-rgb),var(--tb))}
 .board.tb .foot{padding:8px 12px;border-top:0;border-radius:12px;background:rgba(var(--bg-rgb),var(--tb))} /* 총 득표·디데이·합계를 한 칸으로 묶음 */
 /* 리롤 제목은 가운데. 글씨 뒤 배경이 켜져 있으면 리롤·선호 직업·투표 불가 직업은 제목과 내용을 한 상자로 묶어 같은 투명도로 (D66) */
 #rrBox .sec{justify-content:center}#rrBox .sec:after{display:none}
@@ -918,6 +919,16 @@ body{overflow:hidden}
 .board:not([class*="sk-"]) .row .val .c,.sk-retro .row .val .c,.sk-newyear .row .val .c,.sk-summer .row .val .c,.sk-autumn .row .val .c,.sk-neon .row .val .c,.sk-night .row .val .c,.sk-space .row .val .c,.sk-sakura .row .val .c,.sk-halloween .row .val .c,.board:not([class*="sk-"]) .row .val .p,.sk-retro .row .val .p,.sk-newyear .row .val .p,.sk-summer .row .val .p,.sk-autumn .row .val .p,.sk-night .row .val .p,.sk-space .row .val .p,.sk-sakura .row .val .p,.sk-halloween .row .val .p{text-shadow:-.7px 0 rgba(6,8,18,.82),.7px 0 rgba(6,8,18,.82),0 -.7px rgba(6,8,18,.82),0 .7px rgba(6,8,18,.82),0 0 4px rgba(0,0,0,.85)}
 .sk-clean .row .name,.sk-clean .row .val .c,.sk-clean .row .val .p{text-shadow:-.7px 0 rgba(255,255,255,.92),.7px 0 rgba(255,255,255,.92),0 -.7px rgba(255,255,255,.92),0 .7px rgba(255,255,255,.92)}
 .board.sk-arcade .row .name,.board.sk-arcade .row .val .c,.board.sk-arcade .row .val .p{text-shadow:-.7px 0 rgba(255,255,255,.92),.7px 0 rgba(255,255,255,.92),0 -.7px rgba(255,255,255,.92),0 .7px rgba(255,255,255,.92)!important}
+/* 선호·투표 불가 페이지: 밝은 스킨은 제목 색을 진하게, 유리는 불가 칸 글씨를 밝게 */
+.sk-arcade .bhead,.sk-clean .bhead,.sk-paper .bhead{color:#c92a3a}.sk-arcade .bhead.lk,.sk-clean .bhead.lk,.sk-paper .bhead.lk{color:#c2255c}
+.board.sk-glass .ban span{color:#fff;border-color:rgba(255,120,132,.85)}.board.sk-glass .ban.lk span{border-color:rgba(255,150,190,.85)}
+/* 선호·투표 불가 페이지의 칸은 뒤 장식·배경이 비쳐도 읽히게: 어두운 스킨은 거의 불투명한 바탕 + 흰 글씨 + 굵은 색 테두리 */
+.board:not(.sk-arcade):not(.sk-clean):not(.sk-ludi):not(.sk-chalk):not(.sk-paper) .list.banpage .bgrid span{color:#fff;border:2px solid #ff5d6c;background:linear-gradient(rgba(255,77,94,.24),rgba(255,77,94,.24)),rgba(var(--bg-rgb),.92)!important}
+.board:not(.sk-arcade):not(.sk-clean):not(.sk-ludi):not(.sk-chalk):not(.sk-paper) .list.banpage .bgrid.lk span{color:#fff;border-color:#ff7fb0;background:linear-gradient(rgba(255,111,163,.28),rgba(255,111,163,.28)),rgba(var(--bg-rgb),.92)!important}
+.board:not(.sk-arcade):not(.sk-clean):not(.sk-ludi):not(.sk-chalk):not(.sk-paper) .list.banpage .bgrid span svg[fill="none"]{stroke:#ff8a94}.board:not(.sk-arcade):not(.sk-clean):not(.sk-ludi):not(.sk-chalk):not(.sk-paper) .list.banpage .bgrid span svg.lk{fill:#ff9cc2}
+.board.sk-glass:not(.sk-chalk) .list.banpage .bgrid.ban span{background:linear-gradient(rgba(255,77,94,.22),rgba(255,77,94,.22)),rgba(30,36,58,.78)!important}.board.sk-glass:not(.sk-chalk) .list.banpage .bgrid.ban.lk span{background:linear-gradient(rgba(255,111,163,.28),rgba(255,111,163,.28)),rgba(30,36,58,.78)!important}
+.board.sk-paper .list.banpage .bgrid span{background:#fff!important;border:2px dashed #c92a3a;color:#8f1d28}.board.sk-paper .list.banpage .bgrid.lk span{border-color:#d6336c;color:#9c1a50}
+.board.sk-chalk .list.banpage .bgrid span{border-color:#ff8c94}.board.sk-chalk .list.banpage .bgrid.lk span{border-color:#ffa9c9}
 /* editor */
 .editor{display:none;position:fixed;top:8px;left:8px;right:8px;bottom:8px;max-width:460px;overflow-y:auto;overscroll-behavior:contain;z-index:50;
   background:#1d1b2a;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
@@ -1215,7 +1226,7 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
   <div class="vh">페이지</div>
   <div class="line"><label>한 페이지 개수</label><input id="sTop" type="number" min="2" max="40" step="2"><label class="l2">넘김 간격(초)</label><input id="sSec" type="number" min="2" max="60"></div>
   <div class="line chk"><span>상위만 보기</span><label class="w" title="페이지 넘김 없이 상위 개수만 보여요"><input id="sOnly" type="checkbox">상위 한 페이지만 표시</label></div>
-  <div class="line chk" id="sBanPageBox"><span>투표 불가 직업</span><label class="w"><input id="sBanPage" type="checkbox">페이지로 추가</label></div>
+  <div class="line chk" id="sBanPageBox"><span style="word-break:keep-all">선호, 투표 불가 직업 표시</span><label class="w"><input id="sBanPage" type="checkbox">페이지로 추가</label></div>
   <div class="vh">크기와 배경</div>
   <div class="line sc"><label>크기 배율</label><button class="btn s st" id="scDec" aria-label="배율 줄이기">−</button><input id="sScale" type="number" step="0.1" min="0.5" max="2.5"><button class="btn s st" id="scInc" aria-label="배율 키우기">+</button></div>
   <div class="amtTip" id="sizeTip"></div>
@@ -1400,7 +1411,7 @@ if(!S.show||typeof S.show!=="object") S.show={};
 for(const k of ["banned","banPage","liked","reroll","total","credit","abbr","fx"]) keepBase(S.show,k,"show:"+k,!!CFG.show[k]);
 const curOp=()=>S.op&&Number.isFinite(S.op.v)?Math.min(100,Math.max(0,S.op.v)):OP;
 const curShow=k=>S.show[k]?!!S.show[k].v:!!CFG.show[k];
-const banPage=()=>EX.length>0&&curShow("banPage")&&!opt("only");
+const banPage=()=>EX.length+LK.length>0&&curShow("banPage")&&!opt("only");
 // 직업 칸(투표 줄) 배경 진하기: 판 투명도와 별개. 편집창에서 바꾼 값 S.rowOp
 const setRowOp=v=>document.documentElement.style.setProperty("--row-a",v/100),curRowOp=()=>S.rowOp&&Number.isFinite(S.rowOp.v)?Math.min(100,Math.max(0,S.rowOp.v)):ROWOP;
 // 글씨 뒤 배경(제목·안내·합계·페이지 표시 등, 제작·버전 제외): 편집창 S.txtBg
@@ -1712,9 +1723,9 @@ function render(flash){
   $("sum").classList.toggle("amt3",T);
   $("sum").innerHTML=!T&&!MESO?`<span>참여 ${WD}</span><span class="v">${arr.filter(x=>x[1]>0).length}개</span>`:sumRow("","후원",arr.reduce((n,x)=>n+cV(x[0]),0)+Math.floor(GH().v+1e-9),fmt(total+GH().c)+CUR)+(MESO?sumRow("m",MNM,arr.reduce((n,x)=>n+mV(x[0]),0)+Math.floor((GH().mv||0)+1e-9),fmt(mesoTotal+(GH().mc||0))+MUN):"");
   const off=page*top, more=opt("only")?arr.slice(top-1):[], moreN=more.filter(x=>x[1]>0).length, hasMore=opt("only")&&arr.slice(top).some(x=>x[1]>0), moreV=more.reduce((n,x)=>n+x[1],0), shown=hasMore?arr.slice(0,top-1):arr.slice(off,off+top), rows=Math.ceil(top/2), isBan=banPage()&&page===pages()-1;
-  $("list").style.setProperty("--rows",rows); $("list").style.height=Math.max(rows*42+(rows-1)*5,banPage()?30+Math.ceil(EX.length/3)*35:0)+"px";
+  $("list").style.setProperty("--rows",rows); $("list").style.height=Math.max(rows*42+(rows-1)*5,banPage()?banSecs().reduce((n,s)=>n+27+Math.ceil(s.js.length/5)*27,0):0)+"px"; // 불가·선호 페이지: 칸이 22px 아래로는 안 줄게
   $("list").classList.toggle("banpage",!!isBan);
-  if(isBan) $("list").innerHTML=`<div class="bhead">${BAN} 투표 불가 ${WD} <small>이 ${WD}들은 투표할 수 없어요</small></div>`+EX.map(j=>`<div class="brow ban"><span>${BAN}${disp(j)}</span></div>`).join("");
+  if(isBan) $("list").innerHTML=banSecs().map(s=>`<div class="bhead${s.lk?" lk":""}">${s.ic} ${s.t} ${WD}${s.sub?` <small>${s.sub}</small>`:""}</div><div class="bgrid ban${s.lk?" lk":""}">${s.js.map(j=>`<span>${s.ic}<em>${disp(j)}</em></span>`).join("")}</div>`).join("");
   else $("list").innerHTML=shown.length?shown.map(([j,vt],k)=>{const rk=frozen&&frozenR[j]?frozenR[j]:rankOf(arr,off+k),pct=votes?(vt/votes*100).toFixed(1):"0.0";
     return `<div class="row${rk===1&&vt?" first":""}${j===flash?" flash":""}${j===hovJ?" hv":""}" data-j="${j}"><div class="bar" style="width:${vt/max*100}%"></div>
       <div class="rank">${rk}</div><div class="name">${disp(j)}${LKROW.includes(j)?HEART:""}</div>
@@ -1722,7 +1733,7 @@ function render(flash){
     :`<div class="empty">아직 투표가 없어요<br><b>${fmt(UNIT)}${esc(CUR)}</b>${MESO?` 또는 <b>${fmt(MU)}${esc(MUN)} ${esc(MNM)}</b>`:""} 후원 + 원하는 ${WD}으로 참여!<button class="eAdd" data-open="1" title="편집창 열기 (E)" aria-label="편집창 열기">+</button></div>`;
   const P=pages();
   $("pager").innerHTML=(P>1?Array.from({length:P},(_,i)=>`<i class="${i===page?"on":""}"></i>`).join(""):"")+
-    `<span>${isBan?"투표 불가 "+WD:arr.length?`${rankOf(arr,off)}~${rankOf(arr,hasMore?top-2:Math.min(off+top,arr.length)-1)}위 / ${arr.length}개 ${WD}`:"투표 현황"}</span>`;
+    `<span>${isBan?banSecs().map(s=>s.t).join(" · ")+" "+WD:arr.length?`${rankOf(arr,off)}~${rankOf(arr,hasMore?top-2:Math.min(off+top,arr.length)-1)}위 / ${arr.length}개 ${WD}`:"투표 현황"}</span>`;
   $("rr").style.setProperty("--rrn",RRN);$("rr").style.setProperty("--rrw",RRN>=3?"1fr":RRN===2?"calc((100% - 12px)/3)":"calc((100% - 6px)/2)");
   const rrGot=S.draw&&nextI>=0?Math.max(0,+S.rrAmt||0):0,rrCost=nextI>=0?Math.max(0,+CFG.reroll.costs[nextI]||0):0;
   $("rr").innerHTML=rrA.map((u,i)=>`<div class="${u?"used":(i===nextI?"next":"")}${i===popI?" pop":""}">${i===nextI&&rrGot?`<i class="fill" style="width:${rrCost?Math.min(100,rrGot/rrCost*100):0}%"></i>`:""}<div class="n">${i+1}회${i===nextI&&rrGot?`<span class="got"> · ${fmt(rrGot)} 모임</span>`:""}</div><div class="a">${fmt(CFG.reroll.costs[i]||0)}${esc(CUR)}</div></div>`).join("");
@@ -1758,16 +1769,25 @@ function render(flash){
   $("drawCap").textContent=S.draw?"추첨을 끝낼 때 눌러요":"D-day에 눌러 주세요";$("drawTip").innerHTML=S.draw&&RR?"리롤 후원이 오면 판의 리롤 칸을 누르세요.":"";$("drawTip").classList.toggle("hide",!$("drawTip").innerHTML);
   $("rrEdit").innerHTML=rrA.map((u,i)=>`<button class="btn ${u?"g":"s"}" data-rr="${i}">${i+1}회 ${u?"사용됨":"미사용"}</button>`).join("");
   $("sTop").value=top;$("sSec").value=opt("sec");$("sSec").disabled=!!opt("only");$("sOnly").checked=!!opt("only");$("sScale").value=opt("scale");$("sOp").value=curOp();$("sOpV").textContent=curOp()+"%";$("sRowOp").value=curRowOp();$("sRowOpV").textContent=curRowOp()+"%";$("sTxtBg").value=curTxtBg();$("sTxtBgV").textContent=curTxtBg()+"%";
-  $("sBanBox").classList.toggle("hide",!EX.length);$("sBanPageBox").classList.toggle("hide",!EX.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");document.querySelectorAll("#sAbbrSeg [data-ab]").forEach(b=>b.classList.toggle("on",(b.dataset.ab==="1")===curShow("abbr")));$("sFx").checked=curShow("fx");document.querySelectorAll("#sSkin [data-sk]").forEach(b=>{const on=b.dataset.sk===curSkin();b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});
+  $("sBanBox").classList.toggle("hide",!EX.length);$("sBanPageBox").classList.toggle("hide",!EX.length&&!LK.length);$("sLkBox").classList.toggle("hide",!LK.length);$("sRrBox").classList.toggle("hide",!RR);$("sRrShow").checked=curShow("reroll");$("sLiked").checked=curShow("liked");$("sBanned").checked=curShow("banned");$("sBanPage").checked=curShow("banPage");$("sTotal").checked=curShow("total");$("sCredit").checked=curShow("credit");document.querySelectorAll("#sAbbrSeg [data-ab]").forEach(b=>b.classList.toggle("on",(b.dataset.ab==="1")===curShow("abbr")));$("sFx").checked=curShow("fx");document.querySelectorAll("#sSkin [data-sk]").forEach(b=>{const on=b.dataset.sk===curSkin();b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});
   if(document.activeElement!==$("sTitle"))$("sTitle").value=curTitle();if(document.activeElement!==$("sSub"))$("sSub").value=curSub();
   {const lk=curSkin()!==""&&!evActive();$("sColBox").classList.toggle("hide",lk);$("sGradBox").classList.toggle("hide",lk);document.querySelectorAll("#sGradBox [data-gr]").forEach(b=>b.classList.toggle("on",(b.dataset.gr==="1")===!!curGrad()));$("sColLock").classList.toggle("hide",!lk);const cur=JSON.stringify(S.theme&&S.theme.t?S.theme.t:null);$("sCols").innerHTML=`<button class="sk${cur==="null"?" on":""}" data-col="skin">파일 색</button>`+PRESETS.map(([n,t],i)=>`<button data-col="${i}" title="${n}" class="${JSON.stringify(t)===cur?"on":""}" style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></button>`).join("");}
   $("evLine").classList.toggle("hide",!evActive());$("evLine").innerHTML=`<span>${EVENT.n} 스킨 적용 중</span><button id="evOff">끄기</button>`;$("list").classList.toggle("flip",pages()>1);
   fitRows(); renderSize(); fitEditor();
 }
+// 마지막 페이지(선호 → 투표 불가 순서로 한 화면에): 칸은 모두 같은 크기, 최대는 투표 칸 크기. 많으면 열을 늘려 글씨가 가장 크게 나오는 배치를 고름
+const banSecs=()=>[{js:LK,ic:HEART,t:"선호",lk:1},{js:EX,ic:BAN,t:"투표 불가",sub:`이 ${WD}들은 투표할 수 없어요`}].filter(s=>s.js.length);
+function fitBan(){const L=$("list");if(!L.classList.contains("banpage"))return;const W=L.clientWidth,H=parseFloat(L.style.height),S2=banSecs(),names=[...L.querySelectorAll(".bgrid em")];if(!W||!names.length)return;
+  const len=Math.max(3,...names.map(e=>e.textContent.length));let best=null;
+  for(let n=2;n<=6;n++){const R=S2.reduce((a,s)=>a+Math.ceil(s.js.length/n),0),h=Math.min(42,Math.floor((H-S2.length*22-(R+S2.length-1)*5)/R)),w=(W-(n-1)*6)/n,f=Math.min(20,h*.55,(w-26)/len);
+    if(!best||f>best.f+.4)best={n,h,f};}
+  L.style.setProperty("--bn",best.n);L.style.setProperty("--bh",best.h+"px");L.style.setProperty("--bf",Math.max(9,best.f)+"px");
+  names.forEach(e=>{e.style.fontSize="";const box=e.parentNode;let f=parseFloat(getComputedStyle(e).fontSize);while(box.scrollWidth>box.clientWidth&&f>8){f-=.5;e.style.fontSize=f+"px";}});}
 // 이름이 잘리지 않게: 이름 글자 줄이기 → 이 페이지 표·퍼센트 글자를 조금 줄이기 → 그래도 안 되는 줄만 두 줄
 // 제목·부제: 정해진 크기(스킨별)보다 길면 칸에 맞게 글자를 줄임. 너무 길면 최소 크기에서 …
 function fitTitle(){[["title",12],["sub",9]].forEach(([id,min])=>{const e=$(id);e.style.fontSize="";if(!e.clientWidth)return;let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&f>min){f-=.5;e.style.fontSize=f+"px";}});}
 function fitRows(){
+  fitBan();
   fitTitle();
   // 줄 나누기(D57): 직업 이름 칸 = 한글 3글자 폭으로 고정, 남는 폭은 득표·확률 칸. 득표·확률 글씨는 "99표 99.9%"(표가 더 많으면 그 수)가
   // 그 칸에 꽉 차는 크기로 모든 줄이 똑같이 씀. 3글자보다 긴 이름은 이름 칸 안에서 글씨만 줄어듦(끝까지 안 맞으면 …)

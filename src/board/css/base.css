@@ -42,13 +42,14 @@ body{overflow:hidden}
 .pill.y{word-break:keep-all}.pill.y b{color:var(--hi)}
 .pill.m b{color:var(--pt)}
 .list{display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(var(--rows,5),42px);gap:5px 6px;transition:opacity .35s;align-content:start}
-.list.banpage{display:flex;flex-wrap:wrap;align-content:flex-start;gap:5px}.list.banpage .bhead{flex:0 0 100%;min-height:26px}
+.list.banpage{display:flex;flex-direction:column;gap:5px}.list.banpage .bhead{flex:none;height:22px}.bhead.lk{color:#ff8fb3}.bhead svg{flex:none}
 .list.fade{opacity:0}
 .bhead{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:900;color:#ff8b96}
 .bhead small{color:var(--sub);font-weight:700;font-size:11px}
-/* 투표 불가 직업 페이지의 칸: 판 아래 투표 불가 칩(.ban span)과 같은 모양(스킨별 모양도 그대로). 칩은 글자 길이만큼 */
-.brow{display:flex;align-items:center;min-width:0;max-width:100%}
-.brow span{max-width:100%;box-sizing:border-box;white-space:nowrap;overflow:hidden}
+/* 투표 불가·선호 페이지의 칸: 판 아래 칩(.ban span)과 같은 모양(스킨별 모양도 그대로). 크기는 fitBan()이 정함(최대 = 투표 칸) */
+.list.banpage .bgrid{flex:none;display:grid;grid-template-columns:repeat(var(--bn,2),minmax(0,1fr));grid-auto-rows:var(--bh,42px);gap:5px 6px}
+.board .list.banpage .bgrid span{justify-content:center;min-width:0;box-sizing:border-box;overflow:hidden;white-space:nowrap;padding:0 4px;font-size:var(--bf,20px)!important}
+.bgrid span em{font-style:normal}.board .list.banpage .bgrid span svg{width:.85em;height:.85em;margin:0}
 .empty{grid-column:1/-1;grid-row:1/-1;text-align:center;color:var(--sub);padding:18px 0;font-size:14px;font-weight:700;line-height:1.7}
 .empty b{color:var(--acc)}
 .empty .eAdd{display:grid;place-items:center;width:40px;height:40px;margin:8px auto 0;border-radius:50%;border:1.5px solid var(--acc);background:rgba(var(--acc-rgb),.16);color:var(--acc);font:900 24px/1 sans-serif;cursor:pointer;opacity:0;transition:opacity .2s,background .2s}
@@ -157,7 +158,7 @@ body{overflow:hidden}
 .board.tb .hl{flex:0 1 auto;padding:6px 20px 6px 8px;border-radius:999px;background:rgba(var(--bg-rgb),var(--tb))} /* 프로필·부제·제목을 알약 하나로 */
 .board.tb .sec,.board.tb .rrBig{padding:3px 9px;border-radius:10px;background:rgba(var(--bg-rgb),var(--tb))}
 .board.tb .pill,.board.tb .ban span{background:linear-gradient(rgba(var(--bg-rgb),var(--tb)),rgba(var(--bg-rgb),var(--tb))),var(--panel)}
-.board.tb .sec{width:fit-content}
+.board.tb .sec{width:fit-content}.board.tb .bhead{width:fit-content;box-sizing:border-box;padding:0 9px;border-radius:10px;background:rgba(var(--bg-rgb),var(--tb))}
 .board.tb .foot{padding:8px 12px;border-top:0;border-radius:12px;background:rgba(var(--bg-rgb),var(--tb))} /* 총 득표·디데이·합계를 한 칸으로 묶음 */
 /* 리롤 제목은 가운데. 글씨 뒤 배경이 켜져 있으면 리롤·선호 직업·투표 불가 직업은 제목과 내용을 한 상자로 묶어 같은 투명도로 (D66) */
 #rrBox .sec{justify-content:center}#rrBox .sec:after{display:none}
