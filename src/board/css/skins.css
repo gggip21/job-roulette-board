@@ -635,7 +635,7 @@
 .sk-ludi .ban.lk span{color:#d6336c}
 .sk-ludi .val .hb{background:#fff;color:#2a2f6b;border:2px solid #1c2a9a;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.3)}.sk-ludi .val .hb:hover{background:#4cc9f0}
 .sk-ludi .rrAdd{background:#fff;color:#2a2f6b;border:2px solid #1c2a9a;box-shadow:0 3px 0 rgba(0,0,0,.3)}.sk-ludi .rrAdd button{background:#ffd23f;color:#2a2f6b;border:2px solid #1c2a9a}.sk-ludi .rrAdd button:hover{background:#e63946;color:#fff}
-.sk-ludi .rrBig{background:#fff;border:2px solid #1c2a9a;color:#2a2f6b}.sk-ludi .rrBig small,.sk-ludi .rrBig b{color:#e63946}
+.sk-ludi .rrBig{background:#fff;border:2px solid #1c2a9a;color:#2a2f6b}.sk-ludi .rrBig small,.sk-ludi .rrBig b{color:#e63946}.sk-ludi .rrBig.rrTm{background:#fff}.sk-retro .rrBig.rrTm b,.sk-arcade .rrBig.rrTm b{font-size:22px;line-height:1.5} /* 글꼴이 넓어 칸에 딱 붙음 */
 .sk-ludi .row .val .p,.sk-ludi .row .val .c{font-size:var(--vp,18px)}
 .sk-ludi .list.fit .val .p,.sk-ludi .list.fit .val .c{font-size:var(--vp)!important}
 .sk-ludi .pbox{--txt:#f4f2fa;--sub:#a29fb8;color:#f4f2fa}

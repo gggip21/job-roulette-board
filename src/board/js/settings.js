@@ -48,7 +48,7 @@
 
   function fill(){
     $("oCur").textContent=CUR;$("oUnit").value=D.unit;
-    $("oRrOn").checked=!!D.reroll.on;rrN();[0,1,2].forEach(i=>{$("oRc"+i).value=D.reroll.costs[i]||0;});$("oRrBox").classList.toggle("hide",!D.reroll.on);
+    $("oRrOn").checked=!!D.reroll.on;rrN();$("oRrT").value=D.reroll.time||30;[0,1,2].forEach(i=>{$("oRc"+i).value=D.reroll.costs[i]||0;});$("oRrBox").classList.toggle("hide",!D.reroll.on);
     $("oDdOn").checked=!!D.dday.on;ddShow();
     jobs();ruleDraw();syncTg();$("oMsg").textContent="";dirty=false;}
   $("oUnit").onchange=()=>{D.unit=Math.max(1,Math.round(+$("oUnit").value)||1);$("oUnit").value=D.unit;mark();};
@@ -61,6 +61,7 @@
   $("oRrOn").onchange=()=>{D.reroll.on=$("oRrOn").checked;$("oRrBox").classList.toggle("hide",!D.reroll.on);mark();};
   $("oRrN").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;D.reroll.n=+b.dataset.n;rrN();mark();};
   [0,1,2].forEach(i=>$("oRc"+i).onchange=()=>{D.reroll.costs=[0,1,2].map(k=>Math.max(0,Math.round(+$("oRc"+k).value)||0));mark();});
+  $("oRrT").onchange=()=>{const v=Math.min(1439,Math.max(1,Math.round(+$("oRrT").value)||30));$("oRrT").value=v;if(v===30)delete D.reroll.time;else D.reroll.time=v;mark();};
   $("oDdOn").onchange=()=>{D.dday.on=$("oDdOn").checked;if(D.dday.on&&!ddDate())D.dday.date=iso(day0());ddShow();mark();};
   $("oDdRow").onclick=e=>{const b=e.target.closest("[data-dd]");if(!b)return;const n=+b.dataset.dd,base=n===0||!ddDate()?day0():ddDate();base.setDate(base.getDate()+n);D.dday.date=iso(base);ddShow();mark();};
   $("oTabs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;
@@ -80,7 +81,7 @@
     S.ov={v:ov,base:OVB};save();toast("설정을 적용해요 · 판을 새로 고쳐요");setTimeout(()=>$("reload").onclick(),500);};
   $("etabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b&&b.dataset.tab==="set"){diffDraw();if(!dirty)fill();}});
   $("oMsg").addEventListener("input",()=>{});
-  ["oUnit","oRc0","oRc1","oRc2","oCurT","oSpU","oMsU","oMsUt","oMsNm"].forEach(id=>$(id).onkeydown=e=>e.stopPropagation()); // 입력 중 키가 편집창 단축키로 가지 않게
+  ["oUnit","oRrT","oRc0","oRc1","oRc2","oCurT","oSpU","oMsU","oMsUt","oMsNm"].forEach(id=>$(id).onkeydown=e=>e.stopPropagation()); // 입력 중 키가 편집창 단축키로 가지 않게
   // 저장소 우선 안내: 설정 페이지 값이 OBS 값과 달라졌을 때 알리고, 설정 페이지 값으로 돌리거나 그대로 둠
   const DK=["op","rowOp","txtBg","grad","skin","theme","title","sub","ov","cmd","chzMode","decU"],clearK=k=>{if(k.indexOf("show:")===0){if(S.show)delete S.show[k.slice(5)];}else delete S[k];};
   const hasK=k=>k.indexOf("show:")===0?!!(S.show&&S.show[k.slice(5)]):!!S[k];

@@ -33,7 +33,7 @@ function fill(){
   $("spOn").checked=spG().some(g=>g.jobs.length)||!!F._spOpen; $("spOpts").classList.toggle("off",!$("spOn").checked); fillSp(); banChips();
   $("banCnt").textContent=[F.banned.length?`투표 불가 ${F.banned.length}개`:"투표 불가 없음",F.liked.length?`선호 ${F.liked.length}개`:"선호 없음"].join(" · ");
   $("mesoOn").checked=F.meso.on;$("mesoOpts").classList.toggle("off",!F.meso.on);$("mesoUnit").value=F.meso.unit;$("mesoU").value=F.meso.u;$("mesoNm").value=F.meso.nm;$("mesoUTxt").textContent=" "+F.meso.u;
-  $("rrOn").checked=F.reroll.on;$("rrOpts").classList.toggle("off",!F.reroll.on);$("rrN").value=F.reroll.n;
+  $("rrOn").checked=F.reroll.on;$("rrOpts").classList.toggle("off",!F.reroll.on);$("rrN").value=F.reroll.n;$("rrTime").value=F.reroll.time||30;
   $("rrCosts").innerHTML=Array.from({length:F.reroll.n},(_,i)=>`<div class="row"><label class="k">${i+1}회 금액</label><input type="number" data-rc="${i}" min="0" value="${F.reroll.costs[i]||0}" style="max-width:160px"> <span class="curE">${F.currency}</span></div>`).join("");
   $("ddOn").checked=F.dday.on;$("ddOpts").classList.toggle("off",!F.dday.on);$("ddDate").value=F.dday.date;$("ddLabel").value=F.dday.label;
   $("showTotal").checked=F.show.total;$("showBanned").checked=F.show.banned;$("showLiked").checked=F.show.liked;$("rrShowE").checked=F.show.reroll;$("showBanPage").checked=F.show.banPage;$("showCredit").checked=F.show.credit;document.querySelectorAll("#abbrSeg [data-ab]").forEach(b=>b.classList.toggle("on",(b.dataset.ab==="1")===(F.show.abbr!==false)));$("showFx").checked=F.show.fx!==false;
@@ -94,6 +94,7 @@ $("mesoU").onchange=e=>upd(()=>F.meso.u=e.target.value.trim().slice(0,6),true);
 $("mesoNm").onchange=e=>upd(()=>F.meso.nm=e.target.value.trim().slice(0,8)||"메소",true);
 $("mesoUnit").onchange=e=>upd(()=>F.meso.unit=Math.max(1,+e.target.value||1),true);
 $("rrOn").onchange=e=>upd(()=>F.reroll.on=e.target.checked,true);
+$("rrTime").onchange=e=>{const v=Math.min(1439,Math.max(1,Math.round(+e.target.value)||30));e.target.value=v;upd(()=>{if(v===30)delete F.reroll.time;else F.reroll.time=v;});};
 $("rrN").onchange=e=>upd(()=>F.reroll.n=+e.target.value,true);
 $("rrCosts").onchange=e=>{const i=e.target.dataset.rc;if(i==null)return;upd(()=>F.reroll.costs[+i]=Math.max(0,+e.target.value||0));};
 $("ddOn").onchange=e=>upd(()=>F.dday.on=e.target.checked,true);

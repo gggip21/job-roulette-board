@@ -225,12 +225,13 @@
         </div>
 
         <div class="card">
-          <h3><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg>리롤<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)의 설정 탭에서 바꿀 수 있어요 (리롤 켜기·횟수·모금 금액)"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></h3>
+          <h3><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg>리롤<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)의 설정 탭에서 바꿀 수 있어요 (리롤 켜기·횟수·리롤 타임·모금 금액)"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></h3>
           <label class="tg"><input type="checkbox" id="rrOn"> 리롤 받기</label>
           <div class="sub-opts" id="rrOpts">
             <div class="row"><label class="k">횟수</label><select id="rrN" style="max-width:120px"><option value="1">1회</option><option value="2">2회</option><option value="3">3회</option></select></div>
+            <div class="row"><label class="k">리롤 타임</label><input type="number" id="rrTime" min="1" max="1439" style="max-width:120px"> <span>분</span></div>
             <div id="rrCosts"></div>
-            <label class="tg" style="margin-top:8px"><input type="checkbox" id="rrShowE"> <span>투표 중에도 판에 리롤 표시<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></span></label>
+            <label class="tg" style="margin-top:8px"><input type="checkbox" id="rrShowE"> <span>투표 중에도 판에 리롤 표시</span></label>
           </div>
         </div>
 

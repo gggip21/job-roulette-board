@@ -48,7 +48,7 @@ $("rrEdit").onclick=e=>{const b=e.target.closest("[data-rr]");if(!b)return;const
   if(S.rr[i])toast(`리롤 ${i+1}회 사용!`);save();render();};
 $("rr").onclick=e=>{if(!S.draw)return;const c=e.target.closest(".rr>div");if(!c)return;const i=[...$("rr").children].indexOf(c);if(i<0)return;
   S.rr[i]=!S.rr[i];toast(S.rr[i]?`리롤 ${i+1}회 사용!`:`리롤 ${i+1}회 취소`);save();popI=S.rr[i]?i:-1;render();popI=-1;};
-$("drawBtn").onclick=e=>{S.draw=!S.draw;e.target.blur();if(S.draw){S.rr=[false,false,false];S.rrAmt=0;document.body.classList.remove("edit");toast("집계 완료 · 추첨 시작!");}save();render();if(S.draw)pinShow();else pinHide();};
+$("drawBtn").onclick=e=>{S.draw=!S.draw;e.target.blur();if(S.draw){S.rr=[false,false,false];S.rrAmt=0;rrTmBegin();document.body.classList.remove("edit");toast("집계 완료 · 추첨 시작!");}save();render();if(S.draw)pinShow();else pinHide();};
 // 투표 중: 줄의 −/+ 로 1표(그 직업의 표 금액)
 $("list").onclick=e=>{if(e.target.closest("[data-open]")){document.body.classList.add("edit");fitEditor();return;}const b=e.target.closest("[data-hj]");if(!b){if(e.target.closest("button,.hbw"))return;const r=e.target.closest(".row[data-j]");if(r){msgJ=r.dataset.j;msgDraw();}else goPage(1);return;}if(S.draw)return;const j=b.dataset.hj,d=+b.dataset.hd;
   if(!frozen)freezeOrder(); // 고정이 안 걸려 있어도 누르는 순간 순서를 잡아 두어 판이 튀지 않게

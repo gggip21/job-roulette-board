@@ -45,7 +45,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.11.4",BOARD_BUILD=72;
+var BOARD_VER="2.11.5",BOARD_BUILD=73;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -94,7 +94,7 @@ body{overflow:hidden}
 .board.drawing .rule{display:none}
 .board.drawing .toast{top:92px;right:auto;left:50%;transform:translate(-50%,-6px)}.board.drawing .toast.show{transform:translate(-50%,0)}.board.drawing .head{margin-bottom:14px}
 /* 추첨 모드: 숨어 있는 버튼 자리 때문에 제목이 잘리지 않게, 버튼은 자리를 차지하지 않고 오른쪽 위에 겹쳐 뜸 */
-.board.drawing .hbtns{position:absolute;top:16px;right:16px;z-index:6}
+.board.drawing.tm .hbtns{top:28px;right:151px;gap:3px}.board.drawing.tm .head{padding-right:138px}
 .board.drawing .ttl .s{display:none}.board.drawing .ttl h1{font-size:30px;color:var(--hi);letter-spacing:.5px}
 .rrBig{flex:none;display:flex;align-items:baseline;gap:3px;padding:6px 12px;border-radius:14px;border:1.5px solid var(--pt);background:rgba(var(--pt-rgb),.16);font-weight:900;color:var(--txt);white-space:nowrap}
 .rrBig small{font-size:13px;color:var(--pt)}.rrBig b{font-family:'Black Han Sans';font-weight:400;font-size:30px;line-height:1;color:var(--pt)}
@@ -102,8 +102,8 @@ body{overflow:hidden}
 .ttl h1{margin:1px 0 0;font-family:'Black Han Sans';font-weight:400;font-size:22px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gear{position:relative;opacity:0;background:none;border:0;color:var(--sub);font-size:18px;cursor:pointer;align-self:flex-start;transition:.2s}
 .board:hover .gear, body.edit .gear{opacity:1}
-.hbtns{display:flex;gap:5px;align-self:flex-start;opacity:0;transition:opacity .2s}
-.board:hover .hbtns,body.edit .hbtns{opacity:1}
+.hbtns{position:absolute;top:14px;right:14px;z-index:6;display:flex;gap:5px;opacity:0;transition:opacity .2s} /* 마우스를 올릴 때만 제목 위에 뜸(제목·부제는 이 자리까지 씀) */
+.board:hover .hbtns{opacity:1}
 .hbtns .gear{opacity:1;align-self:auto}
 .hbtn{position:relative;width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(20,18,31,.7);color:#fff;cursor:pointer;transition:background .15s,color .15s}
 .hbtn .i{width:21px;height:21px;stroke-width:2.2}
@@ -246,6 +246,17 @@ body{overflow:hidden}
 .msgPop{position:absolute;left:10px;right:10px;top:10px;bottom:10px;z-index:8;display:flex;flex-direction:column;border-radius:14px;background:rgba(24,22,36,.97);color:#fff;border:1px solid rgba(255,255,255,.16)}
 .msgPop .mh{display:flex;align-items:baseline;gap:8px;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.12)}.msgPop .mh b{font-size:18px;color:var(--acc)}.msgPop .mh span{flex:1;font-size:12px;color:#b9b5d0}.msgPop .mh button{font:inherit;font-size:12px;font-weight:900;border:0;border-radius:8px;padding:5px 11px;cursor:pointer;background:#37344f;color:#fff}
 .msgPop .ml{flex:1;min-height:0;overflow-y:auto;padding:8px 10px}.msgPop .ml::-webkit-scrollbar{width:8px}.msgPop .ml::-webkit-scrollbar-thumb{background:#4a4668;border-radius:8px}.msgPop .ml div{margin:0 0 6px;padding:7px 10px;border-radius:9px;background:#2d2a42;font-size:14px;font-weight:700;line-height:1.35;word-break:break-all}.msgPop .ml small{display:block;font-size:11px;color:#b9b5d0}.msgPop .ml h4{margin:2px 2px 6px;font-size:12px;font-weight:900;color:#ffd75e}.msgPop .ml div+h4{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
+/* 추첨 모드: 제목 옆 큰 리롤 타이머(오른쪽 위 버튼 자리는 비움)와 리롤 칸 테두리 강조 */
+.board.drawing .rrTm{position:absolute;top:14px;right:14px;z-index:5}
+.rrTm{flex-direction:column;align-items:center;gap:0;box-sizing:border-box;width:134px;padding:7px 4px;cursor:pointer;user-select:none}.rrTm b{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}.rrTm small{font-size:12px;line-height:1.2}
+.rrTm.last{animation:tmBlink 1s steps(2,start) infinite}@keyframes tmBlink{50%{opacity:.55}}
+.rrTm.over{border-color:#ff4d5e}.rrTm.over small,.rrTm.over b{color:#ff4d5e!important}.rrTm.done{cursor:default}
+.rrTm .tc{position:absolute;right:0;left:0;top:100%;display:none;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:9px;background:rgba(20,18,31,.94);z-index:7}.rrTm:hover .tc,.rrTm.stop .tc{display:grid}.rrTm .tc span{display:flex;gap:1px}.rrTm .tc button{flex:1;min-width:0;height:24px;padding:0;font:900 15px/1 sans-serif;border:0;border-radius:6px;cursor:pointer;background:#37344f;color:#fff;user-select:none;touch-action:none}.rrTm .tc button.z{font-size:11px}
+.rrTm .ov{position:absolute;left:0;right:0;top:0;bottom:0;display:none;align-items:center;justify-content:center;border-radius:inherit;background:rgba(20,18,31,.82);color:#fff;pointer-events:none}.rrTm .ov svg{width:30px;height:30px;fill:currentColor}.rrTm:hover .ov:not(:empty){display:flex}.rrTm .tc:hover~.ov:not(:empty){display:none} /* 숫자에 올리면 지금 누르면 하는 일, 시·분 버튼 위에서는 숫자가 보이게 */
+.board.drawing #rrBox::after{content:"";position:absolute;left:-8px;right:-8px;top:-6px;bottom:-8px;border:2.5px solid var(--pt);border-radius:14px;pointer-events:none}.board.drawing.tb #rrBox::after{left:0;right:0;top:0;bottom:0}
+.board.drawing .rr>div.next{border:2px solid var(--pt)}
+.rrFail{position:absolute;left:0;right:0;top:0;bottom:0;z-index:9;display:flex;align-items:center;justify-content:center;border-radius:inherit;background:rgba(6,4,12,.8);cursor:pointer;animation:rrFailIn .5s ease-out}.rrFail.hide{display:none}.rrFail>div{padding:18px 34px 20px;text-align:center;white-space:nowrap;border:3px solid #ff4d5e;border-radius:18px;background:rgba(24,22,36,.97);box-shadow:0 8px 28px rgba(0,0,0,.5);animation:rrFailPop .5s cubic-bezier(.2,1.5,.4,1)}.rrFail small{display:block;font-size:20px;font-weight:900;color:#ff4d5e}.rrFail b{display:block;margin-top:4px;font-size:44px;line-height:1.3;color:#fff}@keyframes rrFailIn{from{opacity:0}}@keyframes rrFailPop{from{transform:scale(.6)}}
+.rrAsk{position:absolute;left:24px;right:24px;top:122px;z-index:6;padding:18px 16px 16px;text-align:center;border:3px solid var(--pt);border-radius:16px;background:rgba(24,22,36,.97);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45)}.rrAsk.hide{display:none}.rrAsk b{display:block;font-size:30px;line-height:1.3;color:var(--hi)}.rrAsk p{margin:8px 0 14px;font-size:15px;font-weight:700;line-height:1.5;word-break:keep-all}.rrAsk button{width:100%;padding:11px;border:0;border-radius:10px;background:var(--pt);color:#1a0e00;font:900 17px/1.2 'Noto Sans KR',sans-serif;cursor:pointer}
 /* ===== 스킨: 판 구성은 그대로, 꾸밈만 바뀜. .fx = 판 뒤(내용 아래) 움직이는 장식·배경 그림, .deco = 판 위 장식(누를 수 없음) ===== */
 .board{isolation:isolate}
 .fx{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -883,7 +894,7 @@ body{overflow:hidden}
 .sk-ludi .ban.lk span{color:#d6336c}
 .sk-ludi .val .hb{background:#fff;color:#2a2f6b;border:2px solid #1c2a9a;border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.3)}.sk-ludi .val .hb:hover{background:#4cc9f0}
 .sk-ludi .rrAdd{background:#fff;color:#2a2f6b;border:2px solid #1c2a9a;box-shadow:0 3px 0 rgba(0,0,0,.3)}.sk-ludi .rrAdd button{background:#ffd23f;color:#2a2f6b;border:2px solid #1c2a9a}.sk-ludi .rrAdd button:hover{background:#e63946;color:#fff}
-.sk-ludi .rrBig{background:#fff;border:2px solid #1c2a9a;color:#2a2f6b}.sk-ludi .rrBig small,.sk-ludi .rrBig b{color:#e63946}
+.sk-ludi .rrBig{background:#fff;border:2px solid #1c2a9a;color:#2a2f6b}.sk-ludi .rrBig small,.sk-ludi .rrBig b{color:#e63946}.sk-ludi .rrBig.rrTm{background:#fff}.sk-retro .rrBig.rrTm b,.sk-arcade .rrBig.rrTm b{font-size:22px;line-height:1.5} /* 글꼴이 넓어 칸에 딱 붙음 */
 .sk-ludi .row .val .p,.sk-ludi .row .val .c{font-size:var(--vp,18px)}
 .sk-ludi .list.fit .val .p,.sk-ludi .list.fit .val .c{font-size:var(--vp)!important}
 .sk-ludi .pbox{--txt:#f4f2fa;--sub:#a29fb8;color:#f4f2fa}
@@ -1137,7 +1148,9 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
     <div class="head">
       <div class="hl"><div class="ava"><div id="ava"></div></div>
       <div class="ttl"><div class="s" id="sub"></div><h1 id="title"></h1></div></div>
-      <div class="rrBig hide" id="rrBig"><small>리롤</small><b id="rrLeft"></b><small>회 남음</small></div>
+      <div class="rrBig rrTm hide" id="rrTm"><small id="rrTmL"></small><b id="rrTmT"></b><span class="tc"><span><button data-tm="3600" aria-label="1시간 늘리기">+</button><button data-tm="-3600" aria-label="1시간 줄이기">−</button></span><span><button data-tm="60" aria-label="1분 늘리기">+</button><button data-tm="-60" aria-label="1분 줄이기">−</button></span><span><button data-tm="0" class="z">처음</button></span></span><i class="ov" id="rrTmO"></i></div>
+      <div class="rrAsk hide" id="rrAsk" role="dialog"><b id="rrAskT"></b><p id="rrAskP"></p><button type="button">확인</button></div>
+      <div class="rrFail hide" id="rrFail" role="status"><div><small>리롤 실패</small><b>추첨 확정!</b></div></div>
       <div class="hbtns"><button class="hbtn" id="bReload" data-tip="판 새로 고침: 설정 페이지에서 받은 파일로 덮어썼다면 누르세요. 바로 적용되고 표는 그대로예요." aria-label="판 새로 고침"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></button><button class="gear hbtn" id="gear" data-tip="편집창 열기·닫기 (E)" aria-label="편집"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></button></div>
     </div>
     <div class="rule" id="rule"></div>
@@ -1246,7 +1259,7 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
   <div class="oPane hide" data-s="rr">
   <div class="vh first">리롤</div>
   <div class="line"><label>리롤 받기</label><div class="oSeg oTg" data-for="oRrOn"><button type="button" data-v="0">끄기</button><button type="button" data-v="1">켜기</button></div><input id="oRrOn" type="checkbox" hidden></div>
-  <div id="oRrBox"><div class="line"><label>횟수</label><div class="oSeg" id="oRrN"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button></div></div><div class="line oRc"><label>모금 금액</label><input id="oRc0" type="number" min="0" inputmode="numeric"><input id="oRc1" type="number" min="0" inputmode="numeric"><input id="oRc2" type="number" min="0" inputmode="numeric"></div></div>
+  <div id="oRrBox"><div class="line"><label>횟수</label><div class="oSeg" id="oRrN"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button></div></div><div class="line"><label>리롤 타임(분)</label><input id="oRrT" type="number" min="1" max="1439" inputmode="numeric"></div><div class="line oRc"><label>모금 금액</label><input id="oRc0" type="number" min="0" inputmode="numeric"><input id="oRc1" type="number" min="0" inputmode="numeric"><input id="oRc2" type="number" min="0" inputmode="numeric"></div></div>
   <div class="vh">디데이</div>
   <div class="line"><label>디데이 표시</label><div class="oSeg oTg" data-for="oDdOn"><button type="button" data-v="0">끄기</button><button type="button" data-v="1">켜기</button></div><input id="oDdOn" type="checkbox" hidden></div>
   <div class="line oDd" id="oDdRow"><label>마감일</label><button class="btn s" data-dd="-7">−7</button><button class="btn s" data-dd="-1">−1</button><b id="oDdTxt"></b><button class="btn s" data-dd="1">+1</button><button class="btn s" data-dd="7">+7</button><button class="btn s" data-dd="0" title="오늘로 맞춰요">오늘</button></div>
@@ -1341,6 +1354,8 @@ const disp=j=>(curShow("abbr")&&ABBR[j])||full(j);
 const CUR=CFG.currency||"원";
 const UNIT=Math.max(1,+CFG.unit||1), MU=Math.max(1,+CFG.meso.unit||1), MUN=String(CFG.meso.u==null?"억":CFG.meso.u).slice(0,6), MNM=String(CFG.meso.nm||"메소").slice(0,8);
 const MESO=!!CFG.meso.on, RR=!!CFG.reroll.on, RRN=Math.min(3,Math.max(1,+CFG.reroll.n||3));
+// 리롤 타임(분, reroll.time). 기본 30분이면 키를 넣지 않음: DEF에 넣으면 OBS에서 바꾼 설정(S.ov)의 기준값이 모두 달라진 것으로 보임
+const RRSEC=Math.min(1439,Math.max(1,Math.round(+CFG.reroll.time)||30))*60;
 const unitOf=j=>SP_U[j]||UNIT;
 // 리롤 칸: 추첨 모드에서는 항상, 투표 중에는 "판에 리롤 표시"를 켰을 때만
 const rrShow=()=>RR&&(S.draw||curShow("reroll"));
@@ -1641,6 +1656,40 @@ function msgDraw(){let p=$("msgPop");if(!msgJ){msgHtml="";if(p)p.remove();return
   if(!p){p=document.createElement("div");p.id="msgPop";p.className="msgPop";msgHtml="";p.onclick=e=>{e.stopPropagation();if(e.target.closest("[data-mx]")){msgJ=null;msgDraw();return;}const c=e.target.closest("[data-mc]");if(c)msgCopy(c);};$("board").appendChild(p);}
   const g=msgList(msgJ),n=msgOf(msgJ).length,h=`<div class="mh"><b>${esc(disp(msgJ))}</b><span>후원 메시지 ${n}건</span><button data-mx="1">닫기</button></div><div class="ml">${n?g.map(g=>`<h4>${g.d} · ${g.a.length}건</h4>`+g.a.map(([n,v,t])=>`<div><small>${esc(n)} · ${fmt(v)}표</small>${esc(t)}</div>`).join("")).join(""):`<p>다른 말이 적힌 후원이 아직 없어요</p>`}</div><div class="mf">${Object.entries(MSG_COPY).map(([k,[t]])=>`<button data-mc="${k}">${t}</button>`).join("")}</div>`;
   if(h!==msgHtml){msgHtml=h;p.innerHTML=h;}}
+// 리롤 타이머(추첨 모드, 제목 옆): S.rrT={d:전체 초,left:멈춰 있을 때 남은 초,end:흐를 때 끝나는 시각,u:그때까지 쓴 리롤 수,from·ask:성공 알림에 담은 첫·마지막 회차}. 눌러서 시작·멈춤, 리롤을 하나 쓰면 처음으로 멈추고 성공 알림 → 확인을 누르면 다음 회차 시간이 흐름. 끝나면 리롤 후원은 대기로
+const rrT=()=>S.rrT&&typeof S.rrT==="object"?S.rrT:(S.rrT={d:RRSEC,left:RRSEC,end:0,u:S.rr.slice(0,RRN).filter(Boolean).length,cfg:RRSEC}); // 업데이트 전에 이미 쓴 리롤은 알리지 않음
+// 설정의 리롤 타임을 바꾸면 다음 회차부터(아직 대기 중이면 바로) 새 시간
+if(S.rrT&&typeof S.rrT==="object"&&S.rrT.cfg!==RRSEC){const t=S.rrT;if(!t.end&&t.left===t.d)t.d=t.left=RRSEC;t.cfg=RRSEC;save();}
+const rrTmLeft=()=>{const t=rrT();return t.end?Math.max(0,Math.ceil((t.end-Date.now())/1000)):t.left;};
+const rrTmOver=()=>S.draw&&rrTmLeft()<=0;
+function rrTmReset(){const t=rrT();t.left=t.d;t.end=0;}
+function rrTmBegin(){const t=rrT();t.d=t.left=t.cfg=RRSEC;t.u=t.ask=0;t.end=Date.now()+RRSEC*1000;} // 추첨을 시작하면 바로 리롤 타임이 흐름
+function rrTmDraw(){const el=$("rrTm"),on=S.draw&&RR;el.classList.toggle("hide",!on);$("board").classList.toggle("tm",on);if(!on){$("rrAsk").classList.add("hide");$("rrFail").classList.add("hide");return;}const t=rrT(),used=S.rr.slice(0,RRN).filter(Boolean).length;
+  if(t.u!==used){if(used>t.u){if(!t.ask)t.from=t.u+1;t.ask=used;$("pinPop").classList.add("hide");}else t.ask=0;t.u=used;t.d=RRSEC;rrTmReset();save();} // 사용 처리를 취소하면 알림도 닫음
+  const done=used>=RRN,l=rrTmLeft();
+  $("rrAsk").classList.toggle("hide",!t.ask);if(t.ask){const f=Math.min(t.from||t.ask,t.ask),n=t.ask-f+1,how=n>1?`${n}번 추첨`:"추첨";$("rrAskT").textContent=`리롤 ${Array.from({length:n},(_,i)=>f+i).join("·")}회 성공!`;$("rrAskP").textContent=done?`마지막 리롤이에요. ${how}한 뒤 확인을 눌러 주세요.`:`${how}한 뒤 확인을 누르면 ${used+1}회차 리롤 타임이 시작돼요.`;}
+ el.classList.toggle("over",!done&&l<=0);el.classList.toggle("done",done);el.classList.toggle("last",!!t.end&&l>0&&l<=10);el.classList.toggle("stop",!done&&(!t.end||l<=0));
+  // 흐르던 시간이 다 되면 실패 화면을 6초 동안(눌러서 바로 닫기). 지난 지 오래면(OBS를 다시 켠 경우) 띄우지 않음
+  const fail=!done&&!!t.end&&l<=0&&Date.now()-t.end<6000&&t.seen!==t.end;if(fail)$("pinPop").classList.add("hide");$("rrFail").classList.toggle("hide",!fail);
+  const ic=done?"":t.end&&l>0?"pause":"play",o=$("rrTmO");
+  if(o.dataset.ic!==ic){o.dataset.ic=ic;o.innerHTML=ic?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic==="pause"?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 4l13 8-13 8z"}"/></svg>`:""}
+  $("rrTmL").textContent=done?"리롤":t.ask?"추첨 중":l<=0?"리롤 마감":t.end?"리롤 타임":l<t.d?"멈춤":"대기";$("rrTmT").textContent=done?"끝":[Math.floor(l/3600),Math.floor(l/60)%60,l%60].map(n=>String(n).padStart(2,"0")).join(":");}
+// 시·분 −/+: 지금 남은 시간의 시·분에서 더하거나 빼고 초는 0으로(흐르던 중이면 새 시간부터 계속). 1분~23시간 59분. 꾹 누르면 빨라짐
+function rrTmStep(sec,k){if(sec<0&&rrTmLeft()<=60)return; // 1분 아래에서 −가 시간을 늘리지 않게
+  const t=rrT(),run=!!t.end&&rrTmLeft()>0,v=Math.min(86340,Math.max(60,Math.floor(rrTmLeft()/60)*60+sec*k));t.d=t.left=v;t.end=run?Date.now()+v*1000:0;save();rrTmDraw();}
+let tmHold=null;const tmHoldEnd=()=>{clearTimeout(tmHold);tmHold=null;};
+document.querySelectorAll("#rrTm .tc button").forEach(b=>{const sec=+b.dataset.tm;if(!sec)return;
+  b.onpointerdown=e=>{if(e.button)return;e.preventDefault();tmHoldEnd();let i=0;const tick=()=>{rrTmStep(sec,Math.abs(sec)>60||i<8?1:i<20?5:10);tmHold=setTimeout(tick,i++?120:400);};tick();};
+  b.onpointerup=b.onpointerleave=b.onpointercancel=tmHoldEnd;b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail)rrTmStep(sec,1);};});
+window.addEventListener("pointerup",tmHoldEnd);window.addEventListener("blur",tmHoldEnd);
+// 성공 알림의 확인(타이머를 눌러도 같음): 남은 회차가 있으면 바로 흐름
+function rrTmNext(){const t=rrT();t.ask=0;if(S.rr.slice(0,RRN).indexOf(false)>=0){if(t.left<=0)rrTmReset();t.end=Date.now()+t.left*1000;}save();rrTmDraw();}
+$("rrFail").onclick=e=>{e.stopPropagation();const t=rrT();t.seen=t.end;save();rrTmDraw();};
+$("rrAsk").onclick=e=>{e.stopPropagation();if(e.target.closest("button"))rrTmNext();};
+$("rrTm").onclick=e=>{e.stopPropagation();const t=rrT(),c=e.target.closest("[data-tm]");if(!c&&e.target.closest(".tc"))return;
+  if(c){if(+c.dataset.tm)return;t.d=RRSEC;rrTmReset();}else if(S.rr.slice(0,RRN).indexOf(false)<0)return;else if(t.ask)return rrTmNext();else if(rrTmLeft()<=0)rrTmReset();else if(t.end){t.left=rrTmLeft();t.end=0;}else t.end=Date.now()+t.left*1000;
+  save();rrTmDraw();};
+setInterval(()=>{if(S.draw&&RR&&S.rrT&&S.rrT.end)rrTmDraw();},250);
 function render(flash){
   const top=opt("top");
   $("wrap").style.transform=`scale(${opt("scale")})`;
@@ -1681,7 +1730,7 @@ function render(flash){
   // 모금 버튼은 지금 모으는 회차 칸 바로 위에
   const rc=nextI>=0&&$("rr").children[nextI]; if(rc){const a=$("rrAdd");a.style.left=rc.offsetLeft+"px";a.style.width=rc.offsetWidth+"px";a.style.top=(rc.offsetTop-30)+"px";}
   $("rr").classList.toggle("click",S.draw);
-  $("rrBig").classList.toggle("hide",!(S.draw&&RR)); $("rrLeft").textContent=RRN-used;
+  rrTmDraw();
   $("rrBox").classList.toggle("hide",!rrShow());
   $("liked").innerHTML=LK.map(j=>`<span>${HEART}${disp(j)}</span>`).join("");
   $("lkBox").classList.toggle("hide",!curShow("liked")||!LK.length);
@@ -1716,7 +1765,10 @@ function render(flash){
   fitRows(); renderSize(); fitEditor();
 }
 // 이름이 잘리지 않게: 이름 글자 줄이기 → 이 페이지 표·퍼센트 글자를 조금 줄이기 → 그래도 안 되는 줄만 두 줄
+// 제목·부제: 정해진 크기(스킨별)보다 길면 칸에 맞게 글자를 줄임. 너무 길면 최소 크기에서 …
+function fitTitle(){[["title",12],["sub",9]].forEach(([id,min])=>{const e=$(id);e.style.fontSize="";if(!e.clientWidth)return;let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&f>min){f-=.5;e.style.fontSize=f+"px";}});}
 function fitRows(){
+  fitTitle();
   // 줄 나누기(D57): 직업 이름 칸 = 한글 3글자 폭으로 고정, 남는 폭은 득표·확률 칸. 득표·확률 글씨는 "99표 99.9%"(표가 더 많으면 그 수)가
   // 그 칸에 꽉 차는 크기로 모든 줄이 똑같이 씀. 3글자보다 긴 이름은 이름 칸 안에서 글씨만 줄어듦(끝까지 안 맞으면 …)
   const L=$("list"),rows=[...L.querySelectorAll(".row")],nm=r=>r.querySelector(".name"),cut=r=>{const n=nm(r),g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().width>n.getBoundingClientRect().width-.3;};
@@ -1890,7 +1942,7 @@ function chzLogHtml(plat){
 const xiCand=t=>{const r=cmdRx("vote",true),m=r?r.exec(t):null;return (m?m[1]:"").replace(/^[\s!！]+/,"").trim().slice(0,40);};
 const xiS=()=>{const x=S.xi&&typeof S.xi==="object"?S.xi:(S.xi={});if(!Array.isArray(x.g))x.g=[];if(!x.ab||typeof x.ab!=="object")x.ab={};if(!x.al||typeof x.al!=="object")x.al={};return x;};
 const ngi=x=>Number.isInteger(x.ng)&&x.ng>=0&&x.ng<GROUPS_ALL.length?x.ng:GROUPS_ALL.length-1;
-function chzRetry(){const q=chzQ(),auto=chzMode()==="auto";for(let i=q.length-1;i>=0;i--){const x=q[i];if(x.kind||x.job||x.nw===undefined)continue;const r=chzParse(x.text);if(!r.job)continue; // 새로 생긴 항목·기억한 표기로 읽히게 된 대기 후원은 바로 정리
+function chzRetry(){const q=chzQ(),auto=chzMode()==="auto"&&!S.draw;for(let i=q.length-1;i>=0;i--){const x=q[i];if(x.kind||x.job||x.nw===undefined)continue;const r=chzParse(x.text);if(!r.job)continue; // 새로 생긴 항목·기억한 표기로 읽히게 된 대기 후원은 바로 정리
     if(auto){q.splice(i,1);chzAdd(r.job,x.amt,x.nick,x.p,x.text);}else{x.job=r.job;x.why="";delete x.nw;}}}
 function chzNew(x){const raw=String(x.nw||"").trim(),m=/^(.*?)\s*\(([^()]*)\)\s*$/.exec(raw),name=(m?m[1]:raw).trim(),ab=m?m[2].trim().slice(0,12):"";
   if(!name)return toast("항목 이름을 적어 주세요",1);
@@ -1943,16 +1995,18 @@ function chzOn(m,plat){plat=plat||"치지직";
   if(!amt||(!isRr&&!isDec&&!isPk&&!isVote))return; // 투표·리롤·감소·픽 명령어가 없는 후원은 건드리지 않음
   const auto=chzMode()==="auto";
   if(isRr){
-    if(auto&&chzRr(amt)){chzNote(`${nick||"익명"} · ${plat} ${fmt(amt)}${CUR} → 리롤 모금`,plat);chzDraw();return;}
-    chzQ().unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,6),nick,p:plat,amt,text,job:"",kind:"rr",why:chzRrOk()?"":"리롤은 추첨 모드에서만 받아요"});S.chzQ=chzQ().slice(0,30);save();chzDraw();toast(`리롤 후원 대기 ${fmt(amt)}${CUR}`);return;
+    const late=rrTmOver();
+    if(auto&&!late&&chzRr(amt)){chzNote(`${nick||"익명"} · ${plat} ${fmt(amt)}${CUR} → 리롤 모금`,plat);chzDraw();return;}
+    chzQ().unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,6),nick,p:plat,amt,text,job:"",kind:"rr",why:late?"리롤 마감 뒤 후원이에요":chzRrOk()?"":"리롤은 추첨 모드에서만 받아요"});S.chzQ=chzQ().slice(0,30);save();chzDraw();toast(`리롤 후원 대기 ${fmt(amt)}${CUR}`);return;
   }
+  const live=auto&&!S.draw,shut=S.draw?"집계 완료 뒤 후원이에요":""; // 추첨 모드에서는 리롤만 바로 받고, 투표·감소·픽은 버리지 않고 대기에 둠(눌러야 들어감)
   const kind=isDec?"dec":"",r=isDec?chzParse(text,"dec"):isPk&&!isVote?{job:PICK}:isPk?{job:"",why:"픽과 "+WD+"이 같이 있어요"}:chzParse(text);
   if(r.job&&amt<unitOf(r.job)){chzNote(`${nick||"익명"} · ${plat} ${fmt(amt)}${CUR} → 1표 미만이라 버림`,plat);chzDraw();return;} // 한 번에 들어온 후원이 1표 금액보다 적으면 넣지 않고 버림(0.5표가 남아 0표로 뜨는 것 방지)
-  if(r.job&&auto){isDec?chzDec(r.job,amt,nick,plat,text):chzAdd(r.job,amt,nick,plat,text);chzDraw();return;}
+  if(r.job&&live){isDec?chzDec(r.job,amt,nick,plat,text):chzAdd(r.job,amt,nick,plat,text);chzDraw();return;}
   if(r.job&&amt<unitOf(r.job)){chzNote(`${nick||"익명"} · ${plat} ${fmt(amt)}${CUR} → 1표 미만이라 버림`,plat);chzDraw();return;} // 한 번에 들어온 후원이 1표 금액보다 적으면 넣지 않고 버림(0.5표가 남아 0표로 뜨는 것 방지)
-  if(r.job&&auto){chzAdd(r.job,amt,nick,plat,text);chzDraw();return;}
+  if(r.job&&live){chzAdd(r.job,amt,nick,plat,text);chzDraw();return;}
   const nw=CUSTOM&&!r.job&&!kind&&isVote&&!isPk&&r.why===WD+"을 못 찾았어요"?xiCand(text):""; // 커스텀 판: 어떤 항목과도 안 맞는 투표 글은 새 항목 후보(뒤에 붙은 말을 지우고 이름만 남겨 추가)
-  chzQ().unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,6),nick,p:plat,amt,text,job:r.job||"",kind:kind||undefined,why:r.job?"":nw?"새 항목 후보예요":r.why,nw:nw||undefined});S.chzQ=chzQ().slice(0,30);save();chzDraw();
+  chzQ().unshift({id:Date.now()+"-"+Math.random().toString(36).slice(2,6),nick,p:plat,amt,text,job:r.job||"",kind:kind||undefined,why:shut||(r.job?"":nw?"새 항목 후보예요":r.why),nw:nw||undefined});S.chzQ=chzQ().slice(0,30);save();chzDraw();
   toast(nw?`새 항목 후보 '${nw}' · ${fmt(amt)}${CUR}`:`${isDec?"감소 ":""}후원 확인 필요 ${fmt(amt)}${CUR}${r.job?` · ${disp(r.job)}`:""}`);
 }
 // 테스트 후원: 눌러 볼 때마다 다른 예시(줄임말·전체 이름·애매함·못 찾음·리롤·명령어 없음)를 진짜 후원처럼 처리
@@ -2225,7 +2279,7 @@ $("rrEdit").onclick=e=>{const b=e.target.closest("[data-rr]");if(!b)return;const
   if(S.rr[i])toast(`리롤 ${i+1}회 사용!`);save();render();};
 $("rr").onclick=e=>{if(!S.draw)return;const c=e.target.closest(".rr>div");if(!c)return;const i=[...$("rr").children].indexOf(c);if(i<0)return;
   S.rr[i]=!S.rr[i];toast(S.rr[i]?`리롤 ${i+1}회 사용!`:`리롤 ${i+1}회 취소`);save();popI=S.rr[i]?i:-1;render();popI=-1;};
-$("drawBtn").onclick=e=>{S.draw=!S.draw;e.target.blur();if(S.draw){S.rr=[false,false,false];S.rrAmt=0;document.body.classList.remove("edit");toast("집계 완료 · 추첨 시작!");}save();render();if(S.draw)pinShow();else pinHide();};
+$("drawBtn").onclick=e=>{S.draw=!S.draw;e.target.blur();if(S.draw){S.rr=[false,false,false];S.rrAmt=0;rrTmBegin();document.body.classList.remove("edit");toast("집계 완료 · 추첨 시작!");}save();render();if(S.draw)pinShow();else pinHide();};
 // 투표 중: 줄의 −/+ 로 1표(그 직업의 표 금액)
 $("list").onclick=e=>{if(e.target.closest("[data-open]")){document.body.classList.add("edit");fitEditor();return;}const b=e.target.closest("[data-hj]");if(!b){if(e.target.closest("button,.hbw"))return;const r=e.target.closest(".row[data-j]");if(r){msgJ=r.dataset.j;msgDraw();}else goPage(1);return;}if(S.draw)return;const j=b.dataset.hj,d=+b.dataset.hd;
   if(!frozen)freezeOrder(); // 고정이 안 걸려 있어도 누르는 순간 순서를 잡아 두어 판이 튀지 않게
@@ -2443,7 +2497,7 @@ if(!PREVIEW&&evActive()&&S.evSeen!==EVENT.id){S.evSeen=EVENT.id;save();setTimeou
 
   function fill(){
     $("oCur").textContent=CUR;$("oUnit").value=D.unit;
-    $("oRrOn").checked=!!D.reroll.on;rrN();[0,1,2].forEach(i=>{$("oRc"+i).value=D.reroll.costs[i]||0;});$("oRrBox").classList.toggle("hide",!D.reroll.on);
+    $("oRrOn").checked=!!D.reroll.on;rrN();$("oRrT").value=D.reroll.time||30;[0,1,2].forEach(i=>{$("oRc"+i).value=D.reroll.costs[i]||0;});$("oRrBox").classList.toggle("hide",!D.reroll.on);
     $("oDdOn").checked=!!D.dday.on;ddShow();
     jobs();ruleDraw();syncTg();$("oMsg").textContent="";dirty=false;}
   $("oUnit").onchange=()=>{D.unit=Math.max(1,Math.round(+$("oUnit").value)||1);$("oUnit").value=D.unit;mark();};
@@ -2456,6 +2510,7 @@ if(!PREVIEW&&evActive()&&S.evSeen!==EVENT.id){S.evSeen=EVENT.id;save();setTimeou
   $("oRrOn").onchange=()=>{D.reroll.on=$("oRrOn").checked;$("oRrBox").classList.toggle("hide",!D.reroll.on);mark();};
   $("oRrN").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;D.reroll.n=+b.dataset.n;rrN();mark();};
   [0,1,2].forEach(i=>$("oRc"+i).onchange=()=>{D.reroll.costs=[0,1,2].map(k=>Math.max(0,Math.round(+$("oRc"+k).value)||0));mark();});
+  $("oRrT").onchange=()=>{const v=Math.min(1439,Math.max(1,Math.round(+$("oRrT").value)||30));$("oRrT").value=v;if(v===30)delete D.reroll.time;else D.reroll.time=v;mark();};
   $("oDdOn").onchange=()=>{D.dday.on=$("oDdOn").checked;if(D.dday.on&&!ddDate())D.dday.date=iso(day0());ddShow();mark();};
   $("oDdRow").onclick=e=>{const b=e.target.closest("[data-dd]");if(!b)return;const n=+b.dataset.dd,base=n===0||!ddDate()?day0():ddDate();base.setDate(base.getDate()+n);D.dday.date=iso(base);ddShow();mark();};
   $("oTabs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;
@@ -2475,7 +2530,7 @@ if(!PREVIEW&&evActive()&&S.evSeen!==EVENT.id){S.evSeen=EVENT.id;save();setTimeou
     S.ov={v:ov,base:OVB};save();toast("설정을 적용해요 · 판을 새로 고쳐요");setTimeout(()=>$("reload").onclick(),500);};
   $("etabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b&&b.dataset.tab==="set"){diffDraw();if(!dirty)fill();}});
   $("oMsg").addEventListener("input",()=>{});
-  ["oUnit","oRc0","oRc1","oRc2","oCurT","oSpU","oMsU","oMsUt","oMsNm"].forEach(id=>$(id).onkeydown=e=>e.stopPropagation()); // 입력 중 키가 편집창 단축키로 가지 않게
+  ["oUnit","oRrT","oRc0","oRc1","oRc2","oCurT","oSpU","oMsU","oMsUt","oMsNm"].forEach(id=>$(id).onkeydown=e=>e.stopPropagation()); // 입력 중 키가 편집창 단축키로 가지 않게
   // 저장소 우선 안내: 설정 페이지 값이 OBS 값과 달라졌을 때 알리고, 설정 페이지 값으로 돌리거나 그대로 둠
   const DK=["op","rowOp","txtBg","grad","skin","theme","title","sub","ov","cmd","chzMode","decU"],clearK=k=>{if(k.indexOf("show:")===0){if(S.show)delete S.show[k.slice(5)];}else delete S[k];};
   const hasK=k=>k.indexOf("show:")===0?!!(S.show&&S.show[k.slice(5)]):!!S[k];

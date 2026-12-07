@@ -18,7 +18,7 @@ body{overflow:hidden}
 .board.drawing .rule{display:none}
 .board.drawing .toast{top:92px;right:auto;left:50%;transform:translate(-50%,-6px)}.board.drawing .toast.show{transform:translate(-50%,0)}.board.drawing .head{margin-bottom:14px}
 /* 추첨 모드: 숨어 있는 버튼 자리 때문에 제목이 잘리지 않게, 버튼은 자리를 차지하지 않고 오른쪽 위에 겹쳐 뜸 */
-.board.drawing .hbtns{position:absolute;top:16px;right:16px;z-index:6}
+.board.drawing.tm .hbtns{top:28px;right:151px;gap:3px}.board.drawing.tm .head{padding-right:138px}
 .board.drawing .ttl .s{display:none}.board.drawing .ttl h1{font-size:30px;color:var(--hi);letter-spacing:.5px}
 .rrBig{flex:none;display:flex;align-items:baseline;gap:3px;padding:6px 12px;border-radius:14px;border:1.5px solid var(--pt);background:rgba(var(--pt-rgb),.16);font-weight:900;color:var(--txt);white-space:nowrap}
 .rrBig small{font-size:13px;color:var(--pt)}.rrBig b{font-family:'Black Han Sans';font-weight:400;font-size:30px;line-height:1;color:var(--pt)}
@@ -26,8 +26,8 @@ body{overflow:hidden}
 .ttl h1{margin:1px 0 0;font-family:'Black Han Sans';font-weight:400;font-size:22px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gear{position:relative;opacity:0;background:none;border:0;color:var(--sub);font-size:18px;cursor:pointer;align-self:flex-start;transition:.2s}
 .board:hover .gear, body.edit .gear{opacity:1}
-.hbtns{display:flex;gap:5px;align-self:flex-start;opacity:0;transition:opacity .2s}
-.board:hover .hbtns,body.edit .hbtns{opacity:1}
+.hbtns{position:absolute;top:14px;right:14px;z-index:6;display:flex;gap:5px;opacity:0;transition:opacity .2s} /* 마우스를 올릴 때만 제목 위에 뜸(제목·부제는 이 자리까지 씀) */
+.board:hover .hbtns{opacity:1}
 .hbtns .gear{opacity:1;align-self:auto}
 .hbtn{position:relative;width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(20,18,31,.7);color:#fff;cursor:pointer;transition:background .15s,color .15s}
 .hbtn .i{width:21px;height:21px;stroke-width:2.2}
@@ -170,3 +170,14 @@ body{overflow:hidden}
 .msgPop{position:absolute;left:10px;right:10px;top:10px;bottom:10px;z-index:8;display:flex;flex-direction:column;border-radius:14px;background:rgba(24,22,36,.97);color:#fff;border:1px solid rgba(255,255,255,.16)}
 .msgPop .mh{display:flex;align-items:baseline;gap:8px;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.12)}.msgPop .mh b{font-size:18px;color:var(--acc)}.msgPop .mh span{flex:1;font-size:12px;color:#b9b5d0}.msgPop .mh button{font:inherit;font-size:12px;font-weight:900;border:0;border-radius:8px;padding:5px 11px;cursor:pointer;background:#37344f;color:#fff}
 .msgPop .ml{flex:1;min-height:0;overflow-y:auto;padding:8px 10px}.msgPop .ml::-webkit-scrollbar{width:8px}.msgPop .ml::-webkit-scrollbar-thumb{background:#4a4668;border-radius:8px}.msgPop .ml div{margin:0 0 6px;padding:7px 10px;border-radius:9px;background:#2d2a42;font-size:14px;font-weight:700;line-height:1.35;word-break:break-all}.msgPop .ml small{display:block;font-size:11px;color:#b9b5d0}.msgPop .ml h4{margin:2px 2px 6px;font-size:12px;font-weight:900;color:#ffd75e}.msgPop .ml div+h4{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14)}
+/* 추첨 모드: 제목 옆 큰 리롤 타이머(오른쪽 위 버튼 자리는 비움)와 리롤 칸 테두리 강조 */
+.board.drawing .rrTm{position:absolute;top:14px;right:14px;z-index:5}
+.rrTm{flex-direction:column;align-items:center;gap:0;box-sizing:border-box;width:134px;padding:7px 4px;cursor:pointer;user-select:none}.rrTm b{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}.rrTm small{font-size:12px;line-height:1.2}
+.rrTm.last{animation:tmBlink 1s steps(2,start) infinite}@keyframes tmBlink{50%{opacity:.55}}
+.rrTm.over{border-color:#ff4d5e}.rrTm.over small,.rrTm.over b{color:#ff4d5e!important}.rrTm.done{cursor:default}
+.rrTm .tc{position:absolute;right:0;left:0;top:100%;display:none;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:9px;background:rgba(20,18,31,.94);z-index:7}.rrTm:hover .tc,.rrTm.stop .tc{display:grid}.rrTm .tc span{display:flex;gap:1px}.rrTm .tc button{flex:1;min-width:0;height:24px;padding:0;font:900 15px/1 sans-serif;border:0;border-radius:6px;cursor:pointer;background:#37344f;color:#fff;user-select:none;touch-action:none}.rrTm .tc button.z{font-size:11px}
+.rrTm .ov{position:absolute;left:0;right:0;top:0;bottom:0;display:none;align-items:center;justify-content:center;border-radius:inherit;background:rgba(20,18,31,.82);color:#fff;pointer-events:none}.rrTm .ov svg{width:30px;height:30px;fill:currentColor}.rrTm:hover .ov:not(:empty){display:flex}.rrTm .tc:hover~.ov:not(:empty){display:none} /* 숫자에 올리면 지금 누르면 하는 일, 시·분 버튼 위에서는 숫자가 보이게 */
+.board.drawing #rrBox::after{content:"";position:absolute;left:-8px;right:-8px;top:-6px;bottom:-8px;border:2.5px solid var(--pt);border-radius:14px;pointer-events:none}.board.drawing.tb #rrBox::after{left:0;right:0;top:0;bottom:0}
+.board.drawing .rr>div.next{border:2px solid var(--pt)}
+.rrFail{position:absolute;left:0;right:0;top:0;bottom:0;z-index:9;display:flex;align-items:center;justify-content:center;border-radius:inherit;background:rgba(6,4,12,.8);cursor:pointer;animation:rrFailIn .5s ease-out}.rrFail.hide{display:none}.rrFail>div{padding:18px 34px 20px;text-align:center;white-space:nowrap;border:3px solid #ff4d5e;border-radius:18px;background:rgba(24,22,36,.97);box-shadow:0 8px 28px rgba(0,0,0,.5);animation:rrFailPop .5s cubic-bezier(.2,1.5,.4,1)}.rrFail small{display:block;font-size:20px;font-weight:900;color:#ff4d5e}.rrFail b{display:block;margin-top:4px;font-size:44px;line-height:1.3;color:#fff}@keyframes rrFailIn{from{opacity:0}}@keyframes rrFailPop{from{transform:scale(.6)}}
+.rrAsk{position:absolute;left:24px;right:24px;top:122px;z-index:6;padding:18px 16px 16px;text-align:center;border:3px solid var(--pt);border-radius:16px;background:rgba(24,22,36,.97);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.45)}.rrAsk.hide{display:none}.rrAsk b{display:block;font-size:30px;line-height:1.3;color:var(--hi)}.rrAsk p{margin:8px 0 14px;font-size:15px;font-weight:700;line-height:1.5;word-break:keep-all}.rrAsk button{width:100%;padding:11px;border:0;border-radius:10px;background:var(--pt);color:#1a0e00;font:900 17px/1.2 'Noto Sans KR',sans-serif;cursor:pointer}

@@ -31,7 +31,9 @@
     <div class="head">
       <div class="hl"><div class="ava"><div id="ava"></div></div>
       <div class="ttl"><div class="s" id="sub"></div><h1 id="title"></h1></div></div>
-      <div class="rrBig hide" id="rrBig"><small>리롤</small><b id="rrLeft"></b><small>회 남음</small></div>
+      <div class="rrBig rrTm hide" id="rrTm"><small id="rrTmL"></small><b id="rrTmT"></b><span class="tc"><span><button data-tm="3600" aria-label="1시간 늘리기">+</button><button data-tm="-3600" aria-label="1시간 줄이기">−</button></span><span><button data-tm="60" aria-label="1분 늘리기">+</button><button data-tm="-60" aria-label="1분 줄이기">−</button></span><span><button data-tm="0" class="z">처음</button></span></span><i class="ov" id="rrTmO"></i></div>
+      <div class="rrAsk hide" id="rrAsk" role="dialog"><b id="rrAskT"></b><p id="rrAskP"></p><button type="button">확인</button></div>
+      <div class="rrFail hide" id="rrFail" role="status"><div><small>리롤 실패</small><b>추첨 확정!</b></div></div>
       <div class="hbtns"><button class="hbtn" id="bReload" data-tip="판 새로 고침: 설정 페이지에서 받은 파일로 덮어썼다면 누르세요. 바로 적용되고 표는 그대로예요." aria-label="판 새로 고침"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></button><button class="gear hbtn" id="gear" data-tip="편집창 열기·닫기 (E)" aria-label="편집"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></button></div>
     </div>
     <div class="rule" id="rule"></div>
@@ -140,7 +142,7 @@
   <div class="oPane hide" data-s="rr">
   <div class="vh first">리롤</div>
   <div class="line"><label>리롤 받기</label><div class="oSeg oTg" data-for="oRrOn"><button type="button" data-v="0">끄기</button><button type="button" data-v="1">켜기</button></div><input id="oRrOn" type="checkbox" hidden></div>
-  <div id="oRrBox"><div class="line"><label>횟수</label><div class="oSeg" id="oRrN"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button></div></div><div class="line oRc"><label>모금 금액</label><input id="oRc0" type="number" min="0" inputmode="numeric"><input id="oRc1" type="number" min="0" inputmode="numeric"><input id="oRc2" type="number" min="0" inputmode="numeric"></div></div>
+  <div id="oRrBox"><div class="line"><label>횟수</label><div class="oSeg" id="oRrN"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button></div></div><div class="line"><label>리롤 타임(분)</label><input id="oRrT" type="number" min="1" max="1439" inputmode="numeric"></div><div class="line oRc"><label>모금 금액</label><input id="oRc0" type="number" min="0" inputmode="numeric"><input id="oRc1" type="number" min="0" inputmode="numeric"><input id="oRc2" type="number" min="0" inputmode="numeric"></div></div>
   <div class="vh">디데이</div>
   <div class="line"><label>디데이 표시</label><div class="oSeg oTg" data-for="oDdOn"><button type="button" data-v="0">끄기</button><button type="button" data-v="1">켜기</button></div><input id="oDdOn" type="checkbox" hidden></div>
   <div class="line oDd" id="oDdRow"><label>마감일</label><button class="btn s" data-dd="-7">−7</button><button class="btn s" data-dd="-1">−1</button><b id="oDdTxt"></b><button class="btn s" data-dd="1">+1</button><button class="btn s" data-dd="7">+7</button><button class="btn s" data-dd="0" title="오늘로 맞춰요">오늘</button></div>

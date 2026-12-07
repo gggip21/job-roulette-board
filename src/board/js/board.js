@@ -173,6 +173,40 @@ function msgDraw(){let p=$("msgPop");if(!msgJ){msgHtml="";if(p)p.remove();return
   if(!p){p=document.createElement("div");p.id="msgPop";p.className="msgPop";msgHtml="";p.onclick=e=>{e.stopPropagation();if(e.target.closest("[data-mx]")){msgJ=null;msgDraw();return;}const c=e.target.closest("[data-mc]");if(c)msgCopy(c);};$("board").appendChild(p);}
   const g=msgList(msgJ),n=msgOf(msgJ).length,h=`<div class="mh"><b>${esc(disp(msgJ))}</b><span>후원 메시지 ${n}건</span><button data-mx="1">닫기</button></div><div class="ml">${n?g.map(g=>`<h4>${g.d} · ${g.a.length}건</h4>`+g.a.map(([n,v,t])=>`<div><small>${esc(n)} · ${fmt(v)}표</small>${esc(t)}</div>`).join("")).join(""):`<p>다른 말이 적힌 후원이 아직 없어요</p>`}</div><div class="mf">${Object.entries(MSG_COPY).map(([k,[t]])=>`<button data-mc="${k}">${t}</button>`).join("")}</div>`;
   if(h!==msgHtml){msgHtml=h;p.innerHTML=h;}}
+// 리롤 타이머(추첨 모드, 제목 옆): S.rrT={d:전체 초,left:멈춰 있을 때 남은 초,end:흐를 때 끝나는 시각,u:그때까지 쓴 리롤 수,from·ask:성공 알림에 담은 첫·마지막 회차}. 눌러서 시작·멈춤, 리롤을 하나 쓰면 처음으로 멈추고 성공 알림 → 확인을 누르면 다음 회차 시간이 흐름. 끝나면 리롤 후원은 대기로
+const rrT=()=>S.rrT&&typeof S.rrT==="object"?S.rrT:(S.rrT={d:RRSEC,left:RRSEC,end:0,u:S.rr.slice(0,RRN).filter(Boolean).length,cfg:RRSEC}); // 업데이트 전에 이미 쓴 리롤은 알리지 않음
+// 설정의 리롤 타임을 바꾸면 다음 회차부터(아직 대기 중이면 바로) 새 시간
+if(S.rrT&&typeof S.rrT==="object"&&S.rrT.cfg!==RRSEC){const t=S.rrT;if(!t.end&&t.left===t.d)t.d=t.left=RRSEC;t.cfg=RRSEC;save();}
+const rrTmLeft=()=>{const t=rrT();return t.end?Math.max(0,Math.ceil((t.end-Date.now())/1000)):t.left;};
+const rrTmOver=()=>S.draw&&rrTmLeft()<=0;
+function rrTmReset(){const t=rrT();t.left=t.d;t.end=0;}
+function rrTmBegin(){const t=rrT();t.d=t.left=t.cfg=RRSEC;t.u=t.ask=0;t.end=Date.now()+RRSEC*1000;} // 추첨을 시작하면 바로 리롤 타임이 흐름
+function rrTmDraw(){const el=$("rrTm"),on=S.draw&&RR;el.classList.toggle("hide",!on);$("board").classList.toggle("tm",on);if(!on){$("rrAsk").classList.add("hide");$("rrFail").classList.add("hide");return;}const t=rrT(),used=S.rr.slice(0,RRN).filter(Boolean).length;
+  if(t.u!==used){if(used>t.u){if(!t.ask)t.from=t.u+1;t.ask=used;$("pinPop").classList.add("hide");}else t.ask=0;t.u=used;t.d=RRSEC;rrTmReset();save();} // 사용 처리를 취소하면 알림도 닫음
+  const done=used>=RRN,l=rrTmLeft();
+  $("rrAsk").classList.toggle("hide",!t.ask);if(t.ask){const f=Math.min(t.from||t.ask,t.ask),n=t.ask-f+1,how=n>1?`${n}번 추첨`:"추첨";$("rrAskT").textContent=`리롤 ${Array.from({length:n},(_,i)=>f+i).join("·")}회 성공!`;$("rrAskP").textContent=done?`마지막 리롤이에요. ${how}한 뒤 확인을 눌러 주세요.`:`${how}한 뒤 확인을 누르면 ${used+1}회차 리롤 타임이 시작돼요.`;}
+ el.classList.toggle("over",!done&&l<=0);el.classList.toggle("done",done);el.classList.toggle("last",!!t.end&&l>0&&l<=10);el.classList.toggle("stop",!done&&(!t.end||l<=0));
+  // 흐르던 시간이 다 되면 실패 화면을 6초 동안(눌러서 바로 닫기). 지난 지 오래면(OBS를 다시 켠 경우) 띄우지 않음
+  const fail=!done&&!!t.end&&l<=0&&Date.now()-t.end<6000&&t.seen!==t.end;if(fail)$("pinPop").classList.add("hide");$("rrFail").classList.toggle("hide",!fail);
+  const ic=done?"":t.end&&l>0?"pause":"play",o=$("rrTmO");
+  if(o.dataset.ic!==ic){o.dataset.ic=ic;o.innerHTML=ic?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic==="pause"?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 4l13 8-13 8z"}"/></svg>`:""}
+  $("rrTmL").textContent=done?"리롤":t.ask?"추첨 중":l<=0?"리롤 마감":t.end?"리롤 타임":l<t.d?"멈춤":"대기";$("rrTmT").textContent=done?"끝":[Math.floor(l/3600),Math.floor(l/60)%60,l%60].map(n=>String(n).padStart(2,"0")).join(":");}
+// 시·분 −/+: 지금 남은 시간의 시·분에서 더하거나 빼고 초는 0으로(흐르던 중이면 새 시간부터 계속). 1분~23시간 59분. 꾹 누르면 빨라짐
+function rrTmStep(sec,k){if(sec<0&&rrTmLeft()<=60)return; // 1분 아래에서 −가 시간을 늘리지 않게
+  const t=rrT(),run=!!t.end&&rrTmLeft()>0,v=Math.min(86340,Math.max(60,Math.floor(rrTmLeft()/60)*60+sec*k));t.d=t.left=v;t.end=run?Date.now()+v*1000:0;save();rrTmDraw();}
+let tmHold=null;const tmHoldEnd=()=>{clearTimeout(tmHold);tmHold=null;};
+document.querySelectorAll("#rrTm .tc button").forEach(b=>{const sec=+b.dataset.tm;if(!sec)return;
+  b.onpointerdown=e=>{if(e.button)return;e.preventDefault();tmHoldEnd();let i=0;const tick=()=>{rrTmStep(sec,Math.abs(sec)>60||i<8?1:i<20?5:10);tmHold=setTimeout(tick,i++?120:400);};tick();};
+  b.onpointerup=b.onpointerleave=b.onpointercancel=tmHoldEnd;b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail)rrTmStep(sec,1);};});
+window.addEventListener("pointerup",tmHoldEnd);window.addEventListener("blur",tmHoldEnd);
+// 성공 알림의 확인(타이머를 눌러도 같음): 남은 회차가 있으면 바로 흐름
+function rrTmNext(){const t=rrT();t.ask=0;if(S.rr.slice(0,RRN).indexOf(false)>=0){if(t.left<=0)rrTmReset();t.end=Date.now()+t.left*1000;}save();rrTmDraw();}
+$("rrFail").onclick=e=>{e.stopPropagation();const t=rrT();t.seen=t.end;save();rrTmDraw();};
+$("rrAsk").onclick=e=>{e.stopPropagation();if(e.target.closest("button"))rrTmNext();};
+$("rrTm").onclick=e=>{e.stopPropagation();const t=rrT(),c=e.target.closest("[data-tm]");if(!c&&e.target.closest(".tc"))return;
+  if(c){if(+c.dataset.tm)return;t.d=RRSEC;rrTmReset();}else if(S.rr.slice(0,RRN).indexOf(false)<0)return;else if(t.ask)return rrTmNext();else if(rrTmLeft()<=0)rrTmReset();else if(t.end){t.left=rrTmLeft();t.end=0;}else t.end=Date.now()+t.left*1000;
+  save();rrTmDraw();};
+setInterval(()=>{if(S.draw&&RR&&S.rrT&&S.rrT.end)rrTmDraw();},250);
 function render(flash){
   const top=opt("top");
   $("wrap").style.transform=`scale(${opt("scale")})`;
@@ -213,7 +247,7 @@ function render(flash){
   // 모금 버튼은 지금 모으는 회차 칸 바로 위에
   const rc=nextI>=0&&$("rr").children[nextI]; if(rc){const a=$("rrAdd");a.style.left=rc.offsetLeft+"px";a.style.width=rc.offsetWidth+"px";a.style.top=(rc.offsetTop-30)+"px";}
   $("rr").classList.toggle("click",S.draw);
-  $("rrBig").classList.toggle("hide",!(S.draw&&RR)); $("rrLeft").textContent=RRN-used;
+  rrTmDraw();
   $("rrBox").classList.toggle("hide",!rrShow());
   $("liked").innerHTML=LK.map(j=>`<span>${HEART}${disp(j)}</span>`).join("");
   $("lkBox").classList.toggle("hide",!curShow("liked")||!LK.length);
@@ -248,7 +282,10 @@ function render(flash){
   fitRows(); renderSize(); fitEditor();
 }
 // 이름이 잘리지 않게: 이름 글자 줄이기 → 이 페이지 표·퍼센트 글자를 조금 줄이기 → 그래도 안 되는 줄만 두 줄
+// 제목·부제: 정해진 크기(스킨별)보다 길면 칸에 맞게 글자를 줄임. 너무 길면 최소 크기에서 …
+function fitTitle(){[["title",12],["sub",9]].forEach(([id,min])=>{const e=$(id);e.style.fontSize="";if(!e.clientWidth)return;let f=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth&&f>min){f-=.5;e.style.fontSize=f+"px";}});}
 function fitRows(){
+  fitTitle();
   // 줄 나누기(D57): 직업 이름 칸 = 한글 3글자 폭으로 고정, 남는 폭은 득표·확률 칸. 득표·확률 글씨는 "99표 99.9%"(표가 더 많으면 그 수)가
   // 그 칸에 꽉 차는 크기로 모든 줄이 똑같이 씀. 3글자보다 긴 이름은 이름 칸 안에서 글씨만 줄어듦(끝까지 안 맞으면 …)
   const L=$("list"),rows=[...L.querySelectorAll(".row")],nm=r=>r.querySelector(".name"),cut=r=>{const n=nm(r),g=document.createRange();g.selectNodeContents(n);return g.getBoundingClientRect().width>n.getBoundingClientRect().width-.3;};

@@ -62,6 +62,8 @@ const disp=j=>(curShow("abbr")&&ABBR[j])||full(j);
 const CUR=CFG.currency||"원";
 const UNIT=Math.max(1,+CFG.unit||1), MU=Math.max(1,+CFG.meso.unit||1), MUN=String(CFG.meso.u==null?"억":CFG.meso.u).slice(0,6), MNM=String(CFG.meso.nm||"메소").slice(0,8);
 const MESO=!!CFG.meso.on, RR=!!CFG.reroll.on, RRN=Math.min(3,Math.max(1,+CFG.reroll.n||3));
+// 리롤 타임(분, reroll.time). 기본 30분이면 키를 넣지 않음: DEF에 넣으면 OBS에서 바꾼 설정(S.ov)의 기준값이 모두 달라진 것으로 보임
+const RRSEC=Math.min(1439,Math.max(1,Math.round(+CFG.reroll.time)||30))*60;
 const unitOf=j=>SP_U[j]||UNIT;
 // 리롤 칸: 추첨 모드에서는 항상, 투표 중에는 "판에 리롤 표시"를 켰을 때만
 const rrShow=()=>RR&&(S.draw||curShow("reroll"));
