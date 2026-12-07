@@ -214,3 +214,7 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
 
 #oCurT,#oMsU,#oMsUt,#oMsNm,#oSpU{flex:1;min-width:0;max-width:200px}.oSpT{margin:6px 0}.oSpT button{font-size:12px;padding:6px 0}.oJobs button i{font-style:normal}
 .oTg button[data-v="0"].on{background:#3d3a5a;border-color:#5a5680;color:var(--txt)}
+/* 설정 탭: 위의 "값이 달라지면" 고르기와 아래 소제목 탭(3칸 두 줄)이 붙어 보이지 않게 */
+#syncSeg+#oTabs{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.vt .amtTip.syncT{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.vt .oPane>.vh:first-child{margin-top:14px;padding-top:0;border-top:0}

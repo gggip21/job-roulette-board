@@ -24,7 +24,7 @@ if(!PREVIEW&&!SIM){try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}
 // 추첨 모드: 편집창 맨 위 "집계 완료 · 추첨 시작"을 누르면 켜짐(리롤 칸이 판에 나오고 눌러서 사용 처리). 예전 파일에서 이미 쓴 리롤이 있으면 켜진 상태로 이어감
 if(!Array.isArray(S.rr)) S.rr=[false,false,false];
 if(typeof S.draw!=="boolean") S.draw=S.rr.some(Boolean);
-const save=()=>{if(PREVIEW||SIM)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{if(PREVIEW||SIM)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){setTimeout(()=>{if(typeof toast==="function")toast("저장 공간이 가득 차서 저장하지 못했어요",1);},0);}}; // 못 저장해도 임의로 지우지 않고 알려 줌
 // 편집창 "설정" 탭에서 바꾼 값(S.ov): 설정 파일 값 대신 씀. 설정 페이지에서 받은 새 파일에서 이 항목들의 값이 달라지면(base가 달라지면) 파일 값이 이김
 // 저장소 우선: OBS(이 저장소)에서 바꾼 값은 설정 페이지에서 새 파일·주소를 받아도 유지됨. 파일 값이 달라진 항목만 S.diff에 적어 편집창 설정 탭에서 알림(설정 페이지 값으로 바꿀지 고름)
 const DIFFK={op:"투명도",rowOp:"직업 칸 배경",txtBg:"글씨 뒤 배경",grad:"그라데이션",skin:"스킨",theme:"색",title:"제목",sub:"부제",ov:"후원 규칙·밴·리롤·디데이",cmd:"명령어",chzMode:"자동 적용 방식",decU:"감소 설정","show:":"표시 항목"};

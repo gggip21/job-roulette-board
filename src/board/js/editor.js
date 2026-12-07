@@ -50,7 +50,7 @@ $("rr").onclick=e=>{if(!S.draw)return;const c=e.target.closest(".rr>div");if(!c)
   S.rr[i]=!S.rr[i];toast(S.rr[i]?`리롤 ${i+1}회 사용!`:`리롤 ${i+1}회 취소`);save();popI=S.rr[i]?i:-1;render();popI=-1;};
 $("drawBtn").onclick=e=>{S.draw=!S.draw;e.target.blur();if(S.draw){S.rr=[false,false,false];S.rrAmt=0;document.body.classList.remove("edit");toast("집계 완료 · 추첨 시작!");}save();render();if(S.draw)pinShow();else pinHide();};
 // 투표 중: 줄의 −/+ 로 1표(그 직업의 표 금액)
-$("list").onclick=e=>{if(e.target.closest("[data-open]")){document.body.classList.add("edit");fitEditor();return;}const b=e.target.closest("[data-hj]");if(!b){if(!e.target.closest("button"))goPage(1);return;}if(S.draw)return;const j=b.dataset.hj,d=+b.dataset.hd;
+$("list").onclick=e=>{if(e.target.closest("[data-open]")){document.body.classList.add("edit");fitEditor();return;}const b=e.target.closest("[data-hj]");if(!b){if(e.target.closest("button,.hbw"))return;const r=e.target.closest(".row[data-j]");if(r){msgJ=r.dataset.j;msgDraw();}else goPage(1);return;}if(S.draw)return;const j=b.dataset.hj,d=+b.dataset.hd;
   if(!frozen)freezeOrder(); // 고정이 안 걸려 있어도 누르는 순간 순서를 잡아 두어 판이 튀지 않게
   noFx=true;try{if(d>0)add(j,unitOf(j));else{if(!(S.data[j]>0))return toast(`${disp(j)}는 뺄 ${CUR} 표가 없어요`,1);add(j,-Math.min(unitOf(j),S.data[j]),true);toast(`${disp(j)} −1표`);}}finally{noFx=false;}
   countPop(j,d>0?1:-1);};
@@ -86,7 +86,7 @@ $("board").addEventListener("mouseleave",()=>{mouseIn=false;
 function goPage(d,to){const P=pages();if(P<2)return;page=to!==undefined?to:(page+d+P)%P;render();restartTimer();}
 $("pager").onclick=e=>{const dots=[...$("pager").querySelectorAll("i")],i=dots.indexOf(e.target.closest("i"));goPage(1,i>=0?i:undefined);};
 let wheelT=0;
-$("board").addEventListener("wheel",e=>{if(pages()<2||!$("pinPop").classList.contains("hide")||!$("updPop").classList.contains("hide")||!e.deltaY)return;e.preventDefault();
+$("board").addEventListener("wheel",e=>{if(e.target.closest("#msgPop")||pages()<2||!$("pinPop").classList.contains("hide")||!$("updPop").classList.contains("hide")||!e.deltaY)return;e.preventDefault();
   const now=Date.now();if(now-wheelT<300)return;wheelT=now;goPage(e.deltaY>0?1:-1);},{passive:false});
 // 리롤 모금 한 번에 더하는 금액 = 보통의 최소 후원 단위 (원·치즈 1천, 별풍선 10개, 그 밖은 1표 금액)
 const RR_STEP=CUR==="별풍선"?10:(CUR==="원"||CUR==="치즈")?1000:UNIT;
@@ -102,7 +102,7 @@ document.querySelectorAll("[data-ra]").forEach(b=>{const dir=+b.dataset.ra;
 window.addEventListener("pointerup",rrHoldEnd);
 // 되돌리기·다시 입력(D65): 한 번에 한 "입력" 단위. 여러 개 고르기로 넣은 묶음, 같은 연출 칩에 합쳐진 입력(입력 번호)은 모두 한꺼번에. 취소하면 취소된 직업을 모두 알려 줌
 let redoStack=[]; // 취소한 입력들(최근 것이 뒤). 새 입력이 들어오면 비움. 저장하지 않음(새로 고치면 사라짐)
-const applyEntry=(l,sign)=>{ghAdj(l,sign);if(l[2]==="x"){pickMove(l[0],sign*l[3],sign*l[4]);}else{const box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)+sign*l[1];if(box[l[0]]<=0)delete box[l[0]];}};
+const applyEntry=(l,sign)=>{ghAdj(l,sign);optAdj(l,sign);if(l[2]==="x"){pickMove(l[0],sign*l[3],sign*l[4]);}else{const box=l[2]==="m"?S.meso:S.data;box[l[0]]=(box[l[0]]||0)+sign*l[1];if(box[l[0]]<=0)delete box[l[0]];}};
 function entrySummary(es,sign,compact){const m=new Map();es.forEach(l=>{if(l[2]==="x")return;const k=l[0]+"|"+l[2],v=(l[2]==="m"?l[1]/MU:l[1]/unitOf(l[0]))*sign;m.set(k,(m.get(k)||0)+v);});
   const parts=[...m].map(([k,v])=>{const[j,kd]=k.split("|");const n=Math.abs(v);return `${compact&&j===PICK?"픽":compact?disp(j):full(j)} ${v>0?"+":"−"}${n>=1?Math.round(n):+n.toFixed(1)}${kd==="m"?MUN:"표"}`;});
   if(compact&&parts.length>1)return `${parts.length}개 ${WD}`;
@@ -164,7 +164,7 @@ $("impOpen").onclick=impShow;$("impClose").onclick=impHide;$("impGo").onclick=im
 $("impTxt").onkeydown=e=>e.stopPropagation();
 let armed=false;
 $("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="한 번 더 누르면 초기화";setTimeout(()=>{armed=false;$("reset").textContent="투표 전체 초기화"},3000);return;}
-  redoStack=[];S.data={};S.meso={};S.gh=null;S.log=[];S.rr=[false,false,false];S.rrAmt=0;S.draw=false;armed=false;$("reset").textContent="투표 전체 초기화";save();render();};
+  redoStack=[];S.data={};S.meso={};S.gh=null;S.msg={};S.log=[];S.rr=[false,false,false];S.rrAmt=0;S.draw=false;armed=false;$("reset").textContent="투표 전체 초기화";save();render();};
 ["sTop","sSec","sScale"].forEach(id=>$(id).onchange=()=>{
   S.top=Math.max(2,Math.round(+$("sTop").value/2)*2||10);S.sec=Math.max(2,+$("sSec").value||6);S.scale=Math.min(2.5,Math.max(.5,+$("sScale").value||1));
   page=0;restartTimer();save();render();});
