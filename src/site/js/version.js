@@ -2,9 +2,9 @@
 // 날짜 + 며칠 전 (HTML). 오늘·어제·n일 전을 주황 테두리로 강조
 const ago=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");if(!m)return esc(d||"");const t=new Date(),n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(+m[1],m[2]-1,+m[3]))/864e5);return d+" · "+'<em class="today">'+(n<=0?"오늘":n===1?"어제":n+"일 전")+'</em>';};
 // 마이너 패치는 사이트 내역에서 숨김(판의 새로 고침 안내에는 그대로 씀)
-fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const log=(j&&Array.isArray(j.log)?j.log:[]).filter(y=>y&&!y.minor);if(!log.length)return;const x=log[0],e=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  $("verV").textContent="v"+x.v+(x.minor?" 마이너 패치":"");$("verT").textContent=(x.minor?"마이너 패치 · ":"")+(x.title||"");$("verD").innerHTML=ago(x.date);
-  $("verLog").innerHTML=log.map(y=>`<div><h4><b>v${e(y.v)}</b>${y.minor?`<em class="mn">마이너 패치</em>`:""}${e(y.title)}<small>${ago(y.date)}</small></h4><ul>${(y.items||[]).map(t=>`<li>${e(t)}</li>`).join("")}</ul>${y.minor?`<p class="mnote">다음 정식 업데이트 때 판에 자동으로 들어가요. 바로 받으려면 현황판의 <b>새로 고침</b>을 누르거나(2.0.2부터), 여기서 다시 받아 덮어쓰세요.</p>`:""}</div>`).join("");
+fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const all=(j&&Array.isArray(j.log)?j.log:[]).filter(y=>y).map((y,n)=>({...y,k:y.minor?"m":"f",n})).sort((p,q)=>String(q.date||"").localeCompare(String(p.date||""))||p.n-q.n),fm=all.filter(y=>y.k==="f");if(!fm.length)return;const x=fm[0],e=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  $("verV").textContent="v"+x.v+"";$("verT").textContent=""+(x.title||"");$("verD").innerHTML=ago(x.date);
+  $("verLog").innerHTML=all.map(y=>`<div><h4>${y.v?`<b>v${e(y.v)}</b>`:""}<em class="mn ${y.k==="f"?"fm":""}">${y.k==="f"?"정식 패치":"마이너 패치"}</em>${e(y.title)}<small>${ago(y.date)}</small></h4><ul>${(y.items||[]).map(t=>`<li>${e(t)}</li>`).join("")}</ul>${y.k==="m"?`<p class="mnote">다음 정식 업데이트 때 판에 자동으로 들어가요. 바로 받으려면 현황판의 <b>새로 고침</b>을 누르거나(2.0.2부터), 여기서 다시 받아 덮어쓰세요.</p>`:""}</div>`).join("");
   $("ver").classList.remove("hide");}).catch(()=>{});
 // 방송 프로그램(OBS / 프릭샷)에 맞춰 안내 글을 바꿈. 고른 값은 이 브라우저에 기억
 function setProg(p){p=p==="fs"?"fs":"obs";try{localStorage.setItem("mjrb.prog",p)}catch(e){}document.body.classList.toggle("fs",p==="fs");

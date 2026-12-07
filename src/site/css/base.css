@@ -63,6 +63,7 @@ h2{font-family:'Black Han Sans';font-weight:400;font-size:28px;margin:0 0 6px}
 .progRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 12px;font-size:14px;font-weight:700;color:var(--sub)}
 .progRow .seg2 button{font-size:13.5px;padding:6px 14px}
 .ver .log .mn{font-style:normal;font-size:11px;font-weight:900;color:#1a0e00;background:#8fd3ff;border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+.ver .log .mn.fm{background:#ffd27a}
 .ver .log .mnote{margin:-6px 0 12px;font-size:12px;color:var(--sub)}
 /* 설정 위 한 줄 4단계 */
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:24px;align-items:start}
