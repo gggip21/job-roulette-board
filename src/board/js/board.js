@@ -180,17 +180,24 @@ if(S.rrT&&typeof S.rrT==="object"&&S.rrT.cfg!==RRSEC){const t=S.rrT;if(!t.end&&t
 const rrTmLeft=()=>{const t=rrT();return t.end?Math.max(0,Math.ceil((t.end-Date.now())/1000)):t.left;};
 const rrTmOver=()=>S.draw&&rrTmLeft()<=0;
 function rrTmReset(){const t=rrT();t.left=t.d;t.end=0;}
-function rrTmBegin(){const t=rrT();t.d=t.left=t.cfg=RRSEC;t.u=t.ask=0;t.end=Date.now()+RRSEC*1000;} // 추첨을 시작하면 바로 리롤 타임이 흐름
+function rrTmBegin(){const t=rrT();t.d=t.left=t.cfg=RRSEC;t.u=t.ask=t.end=0;t.start=1;} // 추첨을 시작하면 핀볼 창을 닫은 뒤 안내 → "타이머 시작"을 눌러야 1회차가 흐름
+// 성공 알림·시작 안내의 버튼: 시작할 타이머가 있으면 재생 아이콘, 다 썼으면 확인
+function rrAskBtn(done){const b=$("rrAsk").querySelector("button");if(b.dataset.end!==String(done)){b.dataset.end=done;b.innerHTML=done?"확인":`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>타이머 시작`;}}
+// 성공 알림은 아래 리롤 칸(모금액)을 가리지 않게: 항목이 적어 칸이 위로 올라오면 알림도 위로
+function rrAskPlace(){const a=$("rrAsk"),b=$("rrBox");if(a.classList.contains("hide")||b.classList.contains("hide"))return;a.classList.remove("s1","s2","s3");for(const c of ["s1","s2","s3"])if(a.offsetHeight>b.offsetTop-12)a.classList.add(c); // 그래도 안 들어가면 작게, 더 작게(안내 문장 숨김)
+  a.style.top=Math.max(6,Math.min(104,b.offsetTop-a.offsetHeight-6))+"px";}
 function rrTmDraw(){const el=$("rrTm"),on=S.draw&&RR;el.classList.toggle("hide",!on);$("board").classList.toggle("tm",on);if(!on){$("rrAsk").classList.add("hide");$("rrFail").classList.add("hide");return;}const t=rrT(),used=S.rr.slice(0,RRN).filter(Boolean).length;
-  if(t.u!==used){if(used>t.u){if(!t.ask)t.from=t.u+1;t.ask=used;$("pinPop").classList.add("hide");}else t.ask=0;t.u=used;t.d=RRSEC;rrTmReset();save();} // 사용 처리를 취소하면 알림도 닫음
+  if(t.u!==used){if(used>t.u){if(!t.ask)t.from=t.u+1;t.ask=used;t.start=0;t.carry=Math.max(0,+S.rrAmt||0);$("pinPop").classList.add("hide");}else t.ask=0;t.u=used;t.d=RRSEC;rrTmReset();save();} // 사용 처리를 취소하면 알림도 닫음
   const done=used>=RRN,l=rrTmLeft();
-  $("rrAsk").classList.toggle("hide",!t.ask);if(t.ask){const f=Math.min(t.from||t.ask,t.ask),n=t.ask-f+1,how=n>1?`${n}번 추첨`:"추첨";$("rrAskT").textContent=`리롤 ${Array.from({length:n},(_,i)=>f+i).join("·")}회 성공!`;$("rrAskP").textContent=done?`마지막 리롤이에요. ${how}한 뒤 확인을 눌러 주세요.`:`${how}한 뒤 확인을 누르면 ${used+1}회차 리롤 타임이 시작돼요.`;}
+  $("rrAsk").classList.toggle("hide",!t.ask);if(t.ask){const f=Math.min(t.from||t.ask,t.ask),n=t.ask-f+1,how=n>1?`${n}번 추첨`:"추첨";$("rrAskT").textContent=`${Array.from({length:n},(_,i)=>f+i).join("·")}회차 리롤 추첨 진행중`;$("rrAskP").textContent=done?`마지막 리롤이에요. ${how}한 뒤 확인을 눌러 주세요.`:`${how}한 뒤 타이머 시작을 누르면 ${used+1}회차 리롤 타임이 흘러요.`;$("rrAskC").classList.toggle("hide",done);$("rrAskK").textContent=t.carry?`마지막 후원 ${fmt(t.carry)}${CUR} 이월 완료`:"";$("rrAskN").textContent=`${used+1}회차 리롤 후원도 집계중`;rrAskBtn(done);}
+  const go=!t.ask&&!!t.start&&!done&&$("pinPop").classList.contains("hide");$("rrAsk").classList.toggle("go",go);if(go){$("rrAsk").classList.remove("hide");$("rrAskT").textContent="추첨 진행중";$("rrAskP").textContent=`추첨한 뒤 타이머 시작을 누르면 ${used+1}회차 리롤 타임이 흘러요.`;$("rrAskC").classList.remove("hide");$("rrAskK").textContent="";$("rrAskN").textContent=`${used+1}회차 리롤 후원도 집계중`;rrAskBtn(false);}
+  if(t.ask||go){const m=`리롤 명령어 ${cmdCfg().rr.map(c=>`<em>!${esc(c)}</em>`).join("")}`;if($("rrAskM").dataset.h!==m){$("rrAskM").dataset.h=m;$("rrAskM").innerHTML=m;}} // 시청자가 칠 명령어(지금 설정)
  el.classList.toggle("over",!done&&l<=0);el.classList.toggle("done",done);el.classList.toggle("last",!!t.end&&l>0&&l<=10);el.classList.toggle("stop",!done&&(!t.end||l<=0));
   // 흐르던 시간이 다 되면 실패 화면을 6초 동안(눌러서 바로 닫기). 지난 지 오래면(OBS를 다시 켠 경우) 띄우지 않음
   const fail=!done&&!!t.end&&l<=0&&Date.now()-t.end<6000&&t.seen!==t.end;if(fail)$("pinPop").classList.add("hide");$("rrFail").classList.toggle("hide",!fail);
-  const ic=done?"":t.end&&l>0?"pause":"play",o=$("rrTmO");
+  const ic=done||t.ask||t.start?"":t.end&&l>0?"pause":"play",o=$("rrTmO");
   if(o.dataset.ic!==ic){o.dataset.ic=ic;o.innerHTML=ic?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic==="pause"?"M6 4h4v16H6zM14 4h4v16h-4z":"M7 4l13 8-13 8z"}"/></svg>`:""}
-  $("rrTmL").textContent=done?"리롤":t.ask?"추첨 중":l<=0?"리롤 마감":t.end?"리롤 타임":l<t.d?"멈춤":"대기";$("rrTmT").textContent=done?"끝":[Math.floor(l/3600),Math.floor(l/60)%60,l%60].map(n=>String(n).padStart(2,"0")).join(":");}
+  $("rrTmL").textContent=done?"리롤 끝":t.ask?"추첨 중":l<=0?"리롤 마감":t.end?"리롤 타임":l<t.d?"멈춤":"대기";$("rrTmT").textContent=done?"추첨 끝내기":[Math.floor(l/3600),Math.floor(l/60)%60,l%60].map(n=>String(n).padStart(2,"0")).join(":");rrAskPlace();}
 // 시·분 −/+: 지금 남은 시간의 시·분에서 더하거나 빼고 초는 0으로(흐르던 중이면 새 시간부터 계속). 1분~23시간 59분. 꾹 누르면 빨라짐
 function rrTmStep(sec,k){if(sec<0&&rrTmLeft()<=60)return; // 1분 아래에서 −가 시간을 늘리지 않게
   const t=rrT(),run=!!t.end&&rrTmLeft()>0,v=Math.min(86340,Math.max(60,Math.floor(rrTmLeft()/60)*60+sec*k));t.d=t.left=v;t.end=run?Date.now()+v*1000:0;save();rrTmDraw();}
@@ -199,14 +206,16 @@ document.querySelectorAll("#rrTm .tc button").forEach(b=>{const sec=+b.dataset.t
   b.onpointerdown=e=>{if(e.button)return;e.preventDefault();tmHoldEnd();let i=0;const tick=()=>{rrTmStep(sec,Math.abs(sec)>60||i<8?1:i<20?5:10);tmHold=setTimeout(tick,i++?120:400);};tick();};
   b.onpointerup=b.onpointerleave=b.onpointercancel=tmHoldEnd;b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail)rrTmStep(sec,1);};});
 window.addEventListener("pointerup",tmHoldEnd);window.addEventListener("blur",tmHoldEnd);
-// 성공 알림의 확인(타이머를 눌러도 같음): 남은 회차가 있으면 바로 흐름
-function rrTmNext(){const t=rrT();t.ask=0;if(S.rr.slice(0,RRN).indexOf(false)>=0){if(t.left<=0)rrTmReset();t.end=Date.now()+t.left*1000;}save();rrTmDraw();}
+// 알림의 버튼(타이머 시작·확인): 남은 회차가 있으면 바로 흐름. 알림이 떠 있는 동안 타이머를 눌러도 시작하지 않음
+function rrTmNext(){const t=rrT();t.ask=t.start=0;if(S.rr.slice(0,RRN).indexOf(false)>=0){if(t.left<=0)rrTmReset();t.end=Date.now()+t.left*1000;}save();rrTmDraw();}
 $("rrFail").onclick=e=>{e.stopPropagation();const t=rrT();t.seen=t.end;save();rrTmDraw();};
 $("rrAsk").onclick=e=>{e.stopPropagation();if(e.target.closest("button"))rrTmNext();};
 $("rrTm").onclick=e=>{e.stopPropagation();const t=rrT(),c=e.target.closest("[data-tm]");if(!c&&e.target.closest(".tc"))return;
-  if(c){if(+c.dataset.tm)return;t.d=RRSEC;rrTmReset();}else if(S.rr.slice(0,RRN).indexOf(false)<0)return;else if(t.ask)return rrTmNext();else if(rrTmLeft()<=0)rrTmReset();else if(t.end){t.left=rrTmLeft();t.end=0;}else t.end=Date.now()+t.left*1000;
+  if(c){if(+c.dataset.tm)return;t.d=RRSEC;rrTmReset();}else if(S.rr.slice(0,RRN).indexOf(false)<0)return $("drawBtn").click();else if(t.ask||t.start)return; // 다 쓰면 타이머 자리가 "추첨 끝내기" 버튼
+  else if(rrTmLeft()<=0)rrTmReset();else if(t.end){t.left=rrTmLeft();t.end=0;}else t.end=Date.now()+t.left*1000;
   save();rrTmDraw();};
 setInterval(()=>{if(S.draw&&RR&&S.rrT&&S.rrT.end)rrTmDraw();},250);
+let rrDotN=1;setInterval(()=>{if(!$("rrAsk").classList.contains("hide"))$("rrDots").textContent=".".repeat(rrDotN=rrDotN%3+1);},200); // 성공 알림의 "후원 진행중" 점: 0.2초마다 1→2→3→1
 function render(flash){
   const top=opt("top");
   $("wrap").style.transform=`scale(${opt("scale")})`;
@@ -244,8 +253,8 @@ function render(flash){
   const rrGot=S.draw&&nextI>=0?Math.max(0,+S.rrAmt||0):0,rrCost=nextI>=0?Math.max(0,+CFG.reroll.costs[nextI]||0):0;
   $("rr").innerHTML=rrA.map((u,i)=>`<div class="${u?"used":(i===nextI?"next":"")}${i===popI?" pop":""}">${i===nextI&&rrGot?`<i class="fill" style="width:${rrCost?Math.min(100,rrGot/rrCost*100):0}%"></i>`:""}<div class="n">${i+1}회${i===nextI&&rrGot?`<span class="got"> · ${fmt(rrGot)} 모임</span>`:""}</div><div class="a">${fmt(CFG.reroll.costs[i]||0)}${esc(CUR)}</div></div>`).join("");
   $("rrAdd").classList.toggle("on",S.draw&&nextI>=0); $("rrAddV").textContent=fmt(rrGot);
-  // 모금 버튼은 지금 모으는 회차 칸 바로 위에
-  const rc=nextI>=0&&$("rr").children[nextI]; if(rc){const a=$("rrAdd");a.style.left=rc.offsetLeft+"px";a.style.width=rc.offsetWidth+"px";a.style.top=(rc.offsetTop-30)+"px";}
+  // 모금 버튼은 지금 모으는 회차 칸 바로 아래에(위에 뜨는 알림 창과 겹치지 않게)
+  const rc=nextI>=0&&$("rr").children[nextI]; if(rc){const a=$("rrAdd");a.style.left=rc.offsetLeft+"px";a.style.width=rc.offsetWidth+"px";a.style.top=(rc.offsetTop+rc.offsetHeight-1)+"px";}
   $("rr").classList.toggle("click",S.draw);
   rrTmDraw();
   $("rrBox").classList.toggle("hide",!rrShow());
@@ -279,7 +288,7 @@ function render(flash){
   if(document.activeElement!==$("sTitle"))$("sTitle").value=curTitle();if(document.activeElement!==$("sSub"))$("sSub").value=curSub();
   {const lk=curSkin()!==""&&!evActive();$("sColBox").classList.toggle("hide",lk);$("sGradBox").classList.toggle("hide",lk);document.querySelectorAll("#sGradBox [data-gr]").forEach(b=>b.classList.toggle("on",(b.dataset.gr==="1")===!!curGrad()));$("sColLock").classList.toggle("hide",!lk);const cur=JSON.stringify(S.theme&&S.theme.t?S.theme.t:null);$("sCols").innerHTML=`<button class="sk${cur==="null"?" on":""}" data-col="skin">파일 색</button>`+PRESETS.map(([n,t],i)=>`<button data-col="${i}" title="${n}" class="${JSON.stringify(t)===cur?"on":""}" style="background:linear-gradient(135deg,${t.acc} 50%,${t.bg} 50%)"></button>`).join("");}
   $("evLine").classList.toggle("hide",!evActive());$("evLine").innerHTML=`<span>${EVENT.n} 스킨 적용 중</span><button id="evOff">끄기</button>`;$("list").classList.toggle("flip",pages()>1);
-  fitRows(); renderSize(); fitEditor();
+  fitRows(); rrAskPlace(); renderSize(); fitEditor();
 }
 // 마지막 페이지(선호 → 투표 불가 순서로 한 화면에): 칸은 모두 같은 크기, 최대는 투표 칸 크기. 많으면 열을 늘려 글씨가 가장 크게 나오는 배치를 고름
 const banSecs=()=>[{js:LK,ic:HEART,t:"선호",lk:1},{js:EX,ic:BAN,t:"투표 불가",sub:`이 ${WD}들은 투표할 수 없어요`}].filter(s=>s.js.length);

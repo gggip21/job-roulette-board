@@ -48,7 +48,7 @@ $("rrEdit").onclick=e=>{const b=e.target.closest("[data-rr]");if(!b)return;const
   if(S.rr[i])toast(`리롤 ${i+1}회 사용!`);save();render();};
 $("rr").onclick=e=>{if(!S.draw)return;const c=e.target.closest(".rr>div");if(!c)return;const i=[...$("rr").children].indexOf(c);if(i<0)return;
   S.rr[i]=!S.rr[i];toast(S.rr[i]?`리롤 ${i+1}회 사용!`:`리롤 ${i+1}회 취소`);save();popI=S.rr[i]?i:-1;render();popI=-1;};
-$("drawBtn").onclick=e=>{S.draw=!S.draw;e.target.blur();if(S.draw){S.rr=[false,false,false];S.rrAmt=0;rrTmBegin();document.body.classList.remove("edit");toast("집계 완료 · 추첨 시작!");}save();render();if(S.draw)pinShow();else pinHide();};
+$("drawBtn").onclick=e=>{S.draw=!S.draw;e.target.blur();if(S.draw){S.rr=[false,false,false];S.rrAmt=0;rrTmBegin();document.body.classList.remove("edit");toast("집계 완료 · 추첨 시작!");}else{S.rr=[false,false,false];S.rrAmt=0;S.rrT=null;if(Array.isArray(S.chzQ))S.chzQ=S.chzQ.filter(x=>x.kind!=="rr");}save();render();chzDraw();if(S.draw)pinShow();else pinHide();};
 // 투표 중: 줄의 −/+ 로 1표(그 직업의 표 금액)
 $("list").onclick=e=>{if(e.target.closest("[data-open]")){document.body.classList.add("edit");fitEditor();return;}const b=e.target.closest("[data-hj]");if(!b){if(e.target.closest("button,.hbw"))return;const r=e.target.closest(".row[data-j]");if(r){msgJ=r.dataset.j;msgDraw();}else goPage(1);return;}if(S.draw)return;const j=b.dataset.hj,d=+b.dataset.hd;
   if(!frozen)freezeOrder(); // 고정이 안 걸려 있어도 누르는 순간 순서를 잡아 두어 판이 튀지 않게
@@ -134,8 +134,8 @@ async function pinCopy(){const t=pinText(),i=$("pinTxt");i.value=t;
   if(!ok){try{await navigator.clipboard.writeText(t);ok=true}catch(e){}}
   if(ok){i.blur();pinMsg(PIN_OK);pinNote("추첨(핀볼)용 텍스트가 복사되었습니다.<br>핀볼 사이트에 붙여넣기(Ctrl+V) 해주세요.");}
   else{i.focus();i.select();pinMsg("Ctrl+C 누르기");pinNote("자동 복사가 안 됐어요. 글자가 선택된 상태에서 Ctrl+C를 눌러 주세요.",1);}}
-const pinShow=()=>{$("pinPop").classList.remove("hide");pinCopy();};
-const pinHide=()=>{$("pinPop").classList.add("hide");};
+const pinShow=()=>{$("pinPop").classList.remove("hide");pinCopy();rrTmDraw();};
+const pinHide=()=>{$("pinPop").classList.add("hide");rrTmDraw();};
 $("pinCopy").onclick=pinCopy;$("pinClose").onclick=pinHide;$("pinOpen").onclick=()=>{document.body.classList.remove("edit");pinShow();};
 $("pinPop").onclick=e=>{if(e.target===$("pinPop"))pinHide();};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pinPop").classList.contains("hide"))pinHide();if(e.key==="Escape"&&!$("impPop").classList.contains("hide"))impHide();});

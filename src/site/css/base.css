@@ -161,6 +161,7 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
 .faq summary{font-weight:900;cursor:pointer}
 .faq p{margin:8px 0 0;color:#d0cce0;font-size:14px}
+.faq img{display:block;width:100%;max-width:640px;height:auto;margin:12px 0 4px;border-radius:10px}
 .promo{padding:0}
 .promo .in{display:grid;grid-template-columns:1fr 1fr;gap:0}
 .pb{position:relative;display:flex;align-items:stretch;min-height:132px;border-radius:0;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--txt);background:var(--card);transition:transform .15s,border-color .15s}

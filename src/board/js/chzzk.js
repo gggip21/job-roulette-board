@@ -146,6 +146,7 @@ function chzOn(m,plat){plat=plat||"치지직";
   if(!m)return;const amt=Math.round(+m.payAmount||0),text=String(m.donationText||""),nick=String(m.donatorNickname||"");
   const isRr=CHZ_RR.test(text),isDec=CHZ_DEC.test(text),isPk=CHZ_PICK.test(text),isVote=CHZ_VOTE.test(text);
   if(!amt||(!isRr&&!isDec&&!isPk&&!isVote))return; // 투표·리롤·감소·픽 명령어가 없는 후원은 건드리지 않음
+  if(S.draw&&RR&&S.rr.slice(0,RRN).indexOf(false)<0){chzNote(`${nick||"익명"} · ${plat} ${fmt(amt)}${CUR} → 리롤을 모두 써서 무시`,plat);chzDraw();return;} // 리롤을 다 쓰면 추첨을 끝낼 때까지 모든 후원을 받지 않음(대기에도 안 둠)
   const auto=chzMode()==="auto";
   if(isRr){
     const late=rrTmOver();
