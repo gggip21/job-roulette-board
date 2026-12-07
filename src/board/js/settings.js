@@ -84,7 +84,17 @@
   // 저장소 우선 안내: 설정 페이지 값이 OBS 값과 달라졌을 때 알리고, 설정 페이지 값으로 돌리거나 그대로 둠
   const DK=["op","rowOp","txtBg","grad","skin","theme","title","sub","ov","cmd","chzMode","decU"],clearK=k=>{if(k.indexOf("show:")===0){if(S.show)delete S.show[k.slice(5)];}else delete S[k];};
   const hasK=k=>k.indexOf("show:")===0?!!(S.show&&S.show[k.slice(5)]):!!S[k];
-  const diffDraw=()=>{const d=(Array.isArray(S.diff)?S.diff:[]).filter(hasK);if(d.length!==(S.diff||[]).length){S.diff=d;if(!d.length)delete S.diff;save();}
+  // OBS 값이 설정 페이지 값과 같아졌으면(설정 페이지에서 같은 값으로 맞춘 경우) 알림 목록에서 뺌
+  const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  const sameK=k=>{try{if(k.indexOf("show:")===0){const m=k.slice(5);return S.show[m].v===!!CFG.show[m];}
+    switch(k){case"op":return eq(S.op.v,OP);case"rowOp":return eq(S.rowOp.v,ROWOP);case"txtBg":return eq(S.txtBg.v,TXB);case"grad":return S.grad.v===GRAD;
+      case"skin":return S.skin.v===(CFG.skin||"");case"theme":return eq(S.theme.t,CFG.theme||{});case"title":return S.title.v===CFG.title;case"sub":return S.sub.v===CFG.sub;
+      case"ov":{const f=JSON.parse(OVB);return OVK.every((m,i)=>S.ov.v[m]===undefined||eq(S.ov.v[m],f[i]));}
+      case"cmd":{const f=cmdFile();return CMD_KEYS.every(m=>eq(cmdNorm(S.cmd.v[m],f[m]),f[m]));}
+      case"chzMode":return S.chzMode.v===(CHZ_ANY&&CHZ_ANY.mode==="queue"?"queue":"auto");
+      case"decU":return eq(decNorm(S.decU.v.m,S.decU.v.n),decNorm(CFG.decM,CFG.decN));}}catch(e){}return false;};
+  const diffList=()=>(Array.isArray(S.diff)?S.diff:[]).filter(k=>hasK(k)&&!sameK(k));
+  const diffDraw=()=>{const d=diffList();if(d.length!==(S.diff||[]).length){S.diff=d;if(!d.length)delete S.diff;save();}
     $("diffBox").classList.toggle("hide",!d.length);if(!d.length)return;const mini=!!S.diffSeen,names=[...new Set(d.map(k=>DIFFK[k]||DIFFK["show:"]))].join(", ");
     $("diffTxt").textContent=mini?"설정 페이지 값이 달라졌어요 · "+names:"설정 페이지 값이 달라졌어요: "+names+". 지금은 OBS에서 바꾼 값이 적용돼 있어요.";
     $("diffBtns").classList.toggle("hide",mini);$("diffTog").textContent=mini?"+":"−";};
@@ -95,7 +105,7 @@
   $("syncSeg").onclick=e=>{const b=e.target.closest("[data-sm]");if(!b||b.dataset.sm===SYNC_MODE)return;S.syncMode=b.dataset.sm;if(b.dataset.sm!=="ask"){delete S.diff;}save();toast(b.dataset.sm==="pin"?"OBS에서 바꾼 값을 고정했어요":b.dataset.sm==="site"?"새 주소를 받으면 설정 페이지 값으로 바뀌어요":"설정 페이지 값이 달라지면 물어봐요");setTimeout(()=>$("reload").onclick(),500);};
   syncDraw();
   // 판 맨 앞 팝업: 설정 페이지 값이 달라진 항목이 있을 때 켤 때 한 번 물어봄. 그대로 두면 설정 탭 알림 상자에서 다시 정할 수 있음
-  const diffPop=()=>{const d=Array.isArray(S.diff)?S.diff:[];if(!d.length||S.diffSeen||PREVIEW||WEB_BAD)return;
+  const diffPop=()=>{const d=diffList();if(!d.length||S.diffSeen||PREVIEW||WEB_BAD)return;
     const names=[...new Set(d.map(k=>DIFFK[k]||DIFFK["show:"]))];
     $("diffPopBox").innerHTML=`<div class="big"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg>설정 페이지 값이 달라졌어요</div><div class="dt">OBS에서 바꾼 값이 지금 적용돼 있어요.</div><div class="ubody"><div class="old">달라진 항목: <b>${names.map(esc).join(", ")}</b></div></div><div class="foot2"><button class="btn y" id="dpGet" style="width:100%;margin-bottom:6px">홈페이지 값으로 가져오기</button><button class="btn s" id="dpKeep" style="width:100%">그대로 두기</button><div class="old" style="margin:6px 0 0">그대로 두면 편집창 설정 탭에 접힌 채 남아서 나중에 펼쳐 가져올 수 있어요.</div></div>`;
     $("diffPop").classList.remove("hide");
