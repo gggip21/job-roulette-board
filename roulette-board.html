@@ -45,7 +45,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.11.1",BOARD_BUILD=68;
+var BOARD_VER="2.11.2",BOARD_BUILD=69;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -1141,6 +1141,7 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
     <div class="credit" id="credit"><span id="cver"></span><span>Maple Job Roulette Board</span></div>
     <div class="toast" id="toast"></div>
     <div class="pinPop updPop hide" id="updPop" role="dialog" aria-modal="true"><div class="pbox" id="updBox"></div></div>
+    <div class="pinPop updPop hide" id="diffPop" role="dialog" aria-modal="true"><div class="pbox" id="diffPopBox"></div></div>
     <div class="pinPop hide" id="pinPop" role="dialog" aria-modal="true" aria-labelledby="pinT">
       <div class="pbox">
         <h3 id="pinT"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> 추첨(핀볼)용 텍스트</h3>
@@ -1204,7 +1205,10 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
   </div>
   </div>
   <div class="tab hide vt" data-tab="set">
+  <div class="amtTip hide" id="diffBox" style="border:1px solid currentColor;border-radius:8px;padding:6px 8px"><div style="display:flex;gap:6px;align-items:flex-start"><div id="diffTxt" style="flex:1"></div><button class="btn s" id="diffTog" style="padding:0 9px;min-width:0;line-height:1.5" title="접기/펼치기">−</button></div><div class="line" id="diffBtns" style="margin-top:6px"><button class="btn s" id="diffApply">설정 페이지 값으로</button><button class="btn s" id="diffKeep">그대로 두기</button></div></div>
   <div class="amtTip">값을 바꾼 뒤 맨 아래 <b>적용</b>을 누르면 판이 새로 고침돼요. 표는 그대로예요.</div>
+  <div class="amtTip" style="margin-bottom:4px">설정 페이지 값이 달라지면</div>
+  <div class="line seg" id="syncSeg" style="margin-bottom:8px"><button data-sm="ask">물어보기</button><button data-sm="pin">OBS 값 고정</button><button data-sm="site">설정 페이지 값 따르기</button></div>
   <div class="oTabs" id="oTabs"><button data-s="rule" class="on">후원 규칙</button><button data-s="ban">밴 · 선호</button><button data-s="rr">리롤 · 디데이</button></div>
   <div class="oPane" data-s="rule">
   <div class="vh first">1표 금액</div>
@@ -1233,6 +1237,7 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
   <div class="line"><label>디데이 표시</label><div class="oSeg oTg" data-for="oDdOn"><button type="button" data-v="0">끄기</button><button type="button" data-v="1">켜기</button></div><input id="oDdOn" type="checkbox" hidden></div>
   <div class="line oDd" id="oDdRow"><label>마감일</label><button class="btn s" data-dd="-7">−7</button><button class="btn s" data-dd="-1">−1</button><b id="oDdTxt"></b><button class="btn s" data-dd="1">+1</button><button class="btn s" data-dd="7">+7</button><button class="btn s" data-dd="0" title="오늘로 맞춰요">오늘</button></div>
   </div>
+  <div class="line"><button class="btn s" id="allReset" title="이 판(OBS)에서 바꾼 설정을 모두 지우고 설정 페이지 값으로 돌려요. 표는 그대로예요">OBS에서 바꾼 설정 모두 지우기</button></div>
   <div class="amtTip">이름·제목·연결(로그인)·프로필 그림·표 금액이 다른 항목은 설정 페이지에서 바꿔요.</div>
   <div class="oBar"><div class="line"><button class="btn s" id="oCancel">되돌리기</button><button class="btn y" id="oApply" style="flex:1">적용</button></div><div class="amtTip" id="oMsg"></div></div>
   </div>
@@ -1286,9 +1291,16 @@ if(!Array.isArray(S.rr)) S.rr=[false,false,false];
 if(typeof S.draw!=="boolean") S.draw=S.rr.some(Boolean);
 const save=()=>{if(PREVIEW||SIM)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // 편집창 "설정" 탭에서 바꾼 값(S.ov): 설정 파일 값 대신 씀. 설정 페이지에서 받은 새 파일에서 이 항목들의 값이 달라지면(base가 달라지면) 파일 값이 이김
+// 저장소 우선: OBS(이 저장소)에서 바꾼 값은 설정 페이지에서 새 파일·주소를 받아도 유지됨. 파일 값이 달라진 항목만 S.diff에 적어 편집창 설정 탭에서 알림(설정 페이지 값으로 바꿀지 고름)
+const DIFFK={op:"투명도",rowOp:"직업 칸 배경",txtBg:"글씨 뒤 배경",grad:"그라데이션",skin:"스킨",theme:"색",title:"제목",sub:"부제",ov:"후원 규칙·밴·리롤·디데이",cmd:"명령어",chzMode:"자동 적용 방식",decU:"감소 설정","show:":"표시 항목"};
+const SYNC_MODE=S.syncMode==="pin"||S.syncMode==="site"?S.syncMode:"ask"; // 설정 페이지 값이 달라졌을 때: ask=물어보기(기본) · pin=OBS 값 고정 · site=설정 페이지 값 따르기(예전 방식)
+function keepBase(h,k,dk,base){const x=h[k];if(!x||x.base===base)return;
+  if(SYNC_MODE==="site"){delete h[k];return;}
+  x.base=base;if(SYNC_MODE==="pin")return;
+  if(!Array.isArray(S.diff))S.diff=[];if(!S.diff.includes(dk)){S.diff.push(dk);S.diffSeen=0;}}
 const OVK=["unit","banned","liked","reroll","dday","currency","spJobs","spUnit","spMore","meso"];
 const OVB=JSON.stringify(OVK.map(k=>CFG[k])); // 파일(바꾸기 전) 값의 모양. 두 번째 적용부터는 CFG가 이미 덮어쓴 값이라 이 값을 써야 함
-if(S.ov&&(!S.ov.v||typeof S.ov.v!=="object"||S.ov.base!==OVB))delete S.ov;
+if(S.ov&&(!S.ov.v||typeof S.ov.v!=="object"))delete S.ov;else keepBase(S,"ov","ov",OVB);
 if(S.ov)OVK.forEach(k=>{if(S.ov.v[k]!==undefined)CFG[k]=S.ov.v[k];});
 const JOBS=GROUPS_ALL.flatMap(g=>g[1]);
 const WD=CUSTOM?"항목":"직업"; // 판 화면 문구의 "직업"(커스텀 판은 항목)
@@ -1354,11 +1366,9 @@ if(CUSTOM&&S.xi&&typeof S.xi==="object"&&Array.isArray(S.xi.g))S.xi.g.forEach(e=
 // 편집창에서 바꾼 투명도·투표 불가 표시. 설정 페이지에서 그 값을 바꿔 새로 저장하면(base가 달라지면) 새 파일 값을 씀
 const clamp100=(v,d)=>Number.isFinite(+v)&&v!==null&&v!==""?Math.min(100,Math.max(0,+v)):d;
 const ROWOP=clamp100(CFG.rowOpacity,50),TXB=clamp100(CFG.txtBg,50); // 직업 칸 배경 진하기 / 글씨 뒤 배경 진하기 (설정 페이지·편집창 화면 탭). 기본은 둘 다 50
-if(S.op&&S.op.base!==OP) delete S.op;
-if(S.rowOp&&S.rowOp.base!==ROWOP) delete S.rowOp;
-if(S.txtBg&&S.txtBg.base!==TXB) delete S.txtBg;
+keepBase(S,"op","op",OP);keepBase(S,"rowOp","rowOp",ROWOP);keepBase(S,"txtBg","txtBg",TXB);
 if(!S.show||typeof S.show!=="object") S.show={};
-for(const k of ["banned","banPage","liked","reroll","total","credit","abbr","fx"]) if(S.show[k]&&S.show[k].base!==!!CFG.show[k]) delete S.show[k];
+for(const k of ["banned","banPage","liked","reroll","total","credit","abbr","fx"]) keepBase(S.show,k,"show:"+k,!!CFG.show[k]);
 const curOp=()=>S.op&&Number.isFinite(S.op.v)?Math.min(100,Math.max(0,S.op.v)):OP;
 const curShow=k=>S.show[k]?!!S.show[k].v:!!CFG.show[k];
 const banPage=()=>EX.length>0&&curShow("banPage")&&!opt("only");
@@ -1369,7 +1379,7 @@ const curTxtBg=()=>S.txtBg&&Number.isFinite(S.txtBg.v)?Math.min(100,Math.max(0,S
 const setTxtBg=v=>{document.documentElement.style.setProperty("--tb",v/100);document.getElementById("board").classList.toggle("tb",v>0);};
 setOp(curOp());setRowOp(curRowOp());setTxtBg(curTxtBg());
 // 줄·테두리 그라데이션(설정 grad, 끄면 단색): 편집창 꾸미기에서 바꾼 값 S.grad. 설정 페이지에서 바꿔 새로 저장하면(base가 달라지면) 새 파일 값
-const GRAD=CFG.grad!==false;if(S.grad&&S.grad.base!==GRAD) delete S.grad;
+const GRAD=CFG.grad!==false;keepBase(S,"grad","grad",GRAD);
 const curGrad=()=>S.grad?!!S.grad.v:GRAD;
 const setGrad=()=>document.getElementById("board").classList.toggle("solid",!curGrad());
 setGrad();
@@ -1429,7 +1439,7 @@ function applySkin(){const id=curSkin(),sk=SKINS[id]||{},b=document.getElementBy
   const fx=document.getElementById("fx");fx.className="fx"+(sk.fx&&on?" fx-"+sk.fx:"");
   let h=d.back||"";if(sk.fx&&on){const R=Math.random;for(let i=0;i<FXN[sk.fx];i++)h+=`<i class="p" style="left:${(R()*100).toFixed(1)}%;--t:${(R()*96).toFixed(1)}%;--s:${(.6+R()*.8).toFixed(2)};--d:${(7+R()*8).toFixed(1)}s;--dl:-${(R()*15).toFixed(1)}s;--dx:${((R()-.5)*70).toFixed(0)}px"></i>`;}
   fx.innerHTML=h;document.getElementById("deco").innerHTML=d.front||"";}
-if(S.skin&&S.skin.base!==(CFG.skin||"")) delete S.skin;
+keepBase(S,"skin","skin",CFG.skin||"");
 // ===== 크리스마스 이벤트: 기간 동안 스킨을 고르지 않은(기본) 판에 크리스마스 장식을 씌움. 색은 그대로, 끝나면 자동으로 원래대로 =====
 const EVENT={id:"xmas2026",skin:"xmas",n:"크리스마스 이벤트"}; // 끝내려면 이 줄을 지우거나 on:false 처리
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
@@ -1438,7 +1448,8 @@ const evActive=()=>OLD_FILE&&!PREVIEW&&!(S.skin&&S.skin.base===(CFG.skin||""))&&
 const PRESETS=[["메이플 오렌지",{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"}],["코랄",{acc:"#ff6153",hi:"#fff09a",pt:"#5ce6b0",bg:"#18162c"}],["민트",{acc:"#00e6a0",hi:"#b9b0ff",pt:"#7b6cff",bg:"#141518"}],
   ["라벤더",{acc:"#a78bfa",hi:"#ffd6f5",pt:"#67e8f9",bg:"#16142a"}],["스카이",{acc:"#4cc3ff",hi:"#fff3a6",pt:"#ff8fb0",bg:"#121a26"}],["핑크",{acc:"#ff7aa8",hi:"#fff0a8",pt:"#7ee8c6",bg:"#221424"}],["모노",{acc:"#e8e8ee",hi:"#ffd166",pt:"#9be7a6",bg:"#141416"}]];
 const themeBase=()=>JSON.stringify(CFG.theme||{})+"|"+(CFG.skin||"");
-if(S.theme&&S.theme.base!==themeBase()) delete S.theme;
+keepBase(S,"theme","theme",themeBase());
+keepBase(S,"title","title",CFG.title);keepBase(S,"sub","sub",CFG.sub);
 const curTitle=()=>S.title&&S.title.base===CFG.title?S.title.v:CFG.title, curSub=()=>S.sub&&S.sub.base===CFG.sub?S.sub.v:CFG.sub;
 applySkin();
 const opt=k=>S[k]!==undefined?S[k]:(k==="scale"?1:CFG.page[k]);
@@ -1762,6 +1773,7 @@ const CMD_DEF={vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:["스�
 const cmdNorm=(a,d)=>Array.isArray(a)?[...new Set(a.map(x=>String(x==null?"":x).replace(/^[!！\s]+/,"").replace(/\s+/g,"")).filter(x=>x&&x.length<=12))].slice(0,10):d.slice();
 const cmdFile=()=>{const c=CFG.cmd||{},o={};CMD_KEYS.forEach(k=>o[k]=cmdNorm(c[k],CMD_DEF[k]));return o;};
 const cmdBase=f=>{const o={vote:f.vote,rr:f.rr};if(JSON.stringify(f.dec)!==JSON.stringify(CMD_DEF.dec))o.dec=f.dec;if(JSON.stringify(f.pick)!==JSON.stringify(CMD_DEF.pick))o.pick=f.pick;return JSON.stringify(o);}; // 예전 저장값(투표·리롤만)과 같은 키라 예전에 바꿔 둔 명령어가 유지됨
+keepBase(S,"cmd","cmd",cmdBase(cmdFile()));
 const cmdCfg=()=>{const f=cmdFile();if(!(S.cmd&&S.cmd.base===cmdBase(f)&&S.cmd.v))return f;const o={};CMD_KEYS.forEach(k=>o[k]=cmdNorm(S.cmd.v[k],f[k]));return o;};
 const pickWord=v=>/픽$/.test(v)?v:v+"픽"; // 스트리머 이름만 넣어도 !이름픽으로
 const cmdRxC={};
@@ -1772,6 +1784,7 @@ const CHZ_VOTE={test:t=>{const r=cmdRx("vote");return !!r&&r.test(t);}};
 const CHZ_RR={test:t=>{const r=cmdRx("rr");return !!r&&r.test(t);}};
 const CHZ_DEC={test:t=>{const r=cmdRx("dec");return !!r&&r.test(t);}};
 const CHZ_PICK={test:t=>{const r=cmdRx("pick");return !!r&&r.test(t);}};
+if(CHZ_ANY)keepBase(S,"chzMode","chzMode",CHZ_ANY.mode);
 const chzMode=()=>S.chzMode&&S.chzMode.base===CHZ_ANY.mode?S.chzMode.v:(CHZ_ANY.mode==="queue"?"queue":"auto");
 // ── 직업 이름 읽기: "!룰렛"·"!핀볼" 뒤 글에서 직업 이름·줄임말을 찾음. 하나로 정해질 때만 직업으로 인정
 const chzNz=s=>String(s||"").toLowerCase().replace(/[\s​.,~!?"'`·]/g,"");
@@ -1812,6 +1825,7 @@ function chzAdd(job,amt,nick,plat){
 // 감소: 후원 금액÷1표 금액만큼 그 직업(또는 스트리머 픽) 표를 뺌. 가진 표보다 많으면 0에서 멈춤. 후원 총액은 그대로
 const decNorm=(m,n)=>({m:m==="grp"?"grp":"fix",n:Number.isFinite(+n)&&+n>0?Math.min(100,Math.round(+n*10)/10):1});
 const decKey=()=>JSON.stringify(decNorm(CFG.decM,CFG.decN));
+keepBase(S,"decU","decU",decKey());
 const decCfg=()=>S.decU&&S.decU.base===decKey()&&S.decU.v?decNorm(S.decU.v.m,S.decU.v.n):decNorm(CFG.decM,CFG.decN); // 감소 1표 금액: fix=일반 1표 금액×n, grp=그 직업 1표 금액×n (기본 fix ×1)
 const decPrice=job=>{const d=decCfg();return Math.max(1,Math.round((d.m==="grp"?unitOf(job):UNIT)*d.n));};
 function chzDec(job,amt,nick,plat){
@@ -2333,7 +2347,7 @@ if(CFG.init&&CFG.init.text&&!SIM&&(PREVIEW||S.initId!==CFG.init.id)){const r=imp
 render();restartTimer();setInterval(renderDday,60000);
 if(!PREVIEW&&evActive()&&S.evSeen!==EVENT.id){S.evSeen=EVENT.id;save();setTimeout(()=>toast("크리스마스 이벤트 스킨 · 편집창 꾸미기에서 끌 수 있어요"),1200);}
 // 편집창 "설정" 탭: 설정 페이지에만 있던 값 중 클릭·숫자로 되는 것(1표 금액·투표 불가/선호·리롤·디데이)을 판에서 바꿈.
-// 바꾼 값은 S.ov(설정 파일 값 대신 씀)에 저장하고, 적용하면 판을 새로 고침(setup.js가 맨 처음에 씌움). 설정 페이지에서 새 파일을 받아 이 항목 값이 달라지면 파일 값이 이김.
+// 바꾼 값은 S.ov(설정 파일 값 대신 씀)에 저장하고, 적용하면 판을 새로 고침(setup.js가 맨 처음에 씌움). OBS에서 바꾼 값이 우선이고, 설정 페이지 값이 달라지면 알림을 띄움.
 (function(){
   if(SIM){$("tabSet").classList.add("hide");return;} // 설정 페이지 미리보기에서는 보이되 적용은 안 됨
   const cp=o=>JSON.parse(JSON.stringify(o));
@@ -2412,9 +2426,31 @@ if(!PREVIEW&&evActive()&&S.evSeen!==EVENT.id){S.evSeen=EVENT.id;save();setTimeou
     const sg=D.sp.filter(g=>g.jobs.length),ov=cp(D);delete ov.sp;
     ov.spJobs=sg[0]?sg[0].jobs.slice():[];ov.spUnit=sg[0]?sg[0].unit:CFG.spUnit;ov.spMore=sg.slice(1).map(g=>({jobs:g.jobs.slice(),unit:g.unit}));
     S.ov={v:ov,base:OVB};save();toast("설정을 적용해요 · 판을 새로 고쳐요");setTimeout(()=>$("reload").onclick(),500);};
-  $("etabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b&&b.dataset.tab==="set"&&!dirty)fill();});
+  $("etabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b&&b.dataset.tab==="set"){diffDraw();if(!dirty)fill();}});
   $("oMsg").addEventListener("input",()=>{});
   ["oUnit","oRc0","oRc1","oRc2","oCurT","oSpU","oMsU","oMsUt","oMsNm"].forEach(id=>$(id).onkeydown=e=>e.stopPropagation()); // 입력 중 키가 편집창 단축키로 가지 않게
+  // 저장소 우선 안내: 설정 페이지 값이 OBS 값과 달라졌을 때 알리고, 설정 페이지 값으로 돌리거나 그대로 둠
+  const DK=["op","rowOp","txtBg","grad","skin","theme","title","sub","ov","cmd","chzMode","decU"],clearK=k=>{if(k.indexOf("show:")===0){if(S.show)delete S.show[k.slice(5)];}else delete S[k];};
+  const hasK=k=>k.indexOf("show:")===0?!!(S.show&&S.show[k.slice(5)]):!!S[k];
+  const diffDraw=()=>{const d=(Array.isArray(S.diff)?S.diff:[]).filter(hasK);if(d.length!==(S.diff||[]).length){S.diff=d;if(!d.length)delete S.diff;save();}
+    $("diffBox").classList.toggle("hide",!d.length);if(!d.length)return;const mini=!!S.diffSeen,names=[...new Set(d.map(k=>DIFFK[k]||DIFFK["show:"]))].join(", ");
+    $("diffTxt").textContent=mini?"설정 페이지 값이 달라졌어요 · "+names:"설정 페이지 값이 달라졌어요: "+names+". 지금은 OBS에서 바꾼 값이 적용돼 있어요.";
+    $("diffBtns").classList.toggle("hide",mini);$("diffTog").textContent=mini?"+":"−";};
+  $("diffApply").onclick=()=>{(S.diff||[]).forEach(clearK);delete S.diff;save();toast("설정 페이지 값으로 바꿔요 · 판을 새로 고쳐요");setTimeout(()=>$("reload").onclick(),500);};
+  $("diffKeep").onclick=()=>{S.diffSeen=1;save();diffDraw();};$("diffTog").onclick=()=>{S.diffSeen=S.diffSeen?0:1;save();diffDraw();}; // 접기/펼치기. 목록은 남아 있어 나중에 다시 펼쳐 가져올 수 있음
+  $("allReset").onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure="1";b.textContent="한 번 더 누르면 지워요";setTimeout(()=>{delete b.dataset.sure;b.textContent="OBS에서 바꾼 설정 모두 지우기";},3000);return;}DK.forEach(k=>delete S[k]);S.show={};delete S.diff;save();toast("설정 페이지 값으로 바꿔요 · 판을 새로 고쳐요");setTimeout(()=>$("reload").onclick(),500);};
+  const syncDraw=()=>document.querySelectorAll("#syncSeg [data-sm]").forEach(x=>x.classList.toggle("on",x.dataset.sm===SYNC_MODE));
+  $("syncSeg").onclick=e=>{const b=e.target.closest("[data-sm]");if(!b||b.dataset.sm===SYNC_MODE)return;S.syncMode=b.dataset.sm;if(b.dataset.sm!=="ask"){delete S.diff;}save();toast(b.dataset.sm==="pin"?"OBS에서 바꾼 값을 고정했어요":b.dataset.sm==="site"?"새 주소를 받으면 설정 페이지 값으로 바뀌어요":"설정 페이지 값이 달라지면 물어봐요");setTimeout(()=>$("reload").onclick(),500);};
+  syncDraw();
+  // 판 맨 앞 팝업: 설정 페이지 값이 달라진 항목이 있을 때 켤 때 한 번 물어봄. 그대로 두면 설정 탭 알림 상자에서 다시 정할 수 있음
+  const diffPop=()=>{const d=Array.isArray(S.diff)?S.diff:[];if(!d.length||S.diffSeen||PREVIEW||WEB_BAD)return;
+    const names=[...new Set(d.map(k=>DIFFK[k]||DIFFK["show:"]))];
+    $("diffPopBox").innerHTML=`<div class="big"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg>설정 페이지 값이 달라졌어요</div><div class="dt">OBS에서 바꾼 값이 지금 적용돼 있어요.</div><div class="ubody"><div class="old">달라진 항목: <b>${names.map(esc).join(", ")}</b></div></div><div class="foot2"><button class="btn y" id="dpGet" style="width:100%;margin-bottom:6px">홈페이지 값으로 가져오기</button><button class="btn s" id="dpKeep" style="width:100%">그대로 두기</button><div class="old" style="margin:6px 0 0">그대로 두면 편집창 설정 탭에 접힌 채 남아서 나중에 펼쳐 가져올 수 있어요.</div></div>`;
+    $("diffPop").classList.remove("hide");
+    $("dpGet").onclick=()=>$("diffApply").onclick();
+    $("dpKeep").onclick=()=>{S.diffSeen=1;save();$("diffPop").classList.add("hide");diffDraw();};};
+  diffPop();
+  diffDraw();
   fill();
 })();
 // 버전: 설정 페이지의 version.json과 비교해 새 버전이 있으면 판 위 큰 알림 창 + 편집창 맨 위에 변경 내용

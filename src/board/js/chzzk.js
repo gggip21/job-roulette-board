@@ -20,6 +20,7 @@ const CMD_DEF={vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:["스�
 const cmdNorm=(a,d)=>Array.isArray(a)?[...new Set(a.map(x=>String(x==null?"":x).replace(/^[!！\s]+/,"").replace(/\s+/g,"")).filter(x=>x&&x.length<=12))].slice(0,10):d.slice();
 const cmdFile=()=>{const c=CFG.cmd||{},o={};CMD_KEYS.forEach(k=>o[k]=cmdNorm(c[k],CMD_DEF[k]));return o;};
 const cmdBase=f=>{const o={vote:f.vote,rr:f.rr};if(JSON.stringify(f.dec)!==JSON.stringify(CMD_DEF.dec))o.dec=f.dec;if(JSON.stringify(f.pick)!==JSON.stringify(CMD_DEF.pick))o.pick=f.pick;return JSON.stringify(o);}; // 예전 저장값(투표·리롤만)과 같은 키라 예전에 바꿔 둔 명령어가 유지됨
+keepBase(S,"cmd","cmd",cmdBase(cmdFile()));
 const cmdCfg=()=>{const f=cmdFile();if(!(S.cmd&&S.cmd.base===cmdBase(f)&&S.cmd.v))return f;const o={};CMD_KEYS.forEach(k=>o[k]=cmdNorm(S.cmd.v[k],f[k]));return o;};
 const pickWord=v=>/픽$/.test(v)?v:v+"픽"; // 스트리머 이름만 넣어도 !이름픽으로
 const cmdRxC={};
@@ -30,6 +31,7 @@ const CHZ_VOTE={test:t=>{const r=cmdRx("vote");return !!r&&r.test(t);}};
 const CHZ_RR={test:t=>{const r=cmdRx("rr");return !!r&&r.test(t);}};
 const CHZ_DEC={test:t=>{const r=cmdRx("dec");return !!r&&r.test(t);}};
 const CHZ_PICK={test:t=>{const r=cmdRx("pick");return !!r&&r.test(t);}};
+if(CHZ_ANY)keepBase(S,"chzMode","chzMode",CHZ_ANY.mode);
 const chzMode=()=>S.chzMode&&S.chzMode.base===CHZ_ANY.mode?S.chzMode.v:(CHZ_ANY.mode==="queue"?"queue":"auto");
 // ── 직업 이름 읽기: "!룰렛"·"!핀볼" 뒤 글에서 직업 이름·줄임말을 찾음. 하나로 정해질 때만 직업으로 인정
 const chzNz=s=>String(s||"").toLowerCase().replace(/[\s​.,~!?"'`·]/g,"");
@@ -70,6 +72,7 @@ function chzAdd(job,amt,nick,plat){
 // 감소: 후원 금액÷1표 금액만큼 그 직업(또는 스트리머 픽) 표를 뺌. 가진 표보다 많으면 0에서 멈춤. 후원 총액은 그대로
 const decNorm=(m,n)=>({m:m==="grp"?"grp":"fix",n:Number.isFinite(+n)&&+n>0?Math.min(100,Math.round(+n*10)/10):1});
 const decKey=()=>JSON.stringify(decNorm(CFG.decM,CFG.decN));
+keepBase(S,"decU","decU",decKey());
 const decCfg=()=>S.decU&&S.decU.base===decKey()&&S.decU.v?decNorm(S.decU.v.m,S.decU.v.n):decNorm(CFG.decM,CFG.decN); // 감소 1표 금액: fix=일반 1표 금액×n, grp=그 직업 1표 금액×n (기본 fix ×1)
 const decPrice=job=>{const d=decCfg();return Math.max(1,Math.round((d.m==="grp"?unitOf(job):UNIT)*d.n));};
 function chzDec(job,amt,nick,plat){

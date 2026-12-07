@@ -49,6 +49,7 @@
     <div class="credit" id="credit"><span id="cver"></span><span>Maple Job Roulette Board</span></div>
     <div class="toast" id="toast"></div>
     <div class="pinPop updPop hide" id="updPop" role="dialog" aria-modal="true"><div class="pbox" id="updBox"></div></div>
+    <div class="pinPop updPop hide" id="diffPop" role="dialog" aria-modal="true"><div class="pbox" id="diffPopBox"></div></div>
     <div class="pinPop hide" id="pinPop" role="dialog" aria-modal="true" aria-labelledby="pinT">
       <div class="pbox">
         <h3 id="pinT"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> 추첨(핀볼)용 텍스트</h3>
@@ -112,7 +113,10 @@
   </div>
   </div>
   <div class="tab hide vt" data-tab="set">
+  <div class="amtTip hide" id="diffBox" style="border:1px solid currentColor;border-radius:8px;padding:6px 8px"><div style="display:flex;gap:6px;align-items:flex-start"><div id="diffTxt" style="flex:1"></div><button class="btn s" id="diffTog" style="padding:0 9px;min-width:0;line-height:1.5" title="접기/펼치기">−</button></div><div class="line" id="diffBtns" style="margin-top:6px"><button class="btn s" id="diffApply">설정 페이지 값으로</button><button class="btn s" id="diffKeep">그대로 두기</button></div></div>
   <div class="amtTip">값을 바꾼 뒤 맨 아래 <b>적용</b>을 누르면 판이 새로 고침돼요. 표는 그대로예요.</div>
+  <div class="amtTip" style="margin-bottom:4px">설정 페이지 값이 달라지면</div>
+  <div class="line seg" id="syncSeg" style="margin-bottom:8px"><button data-sm="ask">물어보기</button><button data-sm="pin">OBS 값 고정</button><button data-sm="site">설정 페이지 값 따르기</button></div>
   <div class="oTabs" id="oTabs"><button data-s="rule" class="on">후원 규칙</button><button data-s="ban">밴 · 선호</button><button data-s="rr">리롤 · 디데이</button></div>
   <div class="oPane" data-s="rule">
   <div class="vh first">1표 금액</div>
@@ -141,6 +145,7 @@
   <div class="line"><label>디데이 표시</label><div class="oSeg oTg" data-for="oDdOn"><button type="button" data-v="0">끄기</button><button type="button" data-v="1">켜기</button></div><input id="oDdOn" type="checkbox" hidden></div>
   <div class="line oDd" id="oDdRow"><label>마감일</label><button class="btn s" data-dd="-7">−7</button><button class="btn s" data-dd="-1">−1</button><b id="oDdTxt"></b><button class="btn s" data-dd="1">+1</button><button class="btn s" data-dd="7">+7</button><button class="btn s" data-dd="0" title="오늘로 맞춰요">오늘</button></div>
   </div>
+  <div class="line"><button class="btn s" id="allReset" title="이 판(OBS)에서 바꾼 설정을 모두 지우고 설정 페이지 값으로 돌려요. 표는 그대로예요">OBS에서 바꾼 설정 모두 지우기</button></div>
   <div class="amtTip">이름·제목·연결(로그인)·프로필 그림·표 금액이 다른 항목은 설정 페이지에서 바꿔요.</div>
   <div class="oBar"><div class="line"><button class="btn s" id="oCancel">되돌리기</button><button class="btn y" id="oApply" style="flex:1">적용</button></div><div class="amtTip" id="oMsg"></div></div>
   </div>

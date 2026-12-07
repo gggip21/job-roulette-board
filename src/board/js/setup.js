@@ -26,9 +26,16 @@ if(!Array.isArray(S.rr)) S.rr=[false,false,false];
 if(typeof S.draw!=="boolean") S.draw=S.rr.some(Boolean);
 const save=()=>{if(PREVIEW||SIM)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 // 편집창 "설정" 탭에서 바꾼 값(S.ov): 설정 파일 값 대신 씀. 설정 페이지에서 받은 새 파일에서 이 항목들의 값이 달라지면(base가 달라지면) 파일 값이 이김
+// 저장소 우선: OBS(이 저장소)에서 바꾼 값은 설정 페이지에서 새 파일·주소를 받아도 유지됨. 파일 값이 달라진 항목만 S.diff에 적어 편집창 설정 탭에서 알림(설정 페이지 값으로 바꿀지 고름)
+const DIFFK={op:"투명도",rowOp:"직업 칸 배경",txtBg:"글씨 뒤 배경",grad:"그라데이션",skin:"스킨",theme:"색",title:"제목",sub:"부제",ov:"후원 규칙·밴·리롤·디데이",cmd:"명령어",chzMode:"자동 적용 방식",decU:"감소 설정","show:":"표시 항목"};
+const SYNC_MODE=S.syncMode==="pin"||S.syncMode==="site"?S.syncMode:"ask"; // 설정 페이지 값이 달라졌을 때: ask=물어보기(기본) · pin=OBS 값 고정 · site=설정 페이지 값 따르기(예전 방식)
+function keepBase(h,k,dk,base){const x=h[k];if(!x||x.base===base)return;
+  if(SYNC_MODE==="site"){delete h[k];return;}
+  x.base=base;if(SYNC_MODE==="pin")return;
+  if(!Array.isArray(S.diff))S.diff=[];if(!S.diff.includes(dk)){S.diff.push(dk);S.diffSeen=0;}}
 const OVK=["unit","banned","liked","reroll","dday","currency","spJobs","spUnit","spMore","meso"];
 const OVB=JSON.stringify(OVK.map(k=>CFG[k])); // 파일(바꾸기 전) 값의 모양. 두 번째 적용부터는 CFG가 이미 덮어쓴 값이라 이 값을 써야 함
-if(S.ov&&(!S.ov.v||typeof S.ov.v!=="object"||S.ov.base!==OVB))delete S.ov;
+if(S.ov&&(!S.ov.v||typeof S.ov.v!=="object"))delete S.ov;else keepBase(S,"ov","ov",OVB);
 if(S.ov)OVK.forEach(k=>{if(S.ov.v[k]!==undefined)CFG[k]=S.ov.v[k];});
 const JOBS=GROUPS_ALL.flatMap(g=>g[1]);
 const WD=CUSTOM?"항목":"직업"; // 판 화면 문구의 "직업"(커스텀 판은 항목)
@@ -94,11 +101,9 @@ if(CUSTOM&&S.xi&&typeof S.xi==="object"&&Array.isArray(S.xi.g))S.xi.g.forEach(e=
 // 편집창에서 바꾼 투명도·투표 불가 표시. 설정 페이지에서 그 값을 바꿔 새로 저장하면(base가 달라지면) 새 파일 값을 씀
 const clamp100=(v,d)=>Number.isFinite(+v)&&v!==null&&v!==""?Math.min(100,Math.max(0,+v)):d;
 const ROWOP=clamp100(CFG.rowOpacity,50),TXB=clamp100(CFG.txtBg,50); // 직업 칸 배경 진하기 / 글씨 뒤 배경 진하기 (설정 페이지·편집창 화면 탭). 기본은 둘 다 50
-if(S.op&&S.op.base!==OP) delete S.op;
-if(S.rowOp&&S.rowOp.base!==ROWOP) delete S.rowOp;
-if(S.txtBg&&S.txtBg.base!==TXB) delete S.txtBg;
+keepBase(S,"op","op",OP);keepBase(S,"rowOp","rowOp",ROWOP);keepBase(S,"txtBg","txtBg",TXB);
 if(!S.show||typeof S.show!=="object") S.show={};
-for(const k of ["banned","banPage","liked","reroll","total","credit","abbr","fx"]) if(S.show[k]&&S.show[k].base!==!!CFG.show[k]) delete S.show[k];
+for(const k of ["banned","banPage","liked","reroll","total","credit","abbr","fx"]) keepBase(S.show,k,"show:"+k,!!CFG.show[k]);
 const curOp=()=>S.op&&Number.isFinite(S.op.v)?Math.min(100,Math.max(0,S.op.v)):OP;
 const curShow=k=>S.show[k]?!!S.show[k].v:!!CFG.show[k];
 const banPage=()=>EX.length>0&&curShow("banPage")&&!opt("only");
@@ -109,7 +114,7 @@ const curTxtBg=()=>S.txtBg&&Number.isFinite(S.txtBg.v)?Math.min(100,Math.max(0,S
 const setTxtBg=v=>{document.documentElement.style.setProperty("--tb",v/100);document.getElementById("board").classList.toggle("tb",v>0);};
 setOp(curOp());setRowOp(curRowOp());setTxtBg(curTxtBg());
 // 줄·테두리 그라데이션(설정 grad, 끄면 단색): 편집창 꾸미기에서 바꾼 값 S.grad. 설정 페이지에서 바꿔 새로 저장하면(base가 달라지면) 새 파일 값
-const GRAD=CFG.grad!==false;if(S.grad&&S.grad.base!==GRAD) delete S.grad;
+const GRAD=CFG.grad!==false;keepBase(S,"grad","grad",GRAD);
 const curGrad=()=>S.grad?!!S.grad.v:GRAD;
 const setGrad=()=>document.getElementById("board").classList.toggle("solid",!curGrad());
 setGrad();

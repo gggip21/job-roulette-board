@@ -52,7 +52,7 @@ function applySkin(){const id=curSkin(),sk=SKINS[id]||{},b=document.getElementBy
   const fx=document.getElementById("fx");fx.className="fx"+(sk.fx&&on?" fx-"+sk.fx:"");
   let h=d.back||"";if(sk.fx&&on){const R=Math.random;for(let i=0;i<FXN[sk.fx];i++)h+=`<i class="p" style="left:${(R()*100).toFixed(1)}%;--t:${(R()*96).toFixed(1)}%;--s:${(.6+R()*.8).toFixed(2)};--d:${(7+R()*8).toFixed(1)}s;--dl:-${(R()*15).toFixed(1)}s;--dx:${((R()-.5)*70).toFixed(0)}px"></i>`;}
   fx.innerHTML=h;document.getElementById("deco").innerHTML=d.front||"";}
-if(S.skin&&S.skin.base!==(CFG.skin||"")) delete S.skin;
+keepBase(S,"skin","skin",CFG.skin||"");
 // ===== 크리스마스 이벤트: 기간 동안 스킨을 고르지 않은(기본) 판에 크리스마스 장식을 씌움. 색은 그대로, 끝나면 자동으로 원래대로 =====
 const EVENT={id:"xmas2026",skin:"xmas",n:"크리스마스 이벤트"}; // 끝내려면 이 줄을 지우거나 on:false 처리
 const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
@@ -61,6 +61,7 @@ const evActive=()=>OLD_FILE&&!PREVIEW&&!(S.skin&&S.skin.base===(CFG.skin||""))&&
 const PRESETS=[["메이플 오렌지",{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"}],["코랄",{acc:"#ff6153",hi:"#fff09a",pt:"#5ce6b0",bg:"#18162c"}],["민트",{acc:"#00e6a0",hi:"#b9b0ff",pt:"#7b6cff",bg:"#141518"}],
   ["라벤더",{acc:"#a78bfa",hi:"#ffd6f5",pt:"#67e8f9",bg:"#16142a"}],["스카이",{acc:"#4cc3ff",hi:"#fff3a6",pt:"#ff8fb0",bg:"#121a26"}],["핑크",{acc:"#ff7aa8",hi:"#fff0a8",pt:"#7ee8c6",bg:"#221424"}],["모노",{acc:"#e8e8ee",hi:"#ffd166",pt:"#9be7a6",bg:"#141416"}]];
 const themeBase=()=>JSON.stringify(CFG.theme||{})+"|"+(CFG.skin||"");
-if(S.theme&&S.theme.base!==themeBase()) delete S.theme;
+keepBase(S,"theme","theme",themeBase());
+keepBase(S,"title","title",CFG.title);keepBase(S,"sub","sub",CFG.sub);
 const curTitle=()=>S.title&&S.title.base===CFG.title?S.title.v:CFG.title, curSub=()=>S.sub&&S.sub.base===CFG.sub?S.sub.v:CFG.sub;
 applySkin();

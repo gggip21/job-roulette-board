@@ -1,5 +1,5 @@
 // 편집창 "설정" 탭: 설정 페이지에만 있던 값 중 클릭·숫자로 되는 것(1표 금액·투표 불가/선호·리롤·디데이)을 판에서 바꿈.
-// 바꾼 값은 S.ov(설정 파일 값 대신 씀)에 저장하고, 적용하면 판을 새로 고침(setup.js가 맨 처음에 씌움). 설정 페이지에서 새 파일을 받아 이 항목 값이 달라지면 파일 값이 이김.
+// 바꾼 값은 S.ov(설정 파일 값 대신 씀)에 저장하고, 적용하면 판을 새로 고침(setup.js가 맨 처음에 씌움). OBS에서 바꾼 값이 우선이고, 설정 페이지 값이 달라지면 알림을 띄움.
 (function(){
   if(SIM){$("tabSet").classList.add("hide");return;} // 설정 페이지 미리보기에서는 보이되 적용은 안 됨
   const cp=o=>JSON.parse(JSON.stringify(o));
@@ -78,8 +78,30 @@
     const sg=D.sp.filter(g=>g.jobs.length),ov=cp(D);delete ov.sp;
     ov.spJobs=sg[0]?sg[0].jobs.slice():[];ov.spUnit=sg[0]?sg[0].unit:CFG.spUnit;ov.spMore=sg.slice(1).map(g=>({jobs:g.jobs.slice(),unit:g.unit}));
     S.ov={v:ov,base:OVB};save();toast("설정을 적용해요 · 판을 새로 고쳐요");setTimeout(()=>$("reload").onclick(),500);};
-  $("etabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b&&b.dataset.tab==="set"&&!dirty)fill();});
+  $("etabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b&&b.dataset.tab==="set"){diffDraw();if(!dirty)fill();}});
   $("oMsg").addEventListener("input",()=>{});
   ["oUnit","oRc0","oRc1","oRc2","oCurT","oSpU","oMsU","oMsUt","oMsNm"].forEach(id=>$(id).onkeydown=e=>e.stopPropagation()); // 입력 중 키가 편집창 단축키로 가지 않게
+  // 저장소 우선 안내: 설정 페이지 값이 OBS 값과 달라졌을 때 알리고, 설정 페이지 값으로 돌리거나 그대로 둠
+  const DK=["op","rowOp","txtBg","grad","skin","theme","title","sub","ov","cmd","chzMode","decU"],clearK=k=>{if(k.indexOf("show:")===0){if(S.show)delete S.show[k.slice(5)];}else delete S[k];};
+  const hasK=k=>k.indexOf("show:")===0?!!(S.show&&S.show[k.slice(5)]):!!S[k];
+  const diffDraw=()=>{const d=(Array.isArray(S.diff)?S.diff:[]).filter(hasK);if(d.length!==(S.diff||[]).length){S.diff=d;if(!d.length)delete S.diff;save();}
+    $("diffBox").classList.toggle("hide",!d.length);if(!d.length)return;const mini=!!S.diffSeen,names=[...new Set(d.map(k=>DIFFK[k]||DIFFK["show:"]))].join(", ");
+    $("diffTxt").textContent=mini?"설정 페이지 값이 달라졌어요 · "+names:"설정 페이지 값이 달라졌어요: "+names+". 지금은 OBS에서 바꾼 값이 적용돼 있어요.";
+    $("diffBtns").classList.toggle("hide",mini);$("diffTog").textContent=mini?"+":"−";};
+  $("diffApply").onclick=()=>{(S.diff||[]).forEach(clearK);delete S.diff;save();toast("설정 페이지 값으로 바꿔요 · 판을 새로 고쳐요");setTimeout(()=>$("reload").onclick(),500);};
+  $("diffKeep").onclick=()=>{S.diffSeen=1;save();diffDraw();};$("diffTog").onclick=()=>{S.diffSeen=S.diffSeen?0:1;save();diffDraw();}; // 접기/펼치기. 목록은 남아 있어 나중에 다시 펼쳐 가져올 수 있음
+  $("allReset").onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure="1";b.textContent="한 번 더 누르면 지워요";setTimeout(()=>{delete b.dataset.sure;b.textContent="OBS에서 바꾼 설정 모두 지우기";},3000);return;}DK.forEach(k=>delete S[k]);S.show={};delete S.diff;save();toast("설정 페이지 값으로 바꿔요 · 판을 새로 고쳐요");setTimeout(()=>$("reload").onclick(),500);};
+  const syncDraw=()=>document.querySelectorAll("#syncSeg [data-sm]").forEach(x=>x.classList.toggle("on",x.dataset.sm===SYNC_MODE));
+  $("syncSeg").onclick=e=>{const b=e.target.closest("[data-sm]");if(!b||b.dataset.sm===SYNC_MODE)return;S.syncMode=b.dataset.sm;if(b.dataset.sm!=="ask"){delete S.diff;}save();toast(b.dataset.sm==="pin"?"OBS에서 바꾼 값을 고정했어요":b.dataset.sm==="site"?"새 주소를 받으면 설정 페이지 값으로 바뀌어요":"설정 페이지 값이 달라지면 물어봐요");setTimeout(()=>$("reload").onclick(),500);};
+  syncDraw();
+  // 판 맨 앞 팝업: 설정 페이지 값이 달라진 항목이 있을 때 켤 때 한 번 물어봄. 그대로 두면 설정 탭 알림 상자에서 다시 정할 수 있음
+  const diffPop=()=>{const d=Array.isArray(S.diff)?S.diff:[];if(!d.length||S.diffSeen||PREVIEW||WEB_BAD)return;
+    const names=[...new Set(d.map(k=>DIFFK[k]||DIFFK["show:"]))];
+    $("diffPopBox").innerHTML=`<div class="big"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg>설정 페이지 값이 달라졌어요</div><div class="dt">OBS에서 바꾼 값이 지금 적용돼 있어요.</div><div class="ubody"><div class="old">달라진 항목: <b>${names.map(esc).join(", ")}</b></div></div><div class="foot2"><button class="btn y" id="dpGet" style="width:100%;margin-bottom:6px">홈페이지 값으로 가져오기</button><button class="btn s" id="dpKeep" style="width:100%">그대로 두기</button><div class="old" style="margin:6px 0 0">그대로 두면 편집창 설정 탭에 접힌 채 남아서 나중에 펼쳐 가져올 수 있어요.</div></div>`;
+    $("diffPop").classList.remove("hide");
+    $("dpGet").onclick=()=>$("diffApply").onclick();
+    $("dpKeep").onclick=()=>{S.diffSeen=1;save();$("diffPop").classList.add("hide");diffDraw();};};
+  diffPop();
+  diffDraw();
   fill();
 })();
