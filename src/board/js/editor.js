@@ -164,7 +164,7 @@ $("impOpen").onclick=impShow;$("impClose").onclick=impHide;$("impGo").onclick=im
 $("impTxt").onkeydown=e=>e.stopPropagation();
 let armed=false;
 $("reset").onclick=()=>{if(!armed){armed=true;$("reset").textContent="한 번 더 누르면 초기화";setTimeout(()=>{armed=false;$("reset").textContent="투표 전체 초기화"},3000);return;}
-  redoStack=[];S.data={};S.meso={};S.gh=null;S.msg={};S.log=[];S.rr=[false,false,false];S.rrAmt=0;S.draw=false;armed=false;$("reset").textContent="투표 전체 초기화";save();render();};
+  redoStack=[];S.data={};S.meso={};S.gh=null;S.msg={};S.log=[];S.chzQ=[];chzRecent.length=0;S.rr=[false,false,false];S.rrAmt=0;S.draw=false;armed=false;$("reset").textContent="투표 전체 초기화";save();render();chzDraw();};
 ["sTop","sSec","sScale"].forEach(id=>$(id).onchange=()=>{
   S.top=Math.max(2,Math.round(+$("sTop").value/2)*2||10);S.sec=Math.max(2,+$("sSec").value||6);S.scale=Math.min(2.5,Math.max(.5,+$("sScale").value||1));
   page=0;restartTimer();save();render();});

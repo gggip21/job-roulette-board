@@ -13,6 +13,8 @@ h1{font-size:22px;margin:0 0 6px}
 h2{font-size:16px;margin:26px 0 6px}
 p{margin:6px 0}
 ul{margin:6px 0;padding-left:20px}
+table{border-collapse:collapse;margin:8px 0;font-size:13px;line-height:1.55}
+th,td{border:1px solid #8884;padding:5px 8px;text-align:left;vertical-align:top}
 li{margin:3px 0}
 p.back{margin:0 0 16px;font-size:14px}
 .date{color:#b9b2cf;font-size:14px}
@@ -22,10 +24,12 @@ p.back{margin:0 0 16px;font-size:14px}
 <main>
   <h1>개인정보처리방침</h1>
   <p class="back"><a href="./">설정 페이지로 돌아가기</a></p>
-  <p class="date">메이플 직업 룰렛 현황판 · 시행일: 2026-12-07 (이전: 2026-12-05)</p>
+  <p class="date">메이플 직업 룰렛 현황판 · 시행일: 2026-12-08 (이전: 2026-12-07)</p>
 
   <h2>1. 이 도구는</h2>
   <p>메이플스토리 팬메이드 현황판입니다. 개인이 무료로 운영하며 별도 회원가입이 없고, 광고와 결제도 없습니다.</p>
+  <p>투표 항목을 직접 정하는 커스텀 후원 집계 대시보드도 같은 방식으로 동작하며, 이 방침이 함께 적용됩니다.</p>
+  <p>이 도구에는 후원한 시청자에게 상품·금전이나 그 밖의 대가를 주거나, 시청자 가운데 당첨자를 뽑아 지급하는 기능이 없습니다. 후원은 방송에서 진행할 직업·항목을 정하는 투표 표시에만 씁니다.</p>
 
   <h2>2. 모으는 정보와 쓰는 곳</h2>
   <ul>
@@ -41,7 +45,7 @@ p.back{margin:0 0 16px;font-size:14px}
     <li>항목: 치지직·유튜브 채널명, SOOP 방송국명. 채널·방송국 ID는 사용자 브라우저 안에서 연결 확인에만 쓰고 운영자에게 보내지 않습니다. SOOP은 "방송국 정보 조회" 권한으로 받은 값 중 방송국명만 보관하고, 방송국 ID·프로필·최근 방송일·애청자 수 등은 저장하지 않습니다.</li>
     <li>목적: 자동 집계 연결 오류 확인, 이용자 문의 시 해당 연결 확인, 부정 사용 확인. 이 목적 밖에는 쓰지 않고 제3자에게 제공하지 않습니다.</li>
     <li>기록 방식: 연결할 때와 끊을 때 구글 폼에 한 줄씩 남깁니다. 이 줄에는 방문 통계의 방문자 번호를 넣지 않으며, 채널명·방송국명과 사이트 이용 기록을 서로 연결하지 않습니다.</li>
-    <li>보관 기간: 연동 해제 후 7일 이내, 또는 연결 후 6개월 중 빠른 시점에 삭제합니다. 매월 1일 기록을 점검해 6개월이 지난 줄을 지웁니다.</li>
+    <li>보관 기간: 연동 해제 후 7일 이내, 또는 연결 후 6개월 중 빠른 시점에 삭제합니다. 6일마다 자동으로 기록을 점검해 지울 때가 된 줄을 지웁니다.</li>
     <li>연동 해제 시 삭제: 설정 페이지에서 "끊기"를 누르면 삭제 요청이 함께 기록되며, 7일 이내에 해당 채널명·방송국명 기록을 삭제합니다. 건의하기나 메일로도 요청할 수 있습니다.</li>
   </ul>
 
@@ -61,6 +65,7 @@ p.back{margin:0 0 16px;font-size:14px}
   <h2>3-2. 연동 해제·이용 중단 절차</h2>
   <ol>
     <li>설정 페이지에서 해당 플랫폼의 "끊기"를 누르면 브라우저 안 토큰이 지워집니다.</li>
+    <li>현황판 편집창에서 "투표 전체 초기화"를 눌러 후원 기록(4장 표)을 지웁니다. 표도 함께 지워지며, 판을 지우기 전에 해야 합니다.</li>
     <li>OBS(프릭샷)에서 현황판 브라우저 소스를 지우거나 저장한 roulette-board.html 파일을 삭제합니다.</li>
     <li>플랫폼 쪽 앱 연결을 해제합니다. 치지직·SOOP은 계정 설정에서 "메이플 직업 룰렛 현황판" 앱 연결을 끊고, 유튜브는 구글 계정의 "보안 → 서드 파티 앱 및 서비스"에서 접근 권한을 삭제합니다. 이렇게 하면 남아 있는 주소·파일의 토큰도 더 이상 쓸 수 없습니다.</li>
   </ol>
@@ -68,15 +73,22 @@ p.back{margin:0 0 16px;font-size:14px}
   <h2>4. 후원·채팅 내용</h2>
   <ul>
     <li>자동 집계를 연결하기 전에 플랫폼마다 "자동 집계 이용 안내 확인"을 받습니다. 연결한 본인 방송의 채팅·후원(치즈·별풍선·슈퍼챗) 금액·글·보낸 사람 닉네임을 읽는다는 점, 아래처럼 처리한다는 점, 연결 정보가 든 주소·파일을 안전하게 보관해야 한다는 점(3-1)을 안내합니다.</li>
-    <li>조회한 후원·채팅 내용은 현황판의 투표 집계에만 쓰고 운영자나 외부로 보내지 않습니다. 집계된 표 수와, 되돌리기·확인 후 적용을 위한 최근 후원 기록(후원자 닉네임·금액·후원 글, 최근 입력 300건과 대기 30건까지), 후원 메시지 보기·복사를 위한 자동 후원 기록(후원자 닉네임·표 수·후원 글·시각, 투표 전체 초기화 전까지)은 스트리머의 방송 프로그램(브라우저) 안에만 남습니다.</li>
+    <li>조회한 후원·채팅 내용은 현황판의 투표 집계(명령어 !룰렛·!핀볼·!리롤·!감소·!스트리머픽, 스트리머가 직접 추가한 명령어 포함)에만 쓰고 운영자나 외부로 보내지 않습니다.</li>
+    <li>집계된 표 수와 아래 후원 기록은 스트리머의 방송 프로그램(OBS·프릭샷·브라우저)의 저장소 안에만 남습니다. 기록은 판마다 따로 저장되며, 투표 전체 초기화는 그 판의 기록을 지웁니다.
+      <table>
+        <tr><th>기록(쓰는 곳)</th><th>남는 항목</th><th>한도</th><th>지워지는 때</th></tr>
+        <tr><td>최근 입력(되돌리기)</td><td>후원자 닉네임, 플랫폼, 직업, 금액, 후원 글, 시각</td><td>300건</td><td>한도를 넘으면 오래된 것부터, 입력 취소, 투표 전체 초기화</td></tr>
+        <tr><td>대기 목록(확인 후 적용)</td><td>후원자 닉네임, 플랫폼, 금액, 후원 글</td><td>30건</td><td>적용하거나 지울 때, 한도를 넘으면 오래된 것부터, 투표 전체 초기화</td></tr>
+        <tr><td>자동 후원 기록(메시지 보기·복사)</td><td>후원자 닉네임, 직업, 표 수, 후원 글, 시각</td><td>건수 제한 없음</td><td>해당 후원 취소, 투표 전체 초기화</td></tr>
+      </table></li>
     <li>사용 범위는 사용자 본인 채널의 채팅·후원 조회(읽기)뿐이며, 채팅 전송이나 방송 관리는 하지 않습니다. 유튜브는 구글의 읽기 전용 권한(youtube.readonly)으로 본인 채널의 진행 중 방송과 슈퍼챗(라이브 채팅 메시지)만 읽습니다.</li>
-    <li>채팅·후원의 닉네임은 투표 집계와 위 후원 기록에만 쓰고, 시청자 ID는 저장하지 않습니다.</li>
+    <li>채팅·후원의 닉네임은 투표 집계와 위 후원 기록에만 씁니다. 명령어가 없는 채팅과 시청자 ID는 저장하지 않습니다(SOOP은 별풍선과 명령 채팅을 짝짓는 동안에만 메모리에서 쓰며, 현황판을 닫거나 새로 고치면 사라집니다).</li>
   </ul>
 
   <h2>4-1. 구글(유튜브) 사용자 데이터</h2>
   <ul>
     <li>요청하는 권한: 읽기 전용 youtube.readonly 하나입니다. 이 권한으로 사용자 본인 채널의 이름·ID, 진행 중인 라이브 방송, 그 방송의 슈퍼챗 메시지(금액·통화·글·보낸 사람 표시 이름)를 읽습니다. 영상·댓글·구독 정보 등은 쓰지 않고, 수정·삭제·전송도 하지 않습니다.</li>
-    <li>읽은 슈퍼챗은 현황판의 투표 집계(!룰렛·!핀볼·!리롤)에만 쓰며, 사용자의 브라우저 안에서만 처리하고 운영자의 서버로 보내지 않습니다(위 후원 기록은 사용자의 방송 프로그램 안에만 남습니다). 광고나 사용자 프로필 분석, 제3자 판매·제공에 쓰지 않습니다.</li>
+    <li>읽은 슈퍼챗은 현황판의 투표 집계(위 4장의 명령어)에만 쓰며, 사용자의 브라우저 안에서만 처리하고 운영자의 서버로 보내지 않습니다(위 후원 기록은 사용자의 방송 프로그램 안에만 남습니다). 광고나 사용자 프로필 분석, 제3자 판매·제공에 쓰지 않습니다.</li>
     <li>메이플 직업 룰렛 현황판이 구글 API로부터 받은 정보의 사용과 다른 앱으로의 전송은 제한적 사용(Limited Use) 요구사항을 포함한 Google API 서비스 사용자 데이터 정책을 준수합니다. The use of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</li>
     <li>채널명은 2-1의 동의를 받은 경우에만, 2-1의 목적(연결 오류 확인·문의 확인·부정 사용 확인)으로 기록하며 보관 기간이 지나면 삭제합니다. 채널 ID는 기록하지 않습니다.</li>
   </ul>
@@ -93,8 +105,8 @@ p.back{margin:0 0 16px;font-size:14px}
 
   <h2>4-3. Google user data (English summary)</h2>
   <ul>
-    <li>Scope: https://www.googleapis.com/auth/youtube.readonly only. Used to read the user's own channel name/ID, their active live broadcast, and Super Chat messages in that broadcast, so the overlay can turn Super Chats with "!룰렛 / !핀볼 / !리롤" commands into votes.</li>
-    <li>Super Chat data is processed only in the user's browser (OBS browser source) and is never sent to or stored on the developer's servers. Recent entries (nickname, amount, message) are kept only in the user's own browser storage for undo/confirmation.</li>
+    <li>Scope: https://www.googleapis.com/auth/youtube.readonly only. Used to read the user's own channel name/ID, their active live broadcast, and Super Chat messages in that broadcast, so the overlay can turn Super Chats with "!룰렛 / !핀볼 / !리롤 / !감소 / !스트리머픽" (or user-added) commands into votes.</li>
+    <li>Super Chat data is processed only in the user's browser (OBS browser source) and is never sent to or stored on the developer's servers. Records (nickname, amount or vote count, message, time) are kept only in the user's own browser storage: up to 300 recent entries and 30 pending items, plus an applied-donation log; a full vote reset deletes all of them.</li>
     <li>OAuth tokens are never stored on the developer's servers; they stay in the user's browser and in the start URL fragment / saved file that the user downloads. Token exchange goes through a Cloudflare Worker that forwards the request over HTTPS without logging or storing values.</li>
     <li>With the user's explicit consent (checkbox before connecting), only the channel name is recorded in a private Google Form/Sheet for troubleshooting and support; it is accessible only to the developer account protected by 2-step verification and is deleted within 7 days of disconnecting or 6 months after connecting. The channel ID is not recorded.</li>
     <li>Data is not sold, not shared with third parties, not used for advertising or profiling. Users can revoke access at Google Account &gt; Security &gt; Third-party apps & services.</li>
