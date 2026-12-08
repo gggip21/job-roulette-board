@@ -133,15 +133,11 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .save .b{justify-content:center;font-size:17px;padding:14px}
 .obs{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;line-height:1.5}.obs b{color:var(--hi);font-size:16px}.obs small{display:block;color:var(--sub);font-size:12px}.obs small b{font-size:inherit}
 .save .two{display:flex;gap:8px}.save .two>*{flex:1;justify-content:center}
-/* 바로 시작하기(왼쪽) / 파일 저장(오른쪽): 버튼에 마우스를 올리면 장단점(버튼 아래) */
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo .b{height:100%;flex-wrap:wrap;column-gap:6px;row-gap:0;padding:12px 8px}
-.duo .b small{flex-basis:100%;text-align:center;font-size:12px;font-weight:700;opacity:.85}
-.duo .tipb{right:auto;left:0;top:calc(100% + 8px);transform:none}.duo .tipw:last-child .tipb{left:auto;right:0}
+/* 바로 시작하기는 큰 주 버튼, 파일 저장은 그 아래 작은 보조 버튼 */
+.duo{display:flex;flex-direction:column;gap:8px}.duo .b{width:100%}.duo .b small{text-align:center;font-weight:700}
 .tipw{position:relative;display:flex;flex-direction:column}
-.save .b.web{background:transparent;color:var(--txt);border:2px solid var(--pt);padding:12px;flex-wrap:wrap;column-gap:6px;row-gap:0}.save .b.web .i{color:var(--pt)}.b.web:hover{background:rgba(143,211,255,.08)}
-.save #saveBtn{background:transparent;color:var(--txt);border:2px solid var(--acc);padding:12px;flex-wrap:wrap;column-gap:6px;row-gap:0}.save #saveBtn .i{color:var(--acc)}#saveBtn:hover{background:rgba(255,160,40,.1)}
-
-.b.web small,#saveBtn small{color:var(--sub);opacity:1}
+.save .b.web{background:transparent;color:var(--txt);border:2px solid var(--pt);flex-wrap:wrap;column-gap:8px;row-gap:2px;font-size:22px;padding:20px 12px;border-radius:14px}.save .b.web .i{width:22px;height:22px;color:var(--pt)}.b.web small{flex-basis:100%;font-size:13px;color:var(--sub)}.b.web:hover{background:rgba(143,211,255,.08)}
+.save #saveBtn{background:transparent;color:var(--txt);border:2px solid var(--acc);flex-wrap:wrap;column-gap:6px;row-gap:0;font-size:13px;padding:7px 10px;border-radius:10px}.save #saveBtn .i{color:var(--acc)}#saveBtn small{font-size:12px;color:var(--sub)}#saveBtn:hover{background:rgba(255,160,40,.1)}
 .tipb{position:absolute;right:calc(100% + 14px);top:50%;transform:translateY(-50%);width:262px;background:#231f33;border:1px solid #3b3652;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:500;line-height:1.55;color:var(--txt);box-shadow:0 12px 32px rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none;z-index:30;word-break:keep-all}
 .tipw:hover .tipb,.tipw:has(:focus-visible) .tipb{opacity:1;visibility:visible}
 .tipb>b{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:14px}
