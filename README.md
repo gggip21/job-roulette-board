@@ -60,7 +60,7 @@ tools/guide-source.html  GUIDE.pdf 원본 (브라우저 PDF 인쇄로 생성)
 ```
 
 - 현황판 설정은 `roulette-board.html` 안의 `<script id="board-config" type="application/json">` 한 곳에 들어 있어요. 설정 페이지는 이 부분만 바꿔서 새 파일을 만들어요.
-- 투표 데이터는 OBS 브라우저 소스의 `localStorage` (`mapleJobRouletteBoard.v1`)에 저장돼요. 서버나 외부 전송은 없어요. 새 버전 확인을 위해 `version.json`만 읽어 와요(보내는 데이터 없음).
+- 투표 데이터는 OBS 브라우저 소스의 `localStorage` (`mapleJobRouletteBoard.v1`)에 저장돼요. 표와 후원 기록은 서버나 외부로 보내지 않아요. 현황판은 새 버전 확인을 위해 `version.json`만 읽어 와요(보내는 데이터 없음). 설정 페이지의 익명 방문 통계와 자동 집계 연결 때 남는 채널명은 [개인정보처리방침](https://gggip21.github.io/job-roulette-board/privacy.html)에 적혀 있어요.
 - 버전을 올릴 때는 `roulette-board.html`의 `BOARD_VER`와 `version.json` 맨 앞 항목을 같이 고쳐요.
 - 버튼 업데이트는 사이트의 `roulette-board.html`을 OBS 안(`mapleJobRouletteBoard.code`)에 저장해 두고, 받은 파일보다 새 버전이면 그 코드에 파일의 설정을 넣어 실행해요. 실행 신호가 없으면 그 버전을 막고(`mapleJobRouletteBoard.codeBad`) 파일 버전으로 돌아가요.
 - 바로 시작하기는 `roulette-board.html#c=설정` 주소로 띄워요. `#` 뒤(설정 JSON을 base64url로 바꾼 것)는 서버로 가지 않아요. `sw.js`가 현황판과 글꼴만 저장해 두고, 인터넷이 안 되거나 사이트 오류일 때 그걸 띄워요.

@@ -42,7 +42,7 @@
     if(!SOOP_CID)return toast("SOOP API 사용 심사 중이라 아직 연결할 수 없어요",3200);mark("soop");location.href="https://openapi.sooplive.com/auth/code?client_id="+encodeURIComponent(SOOP_CID)+"&scope="+encodeURIComponent("broad_access_chatinfo");};
   $("ytLogin").onclick=()=>{if(!agreed("yt"))return;if(!YT_CID)return toast("유튜브 API 사용 심사 중이라 아직 연결할 수 없어요",3200);const st=Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");try{sessionStorage.setItem(SK,st);}catch(e){}mark("yt");
     location.href="https://accounts.google.com/o/oauth2/v2/auth?response_type=code&access_type=offline&prompt=consent&client_id="+encodeURIComponent(YT_CID)+"&redirect_uri="+encodeURIComponent(RED)+"&scope="+encodeURIComponent("https://www.googleapis.com/auth/youtube.readonly")+"&state="+encodeURIComponent(st);};
-  // 끊기: 삭제 요청 줄(채널 ID만, 방문자 번호 없이)을 먼저 보내고 토큰을 지운 뒤, 남은 주소·파일 정리 안내 창을 띄움
+  // 끊기: 삭제 요청 줄(채널명·방송국명만, ID와 방문자 번호 없이)을 먼저 보내고 토큰을 지운 뒤, 남은 주소·파일 정리 안내 창을 띄움
   const REVOKE={chz:"치지직 계정 설정에서 <b>메이플 직업 룰렛 현황판</b> 앱 연결을 해제하세요. 남은 주소·파일도 더는 작동하지 않아요.",
     soop:"SOOP 계정 설정에서 <b>메이플 직업 룰렛 현황판</b> 앱 연결을 해제하세요. 남은 주소·파일도 더는 작동하지 않아요.",
     yt:"구글 계정의 <b>보안 → 서드 파티 앱 및 서비스</b>에서 이 앱의 접근 권한을 삭제하세요. 남은 주소·파일도 더는 작동하지 않아요."};
