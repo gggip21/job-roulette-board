@@ -7,6 +7,7 @@
 .ehb{display:flex;gap:6px}.ehb button{position:relative;display:inline-flex;align-items:center;gap:4px}.ehb .i{width:15px;height:15px}
 .ehead button{border:0;background:#37344f;color:var(--txt);border-radius:8px;padding:5px 10px;font-weight:900;cursor:pointer}
 body.edit .editor{display:block}
+body.wide .editor{box-shadow:none} /* 판 옆에 둘 때: OBS에서 편집창을 잘라내도 그림자가 판 쪽에 남지 않게 */
 .ehead{gap:8px}.ehead .ehb{margin-left:auto}
 .editor.peek{opacity:.22}
 .editor h3{margin:2px 0 8px;font-size:15px;font-weight:900;color:var(--acc)}
