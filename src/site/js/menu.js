@@ -1,4 +1,4 @@
-// 왼쪽 위 메뉴: 직업판(index.html) ↔ 커스텀 후원 집계 대시보드(custom.html, BETA)
+// 왼쪽 위 메뉴: 직업판(index.html) ↔ 커스텀 후원 집계 대시보드(custom.html)
 (function(){
   const b=$("mBtn"),n=$("mNav"),k=$("mBack");
   const set=o=>{n.hidden=k.hidden=!o;n.classList.toggle("open",o);b.setAttribute("aria-expanded",o);};

@@ -112,7 +112,12 @@ for k in cfg:
 # 4. 버전·업데이트 내역
 vm = re.search(r'var BOARD_VER="([\d.]+)",BOARD_BUILD=(\d+);', BRD)
 try:
-    log = json.loads(read("version.json"))["log"]
+    # log = 판이 읽는 내역(지금 정식 버전 하나 + 그 버전의 마이너). history = 그 전 내역(사이트만 읽음).
+    # 예전 파일의 알림 창은 log에 있는 건너뛴 버전을 전부 나열해서, 지난 정식 버전은 history로 옮김(D80)
+    _vj = json.loads(read("version.json"))
+    if sum(1 for e in _vj["log"] if not e.get("minor")) > 1:
+        bad("version.json log에 정식 버전이 둘 이상: 지난 버전은 history로 옮길 것")
+    log = _vj["log"] + _vj.get("history", [])
 except Exception as e:
     log = []
     bad(f"version.json 오류: {e}")
@@ -161,6 +166,8 @@ if 'KEY="mapleJobRouletteBoard.v1"' not in BRD:
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\U00002600-\U000027BF\U0001F000-\U0001F2FF\u2B50\u2B06\u2B07\u2B05\u27A1\uFE0F]")
 for p in ("index.html", "roulette-board.html", "README.md", "tools/guide-source.html", "version.json"):
     for n, line in enumerate(read(p).splitlines(), 1):
+        if p == "version.json" and re.match(r'\s*"title":', line):
+            continue  # 예외: 판 업데이트 알림 제목(title)에는 눈길을 끌 이모지를 써도 됨. 예전 파일은 글자만 보여 줘서 그림을 못 넣음
         e = EMOJI.search(line.replace('avatarText==="🍁"', ""))  # 예전 기본 아바타(단풍잎 이모지) 옮기기용
         if e and e.group() not in "✓✔☐☑":  # 체크 표시·네모 칸은 글자로 씀
             bad(f"이모지 {p}:{n} '{e.group()}'")

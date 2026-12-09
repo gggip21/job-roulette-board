@@ -57,6 +57,17 @@ function showMinor(list){const pop=$("updPop"),li=a=>(a||[]).map(t=>`<li>${esc(t
     <button class="btn go" id="updGo2">받기 (표·설정 그대로)</button>
     <button class="btn s pclose" id="updClose">닫기</button></div>`;
   pop.classList.remove("hide");$("updClose").onclick=()=>pop.classList.add("hide");pop.onclick=e=>{if(e.target===pop)pop.classList.add("hide");};$("updGo2").onclick=e=>liveUpdate(e.currentTarget);}
+// 3.0 알림(한 번만): 예전부터 쓰던 판이 3.0으로 처음 열릴 때, 아직 자동 집계를 연결하지 않았으면 판 위에 안내
+// 파일 사용자는 업데이트한 뒤, 바로 시작하기(주소) 사용자는 다음에 열 때 보게 됨. 새로 받은 판·이미 연결한 판은 안 뜸
+function showNew30(){const pop=$("updPop");if(!pop.classList.contains("hide"))return; // 업데이트 창이 떠 있으면 다음에 열 때 보여 줌
+  $("updBox").innerHTML=`<div class="n30ic"><svg viewBox="0 0 24 24" role="img" aria-label="치지직"><rect width="24" height="24" rx="6" fill="#00ffa3"/><path d="M13.8 3.8L6.6 13.4h4.3L9.8 20.2l7.6-9.9h-4.5z" fill="#0b0d10"/></svg><svg class="w" viewBox="0 0 34 24" role="img" aria-label="SOOP"><defs><linearGradient id="n30g" x1="0" x2="1"><stop offset="0" stop-color="#0a5cff"/><stop offset="1" stop-color="#1fe3ff"/></linearGradient></defs><path d="M17 12C14.5 7.5 12.3 5.5 9.5 5.5a6.5 6.5 0 0 0 0 13c2.8 0 5-2 7.5-6.5s4.7-6.5 7.5-6.5a6.5 6.5 0 0 1 0 13c-2.8 0-5-2-7.5-6.5z" fill="none" stroke="url(#n30g)" stroke-width="4.6" stroke-linejoin="round"/></svg><svg class="w" viewBox="0 0 34 24" role="img" aria-label="유튜브"><rect width="34" height="24" rx="7" fill="#ff0033"/><path d="M13.5 7.2v9.6l8.4-4.8z" fill="#fff"/></svg></div><div class="big n30t">후원 자동 집계 정식 오픈!</div>
+    <div class="n30p">홈페이지에서 <b>한 번만 연결</b>해 두면 후원이 표로 자동으로 들어가요.</div><div class="foot2">
+    <div class="line"><input id="n30Url" readonly value="${SITE}" style="flex:2"><button class="btn s" id="n30Copy">주소 복사</button></div>
+    <button class="btn s pclose" id="n30Close">닫기 (다시 안 떠요)</button></div>`;
+  pop.classList.remove("hide");const cl=()=>{S.n30=1;save();pop.classList.add("hide");pop.onclick=null;};$("n30Close").onclick=cl;pop.onclick=e=>{if(e.target===pop)cl();};
+  $("n30Copy").onclick=()=>{const i=$("n30Url");i.focus();i.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}i.blur();toast(ok?"설정 페이지 주소를 복사했어요":"Ctrl+C로 복사해 주세요",!ok);};}
+if(!PREVIEW&&!SIM&&!S.n30){let had=false;try{had=!!localStorage.getItem(KEY)}catch(e){}
+  if(had&&!CHZ&&!SOOP&&!YT)setTimeout(showNew30,1200);else{S.n30=1;if(had)save();}}
 // 새 버전 확인: OBS를 켤 때는 정식 패치만 알림. 판 새로 고침을 누른 뒤에는 정식 → 마이너 → 최신 순으로 알려 줌
 // 바로 시작하기로 띄운 판은 열 때마다 사이트 최신이라 업데이트 확인·창을 띄우지 않음
 if(WEB&&!PREVIEW){if(RELOADED){RELOADED=false;setTimeout(()=>toast(`소스 새로 고침을 완료했어요 · 바로 시작하기는 항상 최신이에요 (v${VER})`),300);}}
@@ -64,6 +75,10 @@ else if(!PREVIEW&&window.fetch) fetch(SITE+"version.json?t="+Date.now(),{cache:"
   const asked=RELOADED;RELOADED=false;const shown=showUpd(j.log,asked);if(!asked||shown)return;
   const mi=j.log.filter(x=>x&&x.minor&&x.v===VER&&(+x.build||0)>BOARD_BUILD);
   if(mi.length)showMinor(mi);else toast(`소스 새로 고침을 완료했고 업데이트도 확인했어요 · 최신 v${VER}`);}).catch(()=>{});
+// 핫픽스(D80): 켜 둔 동안 15분마다 version.json을 다시 보고, 새 정식 버전에 hotfix:true가 붙어 있을 때만 방송 중에도 업데이트 창을 띄움
+// 평소(hotfix 없음)에는 아무것도 안 뜨고 다음에 열 때 알림. 닫은 버전·다른 창이 떠 있을 때는 건너뜀. 바로 시작하기 판도 같음(누르면 다시 열림)
+if(!PREVIEW&&!SIM&&window.fetch)setInterval(()=>{fetch(SITE+"version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.log))return;
+  const x=j.log.find(y=>y&&!y.minor&&verGt(y.v,VER));if(!x||!x.hotfix||S.updBar===x.v||!$("updPop").classList.contains("hide"))return;showUpd(j.log,false);}).catch(()=>{});},15*60*1000);
 addEventListener("resize",()=>{renderSize();fitEditor();});if(document.fonts){const refit=()=>{fitRows();renderSize();};document.fonts.ready.then(refit);document.fonts.addEventListener("loadingdone",refit);}
 // 버튼 업데이트로 실행 중이면, 여기까지 오류 없이 읽혔다는 신호(안 오면 로더가 원래 파일 버전으로 되돌림)
 try{if(LIVE&&parent.__mjrbLive)parent.__mjrbLive.ok();}catch(e){}

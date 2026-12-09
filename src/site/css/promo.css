@@ -91,7 +91,7 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 @media(max-width:1000px){.steps.s2{grid-template-columns:330px minmax(0,450px)}}@media(max-width:760px){.steps.s2{grid-template-columns:1fr}}
 .cmds .dsample{margin:8px 0 8px}
 
-/* 왼쪽 위 메뉴(BETA): 직업판 ↔ 커스텀 */
+/* 왼쪽 위 메뉴: 직업판 ↔ 커스텀 */
 .mbtn{position:fixed;top:0;left:0;z-index:95;width:60px;height:60px;border:0;background:rgba(40,38,52,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;backdrop-filter:blur(4px)}
 .mbtn span{display:block;width:26px;height:3px;border-radius:1px;background:#fff}
 .mbtn:hover{background:rgba(70,66,92,.95)}

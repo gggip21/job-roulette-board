@@ -237,7 +237,7 @@ if(CHZ&&!SIM){
       sock.on("DONATION",d=>chzOn(pj(d)));
       sock.on("disconnect",again);sock.on("error",again);sock.on("connect_error",again);
     }catch(e){
-      if(e&&(e.code===400||e.code===401||e.code===403)){stop=true;chzSet("로그인이 만료됐어요 · 설정 페이지에서 다시 연결해 주세요",true);return;}
+      if(e&&(e.code===400||e.code===401||e.code===403)){stop=true;chzSet("로그인이 만료됐어요 · 설정 페이지에서 다시 연결해 새 주소(파일)를 넣어 주세요. 표는 그대로예요",true);return;}
       again();
     }
   }

@@ -1,11 +1,11 @@
-// 후원 자동 집계 연결(BETA): 여기서 치지직·SOOP에 로그인해 토큰을 받아 설정(F.chz·F.soop)에 넣으면, 바로 시작하기 주소·저장 파일에 같이 들어가 현황판이 후원을 받음.
+// 후원 자동 집계 연결: 여기서 치지직·SOOP에 로그인해 토큰을 받아 설정(F.chz·F.soop)에 넣으면, 바로 시작하기 주소·저장 파일에 같이 들어가 현황판이 후원을 받음.
 // 토큰 교환은 비밀 키를 가진 Cloudflare 함수(CHZ_W)가 대신함.
-// SOOP 앱은 2026-12-09 심사(Consent) 승인. 실제 방송에서 확인하기 전이라 SOOP_OPEN=false로 두고, 주소에 ?sooptest를 붙여 연 브라우저에서만 연결 버튼이 열림(확인 뒤 true로).
+// SOOP 앱은 2026-12-09 심사(Consent) 승인. 3.0(12/9)에서 모두에게 열었음(SOOP_OPEN=true). false로 돌리면 주소에 ?sooptest를 붙여 연 브라우저에서만 연결 버튼이 열림.
 // 세 플랫폼 모두 줄마다 "자동 집계 이용 안내 확인"과 "채널명(SOOP은 방송국명) 조회·보관 동의" 두 개를 체크해야 연결됨.
 // 체크 시각은 localStorage mjrb.<플랫폼>.use / mjrb.<플랫폼>.agree.
 // 통계 폼에는 연결·해제 때 채널명·방송국명만(ID X, 방문자 번호 X) 보냄. ID는 브라우저 안에서만 씀.
 (function(){
-  const CID="54cf8564-fe50-4637-8ebf-182971ac2e89",SOOP_APP="61a6a9a2d4fab609748d816d4ad2250b",SOOP_OPEN=false,YT_CID="172670290554-k9sfd1bsi610tb3rkn9r3gshv0pjc5q0.apps.googleusercontent.com",CHZ_W="https://roulette-token.gggip21.workers.dev",RED="https://gggip21.github.io/job-roulette-board/",SK="mjrb.chz.state",PK="mjrb.chz.plat",GATE="mjrb.chz",AG=k=>"mjrb."+k+".agree",UG=k=>"mjrb."+k+".use";
+  const CID="54cf8564-fe50-4637-8ebf-182971ac2e89",SOOP_APP="61a6a9a2d4fab609748d816d4ad2250b",SOOP_OPEN=true,YT_CID="172670290554-k9sfd1bsi610tb3rkn9r3gshv0pjc5q0.apps.googleusercontent.com",CHZ_W="https://roulette-token.gggip21.workers.dev",RED="https://gggip21.github.io/job-roulette-board/",SK="mjrb.chz.state",PK="mjrb.chz.plat",GATE="mjrb.chz",AG=k=>"mjrb."+k+".agree",UG=k=>"mjrb."+k+".use";
   let soopT=false;try{if(/[?&]sooptest(?:[=&]|$)/.test(location.search))localStorage.setItem("mjrb.soop.test","1");soopT=!!localStorage.getItem("mjrb.soop.test");}catch(e){}
   const SOOP_CID=SOOP_OPEN||soopT?SOOP_APP:"";
   let gate=false;try{gate=true;}catch(e){}

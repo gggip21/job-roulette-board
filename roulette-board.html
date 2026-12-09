@@ -45,7 +45,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="2.11.8",BOARD_BUILD=77;
+var BOARD_VER="3.0.0",BOARD_BUILD=78;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -1048,6 +1048,8 @@ body.wide .editor{box-shadow:none} /* 판 옆에 둘 때: OBS에서 편집창을
 .updPop .ubody{flex:1 1 auto;min-height:0;overflow:auto;margin:0 -4px 8px 0;padding-right:4px}.updPop .ubody::-webkit-scrollbar{width:6px}.updPop .ubody::-webkit-scrollbar-thumb{background:#3d3a5a;border-radius:6px}
 .updPop ul{margin:0 0 6px;padding-left:18px;font-size:13px;line-height:1.5;color:#e4e0f0}.updPop li+li{margin-top:3px}
 .updPop .foot2{flex:none}
+.n30ic{display:flex;justify-content:center;align-items:center;gap:10px;margin:4px 0 10px}.n30ic svg{height:34px;width:34px;display:block}.n30ic svg.w{width:48px}
+.updPop .n30t{justify-content:center;font-size:22px;margin:0 0 6px}.n30p{text-align:center;font-size:14px;line-height:1.55;color:#e4e0f0;margin:0 0 12px;word-break:keep-all}.n30p b{color:var(--hi)}
 .updPop .old{font-size:12px;color:var(--sub);margin:0 0 8px}.updPop .old b{color:var(--txt)}
 .updPop .how{font-size:12px;color:var(--sub);line-height:1.5;margin:0 0 8px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.04)}.updPop .how b{color:var(--txt)}
 .gear.new:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--pt);margin:-2px 0 0 -3px}
@@ -2119,7 +2121,7 @@ if(CHZ&&!SIM){
       sock.on("DONATION",d=>chzOn(pj(d)));
       sock.on("disconnect",again);sock.on("error",again);sock.on("connect_error",again);
     }catch(e){
-      if(e&&(e.code===400||e.code===401||e.code===403)){stop=true;chzSet("로그인이 만료됐어요 · 설정 페이지에서 다시 연결해 주세요",true);return;}
+      if(e&&(e.code===400||e.code===401||e.code===403)){stop=true;chzSet("로그인이 만료됐어요 · 설정 페이지에서 다시 연결해 새 주소(파일)를 넣어 주세요. 표는 그대로예요",true);return;}
       again();
     }
   }
@@ -2131,49 +2133,56 @@ if(!CHZ_ANY){ // 연결이 없어도 자동 탭은 보이고, 연결하는 방�
   $("chzSite").textContent="https://gggip21.github.io/job-roulette-board/"+(CUSTOM?"custom.html":"");
 }
 // SOOP 별풍선 자동 집계 (설정 soop가 있을 때만 켜짐, chzzk.js의 대기 목록·인식을 같이 씀).
-// 별풍선 이벤트(BALLOON_GIFTED)에는 후원 글이 없어서, 같은 사람이 채팅에 쓴 "!룰렛 직업"·"!핀볼 직업"·"!리롤"과 60초 안에 짝지음(채팅이 먼저든 별풍선이 먼저든).
+// 별풍선 이벤트(BALLOON_GIFTED)에는 후원 글이 없어서, 별풍선을 보낸 사람이 그 뒤 60초 안에 채팅에 쓴 "!룰렛 직업"·"!핀볼 직업"·"!리롤"과 짝지음. 별풍선보다 먼저 쓴 채팅은 받지 않음(채팅만 쳐 두고 나중에 보낸 별풍선이 엉뚱하게 붙는 것 방지).
 // 별풍선 개수는 rate(기본 1개=100원)로 판 단위에 맞춤. 채팅 SDK는 본인 방송에만 접속하고, 토큰은 Cloudflare 함수가 비밀 키로 교환·갱신.
-// 승인(Consent 심사) 전에는 실제 이벤트로 시험하지 못해서, 문서(Chat SDK) 기준으로 만들고 가짜 이벤트로 처리 부분만 확인함.
+// 채팅 SDK(2026-12 기준 원본 확인): 문서 예시의 init()은 없고, 수신 함수·연결 상태를 SDK 안 한 곳에 두었다가 연결이 닫히면 없애 버려서 같은 SDK로는 다시 붙어도 아무것도 못 받음 → 연결할 때마다 SDK를 새로 불러옴.
+// 방송 전에는 connect()가 broadcast-not-started 오류를 내므로 "방송 대기 중"으로 두고 30초마다 다시 확인. 실제 방송에서의 확인은 아직 못 함.
 const SOOP_LS="mapleJobRouletteBoard.soop"+KSUF,SOOP_SDK="https://static.sooplive.com/build/chat-sdk/sooplive-chat-sdk.js",SOOP_KEEP=60000;
-const soopRate=()=>Math.max(0,+(SOOP&&SOOP.rate))||(CUR==="별풍선"?1:100);
-const sCmd=new Map(),sPend=[]; // 사용자 ID → 최근 명령 채팅 / 짝을 기다리는 별풍선
+const soopRate=()=>CUR==="별풍선"?1:(+(SOOP&&SOOP.rate)>0?+SOOP.rate:100); // 판 단위가 별풍선이면 개수 그대로, 아니면 1개=100(설정 rate)
+const sPend=[]; // 짝을 기다리는 별풍선(보낸 사람 ID·닉네임·개수·시각). 메모리에만 있고 60초가 지나면 버림
+const sClean=now=>{for(let i=sPend.length-1;i>=0;i--)if(now-sPend[i].t>SOOP_KEEP)sPend.splice(i,1);};
 function soopMsg(u,nick,text){
-  if(!u||!(CHZ_VOTE.test(text)||CHZ_RR.test(text)||CHZ_DEC.test(text)||CHZ_PICK.test(text)))return;const now=Date.now();
-  const i=sPend.findIndex(x=>x.u===u&&now-x.t<=SOOP_KEEP);
-  if(i>=0){const p=sPend.splice(i,1)[0];chzOn({payAmount:String(Math.round(p.count*soopRate())),donationText:text,donatorNickname:p.nick||nick},"SOOP");return;}
-  sCmd.set(u,{text,t:now});
+  if(!u||!(CHZ_VOTE.test(text)||CHZ_RR.test(text)||CHZ_DEC.test(text)||CHZ_PICK.test(text)))return;const now=Date.now();sClean(now);
+  const i=sPend.findIndex(x=>x.u===u);if(i<0)return; // 먼저 온 별풍선이 없으면 명령 채팅은 무시
+  const p=sPend.splice(i,1)[0];chzOn({payAmount:String(Math.round(p.count*soopRate())),donationText:text,donatorNickname:p.nick||nick},"SOOP");
 }
 function soopBalloon(u,nick,count){
-  count=Math.round(+count||0);if(!u||count<=0)return;const now=Date.now(),c=sCmd.get(u);
-  if(c&&now-c.t<=SOOP_KEEP){sCmd.delete(u);chzOn({payAmount:String(Math.round(count*soopRate())),donationText:c.text,donatorNickname:nick},"SOOP");return;}
-  for(let i=sPend.length-1;i>=0;i--)if(now-sPend[i].t>SOOP_KEEP)sPend.splice(i,1);
-  sPend.push({u,nick,count,t:now}); // 명령 채팅이 곧 올 수 있음(안 오면 일반 별풍선이라 무시)
+  count=Math.round(+count||0);if(!u||count<=0)return;const now=Date.now();sClean(now);
+  sPend.push({u,nick,count,t:now}); // 명령 채팅이 60초 안에 오면 짝지음(안 오면 일반 별풍선이라 버림)
 }
-if(SOOP){
-  let tok,stop=false,chat=null,retry=0,timer=0;
+if(SOOP&&!SIM){ // 시뮬레이션에서는 실제 연결 없이 가짜 이벤트만 받음
+  let tok,stop=false,chat=null,retry=0,timer=0,gen=0,forced=false,waiting=false;
   const rd=()=>{try{return JSON.parse(localStorage.getItem(SOOP_LS)||"null")}catch(e){return null}},wr=t=>{try{localStorage.setItem(SOOP_LS,JSON.stringify(t))}catch(e){}};
   {const s=rd();tok=s&&s.cid===SOOP.cid&&s.at>=(SOOP.at||0)?s:{cid:SOOP.cid,at:SOOP.at||0,a:SOOP.tok.a,r:SOOP.tok.r,e:SOOP.tok.e};}
   const access=async()=>{if(Date.now()<tok.e-120000)return tok.a;
     const r=await fetch(CHZ_W+"/soop-refresh",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({refreshToken:tok.r})});const c=await r.json().catch(()=>({}));
     if(!r.ok||!c.access_token)throw {code:r.status||0};tok={cid:SOOP.cid,at:Date.now(),a:c.access_token,r:c.refresh_token||tok.r,e:Date.now()+(+c.expires_in||28800)*1000};wr(tok);return tok.a;};
-  const lib=()=>window.SOOP&&window.SOOP.ChatSDK?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src=SOOP_SDK;s.onload=ok;s.onerror=()=>no({code:0});document.head.appendChild(s);});
-  const again=()=>{if(stop||timer)return;try{chat&&chat.disconnect()}catch(e){}chat=null;retry++;chzSet("연결이 끊겼어요 · 다시 연결 중…",true,"SOOP");timer=setTimeout(()=>{timer=0;connect();},Math.min(30000,3000*retry));};
+  const lib=()=>new Promise((ok,no)=>{const o=document.getElementById("soopSdk");if(o)o.remove();const s=document.createElement("script");s.id="soopSdk";s.src=SOOP_SDK;
+    s.onload=()=>window.SOOP&&window.SOOP.ChatSDK?ok():no({code:0});s.onerror=()=>no({code:0});document.head.appendChild(s);}); // 매번 새로 불러와 SDK 안 상태를 처음으로
+  const drop=()=>{try{chat&&chat.disconnect()}catch(e){}chat=null;};
+  const expired=()=>{stop=true;drop();chzSet("로그인이 만료됐어요 · 설정 페이지에서 다시 연결해 새 주소(파일)를 넣어 주세요. 표는 그대로예요",true,"SOOP");};
+  const later=(ms,t,bad)=>{if(stop||timer)return;drop();chzSet(t,bad,"SOOP");timer=setTimeout(()=>{timer=0;connect();},ms);};
+  const again=()=>{if(stop||timer)return;waiting=false;retry++;later(Math.min(30000,3000*retry),"연결이 끊겼어요 · 다시 연결 중…",true);};
+  const idle=()=>{retry=0;waiting=true;later(30000,"방송 대기 중 · 방송을 켜면 연결돼요",false);};
+  const fail=e=>{const cd=e&&e.code;
+    if(cd===400||cd===401||cd===403)return expired();
+    if(cd==="broadcast-not-started")return idle();
+    if(cd==="invalid-chat-info"&&!forced){forced=true;tok.e=0;} // 토큰이 막혔을 수 있어 한 번은 새로 받아 봄(갱신이 거절되면 만료 안내)
+    again();};
   async function connect(){
-    if(stop)return;chzSet("연결 중…",false,"SOOP");
+    if(stop)return;const my=++gen;if(!retry&&!waiting)chzSet("연결 중…",false,"SOOP"); // 방송 대기 중에는 문구가 깜빡이지 않게
     try{
-      const a=await access();await lib();
-      chat=new window.SOOP.ChatSDK(SOOP.cid);chat.init();chat.setAuth(a);
-      chat.handleMessageReceived((action,m)=>{if(!m)return;
+      const a=await access();await lib();if(my!==gen||stop)return;
+      const c=new window.SOOP.ChatSDK(SOOP.cid);chat=c;if(typeof c.init==="function")c.init();c.setAuth(a);
+      c.handleMessageReceived((action,m)=>{if(my!==gen||!m)return;
         if(action==="MESSAGE")soopMsg(m.userId,m.userNickname,String(m.message||""));
         else if(action==="BALLOON_GIFTED"&&!m.fromVod)soopBalloon(m.userId,m.userNickname,m.count);});
-      chat.handleChatClosed(again);chat.handleError((code,msg)=>{if(/auth|token|401|403/i.test(String(code)+" "+String(msg))){stop=true;chzSet("로그인이 만료됐어요 · 설정 페이지에서 다시 연결해 주세요",true,"SOOP");}else again();});
-      await chat.connect();retry=0;chzSet("연결됨"+(SOOP.name?" · "+SOOP.name:""),false,"SOOP");
-    }catch(e){
-      if(e&&(e.code===400||e.code===401||e.code===403)){stop=true;chzSet("로그인이 만료됐어요 · 설정 페이지에서 다시 연결해 주세요",true,"SOOP");return;}
-      again();
-    }
+      c.handleChatClosed(()=>{if(my===gen)again();}); // 방송이 끝나면 오류(broadcast-not-started)가 먼저 와서 대기 중으로 바뀌고, 이 호출은 그대로 지나감
+      c.handleError((err,msg)=>{if(my!==gen)return;fail(err&&typeof err==="object"?err:{code:String(err||""),message:String(msg||"")});});
+      await c.connect();if(my!==gen||stop)return;retry=0;forced=false;waiting=false;chzSet("연결됨"+(SOOP.name?" · "+SOOP.name:""),false,"SOOP");
+    }catch(e){if(my===gen)fail(e);}
   }
-  chzRe["SOOP"]=()=>{clearTimeout(timer);timer=0;stop=false;retry=0;try{chat&&chat.disconnect()}catch(e){}chat=null;connect();};
+  chzRe["SOOP"]=()=>{clearTimeout(timer);timer=0;stop=false;retry=0;forced=false;waiting=false;drop();connect();};
   chzDraw();connect();
 }
 // 유튜브 슈퍼챗 자동 집계 (설정 yt가 있을 때만 켜짐, chzzk.js의 대기 목록·인식을 같이 씀).
@@ -2203,7 +2212,7 @@ function ytSplit(st,chunk){
     else if(c==="}"){st.d--;if(!st.d){try{out.push(JSON.parse(st.buf.slice(st.s,st.i+1)))}catch(e){}st.buf=st.buf.slice(st.i+1);st.i=-1;}}}
   return out;
 }
-if(YT){
+if(YT&&!SIM){ // 시뮬레이션에서는 실제 연결 없이 가짜 후원만 받음
   let tok,stop=false,retry=0,timer=0,chatId="",pageTok="",seen=[],ctl=null,t0=Date.now(),since=Date.now(),first=false;
   const rd=()=>{try{return JSON.parse(localStorage.getItem(YT_LS)||"null")}catch(e){return null}},wr=o=>{try{localStorage.setItem(YT_LS,JSON.stringify(o))}catch(e){}};
   {const s=rd();tok=s&&s.cid===YT.cid&&s.at>=(YT.at||0)?s:{cid:YT.cid,at:YT.at||0,a:YT.tok.a,r:YT.tok.r,e:YT.tok.e};}
@@ -2250,7 +2259,7 @@ if(YT){
     }catch(e){
       const c=e&&e.code,why=(e&&e.why)||"";
       if(e&&e.name==="AbortError")return;
-      if(e&&e.dead||c===401&&why==="authError"){stop=true;chzSet("로그인이 만료됐어요 · 설정 페이지에서 다시 연결해 주세요",true,"YouTube");return;}
+      if(e&&e.dead||c===401&&why==="authError"){stop=true;chzSet("로그인이 만료됐어요 · 설정 페이지에서 다시 연결해 새 주소(파일)를 넣어 주세요. 표는 그대로예요",true,"YouTube");return;}
       if(c===401){tok.e=0;return later(500);}
       if(c===403&&/quota|dailyLimit/i.test(why)){return later(600000,"유튜브 하루 사용량을 다 썼어요 · 10분 뒤 다시 시도해요(수동 입력은 계속 쓸 수 있어요)",true);}
       if(why==="liveChatEnded"||why==="liveChatNotFound"||why==="liveChatDisabled"){chatId="";pageTok="";since=Date.now();return later(YT_SEARCH_EVERY,"방송이 끝났어요 · 다음 방송을 20분까지 기다려요(그 뒤에는 OBS 상호작용으로 '다시 찾기')",false);}
@@ -2660,6 +2669,17 @@ function showMinor(list){const pop=$("updPop"),li=a=>(a||[]).map(t=>`<li>${esc(t
     <button class="btn go" id="updGo2">받기 (표·설정 그대로)</button>
     <button class="btn s pclose" id="updClose">닫기</button></div>`;
   pop.classList.remove("hide");$("updClose").onclick=()=>pop.classList.add("hide");pop.onclick=e=>{if(e.target===pop)pop.classList.add("hide");};$("updGo2").onclick=e=>liveUpdate(e.currentTarget);}
+// 3.0 알림(한 번만): 예전부터 쓰던 판이 3.0으로 처음 열릴 때, 아직 자동 집계를 연결하지 않았으면 판 위에 안내
+// 파일 사용자는 업데이트한 뒤, 바로 시작하기(주소) 사용자는 다음에 열 때 보게 됨. 새로 받은 판·이미 연결한 판은 안 뜸
+function showNew30(){const pop=$("updPop");if(!pop.classList.contains("hide"))return; // 업데이트 창이 떠 있으면 다음에 열 때 보여 줌
+  $("updBox").innerHTML=`<div class="n30ic"><svg viewBox="0 0 24 24" role="img" aria-label="치지직"><rect width="24" height="24" rx="6" fill="#00ffa3"/><path d="M13.8 3.8L6.6 13.4h4.3L9.8 20.2l7.6-9.9h-4.5z" fill="#0b0d10"/></svg><svg class="w" viewBox="0 0 34 24" role="img" aria-label="SOOP"><defs><linearGradient id="n30g" x1="0" x2="1"><stop offset="0" stop-color="#0a5cff"/><stop offset="1" stop-color="#1fe3ff"/></linearGradient></defs><path d="M17 12C14.5 7.5 12.3 5.5 9.5 5.5a6.5 6.5 0 0 0 0 13c2.8 0 5-2 7.5-6.5s4.7-6.5 7.5-6.5a6.5 6.5 0 0 1 0 13c-2.8 0-5-2-7.5-6.5z" fill="none" stroke="url(#n30g)" stroke-width="4.6" stroke-linejoin="round"/></svg><svg class="w" viewBox="0 0 34 24" role="img" aria-label="유튜브"><rect width="34" height="24" rx="7" fill="#ff0033"/><path d="M13.5 7.2v9.6l8.4-4.8z" fill="#fff"/></svg></div><div class="big n30t">후원 자동 집계 정식 오픈!</div>
+    <div class="n30p">홈페이지에서 <b>한 번만 연결</b>해 두면 후원이 표로 자동으로 들어가요.</div><div class="foot2">
+    <div class="line"><input id="n30Url" readonly value="${SITE}" style="flex:2"><button class="btn s" id="n30Copy">주소 복사</button></div>
+    <button class="btn s pclose" id="n30Close">닫기 (다시 안 떠요)</button></div>`;
+  pop.classList.remove("hide");const cl=()=>{S.n30=1;save();pop.classList.add("hide");pop.onclick=null;};$("n30Close").onclick=cl;pop.onclick=e=>{if(e.target===pop)cl();};
+  $("n30Copy").onclick=()=>{const i=$("n30Url");i.focus();i.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}i.blur();toast(ok?"설정 페이지 주소를 복사했어요":"Ctrl+C로 복사해 주세요",!ok);};}
+if(!PREVIEW&&!SIM&&!S.n30){let had=false;try{had=!!localStorage.getItem(KEY)}catch(e){}
+  if(had&&!CHZ&&!SOOP&&!YT)setTimeout(showNew30,1200);else{S.n30=1;if(had)save();}}
 // 새 버전 확인: OBS를 켤 때는 정식 패치만 알림. 판 새로 고침을 누른 뒤에는 정식 → 마이너 → 최신 순으로 알려 줌
 // 바로 시작하기로 띄운 판은 열 때마다 사이트 최신이라 업데이트 확인·창을 띄우지 않음
 if(WEB&&!PREVIEW){if(RELOADED){RELOADED=false;setTimeout(()=>toast(`소스 새로 고침을 완료했어요 · 바로 시작하기는 항상 최신이에요 (v${VER})`),300);}}
@@ -2667,6 +2687,10 @@ else if(!PREVIEW&&window.fetch) fetch(SITE+"version.json?t="+Date.now(),{cache:"
   const asked=RELOADED;RELOADED=false;const shown=showUpd(j.log,asked);if(!asked||shown)return;
   const mi=j.log.filter(x=>x&&x.minor&&x.v===VER&&(+x.build||0)>BOARD_BUILD);
   if(mi.length)showMinor(mi);else toast(`소스 새로 고침을 완료했고 업데이트도 확인했어요 · 최신 v${VER}`);}).catch(()=>{});
+// 핫픽스(D80): 켜 둔 동안 15분마다 version.json을 다시 보고, 새 정식 버전에 hotfix:true가 붙어 있을 때만 방송 중에도 업데이트 창을 띄움
+// 평소(hotfix 없음)에는 아무것도 안 뜨고 다음에 열 때 알림. 닫은 버전·다른 창이 떠 있을 때는 건너뜀. 바로 시작하기 판도 같음(누르면 다시 열림)
+if(!PREVIEW&&!SIM&&window.fetch)setInterval(()=>{fetch(SITE+"version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.log))return;
+  const x=j.log.find(y=>y&&!y.minor&&verGt(y.v,VER));if(!x||!x.hotfix||S.updBar===x.v||!$("updPop").classList.contains("hide"))return;showUpd(j.log,false);}).catch(()=>{});},15*60*1000);
 addEventListener("resize",()=>{renderSize();fitEditor();});if(document.fonts){const refit=()=>{fitRows();renderSize();};document.fonts.ready.then(refit);document.fonts.addEventListener("loadingdone",refit);}
 // 버튼 업데이트로 실행 중이면, 여기까지 오류 없이 읽혔다는 신호(안 오면 로더가 원래 파일 버전으로 되돌림)
 try{if(LIVE&&parent.__mjrbLive)parent.__mjrbLive.ok();}catch(e){}

@@ -25,7 +25,7 @@ function ytSplit(st,chunk){
     else if(c==="}"){st.d--;if(!st.d){try{out.push(JSON.parse(st.buf.slice(st.s,st.i+1)))}catch(e){}st.buf=st.buf.slice(st.i+1);st.i=-1;}}}
   return out;
 }
-if(YT){
+if(YT&&!SIM){ // 시뮬레이션에서는 실제 연결 없이 가짜 후원만 받음
   let tok,stop=false,retry=0,timer=0,chatId="",pageTok="",seen=[],ctl=null,t0=Date.now(),since=Date.now(),first=false;
   const rd=()=>{try{return JSON.parse(localStorage.getItem(YT_LS)||"null")}catch(e){return null}},wr=o=>{try{localStorage.setItem(YT_LS,JSON.stringify(o))}catch(e){}};
   {const s=rd();tok=s&&s.cid===YT.cid&&s.at>=(YT.at||0)?s:{cid:YT.cid,at:YT.at||0,a:YT.tok.a,r:YT.tok.r,e:YT.tok.e};}
@@ -72,7 +72,7 @@ if(YT){
     }catch(e){
       const c=e&&e.code,why=(e&&e.why)||"";
       if(e&&e.name==="AbortError")return;
-      if(e&&e.dead||c===401&&why==="authError"){stop=true;chzSet("로그인이 만료됐어요 · 설정 페이지에서 다시 연결해 주세요",true,"YouTube");return;}
+      if(e&&e.dead||c===401&&why==="authError"){stop=true;chzSet("로그인이 만료됐어요 · 설정 페이지에서 다시 연결해 새 주소(파일)를 넣어 주세요. 표는 그대로예요",true,"YouTube");return;}
       if(c===401){tok.e=0;return later(500);}
       if(c===403&&/quota|dailyLimit/i.test(why)){return later(600000,"유튜브 하루 사용량을 다 썼어요 · 10분 뒤 다시 시도해요(수동 입력은 계속 쓸 수 있어요)",true);}
       if(why==="liveChatEnded"||why==="liveChatNotFound"||why==="liveChatDisabled"){chatId="";pageTok="";since=Date.now();return later(YT_SEARCH_EVERY,"방송이 끝났어요 · 다음 방송을 20분까지 기다려요(그 뒤에는 OBS 상호작용으로 '다시 찾기')",false);}
