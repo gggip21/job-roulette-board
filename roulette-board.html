@@ -45,7 +45,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="3.0.0",BOARD_BUILD=78;
+var BOARD_VER="3.0.0",BOARD_BUILD=79;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -1693,7 +1693,7 @@ function rrTmDraw(){const el=$("rrTm"),on=S.draw&&RR;el.classList.toggle("hide",
   const done=used>=RRN,l=rrTmLeft();
   $("rrAsk").classList.toggle("hide",!t.ask);if(t.ask){const f=Math.min(t.from||t.ask,t.ask),n=t.ask-f+1,how=n>1?`${n}번 추첨`:"추첨";$("rrAskT").textContent=`${Array.from({length:n},(_,i)=>f+i).join("·")}회차 리롤 추첨 진행중`;$("rrAskP").textContent=done?`마지막 리롤이에요. ${how}한 뒤 확인을 눌러 주세요.`:`${how}한 뒤 타이머 시작을 누르면 ${used+1}회차 리롤 타임이 흘러요.`;$("rrAskC").classList.toggle("hide",done);$("rrAskK").textContent=t.carry?`마지막 후원 ${fmt(t.carry)}${CUR} 이월 완료`:"";$("rrAskN").textContent=`${used+1}회차 리롤 후원도 집계중`;rrAskBtn(done);}
   const go=!t.ask&&!!t.start&&!done&&$("pinPop").classList.contains("hide");$("rrAsk").classList.toggle("go",go);if(go){$("rrAsk").classList.remove("hide");$("rrAskT").textContent="추첨 진행중";$("rrAskP").textContent=`추첨한 뒤 타이머 시작을 누르면 ${used+1}회차 리롤 타임이 흘러요.`;$("rrAskC").classList.remove("hide");$("rrAskK").textContent="";$("rrAskN").textContent=`${used+1}회차 리롤 후원도 집계중`;rrAskBtn(false);}
-  if(t.ask||go){const m=`리롤 명령어 ${cmdCfg().rr.map(c=>`<em>!${esc(c)}</em>`).join("")}`;if($("rrAskM").dataset.h!==m){$("rrAskM").dataset.h=m;$("rrAskM").innerHTML=m;}} // 시청자가 칠 명령어(지금 설정)
+  if(t.ask||go){const m=`리롤 후원 명령어 ${cmdCfg().rr.map(c=>`<em>!${esc(c)}</em>`).join("")}`;if($("rrAskM").dataset.h!==m){$("rrAskM").dataset.h=m;$("rrAskM").innerHTML=m;}} // 시청자가 칠 명령어(지금 설정)
  el.classList.toggle("over",!done&&l<=0);el.classList.toggle("done",done);el.classList.toggle("last",!!t.end&&l>0&&l<=10);el.classList.toggle("stop",!done&&(!t.end||l<=0));
   // 흐르던 시간이 다 되면 실패 화면을 6초 동안(눌러서 바로 닫기). 지난 지 오래면(OBS를 다시 켠 경우) 띄우지 않음
   const fail=!done&&!!t.end&&l<=0&&Date.now()-t.end<6000&&t.seen!==t.end;if(fail)$("pinPop").classList.add("hide");$("rrFail").classList.toggle("hide",!fail);
