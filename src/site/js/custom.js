@@ -16,7 +16,7 @@
     $("abbrHint").textContent=on?"적은 줄임말대로 표시":AH0;
     $("mesoU").hidden=!on;$("mesoUTxt").hidden=on;$("mesoNmRow").hidden=!on;
     swap(sec);
-    {const c=$("v3cus");c.textContent=on?"메이플 직업 현황판":"커스텀 대시보드";c.href=on?"index.html":"custom.html";if(on)$("v3cusImg").href="#setup";}
+    {const c=$("v3cus");c.textContent=on?"메이플 직업 현황판":"커스텀 대시보드";c.href=on?"index.html":"custom.html";if(on)document.querySelectorAll('.v3r a[href="custom.html"]').forEach(a=>a.href="#setup");}
     $("heroLead").innerHTML=on?"후원 금액과 채팅 명령으로 내가 정한 항목(아이템·메뉴·후보 무엇이든)의 표를 모아 방송 화면에 실시간으로 보여줘요. 항목을 적고, 파일 하나를 OBS나 프릭샷에 넣으면 끝.":L0;};
   // 커스텀이면 설정 영역 글자의 직업→항목, 메소→재화 (항목 이름이 든 칩·버튼·입력칸은 건드리지 않음)
   const WORDS=[["직업","항목"],["메소","재화"]],SKIP=".jobs,button,textarea,input,select,option,script,style,#customCard,.log";
