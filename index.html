@@ -377,12 +377,10 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
   <a href="custom.html" id="mCus"><span class="mth"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 13.5v7M13.5 17h7"/></svg></span><span class="mtx">커스텀 후원 집계 대시보드<em>NEW</em><small>다른 게임·콘텐츠 · 내가 정한 항목으로 후원 집계</small></span></a>
 </nav>
 <section class="promo hide" id="promo"><div class="in">
-  <a class="pb aw hide" id="pbAw" target="_blank" rel="noopener">
-    <video class="vid" data-src="assets/banner-aran.mp4" data-poster="assets/banner-aran-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
-    <div class="bubble" id="awBubble"></div>
-    <div class="vcard"><img data-src="assets/banner-card.png" alt="직업 추천 AWARDS 투표 카드 — 아란, 현재 순위와 득표"></div>
-    <div class="tx"><div class="s1">도움이 되었다면</div>
-      <div class="h">제작자의 직업 추천<br>AWARDS 응원하러 가기</div>
+  <a class="pb gd hide" id="pbAw" target="_blank" rel="noopener">
+    <div class="bg"><video data-src="assets/banner-aran.mp4" data-poster="assets/banner-aran-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
+    <div class="tx"><div class="s1" id="awKick"></div>
+      <div class="h" id="awTitle"></div>
       <div class="m" id="awMeta"></div>
       </div>
   </a>
@@ -695,10 +693,10 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 <script>
 /* ===== 상단 배너 설정 (url이 비어 있거나 until이 지나면 그 배너는 숨겨져요) ===== */
 const BANNERS={
-  awards:{ url:"https://maplestory.nexon.com/promotion/event/2026/20261112/event02", title:"아~란 | 직업추천",
-           meta:"아~란 | 직업추천 · ~12/9(수) · 현황판은 누구나 무료", bubble:"<em>IN 50</em> 도와주세요 ㅠ.ㅠ", until:"2026-12-09T23:59:59+09:00" },
+  aran:  { url:"https://www.inven.co.kr/board/maple/2294/477874?category=%EC%95%84%EB%9E%80", kick:"아란 공략 포스트",
+           title:"2027 아란가이드<br>완전판!", meta:"", until:"" },
   guide: { url:"https://www.inven.co.kr/board/maple/2304/48419", kick:"보스 공략 포스트",
-           title:"흉성,<br>배율대로 잡아보자", meta:"메이플 인벤 팁과노하우<br>조회 2.7만+ · 추천 59+ · 댓글 150+", until:"" }
+           title:"흉성,<br>배율대로 잡아보자", meta:"메이플 인벤 팁과노하우<br>조회 3.6만+ · 추천 69+ · 댓글 177+", until:"" }
 };
 /* ================================================================================== */
 /* 현황판 setup.js의 DEF(기본 설정)와 똑같이 둘 것 (tools/check.py가 비교). 바로 시작하기 주소에 기본값과 다른 항목만 넣어 짧게 만들 때 씀 */
@@ -972,8 +970,8 @@ const SUGGEST={form:"https://docs.google.com/forms/d/e/1FAIpQLSdI-HoDqe6KhqFZQgy
 // top banners
 (function(){const live=b=>b&&b.url&&(!b.until||Date.now()<Date.parse(b.until));let any=false;
   const show=e=>{e.querySelectorAll("[data-src]").forEach(x=>{if(x.dataset.poster)x.poster=x.dataset.poster;x.src=x.dataset.src;});e.classList.remove("hide");};
-  const A=BANNERS.awards,G=BANNERS.guide;
-  if(live(A)){any=true;$("pbAw").href=A.url;$("awMeta").textContent=A.meta;if(A.bubble)$("awBubble").innerHTML=A.bubble;else $("awBubble").remove();show($("pbAw"));}
+  const A=BANNERS.aran,G=BANNERS.guide;
+  if(live(A)){any=true;$("pbAw").href=A.url;$("awKick").textContent=A.kick;$("awTitle").innerHTML=A.title;$("awMeta").innerHTML=A.meta;show($("pbAw"));}
   if(live(G)){any=true;$("pbGd").href=G.url;$("gdKick").textContent=G.kick;$("gdTitle").innerHTML=G.title;$("gdMeta").innerHTML=G.meta;show($("pbGd"));}
   if(any)$("promo").classList.remove("hide");
   if(!(live(A)&&live(G)))document.querySelector(".promo .in").style.gridTemplateColumns="1fr";
