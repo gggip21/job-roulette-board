@@ -99,6 +99,7 @@ h2{font-family:'Black Han Sans';font-weight:400;font-size:28px;margin:0 0 6px}
 .progRow .seg2 button{font-size:13.5px;padding:6px 14px}
 .ver .log .mn{font-style:normal;font-size:11px;font-weight:900;color:#1a0e00;background:#8fd3ff;border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:1px}
 .ver .log .mn.fm{background:#ffd27a}
+.ver .log .pimg{display:block;width:100%;max-width:340px;height:auto;border-radius:10px;border:1px solid var(--line,#3d3a5a);margin:8px 0 12px}
 .ver .log .mnote{margin:-6px 0 12px;font-size:12px;color:var(--sub)}
 /* 설정 위 한 줄 4단계 */
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:24px;align-items:start}
@@ -142,6 +143,7 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .jobs button{font:inherit;font-size:13px;font-weight:700;border:1px solid #3b3652;background:#28243a;color:var(--txt);border-radius:8px;padding:5px 9px;cursor:pointer}
 .jobs.ban button.on{background:rgba(255,77,94,.18);border-color:rgba(255,77,94,.8);color:#ffb3ba}
 .jobs.ban button.lk{background:rgba(255,111,163,.16);border-color:rgba(255,111,163,.85);color:#ffd0e2}
+.brush{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.brush button{font:inherit;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:8px;border:1px solid var(--line,#3d3a5a);background:transparent;color:var(--sub);cursor:pointer}.brush button.on{border-color:rgba(255,77,94,.8);background:rgba(255,77,94,.18);color:#ffb3ba}.brush button[data-k="l"].on{border-color:rgba(255,111,163,.85);background:rgba(255,111,163,.16);color:#ffd0e2}.brush .clr{margin-left:auto}.brush .clr:hover{color:#ffb3ba}.brush .nl,.oBrush .nl{flex-basis:100%;height:0}.brush svg{width:13px;height:13px}.jobs.ban button i{font-style:normal;font-size:10.5px;margin-left:5px;opacity:.85}
 .jobs.ban button svg{width:12px;height:12px;vertical-align:-1px;margin-right:4px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 6px;font-size:12.5px;color:var(--sub);font-weight:700}.legend span{display:inline-flex;align-items:center;gap:5px}.legend svg{width:13px;height:13px}
 .gtabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.gtabs button{font:inherit;font-size:13px;font-weight:700;color:var(--sub);background:#28243a;border:1px solid #3b3652;border-radius:9px;padding:6px 11px;cursor:pointer}.gtabs button.on{color:var(--hi);border-color:var(--hi);background:rgba(var(--hi-rgb),.12)}.gtabs button.add{border-style:dashed}
@@ -545,9 +547,10 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 
         <div class="card">
           <h3><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg>투표 불가 · 선호 직업<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)의 설정 탭에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></h3>
-          <div class="legend"><span>누를 때마다</span><span>없음</span><span>→ <b class="lgB"></b>투표 불가</span><span>→ <b class="lgH"></b>선호</span><span>→ 없음</span></div>
+          <div class="legend" id="banLegend">고른 뒤 아래 직업을 눌러요 · 같은 걸 다시 누르면 해제</div>
+          <div class="brush" id="banBrush"></div>
           <div class="jobs ban" id="banJobs"></div>
-          <div class="row" style="margin-top:10px"><button class="b s sm" id="banClear">모두 해제</button><span class="hint" id="banCnt"></span></div>
+          <div class="row" style="margin-top:10px"><span class="hint" id="banCnt"></span></div>
         </div>
 
         <div class="card" id="chzCard" style="display:none">
@@ -699,7 +702,7 @@ const BANNERS={
 };
 /* ================================================================================== */
 /* 현황판 setup.js의 DEF(기본 설정)와 똑같이 둘 것 (tools/check.py가 비교). 바로 시작하기 주소에 기본값과 다른 항목만 넣어 짧게 만들 때 씀 */
-const BOARD_DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",theme:{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"},opacity:100,rowOpacity:50,txtBg:50,grad:true,currency:"원",unit:2000,spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],
+const BOARD_DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",theme:{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"},opacity:100,rowOpacity:50,txtBg:50,grad:true,currency:"원",unit:2000,spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],banG:{},
   meso:{on:false,unit:1,u:"억",nm:"메소"},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,decM:"fix",decN:1,cmd:{vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:["스트리머픽"]}};
 // 직업·스킨 목록과 기본 단풍잎은 현황판 파일(roulette-board.html의 board-data·board-config)에서 읽음 → loadBoard()
 let GROUPS=[],SHORT={},SKINS=[],LEAF="",BASE_G=[],BASE_S={};
@@ -713,7 +716,7 @@ const SKIN_IC={"":'<rect x="3" y="4" width="18" height="16" rx="3" fill="#2c2840
 const todayPlus=n=>{const d=new Date(Date.now()+n*864e5);return d.toISOString().slice(0,10)};
 /* 기본 프로필(단풍잎) */
 const DEFAULT=()=>({v:1,title:"직업 룰렛 현황",sub:"원하는 직업에 투표!",avatarText:"룰",avatarImg:LEAF,theme:{...PRESETS[0][1]},opacity:100,rowOpacity:50,txtBg:50,grad:true,currency:"원",unit:2000,
-  spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],meso:{on:false,unit:1,u:"억",nm:"메소"},reroll:{on:false,n:3,costs:[50000,100000,200000]},
+  spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],banG:{},meso:{on:false,unit:1,u:"억",nm:"메소"},reroll:{on:false,n:3,costs:[50000,100000,200000]},
   dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",groups:null,abbr:null,bid:"",chz:null,soop:null,init:null,yt:null,decM:"fix",decN:1,cmd:{vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:["스트리머픽"]}});
 const KEY="mjrb.setup.v1";
 const merge=(base,o)=>{for(const k in o){if(o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k])&&base[k]&&typeof base[k]==="object")merge(base[k],o[k]);else if(k in base)base[k]=o[k];}return base;};
@@ -740,14 +743,22 @@ fetch("roulette-board.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return
 const CFG_RE=/(<script id="board-config" type="application\/json">)[\s\S]*?(<\/script>)/,CFG_RE2=/<script id="board-config" type="application\/json">([\s\S]*?)<\/script>/;
 const build=(cfg)=>TEMPLATE.replace(CFG_RE,(m,a,b)=>a+"\n"+JSON.stringify(cfg).replace(/</g,"\\u003c")+"\n"+b);
 
+const BANG=["해방","285렙","유챔","주보"]; // 투표 불가 그룹(커스텀 판은 안 씀). 설정 키 banG = {직업:그룹}
 const IC_BAN='<svg viewBox="0 0 24 24" fill="none" stroke="#ff4d5e" stroke-width="2.8"><circle cx="12" cy="12" r="9.5"/><path d="M5.5 5.5l13 13"/></svg>';
 const IC_HEART='<svg viewBox="0 0 24 24" fill="#ff6fa3"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.1 1.4-1.8 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
 document.querySelectorAll(".lgB").forEach(e=>e.innerHTML=IC_BAN);document.querySelectorAll(".lgH").forEach(e=>e.innerHTML=IC_HEART);
-// 투표 불가·선호: 누를 때마다 없음 → 투표 불가 → 선호 → 없음
+// 투표 불가(해방 / 285렙 / 유챔 / 주보)·선호: 위에서 붓(종류)을 고르고 직업을 누름. 같은 걸 다시 누르면 해제
+let banBrush="b";
+const banCustom=()=>!!(F.groups&&F.groups.length);
+const banBrushes=()=>banCustom()?[["b","투표 불가"],["l","선호"]]:[["b","일반"]].concat(BANG.map(g=>[g,g]),[["l","선호"]]);
+const banSt=j=>F.liked.includes(j)?"l":F.banned.includes(j)?(banCustom()?"b":(BANG.includes(F.banG[j])?F.banG[j]:"b")):"";
 function banChips(){
   if(!Array.isArray(F.liked)) F.liked=[]; F.liked=F.liked.filter(j=>!F.banned.includes(j));
-  $("banJobs").innerHTML=GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(j=>{const b=F.banned.includes(j),h=F.liked.includes(j);
-    return `<button type="button" data-j="${j}" class="${b?"on":h?"lk":""}" title="${b?"투표 불가":h?"선호":"누르면 투표 불가"}">${b?IC_BAN:h?IC_HEART:""}${disp(j)}</button>`}).join("")}</div>`).join("");
+  if(!F.banG||typeof F.banG!=="object") F.banG={};
+  if(!banBrushes().some(x=>x[0]===banBrush)) banBrush=banBrushes()[0][0];
+  $("banBrush").innerHTML=banBrushes().map(([k,t])=>(k==="l"?`<i class="nl"></i>`:"")+`<button type="button" data-k="${k}" class="${k===banBrush?"on":""}">${k==="l"?IC_HEART:IC_BAN}${t}</button>`).join("")+`<button type="button" class="clr" id="banClear">모두 해제</button>`;
+  $("banJobs").innerHTML=GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(j=>{const s=banSt(j),b=s&&s!=="l";
+    return `<button type="button" data-j="${j}" class="${b?"on":s==="l"?"lk":""}" title="${b?"투표 불가"+(s!=="b"?" · "+s:""):s==="l"?"선호":"누르면 "+(banBrush==="l"?"선호":"투표 불가")}">${b?IC_BAN:s==="l"?IC_HEART:""}${disp(j)}${b&&s!=="b"?`<i>${s}</i>`:""}</button>`}).join("")}</div>`).join("");
 }
 function chips(box,sel,disabledSet){
   box.innerHTML=GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(j=>
@@ -776,7 +787,7 @@ function fill(){
   const std=["원","치즈","별풍선"].includes(F.currency); $("curSel").value=std?F.currency:"_"; $("curTxt").value=std?"":F.currency; $("curTxt").classList.toggle("hide",std);
   $("unit").value=F.unit; document.querySelectorAll(".curE").forEach(e=>e.textContent=F.currency); $("curEcho").textContent=F.currency;
   $("spOn").checked=spG().some(g=>g.jobs.length)||!!F._spOpen; $("spOpts").classList.toggle("off",!$("spOn").checked); fillSp(); banChips();
-  $("banCnt").textContent=[F.banned.length?`투표 불가 ${F.banned.length}개`:"투표 불가 없음",F.liked.length?`선호 ${F.liked.length}개`:"선호 없음"].join(" · ");
+  $("banCnt").textContent=[F.banned.length?`투표 불가 ${F.banned.length}개${banCustom()?"":BANG.map(g=>[g,F.banned.filter(j=>F.banG[j]===g).length]).filter(x=>x[1]).map(x=>` · ${x[0]} ${x[1]}`).join("")}`:"투표 불가 없음",F.liked.length?`선호 ${F.liked.length}개`:"선호 없음"].join(" · ");
   $("mesoOn").checked=F.meso.on;$("mesoOpts").classList.toggle("off",!F.meso.on);$("mesoUnit").value=F.meso.unit;$("mesoU").value=F.meso.u;$("mesoNm").value=F.meso.nm;$("mesoUTxt").textContent=" "+F.meso.u;
   $("rrOn").checked=F.reroll.on;$("rrOpts").classList.toggle("off",!F.reroll.on);$("rrN").value=F.reroll.n;$("rrTime").value=F.reroll.time||30;
   $("rrCosts").innerHTML=Array.from({length:F.reroll.n},(_,i)=>`<div class="row"><label class="k">${i+1}회 금액</label><input type="number" data-rc="${i}" min="0" value="${F.reroll.costs[i]||0}" style="max-width:160px"> <span class="curE">${F.currency}</span></div>`).join("");
@@ -830,10 +841,10 @@ $("spDel").onclick=()=>upd(()=>{F._spOpen=true;setG(spG().filter((x,i)=>i!==spA)
 $("spUnit").onchange=e=>upd(()=>{const g=spG();g[spA].unit=Math.max(1,Math.round(+e.target.value)||1);setG(g);},true);
 $("spJobs").onclick=e=>{const b=e.target.closest("[data-j]");if(!b||b.disabled)return;const j=b.dataset.j;
   upd(()=>{const g=spG(),on=g[spA].jobs.includes(j);g.forEach(x=>x.jobs=x.jobs.filter(y=>y!==j));if(!on)g[spA].jobs.push(j);F._spOpen=true;setG(g);},true);};
+$("banBrush").onclick=e=>{if(e.target.closest("#banClear"))return upd(()=>{F.banned=[];F.liked=[];F.banG={};},true);const b=e.target.closest("[data-k]");if(!b)return;banBrush=b.dataset.k;banChips();};
 $("banJobs").onclick=e=>{const b=e.target.closest("[data-j]");if(!b)return;const j=b.dataset.j;
-  upd(()=>{if(F.banned.includes(j)){F.banned=F.banned.filter(x=>x!==j);F.liked=[...F.liked.filter(x=>x!==j),j];}
-    else if(F.liked.includes(j)) F.liked=F.liked.filter(x=>x!==j); else F.banned=[...F.banned,j];},true);};
-$("banClear").onclick=()=>upd(()=>{F.banned=[];F.liked=[];},true);
+  upd(()=>{const had=banSt(j)===banBrush;F.banned=F.banned.filter(x=>x!==j);F.liked=F.liked.filter(x=>x!==j);delete F.banG[j];
+    if(had)return;if(banBrush==="l")F.liked.push(j);else{F.banned.push(j);if(banBrush!=="b")F.banG[j]=banBrush;}},true);};
 $("mesoOn").onchange=e=>upd(()=>F.meso.on=e.target.checked,true);
 $("mesoU").onchange=e=>upd(()=>F.meso.u=e.target.value.trim().slice(0,6),true);
 $("mesoNm").onchange=e=>upd(()=>F.meso.nm=e.target.value.trim().slice(0,8)||"메소",true);
@@ -861,7 +872,7 @@ const ago=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");if(!m)return esc(d
 // 마이너 패치는 사이트 내역에서 숨김(판의 새로 고침 안내에는 그대로 씀)
 fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{const all=(j&&Array.isArray(j.log)?j.log.concat(Array.isArray(j.history)?j.history:[]):[]).filter(y=>y).map((y,n)=>({...y,title:y.siteTitle||y.title,items:y.siteItems||y.items,k:y.minor?"m":"f",n})).sort((p,q)=>String(q.date||"").localeCompare(String(p.date||""))||p.n-q.n),fm=all.filter(y=>y.k==="f");if(!fm.length)return;const x=fm[0],e=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   $("verV").textContent="v"+x.v+"";$("verT").textContent=""+(x.title||"");$("verD").innerHTML=ago(x.date);
-  $("verLog").innerHTML=all.map(y=>`<div><h4>${y.v?`<b>v${e(y.v)}</b>`:""}<em class="mn ${y.k==="f"?"fm":""}">${y.k==="f"?(y.hotfix?"핫픽스":"정식 패치"):"마이너 패치"}</em>${e(y.title)}<small>${ago(y.date)}</small></h4><ul>${(y.items||[]).map(t=>`<li>${e(t)}</li>`).join("")}</ul>${y.k==="m"?`<p class="mnote">다음 정식 업데이트 때 판에 자동으로 들어가요. 바로 받으려면 현황판의 <b>새로 고침</b>을 누르거나(2.0.2부터), 여기서 다시 받아 덮어쓰세요.</p>`:""}</div>`).join("");
+  $("verLog").innerHTML=all.map(y=>`<div><h4>${y.v?`<b>v${e(y.v)}</b>`:""}<em class="mn ${y.k==="f"?"fm":""}">${y.k==="f"?(y.hotfix?"핫픽스":"정식 패치"):"마이너 패치"}</em>${e(y.title)}<small>${ago(y.date)}</small></h4><ul>${(y.items||[]).map(t=>`<li>${e(t)}</li>`).join("")}</ul>${/^img\/patch\/[\w.-]+$/.test(y.img||"")?`<img class="pimg" src="${y.img}" alt="" loading="lazy">`:""}${y.k==="m"?`<p class="mnote">다음 정식 업데이트 때 판에 자동으로 들어가요. 바로 받으려면 현황판의 <b>새로 고침</b>을 누르거나(2.0.2부터), 여기서 다시 받아 덮어쓰세요.</p>`:""}</div>`).join("");
   $("ver").classList.remove("hide");}).catch(()=>{});
 // 방송 프로그램(OBS / 프릭샷)에 맞춰 안내 글을 바꿈. 고른 값은 이 브라우저에 기억
 function setProg(p){p=p==="fs"?"fs":"obs";try{localStorage.setItem("mjrb.prog",p)}catch(e){}document.body.classList.toggle("fs",p==="fs");
@@ -886,7 +897,7 @@ $("top").onchange=e=>upd(()=>F.page.top=+e.target.value);
 $("sec").onchange=e=>upd(()=>F.page.sec=Math.min(60,Math.max(2,+e.target.value||6)),true);
 
 // 파일·주소에 넣을 설정 (화면용 값은 빼고, 표 금액 그룹 정리)
-const outCfg=()=>{const cfg=JSON.parse(JSON.stringify(F)); delete cfg._spOpen; if(!cfg.groups||!cfg.groups.length){delete cfg.groups;delete cfg.abbr;delete cfg.bid;} const used=spG().map(g=>({...g,jobs:g.jobs.filter(x=>!F.banned.includes(x))})).filter(g=>g.jobs.length);cfg.spJobs=used.length?used[0].jobs:[];cfg.spUnit=used.length?used[0].unit:F.spUnit;cfg.spMore=used.slice(1); cfg.reroll.costs=cfg.reroll.costs.slice(0,3);return cfg;};
+const outCfg=()=>{const cfg=JSON.parse(JSON.stringify(F)); delete cfg._spOpen; if(!cfg.groups||!cfg.groups.length){delete cfg.groups;delete cfg.abbr;delete cfg.bid;} const used=spG().map(g=>({...g,jobs:g.jobs.filter(x=>!F.banned.includes(x))})).filter(g=>g.jobs.length);cfg.spJobs=used.length?used[0].jobs:[];cfg.spUnit=used.length?used[0].unit:F.spUnit;cfg.spMore=used.slice(1); cfg.reroll.costs=cfg.reroll.costs.slice(0,3);cfg.banG=cfg.groups?{}:Object.fromEntries(Object.entries(F.banG||{}).filter(([j,g])=>F.banned.includes(j)&&BANG.includes(g)));return cfg;};
 // 바로 시작하기: 설정을 주소의 # 뒤에 넣음(# 뒤는 서버로 가지 않음). 기본 프로필 그림은 현황판에 들어 있어서 뺌
 const b64u=t=>{const u=new TextEncoder().encode(t);let b="";for(let i=0;i<u.length;i+=8192)b+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");};
 // 현황판은 빠진 항목을 기본 설정(DEF)으로 채우므로, 기본값과 다른 항목만 주소에 넣음(주소가 훨씬 짧아짐). 객체는 안쪽 항목까지 따로 비교
@@ -1277,7 +1288,7 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
   window.listSync=()=>{
     GROUPS=F.groups&&F.groups.length?F.groups:BASE_G;SHORT=F.groups&&F.groups.length?(F.abbr||{}):BASE_S;
     const all=new Set(GROUPS.flatMap(g=>g[1])),k=a=>(Array.isArray(a)?a:[]).filter(j=>all.has(j));
-    F.banned=k(F.banned);F.liked=k(F.liked);F.spJobs=k(F.spJobs);F.spMore=(Array.isArray(F.spMore)?F.spMore:[]).map(g=>({...g,jobs:k(g&&g.jobs)}));
+    F.banned=k(F.banned);F.liked=k(F.liked);if(F.groups&&F.groups.length)F.banG={};F.spJobs=k(F.spJobs);F.spMore=(Array.isArray(F.spMore)?F.spMore:[]).map(g=>({...g,jobs:k(g&&g.jobs)}));
     show();theme();};
   $("cusClear").onclick=()=>{txt.value="";pv();dirty();chips();say("항목을 모두 지웠어요. 새 항목을 넣고 적용을 눌러 주세요.");};
   $("cusEx").onclick=()=>{const s=CUS_SEED();txt.value=ser(s.groups,s.abbr);if(!idI.value.trim())idI.value=s.bid;pv();dirty();chips();say("분식 예시를 채웠어요. 적용을 눌러야 판에 반영돼요.");};

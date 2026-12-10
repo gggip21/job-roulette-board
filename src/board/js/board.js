@@ -240,7 +240,7 @@ function render(flash){
   const off=page*top, more=opt("only")?arr.slice(top-1):[], moreN=more.filter(x=>x[1]>0).length, hasMore=opt("only")&&arr.slice(top).some(x=>x[1]>0), moreV=more.reduce((n,x)=>n+x[1],0), shown=hasMore?arr.slice(0,top-1):arr.slice(off,off+top), rows=Math.ceil(top/2), isBan=banPage()&&page===pages()-1;
   $("list").style.setProperty("--rows",rows); $("list").style.height=Math.max(rows*42+(rows-1)*5,banPage()?banSecs().reduce((n,s)=>n+27+Math.ceil(s.js.length/5)*27,0):0)+"px"; // 불가·선호 페이지: 칸이 22px 아래로는 안 줄게
   $("list").classList.toggle("banpage",!!isBan);
-  if(isBan) $("list").innerHTML=banSecs().map(s=>`<div class="bhead${s.lk?" lk":""}">${s.ic} ${s.t} ${WD}${s.sub?` <small>${s.sub}</small>`:""}</div><div class="bgrid ban${s.lk?" lk":""}">${s.js.map(j=>`<span>${s.ic}<em>${disp(j)}</em></span>`).join("")}</div>`).join("");
+  if(isBan) $("list").innerHTML=banSecs().map(s=>`<div class="bhead${s.lk?" lk":""}">${s.ic} ${s.t} ${WD}${s.sub?` <small>${s.sub}</small>`:""}</div><div class="bgrid ban${s.lk?" lk":""}">${s.js.map(j=>`<span>${s.ic}${!s.lk&&exG(j)?`<b class="bg">${exG(j)}</b>`:""}<em>${disp(j)}</em></span>`).join("")}</div>`).join("");
   else $("list").innerHTML=shown.length?shown.map(([j,vt],k)=>{const rk=frozen&&frozenR[j]?frozenR[j]:rankOf(arr,off+k),pct=votes?(vt/votes*100).toFixed(1):"0.0";
     return `<div class="row${rk===1&&vt?" first":""}${j===flash?" flash":""}${j===hovJ?" hv":""}" data-j="${j}"><div class="bar" style="width:${vt/max*100}%"></div>
       <div class="rank">${rk}</div><div class="name">${disp(j)}${LKROW.includes(j)?HEART:""}</div>
@@ -248,7 +248,7 @@ function render(flash){
     :`<div class="empty">아직 투표가 없어요<br><b>${fmt(UNIT)}${esc(CUR)}</b>${MESO?` 또는 <b>${fmt(MU)}${esc(MUN)} ${esc(MNM)}</b>`:""} 후원 + 원하는 ${WD}으로 참여!<button class="eAdd" data-open="1" title="편집창 열기 (E)" aria-label="편집창 열기">+</button></div>`;
   const P=pages();
   $("pager").innerHTML=(P>1?Array.from({length:P},(_,i)=>`<i class="${i===page?"on":""}"></i>`).join(""):"")+
-    `<span>${isBan?banSecs().map(s=>s.t).join(" · ")+" "+WD:arr.length?`${rankOf(arr,off)}~${rankOf(arr,hasMore?top-2:Math.min(off+top,arr.length)-1)}위 / ${arr.length}개 ${WD}`:"투표 현황"}</span>`;
+    `<span>${isBan?[...new Set(banSecs().map(s=>s.pt||s.t))].join(" · ")+" "+WD:arr.length?`${rankOf(arr,off)}~${rankOf(arr,hasMore?top-2:Math.min(off+top,arr.length)-1)}위 / ${arr.length}개 ${WD}`:"투표 현황"}</span>`;
   $("rr").style.setProperty("--rrn",RRN);$("rr").style.setProperty("--rrw",RRN>=3?"1fr":RRN===2?"calc((100% - 12px)/3)":"calc((100% - 6px)/2)");
   const rrGot=S.draw&&nextI>=0?Math.max(0,+S.rrAmt||0):0,rrCost=nextI>=0?Math.max(0,+CFG.reroll.costs[nextI]||0):0;
   $("rr").innerHTML=rrA.map((u,i)=>`<div class="${u?"used":(i===nextI?"next":"")}${i===popI?" pop":""}">${i===nextI&&rrGot?`<i class="fill" style="width:${rrCost?Math.min(100,rrGot/rrCost*100):0}%"></i>`:""}<div class="n">${i+1}회${i===nextI&&rrGot?`<span class="got"> · ${fmt(rrGot)} 모임</span>`:""}</div><div class="a">${fmt(CFG.reroll.costs[i]||0)}${esc(CUR)}</div></div>`).join("");
@@ -260,7 +260,7 @@ function render(flash){
   $("rrBox").classList.toggle("hide",!rrShow());
   $("liked").innerHTML=LK.map(j=>`<span>${HEART}${disp(j)}</span>`).join("");
   $("lkBox").classList.toggle("hide",!curShow("liked")||!LK.length);
-  $("excl").innerHTML=EX.map(j=>`<span>${BAN}${disp(j)}</span>`).join("");
+  $("excl").innerHTML=EX.map(j=>`<span>${BAN}${exG(j)?`<b class="bg">${exG(j)}</b>`:""}${disp(j)}</span>`).join("");
   $("exBox").classList.toggle("hide",!curShow("banned")||!EX.length);
   $("credit").classList.toggle("hide",!curShow("credit"));$("cver").textContent=typeof BOARD_VER!=="undefined"?"v"+BOARD_VER:"";
   renderDday();
@@ -291,9 +291,9 @@ function render(flash){
   fitRows(); rrAskPlace(); renderSize(); fitEditor();
 }
 // 마지막 페이지(선호 → 투표 불가 순서로 한 화면에): 칸은 모두 같은 크기, 최대는 투표 칸 크기. 많으면 열을 늘려 글씨가 가장 크게 나오는 배치를 고름
-const banSecs=()=>[{js:LK,ic:HEART,t:"선호",lk:1},{js:EX,ic:BAN,t:"투표 불가",sub:`이 ${WD}들은 투표할 수 없어요`}].filter(s=>s.js.length);
+const banSecs=()=>[{js:LK,ic:HEART,t:"선호",lk:1},{js:EX,ic:BAN,t:"투표 불가",sub:`이 ${WD}들은 투표할 수 없어요`}].filter(s=>s.js.length); // 투표 불가는 한 구역(그룹 이름은 칩 안에)
 function fitBan(){const L=$("list");if(!L.classList.contains("banpage"))return;const W=L.clientWidth,H=parseFloat(L.style.height),S2=banSecs(),names=[...L.querySelectorAll(".bgrid em")];if(!W||!names.length)return;
-  const len=Math.max(3,...names.map(e=>e.textContent.length));let best=null;
+  const len=Math.max(3,...names.map(e=>e.textContent.length+(e.previousElementSibling&&e.previousElementSibling.classList.contains("bg")?e.previousElementSibling.textContent.length*.8+.5:0)));let best=null;
   for(let n=2;n<=6;n++){const R=S2.reduce((a,s)=>a+Math.ceil(s.js.length/n),0),h=Math.min(42,Math.floor((H-S2.length*22-(R+S2.length-1)*5)/R)),w=(W-(n-1)*6)/n,f=Math.min(20,h*.55,(w-26)/len);
     if(!best||f>best.f+.4)best={n,h,f};}
   L.style.setProperty("--bn",best.n);L.style.setProperty("--bh",best.h+"px");L.style.setProperty("--bf",Math.max(9,best.f)+"px");

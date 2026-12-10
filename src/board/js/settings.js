@@ -4,7 +4,7 @@
   if(SIM){$("tabSet").classList.add("hide");return;} // 설정 페이지 미리보기에서는 보이되 적용은 안 됨
   const cp=o=>JSON.parse(JSON.stringify(o));
   const spFromCfg=()=>{const a=[{jobs:(CFG.spJobs||[]).filter(j=>JOBS.includes(j)),unit:Math.max(1,+CFG.spUnit||1)}].concat((Array.isArray(CFG.spMore)?CFG.spMore:[]).map(g=>({jobs:(g&&g.jobs||[]).filter(j=>JOBS.includes(j)),unit:Math.max(1,+(g&&g.unit)||1)})));return a.filter(g=>g.jobs.length);};
-  const cur=()=>({unit:CFG.unit,banned:cp(CFG.banned||[]),liked:cp(CFG.liked||[]),reroll:cp(CFG.reroll),dday:cp(CFG.dday),currency:CFG.currency||"원",meso:cp(CFG.meso),sp:spFromCfg()});
+  const cur=()=>({unit:CFG.unit,banned:cp(CFG.banned||[]),liked:cp(CFG.liked||[]),banG:cp(CUSTOM?{}:(CFG.banG&&typeof CFG.banG==="object"?CFG.banG:{})),reroll:cp(CFG.reroll),dday:cp(CFG.dday),currency:CFG.currency||"원",meso:cp(CFG.meso),sp:spFromCfg()});
   let D=cur(),dirty=false;
   // 디데이 마감일은 달력 대신 "오늘 기준 ±일" 버튼으로(OBS 창에서는 달력 팝업이 안 뜸)
   const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -14,11 +14,15 @@
     if(!d){$("oDdTxt").textContent="날짜를 골라요";return;}
     const n=Math.round((d-day0())/864e5);$("oDdTxt").textContent=`${d.getMonth()+1}/${d.getDate()} (${n===0?"오늘":n>0?"D-"+n:"D+"+(-n)})`;};
   const mark=()=>{dirty=true;$("oMsg").textContent="아직 적용 전이에요. 적용을 눌러야 판에 반영돼요.";};
-  const st=j=>D.banned.includes(j)?"b":D.liked.includes(j)?"l":"";
-  $("oJobsTip").innerHTML=`누를 때마다 <b>없음</b> → <span class="oLg">${BAN} <b>투표 불가</b></span> → <span class="oLg">${HEART} <b>선호</b></span> → <b>없음</b>`; // 설정 페이지와 같은 안내(아이콘 포함)
+  const st=j=>D.liked.includes(j)?"l":D.banned.includes(j)?(!CUSTOM&&BANG.includes(D.banG[j])?D.banG[j]:"b"):"";
+  let brush="b";
+  const brushes=()=>CUSTOM?[["b","투표 불가"],["l","선호"]]:[["b","일반"]].concat(BANG.map(g=>[g,g]),[["l","선호"]]);
+  $("oJobsTip").innerHTML=`위에서 종류를 고른 뒤 ${WD}을 눌러요. 같은 걸 다시 누르면 <b>해제</b>`; // 설정 페이지와 같은 안내
+  function brushDraw(){$("oBrush").innerHTML=brushes().map(([k,t])=>(k==="l"?`<i class="nl"></i>`:"")+`<button data-ob="${k}" class="${k===brush?"on":""}">${k==="l"?HEART:BAN} ${t}</button>`).join("")+`<button class="clr" data-oclr>모두 해제</button>`;}
   function jobs(){
+    brushDraw();
     $("oJobsH").textContent=`투표 불가 · 선호 ${WD}`;
-    $("oJobs").innerHTML=GROUPS_ALL.map(([g,l])=>`<div class="g">${esc(g)}</div><div class="chips">${l.map(j=>`<button data-oj="${esc(j)}" class="${st(j)}">${esc(full(j))}${st(j)==="b"?"<i>불가</i>":st(j)==="l"?"<i>선호</i>":""}</button>`).join("")}</div>`).join("");}
+    $("oJobs").innerHTML=GROUPS_ALL.map(([g,l])=>`<div class="g">${esc(g)}</div><div class="chips">${l.map(j=>`<button data-oj="${esc(j)}" class="${st(j)==="l"?"l":st(j)?"b":""}">${esc(full(j))}${st(j)==="b"?"<i>불가</i>":st(j)==="l"?"<i>선호</i>":st(j)?`<i>${st(j)}</i>`:""}</button>`).join("")}</div>`).join("");}
   const rrN=()=>{const n=Math.min(3,Math.max(1,+D.reroll.n||3));document.querySelectorAll("#oRrN [data-n]").forEach(b=>b.classList.toggle("on",+b.dataset.n===n));[0,1,2].forEach(i=>$("oRc"+i).hidden=i>=n);};
 
   // ── 후원 규칙: 후원 단위·표 금액이 다른 항목 그룹·재화(메소) 후원
@@ -54,9 +58,10 @@
   $("oUnit").onchange=()=>{D.unit=Math.max(1,Math.round(+$("oUnit").value)||1);$("oUnit").value=D.unit;mark();};
   const unitBy=n=>{D.unit=Math.max(1,(Math.round(+$("oUnit").value)||D.unit)+n);$("oUnit").value=D.unit;mark();};
   $("oUnitDec").onclick=()=>unitBy(-100);$("oUnitInc").onclick=()=>unitBy(100);
-  $("oJobs").onclick=e=>{const b=e.target.closest("[data-oj]");if(!b)return;const j=b.dataset.oj,s=st(j);
-    D.banned=D.banned.filter(x=>x!==j);D.liked=D.liked.filter(x=>x!==j);
-    if(s==="")D.banned.push(j);else if(s==="b")D.liked.push(j);
+  $("oBrush").onclick=e=>{if(e.target.closest("[data-oclr]")){D.banned=[];D.liked=[];D.banG={};jobs();mark();return;}const b=e.target.closest("[data-ob]");if(!b)return;brush=b.dataset.ob;brushDraw();};
+  $("oJobs").onclick=e=>{const b=e.target.closest("[data-oj]");if(!b)return;const j=b.dataset.oj,had=st(j)===brush;
+    D.banned=D.banned.filter(x=>x!==j);D.liked=D.liked.filter(x=>x!==j);delete D.banG[j];
+    if(!had){if(brush==="l")D.liked.push(j);else{D.banned.push(j);if(brush!=="b")D.banG[j]=brush;}}
     jobs();mark();};
   $("oRrOn").onchange=()=>{D.reroll.on=$("oRrOn").checked;$("oRrBox").classList.toggle("hide",!D.reroll.on);mark();};
   $("oRrN").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;D.reroll.n=+b.dataset.n;rrN();mark();};
@@ -75,7 +80,7 @@
   $("oApply").onclick=()=>{
     if(PREVIEW){toast("미리보기에서는 적용되지 않아요. 실제 판에서 눌러 주세요",1);return;}
     if(D.dday.on&&!D.dday.date){toast("디데이 마감일을 골라 주세요",1);return;}
-    D.liked=D.liked.filter(j=>!D.banned.includes(j));
+    D.liked=D.liked.filter(j=>!D.banned.includes(j));D.banG=Object.fromEntries(Object.entries(D.banG||{}).filter(([j,g])=>D.banned.includes(j)&&BANG.includes(g)));
     const sg=D.sp.filter(g=>g.jobs.length),ov=cp(D);delete ov.sp;
     ov.spJobs=sg[0]?sg[0].jobs.slice():[];ov.spUnit=sg[0]?sg[0].unit:CFG.spUnit;ov.spMore=sg.slice(1).map(g=>({jobs:g.jobs.slice(),unit:g.unit}));
     S.ov={v:ov,base:OVB};save();toast("설정을 적용해요 · 판을 새로 고쳐요");setTimeout(()=>$("reload").onclick(),500);};

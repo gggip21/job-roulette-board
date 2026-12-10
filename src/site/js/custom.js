@@ -94,7 +94,7 @@
   window.listSync=()=>{
     GROUPS=F.groups&&F.groups.length?F.groups:BASE_G;SHORT=F.groups&&F.groups.length?(F.abbr||{}):BASE_S;
     const all=new Set(GROUPS.flatMap(g=>g[1])),k=a=>(Array.isArray(a)?a:[]).filter(j=>all.has(j));
-    F.banned=k(F.banned);F.liked=k(F.liked);F.spJobs=k(F.spJobs);F.spMore=(Array.isArray(F.spMore)?F.spMore:[]).map(g=>({...g,jobs:k(g&&g.jobs)}));
+    F.banned=k(F.banned);F.liked=k(F.liked);if(F.groups&&F.groups.length)F.banG={};F.spJobs=k(F.spJobs);F.spMore=(Array.isArray(F.spMore)?F.spMore:[]).map(g=>({...g,jobs:k(g&&g.jobs)}));
     show();theme();};
   $("cusClear").onclick=()=>{txt.value="";pv();dirty();chips();say("항목을 모두 지웠어요. 새 항목을 넣고 적용을 눌러 주세요.");};
   $("cusEx").onclick=()=>{const s=CUS_SEED();txt.value=ser(s.groups,s.abbr);if(!idI.value.trim())idI.value=s.bid;pv();dirty();chips();say("분식 예시를 채웠어요. 적용을 눌러야 판에 반영돼요.");};

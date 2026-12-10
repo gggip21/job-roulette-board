@@ -1,8 +1,15 @@
-// 투표 불가·선호: 누를 때마다 없음 → 투표 불가 → 선호 → 없음
+// 투표 불가(해방 / 285렙 / 유챔 / 주보)·선호: 위에서 붓(종류)을 고르고 직업을 누름. 같은 걸 다시 누르면 해제
+let banBrush="b";
+const banCustom=()=>!!(F.groups&&F.groups.length);
+const banBrushes=()=>banCustom()?[["b","투표 불가"],["l","선호"]]:[["b","일반"]].concat(BANG.map(g=>[g,g]),[["l","선호"]]);
+const banSt=j=>F.liked.includes(j)?"l":F.banned.includes(j)?(banCustom()?"b":(BANG.includes(F.banG[j])?F.banG[j]:"b")):"";
 function banChips(){
   if(!Array.isArray(F.liked)) F.liked=[]; F.liked=F.liked.filter(j=>!F.banned.includes(j));
-  $("banJobs").innerHTML=GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(j=>{const b=F.banned.includes(j),h=F.liked.includes(j);
-    return `<button type="button" data-j="${j}" class="${b?"on":h?"lk":""}" title="${b?"투표 불가":h?"선호":"누르면 투표 불가"}">${b?IC_BAN:h?IC_HEART:""}${disp(j)}</button>`}).join("")}</div>`).join("");
+  if(!F.banG||typeof F.banG!=="object") F.banG={};
+  if(!banBrushes().some(x=>x[0]===banBrush)) banBrush=banBrushes()[0][0];
+  $("banBrush").innerHTML=banBrushes().map(([k,t])=>(k==="l"?`<i class="nl"></i>`:"")+`<button type="button" data-k="${k}" class="${k===banBrush?"on":""}">${k==="l"?IC_HEART:IC_BAN}${t}</button>`).join("")+`<button type="button" class="clr" id="banClear">모두 해제</button>`;
+  $("banJobs").innerHTML=GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(j=>{const s=banSt(j),b=s&&s!=="l";
+    return `<button type="button" data-j="${j}" class="${b?"on":s==="l"?"lk":""}" title="${b?"투표 불가"+(s!=="b"?" · "+s:""):s==="l"?"선호":"누르면 "+(banBrush==="l"?"선호":"투표 불가")}">${b?IC_BAN:s==="l"?IC_HEART:""}${disp(j)}${b&&s!=="b"?`<i>${s}</i>`:""}</button>`}).join("")}</div>`).join("");
 }
 function chips(box,sel,disabledSet){
   box.innerHTML=GROUPS.map(([g,l])=>`<div class="g">${g}</div><div class="chips">${l.map(j=>
@@ -31,7 +38,7 @@ function fill(){
   const std=["원","치즈","별풍선"].includes(F.currency); $("curSel").value=std?F.currency:"_"; $("curTxt").value=std?"":F.currency; $("curTxt").classList.toggle("hide",std);
   $("unit").value=F.unit; document.querySelectorAll(".curE").forEach(e=>e.textContent=F.currency); $("curEcho").textContent=F.currency;
   $("spOn").checked=spG().some(g=>g.jobs.length)||!!F._spOpen; $("spOpts").classList.toggle("off",!$("spOn").checked); fillSp(); banChips();
-  $("banCnt").textContent=[F.banned.length?`투표 불가 ${F.banned.length}개`:"투표 불가 없음",F.liked.length?`선호 ${F.liked.length}개`:"선호 없음"].join(" · ");
+  $("banCnt").textContent=[F.banned.length?`투표 불가 ${F.banned.length}개${banCustom()?"":BANG.map(g=>[g,F.banned.filter(j=>F.banG[j]===g).length]).filter(x=>x[1]).map(x=>` · ${x[0]} ${x[1]}`).join("")}`:"투표 불가 없음",F.liked.length?`선호 ${F.liked.length}개`:"선호 없음"].join(" · ");
   $("mesoOn").checked=F.meso.on;$("mesoOpts").classList.toggle("off",!F.meso.on);$("mesoUnit").value=F.meso.unit;$("mesoU").value=F.meso.u;$("mesoNm").value=F.meso.nm;$("mesoUTxt").textContent=" "+F.meso.u;
   $("rrOn").checked=F.reroll.on;$("rrOpts").classList.toggle("off",!F.reroll.on);$("rrN").value=F.reroll.n;$("rrTime").value=F.reroll.time||30;
   $("rrCosts").innerHTML=Array.from({length:F.reroll.n},(_,i)=>`<div class="row"><label class="k">${i+1}회 금액</label><input type="number" data-rc="${i}" min="0" value="${F.reroll.costs[i]||0}" style="max-width:160px"> <span class="curE">${F.currency}</span></div>`).join("");
@@ -85,10 +92,10 @@ $("spDel").onclick=()=>upd(()=>{F._spOpen=true;setG(spG().filter((x,i)=>i!==spA)
 $("spUnit").onchange=e=>upd(()=>{const g=spG();g[spA].unit=Math.max(1,Math.round(+e.target.value)||1);setG(g);},true);
 $("spJobs").onclick=e=>{const b=e.target.closest("[data-j]");if(!b||b.disabled)return;const j=b.dataset.j;
   upd(()=>{const g=spG(),on=g[spA].jobs.includes(j);g.forEach(x=>x.jobs=x.jobs.filter(y=>y!==j));if(!on)g[spA].jobs.push(j);F._spOpen=true;setG(g);},true);};
+$("banBrush").onclick=e=>{if(e.target.closest("#banClear"))return upd(()=>{F.banned=[];F.liked=[];F.banG={};},true);const b=e.target.closest("[data-k]");if(!b)return;banBrush=b.dataset.k;banChips();};
 $("banJobs").onclick=e=>{const b=e.target.closest("[data-j]");if(!b)return;const j=b.dataset.j;
-  upd(()=>{if(F.banned.includes(j)){F.banned=F.banned.filter(x=>x!==j);F.liked=[...F.liked.filter(x=>x!==j),j];}
-    else if(F.liked.includes(j)) F.liked=F.liked.filter(x=>x!==j); else F.banned=[...F.banned,j];},true);};
-$("banClear").onclick=()=>upd(()=>{F.banned=[];F.liked=[];},true);
+  upd(()=>{const had=banSt(j)===banBrush;F.banned=F.banned.filter(x=>x!==j);F.liked=F.liked.filter(x=>x!==j);delete F.banG[j];
+    if(had)return;if(banBrush==="l")F.liked.push(j);else{F.banned.push(j);if(banBrush!=="b")F.banG[j]=banBrush;}},true);};
 $("mesoOn").onchange=e=>upd(()=>F.meso.on=e.target.checked,true);
 $("mesoU").onchange=e=>upd(()=>F.meso.u=e.target.value.trim().slice(0,6),true);
 $("mesoNm").onchange=e=>upd(()=>F.meso.nm=e.target.value.trim().slice(0,8)||"메소",true);

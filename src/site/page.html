@@ -201,9 +201,10 @@
 
         <div class="card">
           <h3><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg>투표 불가 · 선호 직업<em class="ed" title="파일을 받은 뒤에도 현황판 편집창(E)의 설정 탭에서 바꿀 수 있어요"><i class="pIc" aria-hidden="true"></i><span><span class="pn">OBS</span>에서도 변경 가능</span></em></h3>
-          <div class="legend"><span>누를 때마다</span><span>없음</span><span>→ <b class="lgB"></b>투표 불가</span><span>→ <b class="lgH"></b>선호</span><span>→ 없음</span></div>
+          <div class="legend" id="banLegend">고른 뒤 아래 직업을 눌러요 · 같은 걸 다시 누르면 해제</div>
+          <div class="brush" id="banBrush"></div>
           <div class="jobs ban" id="banJobs"></div>
-          <div class="row" style="margin-top:10px"><button class="b s sm" id="banClear">모두 해제</button><span class="hint" id="banCnt"></span></div>
+          <div class="row" style="margin-top:10px"><span class="hint" id="banCnt"></span></div>
         </div>
 
         <div class="card" id="chzCard" style="display:none">

@@ -5,6 +5,7 @@ const LIVE=String(window.name).indexOf("mjrb-live:")===0?window.name.slice(10):"
 const CODE_K="mapleJobRouletteBoard.code",CODE_BAD="mapleJobRouletteBoard.codeBad";
 try{const fb=sessionStorage.getItem("mjrb.fellback");if(fb&&!LIVE){sessionStorage.removeItem("mjrb.fellback");setTimeout(()=>toast(`v${fb}가 제대로 안 열려서 원래 파일 버전으로 돌아왔어요`,1),400);}}catch(e){}
 $("verNow").textContent="v"+VER+" · 수정 "+BOARD_BUILD+(LIVE?` (버튼 업데이트로 실행 중, 파일은 v${LIVE})`:"")+(WEB?" · 바로 시작하기로 실행 중":"");
+const WEB_FIRST=WEB&&!S.webSeen;
 if(WEB){if(WEB_BAD)setTimeout(()=>toast("주소의 설정을 못 읽었어요. 설정 페이지에서 바로 시작하기 주소를 다시 복사해 주세요",1),800);
   else if(!S.webSeen){S.webSeen=1;save();setTimeout(()=>toast("바로 시작하기로 실행 중 · 표는 이 방송 프로그램 안에 저장돼요"),1500);}
   // 인터넷이 잠깐 끊겨도 마지막으로 연 판이 뜨게 (sw.js: 현황판·글꼴만 저장)
@@ -25,9 +26,11 @@ async function liveUpdate(b){const t0=b.textContent;b.disabled=true;b.textConten
 const verGt=(a,b)=>{a=String(a).split(".").map(Number);b=String(b).split(".").map(Number);for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]||0)-(b[i]||0);if(d)return d>0;}return false;};
 // 날짜 + 며칠 전 (HTML). 오늘·어제·n일 전을 주황 테두리로 강조
 const ago=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");if(!m)return esc(d||"");const t=new Date(),n=Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(+m[1],m[2]-1,+m[3]))/864e5);return d+" · "+'<em class="today">'+(n<=0?"오늘":n===1?"어제":n+"일 전")+'</em>';};
+// 패치 내역 그림(version.json의 img, 사이트 주소 기준). 못 받으면 그림만 빠짐
+const pimg=x=>x&&typeof x.img==="string"&&/^img\/patch\/[\w.-]+$/.test(x.img)?`<img class="pimg" src="${SITE}${x.img}" alt="" loading="lazy" onerror="this.remove()">`:"";
 function showUpd(log,force){const nw=log.filter(x=>x&&!x.minor&&verGt(x.v,VER));if(!nw.length)return false;const L=nw[0].v,u=$("upd");
   u.innerHTML=`<div class="uh"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><span>새 버전 v${esc(L)}이 나왔어요 <small style="color:var(--sub);font-weight:700">(지금 v${VER})</small></span><button id="updT"></button></div>
-  <div class="ub">${nw.map(x=>`<div class="uv"><b>v${esc(x.v)} ${esc(x.title||"")}</b><small>${ago(x.date)}</small><ul>${(x.items||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}
+  <div class="ub">${nw.map(x=>`<div class="uv"><b>v${esc(x.v)} ${esc(x.title||"")}</b><small>${ago(x.date)}</small><ul>${(x.items||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>${pimg(x)}</div>`).join("")}
   <button class="btn go" id="updGo" style="width:100%;margin-top:8px">지금 업데이트 (표·설정 그대로)</button>
   <div class="how"><b>버튼으로 안 되면:</b> 설정 페이지 → <b>파일 설정 불러오기</b>로 지금 파일 고르기 → <b>파일 저장</b>으로 같은 파일에 덮어쓰기 → 아래 <b>판 새로 고침</b>. 표는 그대로 남아요.</div>
   <div class="site"><input id="updUrl" readonly value="${SITE}"><button class="btn g" id="updCopy">주소 복사</button></div></div>`;
@@ -37,7 +40,7 @@ function showUpd(log,force){const nw=log.filter(x=>x&&!x.minor&&verGt(x.v,VER));
   // 판 위 큰 알림 창: 닫으면 다음 버전까지 안 뜸(내용은 편집창 맨 위에서 다시 볼 수 있음)
   const x=nw[0],pop=$("updPop"),li=a=>(a||[]).map(t=>`<li>${esc(t)}</li>`).join("");
   $("updBox").innerHTML=`<div class="big"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg>새 버전 v${esc(L)} 업데이트!</div>
-    <div class="nm">${esc(x.title||"")}</div><div class="dt">${ago(x.date)} · 지금 쓰는 파일은 v${VER}</div><div class="ubody"><ul>${li(x.items)}</ul>
+    <div class="nm">${esc(x.title||"")}</div><div class="dt">${ago(x.date)} · 지금 쓰는 파일은 v${VER}</div><div class="ubody"><ul>${li(x.items)}</ul>${pimg(x)}
     ${nw.length>1?`<div class="old">그 전 업데이트도 있어요: ${nw.slice(1).map(y=>`<b>v${esc(y.v)}</b> ${esc(y.title||"")}`).join(", ")} (편집창 맨 위에서 자세히)</div>`:""}</div><div class="foot2">
     <button class="btn go" id="updGo2">지금 업데이트 (표·설정 그대로)</button>
     <div class="how">버튼으로 안 되면: 설정 페이지 → <b>파일 설정 불러오기</b> → <b>파일 저장</b>으로 덮어쓰기 → 편집창(E) <b>판 새로 고침</b></div>
@@ -70,7 +73,21 @@ if(!PREVIEW&&!SIM&&!S.n30){let had=false;try{had=!!localStorage.getItem(KEY)}cat
   if(had&&!CHZ&&!SOOP&&!YT)setTimeout(showNew30,1200);else{S.n30=1;if(had)save();}}
 // 새 버전 확인: OBS를 켤 때는 정식 패치만 알림. 판 새로 고침을 누른 뒤에는 정식 → 마이너 → 최신 순으로 알려 줌
 // 바로 시작하기로 띄운 판은 열 때마다 사이트 최신이라 업데이트 확인·창을 띄우지 않음
-if(WEB&&!PREVIEW){if(RELOADED){RELOADED=false;setTimeout(()=>toast(`소스 새로 고침을 완료했어요 · 바로 시작하기는 항상 최신이에요 (v${VER})`),300);}}
+// 바로 시작하기 판은 새 버전으로 열리면, 마지막으로 본 버전 이후 바뀐 점(정식·마이너)을 한 번 알려 줌. 조용한 패치는 알리지 않음
+function webWhat(){if(SIM||!window.fetch)return;const cur=VER+"#"+BOARD_BUILD;let b=S.webV;if(!b)b=WEB_FIRST?cur:"3.0.0#79"; // 이 기능 전부터 쓰던 판은 3.0.0 기준으로
+  if(b===cur){if(S.webV!==cur){S.webV=cur;save();}return;}
+  const sv=b.split("#")[0],sb=+b.split("#")[1]||0;if(verGt(sv,VER)||(sv===VER&&sb>BOARD_BUILD))return;
+  fetch(SITE+"version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.log))return;
+    const nb=x=>+x.build||0,all=j.log.concat(Array.isArray(j.history)?j.history:[]).filter(x=>x&&x.v&&!verGt(x.v,VER)&&nb(x)<=BOARD_BUILD&&(verGt(x.v,sv)||(x.v===sv&&nb(x)>sb))).sort((p,q)=>nb(q)-nb(p)).slice(0,4);
+    S.webV=cur;save();if(!all.length)return;
+    const show=()=>{const pop=$("updPop");if(!pop.classList.contains("hide")){setTimeout(show,5000);return;}
+      const li=x=>(x.items&&x.items.length?x.items:x.siteItems||[]).map(t=>`<li>${esc(t)}</li>`).join("");
+      $("updBox").innerHTML=`<div class="big" style="font-size:18px"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg>새로 바뀐 점이 있어요</div>
+        <div class="dt">지금 v${VER} · 바로 시작하기라 이미 최신으로 열렸어요</div><div class="ubody">${all.map(x=>`<div class="nm" style="font-size:14px">${x.minor?'<span class="mnTag">마이너 패치</span>':""}${x.v?`v${esc(x.v)} `:""}${esc(x.title||"")}</div><div class="dt">${ago(x.date)}</div><ul>${li(x)}</ul>${pimg(x)}`).join("")}</div><div class="foot2">
+        <button class="btn go" id="updClose">확인</button></div>`;
+      pop.classList.remove("hide");const cl=()=>pop.classList.add("hide");$("updClose").onclick=cl;pop.onclick=e=>{if(e.target===pop)cl();};};
+    setTimeout(show,2500);}).catch(()=>{});}
+if(WEB&&!PREVIEW){if(RELOADED){RELOADED=false;setTimeout(()=>toast(`소스 새로 고침을 완료했어요 · 바로 시작하기는 항상 최신이에요 (v${VER})`),300);}webWhat();}
 else if(!PREVIEW&&window.fetch) fetch(SITE+"version.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!Array.isArray(j.log))return;
   const asked=RELOADED;RELOADED=false;const shown=showUpd(j.log,asked);if(!asked||shown)return;
   const mi=j.log.filter(x=>x&&x.minor&&x.v===VER&&(+x.build||0)>BOARD_BUILD);

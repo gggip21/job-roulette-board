@@ -109,6 +109,7 @@ body.wide .editor{box-shadow:none} /* 판 옆에 둘 때: OBS에서 편집창을
 .updPop .pbox{max-height:100%;display:flex;flex-direction:column;overflow:hidden;border-color:rgba(var(--pt-rgb),.7);box-shadow:0 0 0 3px rgba(var(--pt-rgb),.18),0 12px 34px rgba(0,0,0,.6)}
 .updPop .big{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:21px;font-weight:900;color:var(--pt)}.updPop .big .i{width:22px;height:22px}
 .updPop .nm{font-size:15px;font-weight:900;color:var(--txt)}.updPop .dt{font-size:12px;color:var(--sub);margin:2px 0 8px}
+.pimg{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #3d3a5a;margin:8px 0}.upd .pimg{max-width:300px}
 .updPop .ubody{flex:1 1 auto;min-height:0;overflow:auto;margin:0 -4px 8px 0;padding-right:4px}.updPop .ubody::-webkit-scrollbar{width:6px}.updPop .ubody::-webkit-scrollbar-thumb{background:#3d3a5a;border-radius:6px}
 .updPop ul{margin:0 0 6px;padding-left:18px;font-size:13px;line-height:1.5;color:#e4e0f0}.updPop li+li{margin-top:3px}
 .updPop .foot2{flex:none}
@@ -188,6 +189,7 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
 .chzGuide{margin:10px 0;padding:11px 12px;border-radius:12px;background:rgba(var(--acc-rgb),.1);border:1px dashed var(--acc);font-size:12.5px;line-height:1.55}
 .chzGuide b:first-child{color:var(--acc);font-size:13px}.chzGuide p{margin:5px 0}.chzGuide .gUrl{margin-top:4px;word-break:break-all;color:var(--hi);font-weight:700;font-size:12px}
 .oCur{margin-left:6px;color:var(--sub);font-size:12px}
+.oBrush{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 4px}.oBrush button{font:inherit;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px;border:1px solid #3d3a5a;background:#2a2844;color:var(--sub);border-radius:7px;padding:5px 9px;cursor:pointer}.oBrush button.on{border-color:#ff8b96;color:#ff8b96;background:rgba(255,139,150,.14)}.oBrush button[data-ob="l"].on{border-color:var(--acc);background:var(--acc);color:var(--on-acc)}.oBrush .clr{margin-left:auto}.oBrush .nl{flex-basis:100%;height:0}.oBrush svg{width:12px;height:12px}
 .oJobs .g{margin:10px 0 4px;font-size:12px;font-weight:800;color:var(--sub)}.oJobs .chips{display:flex;flex-wrap:wrap;gap:4px}
 .oJobs button{font:inherit;font-size:12px;font-weight:700;border:1px solid #3d3a5a;background:#2a2844;color:var(--txt);border-radius:7px;padding:5px 8px;cursor:pointer}
 .oJobs button i{font-style:normal;font-size:10px;margin-left:4px;opacity:.9}

@@ -10,7 +10,7 @@ const SKIN_IC={"":'<rect x="3" y="4" width="18" height="16" rx="3" fill="#2c2840
 const todayPlus=n=>{const d=new Date(Date.now()+n*864e5);return d.toISOString().slice(0,10)};
 /* 기본 프로필(단풍잎) */
 const DEFAULT=()=>({v:1,title:"직업 룰렛 현황",sub:"원하는 직업에 투표!",avatarText:"룰",avatarImg:LEAF,theme:{...PRESETS[0][1]},opacity:100,rowOpacity:50,txtBg:50,grad:true,currency:"원",unit:2000,
-  spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],meso:{on:false,unit:1,u:"억",nm:"메소"},reroll:{on:false,n:3,costs:[50000,100000,200000]},
+  spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],banG:{},meso:{on:false,unit:1,u:"억",nm:"메소"},reroll:{on:false,n:3,costs:[50000,100000,200000]},
   dday:{on:false,date:todayPlus(14),label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",groups:null,abbr:null,bid:"",chz:null,soop:null,init:null,yt:null,decM:"fix",decN:1,cmd:{vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:["스트리머픽"]}});
 const KEY="mjrb.setup.v1";
 const merge=(base,o)=>{for(const k in o){if(o[k]&&typeof o[k]==="object"&&!Array.isArray(o[k])&&base[k]&&typeof base[k]==="object")merge(base[k],o[k]);else if(k in base)base[k]=o[k];}return base;};
@@ -37,6 +37,7 @@ fetch("roulette-board.html",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return
 const CFG_RE=/(<script id="board-config" type="application\/json">)[\s\S]*?(<\/script>)/,CFG_RE2=/<script id="board-config" type="application\/json">([\s\S]*?)<\/script>/;
 const build=(cfg)=>TEMPLATE.replace(CFG_RE,(m,a,b)=>a+"\n"+JSON.stringify(cfg).replace(/</g,"\\u003c")+"\n"+b);
 
+const BANG=["해방","285렙","유챔","주보"]; // 투표 불가 그룹(커스텀 판은 안 씀). 설정 키 banG = {직업:그룹}
 const IC_BAN='<svg viewBox="0 0 24 24" fill="none" stroke="#ff4d5e" stroke-width="2.8"><circle cx="12" cy="12" r="9.5"/><path d="M5.5 5.5l13 13"/></svg>';
 const IC_HEART='<svg viewBox="0 0 24 24" fill="#ff6fa3"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.1 1.4-1.8 3.1-3.1 5.3-3.1 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
 document.querySelectorAll(".lgB").forEach(e=>e.innerHTML=IC_BAN);document.querySelectorAll(".lgH").forEach(e=>e.innerHTML=IC_HEART);

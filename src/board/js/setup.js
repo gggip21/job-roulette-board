@@ -5,7 +5,7 @@ const WEB=!!BOARD_WEB,WEB_BAD=!!(BOARD_WEB&&BOARD_WEB._bad);
 if(WEB&&!WEB_BAD){const img=CFG.avatarImg;CFG={};for(const k in BOARD_WEB)if(k[0]!=="_")CFG[k]=BOARD_WEB[k];if(!("avatarImg" in CFG))CFG.avatarImg=img;}
 // 2.0 전에 받은 파일에는 skin 설정이 없음 → 크리스마스 이벤트는 이런 예전 파일(업데이트한 판)에만 씌움
 const OLD_FILE=!Object.prototype.hasOwnProperty.call(CFG,"skin");
-const DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",theme:{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"},opacity:100,rowOpacity:50,txtBg:50,grad:true,currency:"원",unit:2000,spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],
+const DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",theme:{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"},opacity:100,rowOpacity:50,txtBg:50,grad:true,currency:"원",unit:2000,spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],banG:{},
   meso:{on:false,unit:1,u:"억",nm:"메소"},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,decM:"fix",decN:1,cmd:{vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:["스트리머픽"]}};
 for(const k in DEF){ if(CFG[k]===undefined) CFG[k]=DEF[k]; else if(DEF[k]&&typeof DEF[k]==="object"&&!Array.isArray(DEF[k])) CFG[k]=Object.assign({},DEF[k],CFG[k]); }
 const PREVIEW=!!CFG._preview;
@@ -37,10 +37,14 @@ const OVK=["unit","banned","liked","reroll","dday","currency","spJobs","spUnit",
 const OVB=JSON.stringify(OVK.map(k=>CFG[k])); // 파일(바꾸기 전) 값의 모양. 두 번째 적용부터는 CFG가 이미 덮어쓴 값이라 이 값을 써야 함
 if(S.ov&&(!S.ov.v||typeof S.ov.v!=="object"))delete S.ov;else keepBase(S,"ov","ov",OVB);
 if(S.ov)OVK.forEach(k=>{if(S.ov.v[k]!==undefined)CFG[k]=S.ov.v[k];});
+if(S.ov&&S.ov.v.banG&&typeof S.ov.v.banG==="object")CFG.banG=S.ov.v.banG; // 투표 불가 그룹(OVK 밖에 둠: 예전 저장값의 기준 모양을 안 바꾸려고)
 const JOBS=GROUPS_ALL.flatMap(g=>g[1]);
 const WD=CUSTOM?"항목":"직업"; // 판 화면 문구의 "직업"(커스텀 판은 항목)
 const EXA=()=>CUSTOM&&JOBS.length>1?`${JOBS[0]}*6,${JOBS[1]}*4`:"아란*6,에반*4";
-const EX0=(CFG.banned||[]).filter(j=>JOBS.includes(j));
+const BANG=["해방","285렙","유챔","주보"]; // 투표 불가 그룹(커스텀 판은 안 씀). 설정 키 banG = {직업:그룹}, 없는 직업은 그룹 없이 "투표 불가"
+const BGM=!CUSTOM&&CFG.banG&&typeof CFG.banG==="object"?CFG.banG:{};
+const exG=j=>BANG.includes(BGM[j])?BGM[j]:"";
+const EX0=(CFG.banned||[]).filter(j=>JOBS.includes(j)).map((j,i)=>[j,i,BANG.indexOf(exG(j))+1]).sort((a,b)=>a[2]-b[2]||a[1]-b[1]).map(x=>x[0]); // 그룹 순서(해방 → 285렙 → 유챔 → 주보)로
 const LK0=[...new Set(Array.isArray(CFG.liked)?CFG.liked:[])].filter(j=>JOBS.includes(j)&&!EX0.includes(j));
 // 설정 페이지 미리보기: 아직 고른 직업이 없으면 어디에 나오는지 보이도록 예시 이름을 넣음(저장 파일에는 없음)
 const DEMO_EX=!!(CFG._preview&&CFG._demo&&CFG._demoEx!==false&&!EX0.length&&!LK0.length),DEMO_LK=DEMO_EX; // 투표 불가·선호 중 하나라도 고르면 예시는 모두 사라짐(설정 페이지가 "처음 설정으로" 전까지 다시 안 띄움)
