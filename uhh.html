@@ -792,6 +792,7 @@ function fillSp(){
   g.forEach((x,i)=>{if(i!==spA)x.jobs.forEach(j=>{const b=$("spJobs").querySelector(`[data-j="${j}"]`);if(b&&!b.disabled&&!b.classList.contains("on")){b.classList.add("oth");b.insertAdjacentHTML("beforeend",`<sup>${i+1}</sup>`);}});});
 }
 function fill(){
+  if(F.title==="후원 집계 현황")F.title="직업 룰렛 현황";if(F.sub==="원하는 항목에 투표!")F.sub="원하는 직업에 투표!";
   F.skin="heehee";F.theme={acc:"#f25cae",hi:"#c93d93",pt:"#8b74d9",bg:"#fcf2fc"};
   if(window.listSync)listSync();
   $("title").value=F.title;$("sub").value=F.sub;$("avatarText").value=F.avatarText;
