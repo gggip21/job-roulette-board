@@ -102,7 +102,10 @@ body{overflow:hidden}
 .rr>div.next{border-color:rgba(var(--acc-rgb),.55)}
 .rr>div{position:relative;overflow:hidden}.rr>div>*{position:relative}
 .rr .fill{position:absolute;inset:0 auto 0 0;background:rgba(var(--pt-rgb),.32);transition:width .35s}
-.rr .got{font-weight:900;color:var(--pt)}
+.rr .got{font-weight:900;color:var(--pt);white-space:nowrap}
+.rr>div>.a.two{font-size:12.5px!important;white-space:nowrap}.rr>div>.a.two .got{color:inherit!important;font-weight:inherit;text-shadow:inherit}
+.rr>div.next .n{color:var(--txt)}.rr>div .n .got{color:inherit!important;text-shadow:inherit}
+.rr .ing{font-style:normal;animation:rrIng 1.2s infinite}.rr .ing+.ing{animation-delay:.2s}.rr .ing+.ing+.ing{animation-delay:.4s}@keyframes rrIng{0%,100%{opacity:.15}30%,60%{opacity:1}}
 #rrBox{position:relative}
 .rrAdd{position:absolute;right:auto;top:0;box-sizing:border-box;display:none;align-items:center;justify-content:space-between;gap:4px;z-index:2;font-size:11.5px;font-weight:900;color:var(--txt);background:rgba(20,18,31,.88);border:1px solid rgba(var(--pt-rgb),.6);border-radius:9px;padding:2px 3px}
 .rrAdd button{width:23px;height:22px;border-radius:6px;border:0;background:rgba(var(--pt-rgb),.25);color:var(--txt);font:900 15px/1 sans-serif;cursor:pointer;padding:0;user-select:none;touch-action:none}

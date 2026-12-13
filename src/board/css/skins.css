@@ -674,3 +674,7 @@
 .board.sk-glass:not(.sk-chalk) .list.banpage .bgrid.ban span{background:linear-gradient(rgba(255,77,94,.22),rgba(255,77,94,.22)),rgba(30,36,58,.78)!important}.board.sk-glass:not(.sk-chalk) .list.banpage .bgrid.ban.lk span{background:linear-gradient(rgba(255,111,163,.28),rgba(255,111,163,.28)),rgba(30,36,58,.78)!important}
 .board.sk-paper .list.banpage .bgrid span{background:#fff!important;border:2px dashed #c92a3a;color:#8f1d28}.board.sk-paper .list.banpage .bgrid.lk span{border-color:#d6336c;color:#9c1a50}
 .board.sk-chalk .list.banpage .bgrid span{border-color:#ff8c94}.board.sk-chalk .list.banpage .bgrid.lk span{border-color:#ffa9c9}
+/* 게이지 위 글씨: 작은 손글씨 판은 모금액을 키우고, 막대 끝이 표 수를 지나는 판은 글씨 둘레를 판 색으로 */
+.sk-chalk .rr>div>.a.two,.sk-paper .rr>div>.a.two{font-size:14px!important}.sk-code .rr>div>.a.two{color:#eef0f2}
+.sk-code .row .val .c,.sk-code .row .val .p{text-shadow:0 0 3px #2b2b2b,0 0 3px #2b2b2b,0 0 2px #2b2b2b!important}.sk-code .row .rank{color:#aeb4ba!important}
+.sk-arcade .row .val .c,.sk-arcade .row .val .p{text-shadow:0 0 3px #fff,0 0 2px #fff,0 0 2px #fff!important}

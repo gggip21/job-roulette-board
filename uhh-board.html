@@ -19,7 +19,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="3.0.1",BOARD_BUILD=81;
+var BOARD_VER="3.0.1",BOARD_BUILD=82;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -152,7 +152,10 @@ body{overflow:hidden}
 .rr>div.next{border-color:rgba(var(--acc-rgb),.55)}
 .rr>div{position:relative;overflow:hidden}.rr>div>*{position:relative}
 .rr .fill{position:absolute;inset:0 auto 0 0;background:rgba(var(--pt-rgb),.32);transition:width .35s}
-.rr .got{font-weight:900;color:var(--pt)}
+.rr .got{font-weight:900;color:var(--pt);white-space:nowrap}
+.rr>div>.a.two{font-size:12.5px!important;white-space:nowrap}.rr>div>.a.two .got{color:inherit!important;font-weight:inherit;text-shadow:inherit}
+.rr>div.next .n{color:var(--txt)}.rr>div .n .got{color:inherit!important;text-shadow:inherit}
+.rr .ing{font-style:normal;animation:rrIng 1.2s infinite}.rr .ing+.ing{animation-delay:.2s}.rr .ing+.ing+.ing{animation-delay:.4s}@keyframes rrIng{0%,100%{opacity:.15}30%,60%{opacity:1}}
 #rrBox{position:relative}
 .rrAdd{position:absolute;right:auto;top:0;box-sizing:border-box;display:none;align-items:center;justify-content:space-between;gap:4px;z-index:2;font-size:11.5px;font-weight:900;color:var(--txt);background:rgba(20,18,31,.88);border:1px solid rgba(var(--pt-rgb),.6);border-radius:9px;padding:2px 3px}
 .rrAdd button{width:23px;height:22px;border-radius:6px;border:0;background:rgba(var(--pt-rgb),.25);color:var(--txt);font:900 15px/1 sans-serif;cursor:pointer;padding:0;user-select:none;touch-action:none}
@@ -913,6 +916,10 @@ body{overflow:hidden}
 .board.sk-glass:not(.sk-chalk) .list.banpage .bgrid.ban span{background:linear-gradient(rgba(255,77,94,.22),rgba(255,77,94,.22)),rgba(30,36,58,.78)!important}.board.sk-glass:not(.sk-chalk) .list.banpage .bgrid.ban.lk span{background:linear-gradient(rgba(255,111,163,.28),rgba(255,111,163,.28)),rgba(30,36,58,.78)!important}
 .board.sk-paper .list.banpage .bgrid span{background:#fff!important;border:2px dashed #c92a3a;color:#8f1d28}.board.sk-paper .list.banpage .bgrid.lk span{border-color:#d6336c;color:#9c1a50}
 .board.sk-chalk .list.banpage .bgrid span{border-color:#ff8c94}.board.sk-chalk .list.banpage .bgrid.lk span{border-color:#ffa9c9}
+/* 게이지 위 글씨: 작은 손글씨 판은 모금액을 키우고, 막대 끝이 표 수를 지나는 판은 글씨 둘레를 판 색으로 */
+.sk-chalk .rr>div>.a.two,.sk-paper .rr>div>.a.two{font-size:14px!important}.sk-code .rr>div>.a.two{color:#eef0f2}
+.sk-code .row .val .c,.sk-code .row .val .p{text-shadow:0 0 3px #2b2b2b,0 0 3px #2b2b2b,0 0 2px #2b2b2b!important}.sk-code .row .rank{color:#aeb4ba!important}
+.sk-arcade .row .val .c,.sk-arcade .row .val .p{text-shadow:0 0 3px #fff,0 0 2px #fff,0 0 2px #fff!important}
 /* editor */
 .editor{display:none;position:fixed;top:8px;left:8px;right:8px;bottom:8px;max-width:460px;overflow-y:auto;overscroll-behavior:contain;z-index:50;
   background:#1d1b2a;border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
@@ -1818,7 +1825,7 @@ function render(flash){
     `<span>${isBan?[...new Set(banSecs().map(s=>s.pt||s.t))].join(" · ")+" "+WD:arr.length?`${rankOf(arr,off)}~${rankOf(arr,hasMore?top-2:Math.min(off+top,arr.length)-1)}위 / ${arr.length}개 ${WD}`:"투표 현황"}</span>`;
   $("rr").style.setProperty("--rrn",RRN);$("rr").style.setProperty("--rrw",RRN>=3?"1fr":RRN===2?"calc((100% - 12px)/3)":"calc((100% - 6px)/2)");
   const rrGot=S.draw&&nextI>=0?Math.max(0,+S.rrAmt||0):0,rrCost=nextI>=0?Math.max(0,+CFG.reroll.costs[nextI]||0):0;
-  $("rr").innerHTML=rrA.map((u,i)=>`<div class="${u?"used":(i===nextI?"next":"")}${i===popI?" pop":""}">${i===nextI&&rrGot?`<i class="fill" style="width:${rrCost?Math.min(100,rrGot/rrCost*100):0}%"></i>`:""}<div class="n">${i+1}회${i===nextI&&rrGot?`<span class="got"> · ${fmt(rrGot)} 모임</span>`:""}</div><div class="a">${fmt(CFG.reroll.costs[i]||0)}${esc(CUR)}</div></div>`).join("");
+  $("rr").innerHTML=rrA.map((u,i)=>`<div class="${u?"used":(i===nextI?"next":"")}${i===popI?" pop":""}">${i===nextI&&rrGot?`<i class="fill" style="width:${rrCost?Math.min(100,rrGot/rrCost*100):0}%"></i>`:""}<div class="n">${i+1}회${i===nextI&&S.draw?`<span class="got"> 집계중<i class="ing">.</i><i class="ing">.</i><i class="ing">.</i></span>`:""}</div><div class="a${i===nextI&&rrGot?" two":""}">${i===nextI&&rrGot?`<span class="got">${fmt(rrGot)}</span>/`:""}${fmt(CFG.reroll.costs[i]||0)}${esc(CUR)}</div></div>`).join("");
   $("rrAdd").classList.toggle("on",S.draw&&nextI>=0); $("rrAddV").textContent=fmt(rrGot);
   // 모금 버튼은 지금 모으는 회차 칸 바로 아래에(위에 뜨는 알림 창과 겹치지 않게)
   const rc=nextI>=0&&$("rr").children[nextI]; if(rc){const a=$("rrAdd");a.style.left=rc.offsetLeft+"px";a.style.width=rc.offsetWidth+"px";a.style.top=(rc.offsetTop+rc.offsetHeight-1)+"px";}
