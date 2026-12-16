@@ -8,7 +8,13 @@
     "originName": "메이플 인벤 팁과노하우",
     "origin": "https://www.inven.co.kr/board/maple/2304/48419",
     "date": "2026-11-27",
-    "thumb": "assets/banner-seren-poster.jpg"
+    "thumb": "assets/banner-seren-poster.jpg",
+    "banner": {
+      "video": "assets/banner-seren.mp4",
+      "poster": "assets/banner-seren-poster.jpg",
+      "kick": "보스 공략 포스트",
+      "title": "흉성,<br>배율대로 잡아보자"
+    }
   },
   {
     "slug": "aran",
@@ -17,6 +23,12 @@
     "title": "아란",
     "desc": "장점·단점, 세팅, 극딜 순서, 스킬 상세, 딜 운영과 보스별 디테일까지 정리한 아란 직업 공략.",
     "date": "2026-12-16",
-    "thumb": "https://gggip21.github.io/aran-guide/images/001.jpg"
+    "thumb": "https://gggip21.github.io/aran-guide/images/001.jpg",
+    "banner": {
+      "video": "assets/banner-aran.mp4",
+      "poster": "assets/banner-aran-poster.jpg",
+      "kick": "아란 공략 포스트",
+      "title": "2027 아란가이드<br>완전판!"
+    }
   }
 ]

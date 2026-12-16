@@ -86,6 +86,16 @@ def menu_js():
     return t.replace('/*@@CSS@@*/""', json.dumps(css, ensure_ascii=False), 1).replace("/*@@POSTS@@*/[]", json.dumps(posts, ensure_ascii=False), 1)
 
 
+def promo_js():
+    """맨 위 공략 배너 promo.js: src/menu/promo.js 틀에 CSS(src/menu/promo.css)와 공략 글 목록(배너 문구 포함)을 넣음"""
+    import json
+    posts = [{k: p[k] for k in ("slug", "cat", "title", "desc", "date", "thumb", "banner") if k in p}
+             for p in json.loads(read(os.path.join(ROOT, "src", "guide", "posts.json")))]
+    t = read(os.path.join(ROOT, "src", "menu", "promo.js"))
+    css = read(os.path.join(ROOT, "src", "menu", "promo.css"))
+    return t.replace('/*@@CSS@@*/""', json.dumps(css, ensure_ascii=False), 1).replace("/*@@POSTS@@*/[]", json.dumps(posts, ensure_ascii=False), 1)
+
+
 def make_zip():
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(os.path.join(ROOT, TARGETS["board"]), "job-roulette-board/roulette-board.html")
@@ -99,7 +109,7 @@ def stale():
         p = os.path.join(ROOT, f)
         if build(name) != (read(p) if os.path.exists(p) else ""):
             out.append(f)
-    for f, html in {**guide_pages(), "menu.js": menu_js()}.items():
+    for f, html in {**guide_pages(), "menu.js": menu_js(), "promo.js": promo_js()}.items():
         p = os.path.join(ROOT, f)
         if html != (read(p) if os.path.exists(p) else ""):
             out.append(f)
@@ -124,7 +134,7 @@ if __name__ == "__main__":
             if name == "board":
                 make_zip()
                 done.append("zip")
-    for f, html in {**guide_pages(), "menu.js": menu_js()}.items():
+    for f, html in {**guide_pages(), "menu.js": menu_js(), "promo.js": promo_js()}.items():
         p = os.path.join(ROOT, f)
         if not os.path.exists(p) or read(p) != html:
             io.open(p, "w", encoding="utf-8", newline="").write(html)

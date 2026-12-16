@@ -195,13 +195,6 @@ input[type=color]{width:42px;height:34px;padding:0;border:1px solid #3b3652;bord
 .faq summary{font-weight:900;cursor:pointer}
 .faq p{margin:8px 0 0;color:#d0cce0;font-size:14px}
 .faq img{display:block;width:100%;max-width:640px;height:auto;margin:12px 0 4px;border-radius:10px}
-.promo{padding:0}
-.promo .in{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.pb{position:relative;display:flex;align-items:stretch;min-height:132px;border-radius:0;overflow:hidden;border:1px solid var(--line);text-decoration:none;color:var(--txt);background:var(--card);transition:transform .15s,border-color .15s}
-.pb:hover{transform:translateY(-2px);border-color:rgba(var(--hi-rgb),.45)}
-.pb .tx{position:relative;z-index:1;flex:1;min-width:0;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px}
-.pb .h{font-family:'Black Han Sans';font-weight:400;font-size:22px;line-height:1.2}
-.pb .m{font-size:11.5px;color:var(--sub);margin-top:2px}
 .beta{font-size:11px;font-weight:900;letter-spacing:.04em;padding:1px 8px;border-radius:999px;background:var(--acc);color:#1a0e00}
 .plr{display:flex;align-items:center;gap:9px;margin:0 0 8px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
 .plr .pl{width:38px;height:22px;flex:none;object-fit:contain}.plr b{font-size:14.5px;width:68px;flex:none}.plr .hint{flex:1;margin:0}.plr .note b{font-size:inherit;width:auto}.plr .b{flex:none}
@@ -227,30 +220,6 @@ body.cus header{background:radial-gradient(900px 300px at 20% 0,rgba(143,211,255
 body.cus .flow,body.cus #promo,body.cus #heroZip{display:none!important}
 body.cus{--acc:#4aa8f0;--hi:#bfe4ff;--acc-rgb:74,168,240;--hi-rgb:191,228,255}
 body.cus h1 span{color:var(--hi)}
-/* shared official-style */
-.pb.aw,.pb.gd{min-height:176px;border:0}
-.pb.aw .tx,.pb.gd .tx{max-width:60%;padding:20px 22px;gap:5px}
-.pb .s1{font-size:13.5px;color:var(--hi);font-weight:900}
-.pb.aw .h,.pb.gd .h{font-family:'Noto Sans KR';font-weight:900;font-size:22px;line-height:1.28;color:#fff;letter-spacing:-.3px}
-.pb.aw .m,.pb.gd .m{color:#e2e4f4;font-size:12px;font-weight:700}
-/* awards */
-.pb.aw{background:#2b2a3c}
-.pb.aw .vid{position:absolute;left:0;top:0;height:100%;width:72%;object-fit:cover;object-position:right center;mix-blend-mode:screen;opacity:.75;
-  -webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent);pointer-events:none}
-.pb.aw .s1,.pb.aw .h,.pb.aw .m,.pb.gd .s1,.pb.gd .h,.pb.gd .m{text-shadow:0 1px 3px rgba(10,8,25,.9),0 2px 12px rgba(20,18,40,.85)}
-.pb.aw .vcard{position:absolute;right:24px;top:64%;transform:translateY(-50%) rotate(4deg);width:min(38%,200px);aspect-ratio:461/365;z-index:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
-.pb.aw .vcard img{width:100%;height:100%;object-fit:contain;display:block}
-.pb.aw .bubble{position:absolute;right:calc(min(38%,200px) - 70px);top:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;background:#fff;color:#2b2a3c;font-size:13.5px;font-weight:900;line-height:1;padding:7px 13px 7px 11px;border-radius:14px;transform:rotate(-3deg);white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.3)}
-.pb.aw .bubble:after{content:"";position:absolute;right:22px;bottom:-9px;border-style:solid;border-width:10px 0 0 12px;border-color:#fff transparent transparent transparent}
-.pb.aw .bubble em{font-style:normal;font-weight:900;font-size:inherit;line-height:1;letter-spacing:.4px;color:#2b2a3c;background:linear-gradient(transparent 52%,#ffd23f 52%);padding:0 2px}
-/* guide */
-.pb.gd{background:#241d3a}
-.pb.gd .bg{position:absolute;right:0;top:0;height:140%;aspect-ratio:780/556;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%);mask-image:linear-gradient(90deg,transparent,#000 12%)}
-.pb.gd .bg video{width:100%;height:100%;object-fit:cover;display:block}
-@media(max-width:980px){.promo .in{grid-template-columns:1fr!important}}
-@media(max-width:520px){.pb.gd .bg{height:120%}.pb.aw .h,.pb.gd .h{font-size:19px}.pb.aw .vcard{right:10px;width:40%}.pb.aw .bubble{right:12px;top:8px;font-size:11.5px}.pb.aw .tx,.pb.gd .tx{max-width:62%;padding:16px}}
-.pb .tx{word-break:keep-all}
-@media(max-width:520px){.pb.aw .h,.pb.gd .h{font-size:16px}.pb.aw .tx{max-width:58%}.pb.gd .tx{max-width:70%}.pb.gd .bg{height:118%;right:-92px}}
 footer{padding:26px 0 40px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);margin-top:20px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--acc);color:#1a0e00;font-weight:900;padding:10px 16px;border-radius:999px;transition:.3s;z-index:40;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -343,22 +312,6 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 </head>
 <body class="cus">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4z"/><path d="M12 10v4.5"/><circle cx="12" cy="17" r=".9"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".9"/><circle cx="4.5" cy="12" r=".9"/><circle cx="4.5" cy="18" r=".9"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5V4.5A1.5 1.5 0 0 1 4.5 3H13.5A1.5 1.5 0 0 1 15 4.5V5"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h6M16 18h4"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="13" cy="18" r="2.2"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M4 19.5h16"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 17.2V6.5A2.5 2.5 0 0 1 7.5 4H19v16H7.8A2.8 2.8 0 0 1 5 17.2a2.8 2.8 0 0 1 2.8-2.7H19"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5 19.5 8 8.5 19zM13.5 7l3.5 3.5"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.5s6 6.3 6 10.5a6 6 0 0 1-12 0c0-4.2 6-10.5 6-10.5z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7.5" ry="3"/><path d="M4.5 7v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V7M4.5 12v5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-5"/></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 3.5l3 3-3 3M4 11V9.5a3 3 0 0 1 3-3h13M7 20.5l-3-3 3-3M20 13v1.5a3 3 0 0 1-3 3H4"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="11.5" rx="2"/><path d="M12 16v4M8 20h8"/></symbol><symbol id="i-size" viewBox="0 0 24 24"><path d="M9 4H4v5M15 20h5v-5M4 4l6 6M20 20l-6-6"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zM8 4v5h7V4M8 20v-6h8v6"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.7-6.2L3.5 8.3M3.5 3.5v4.8h4.8"/></symbol><symbol id="i-meso" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 15.5V8.8l3.7 4.3 3.7-4.3v6.7"/></symbol></defs></svg>
-<section class="promo hide" id="promo"><div class="in">
-  <a class="pb gd hide" id="pbAw" target="_blank" rel="noopener">
-    <div class="bg"><video data-src="assets/banner-aran.mp4" data-poster="assets/banner-aran-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
-    <div class="tx"><div class="s1" id="awKick"></div>
-      <div class="h" id="awTitle"></div>
-      <div class="m" id="awMeta"></div>
-      </div>
-  </a>
-  <a class="pb gd hide" id="pbGd" target="_blank" rel="noopener">
-    <div class="bg"><video data-src="assets/banner-seren.mp4" data-poster="assets/banner-seren-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
-    <div class="tx"><div class="s1" id="gdKick"></div>
-      <div class="h" id="gdTitle"></div>
-      <div class="m" id="gdMeta"></div>
-      </div>
-  </a>
-</div></section>
 <header><div class="flow" aria-hidden="true"><i></i></div>
   <div class="in">
     <div class="v2box" id="v2box">
@@ -658,14 +611,6 @@ header .lead{color:#f1eef8}header .feat span{background:rgba(20,18,28,.72);color
 </div>
 
 <script>
-/* ===== 상단 배너 설정 (url이 비어 있거나 until이 지나면 그 배너는 숨겨져요) ===== */
-const BANNERS={
-  aran:  { url:"https://www.inven.co.kr/board/maple/2294/477874?category=%EC%95%84%EB%9E%80", kick:"아란 공략 포스트",
-           title:"2027 아란가이드<br>완전판!", meta:"", until:"" },
-  guide: { url:"https://www.inven.co.kr/board/maple/2304/48419", kick:"보스 공략 포스트",
-           title:"흉성,<br>배율대로 잡아보자", meta:"메이플 인벤 팁과노하우<br>조회 3.6만+ · 추천 69+ · 댓글 177+", until:"" }
-};
-/* ================================================================================== */
 /* 현황판 setup.js의 DEF(기본 설정)와 똑같이 둘 것 (tools/check.py가 비교). 바로 시작하기 주소에 기본값과 다른 항목만 넣어 짧게 만들 때 씀 */
 const BOARD_DEF={title:"직업 룰렛 현황",sub:"",avatarText:"룰",avatarImg:"",theme:{acc:"#ff8a1f",hi:"#ffe08a",pt:"#8fd3ff",bg:"#22180f"},opacity:100,rowOpacity:50,txtBg:50,grad:true,currency:"원",unit:2000,spJobs:[],spUnit:4000,spMore:[],banned:[],liked:[],banG:{},
   meso:{on:false,unit:1,u:"억",nm:"메소"},reroll:{on:false,n:3,costs:[50000,100000,200000]},dday:{on:false,date:"",label:"마감"},show:{total:false,banned:true,banPage:false,liked:true,reroll:true,credit:true,abbr:true,fx:true},page:{top:10,sec:6,only:false},skin:"",chz:null,soop:null,init:null,yt:null,decM:"fix",decN:1,cmd:{vote:["룰렛","핀볼"],rr:["리롤"],dec:["감소"],pick:["스트리머픽"]}};
@@ -934,15 +879,6 @@ const SUGGEST={form:"https://docs.google.com/forms/d/e/1FAIpQLSdI-HoDqe6KhqFZQgy
       .catch(()=>{toast("보내지 못했어요. 인터넷 연결을 확인해 주세요");b.disabled=false;b.textContent="보내기";});};
 })();
 
-// top banners
-(function(){const live=b=>b&&b.url&&(!b.until||Date.now()<Date.parse(b.until));let any=false;
-  const show=e=>{e.querySelectorAll("[data-src]").forEach(x=>{if(x.dataset.poster)x.poster=x.dataset.poster;x.src=x.dataset.src;});e.classList.remove("hide");};
-  const A=BANNERS.aran,G=BANNERS.guide;
-  if(live(A)){any=true;$("pbAw").href=A.url;$("awKick").textContent=A.kick;$("awTitle").innerHTML=A.title;$("awMeta").innerHTML=A.meta;show($("pbAw"));}
-  if(live(G)){any=true;$("pbGd").href=G.url;$("gdKick").textContent=G.kick;$("gdTitle").innerHTML=G.title;$("gdMeta").innerHTML=G.meta;show($("pbGd"));}
-  if(any)$("promo").classList.remove("hide");
-  if(!(live(A)&&live(G)))document.querySelector(".promo .in").style.gridTemplateColumns="1fr";
-})();
 // 사용 통계: 구글 폼에 익명 한 줄만 보냄. 형식 "이벤트 | 키=값 | 키=값" (이벤트 이름이 맨 앞이라 예전 "방문"·"파일 저장" 줄과 함께 셀 수 있음).
 // 모으는 것: 무작위 방문자 번호(localStorage mjrb.vid), 유입 도메인(주소·검색어 아님), 기기 종류·화면 너비 구간·브라우저 종류, 재방문 횟수, 머문 시간 구간,
 // 저장·시작 때 고른 선택값(프로그램·스킨·켠 표시 항목·마감·연동 여부). IP·위치·닉네임·제목·직업 표 내용은 보내지 않음. form이 비어 있으면 아무것도 안 함
@@ -977,8 +913,7 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
 
   $("webBtn").addEventListener("click",()=>{acted+="바로";log("바로 시작하기",sel());});
   $("saveBtn").addEventListener("click",()=>{acted+="저장";log("파일 저장",sel());});
-  $("pbAw").addEventListener("click",()=>log("클릭",null,STATS.aw));
-  $("pbGd").addEventListener("click",()=>log("클릭",null,STATS.gd));
+  document.addEventListener("mjrb-promo",e=>log("클릭",{post:e.detail.slug},e.detail.pos?STATS.gd:STATS.aw)); // 맨 위 공략 배너 클릭 (promo.js)
 
   // 페이지를 떠나거나 탭을 숨길 때 머문 시간 구간을 한 번만 보냄
   let left=false;
@@ -1272,5 +1207,6 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
 })();
 </script>
 <script src="menu.js"></script>
+<script src="promo.js"></script>
 </body>
 </html>

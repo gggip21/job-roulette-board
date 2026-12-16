@@ -32,8 +32,7 @@ const STATS={form:"https://docs.google.com/forms/d/e/1FAIpQLSdKfOT7gjcumEBwhZSlS
 
   $("webBtn").addEventListener("click",()=>{acted+="바로";log("바로 시작하기",sel());});
   $("saveBtn").addEventListener("click",()=>{acted+="저장";log("파일 저장",sel());});
-  $("pbAw").addEventListener("click",()=>log("클릭",null,STATS.aw));
-  $("pbGd").addEventListener("click",()=>log("클릭",null,STATS.gd));
+  document.addEventListener("mjrb-promo",e=>log("클릭",{post:e.detail.slug},e.detail.pos?STATS.gd:STATS.aw)); // 맨 위 공략 배너 클릭 (promo.js)
 
   // 페이지를 떠나거나 탭을 숨길 때 머문 시간 구간을 한 번만 보냄
   let left=false;
