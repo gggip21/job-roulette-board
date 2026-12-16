@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "heungseong",
+    "cat": "보스",
+    "name": "찬란한 흉성",
+    "title": "흉성, 배율대로 잡아보자",
+    "desc": "I~V 페이즈 환영·현실 구간별 딜 운영 순서와 실전 팁 5가지, 클리어 영상.",
+    "originName": "메이플 인벤 팁과노하우",
+    "origin": "https://www.inven.co.kr/board/maple/2304/48419",
+    "date": "2026-11-27",
+    "thumb": "assets/banner-seren-poster.jpg"
+  },
+  {
+    "slug": "aran",
+    "cat": "직업",
+    "name": "아란",
+    "title": "아란",
+    "desc": "장점·단점, 세팅, 극딜 순서, 스킬 상세, 딜 운영과 보스별 디테일까지 정리한 아란 직업 공략.",
+    "date": "2026-12-16",
+    "thumb": "https://gggip21.github.io/aran-guide/images/001.jpg"
+  }
+]

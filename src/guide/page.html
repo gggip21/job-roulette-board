@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@</title>
+<meta name="description" content="@@DESC@@">
+<meta property="og:title" content="@@TITLE@@">
+<meta property="og:description" content="@@DESC@@">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gggip21.github.io/job-roulette-board/docs/inven/01-site.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--acc:#ff8a1f;--hi:#ffe08a;--bg:#14121c;--card:#1d1a28;--line:rgba(255,255,255,.09);--txt:#f3f1f8;--sub:#a09cb4;--acc-rgb:255,138,31}
+<!--#include css/guide.css-->
+</style>
+</head>
+<body>
+<main class="gw">
+<h1>공략 포스팅</h1>
+<p class="lead">보스·직업 공략을 직접 정리해 올리는 곳이에요.</p>
+<div class="gf" id="gf"><button type="button" class="on" data-c="">전체</button><button type="button" data-c="보스">보스</button><button type="button" data-c="직업">직업</button></div>
+<div class="gl" id="gl">
+@@CARDS@@
+</div>
+<p class="gempty" id="ge" hidden>이 분류에는 아직 공략글이 없어요.</p>
+</main>
+<script>
+var $=id=>document.getElementById(id);document.querySelectorAll("#gf button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#gf button").forEach(x=>x.classList.toggle("on",x===b));let n=0;document.querySelectorAll("#gl .gc").forEach(c=>{const s=!b.dataset.c||c.dataset.c===b.dataset.c;c.hidden=!s;if(s)n++;});$("ge").hidden=n>0;});
+</script>
+<script src="menu.js"></script>
+</body>
+</html>

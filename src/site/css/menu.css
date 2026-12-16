@@ -1,0 +1,52 @@
+/* 왼쪽 위 메뉴: 직업판 ↔ 커스텀 */
+.mbtn{position:fixed;top:0;left:0;z-index:95;width:60px;height:60px;border:0;background:rgba(40,38,52,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;backdrop-filter:blur(4px)}
+.mbtn span{display:block;width:26px;height:3px;border-radius:1px;background:#fff}
+.mbtn:hover{background:rgba(70,66,92,.95)}
+.mback{position:fixed;inset:0;z-index:96;background:rgba(0,0,0,.55)}
+.mnav{position:fixed;top:0;left:0;bottom:0;z-index:97;width:280px;max-width:84vw;background:#222;overflow:auto;box-shadow:6px 0 24px rgba(0,0,0,.5)}
+.mnav[hidden],.mback[hidden]{display:none}
+.mnav .mx{position:absolute;top:0;left:280px;width:46px;height:46px;border:0;background:#333;cursor:pointer;display:none}
+.mnav .mx svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.mnav.open .mx{display:block;position:fixed;left:min(280px,84vw)}
+.mlogo{padding:34px 24px 26px;font-size:22px;font-weight:900;color:#fff;border-bottom:1px solid #333}
+.mlogo b{color:var(--acc)}
+.mnav a{display:flex;align-items:center;gap:14px;padding:22px 20px;border-bottom:1px solid #333;color:#9a9aa4;text-decoration:none;font-weight:800;font-size:15.5px;line-height:1.35}
+.mnav a:hover{background:#2c2c30;color:#fff}
+.mnav a.cur{background:#3a3a40;color:#fff}
+.mth{flex:none;width:52px;height:52px;border-radius:6px;background:#3b3b3f;display:grid;place-items:center;overflow:hidden}
+.mth img{width:34px;height:34px;filter:grayscale(1);opacity:.85}
+.mth svg{width:30px;height:30px;fill:none;stroke:#9a9aa4;stroke-width:1.8}
+.mnav a:hover .mth img,.mnav a.cur .mth img{filter:none;opacity:1}
+.mnav a:hover .mth svg,.mnav a.cur .mth svg{stroke:var(--hi)}
+.mlogo small{display:block;margin-top:4px;font-size:12px;font-weight:600;color:#7d7d86}
+.mgrp{display:flex;align-items:center;gap:8px;width:100%;padding:14px 20px;border:0;border-bottom:1px solid #333;background:#262628;font:inherit;font-size:13px;font-weight:800;letter-spacing:.04em;color:#b8b8c2;text-align:left;cursor:pointer}
+.mgrp:hover{background:#2c2c30;color:#fff}
+.mgrp img{height:16px}
+.mgrp .chev{margin-left:auto;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.mgrp[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.mgrp.none{padding:0;border:0;border-top:1px solid #333;margin-top:10px;background:none;cursor:default;height:0}
+.mgl[hidden]{display:none}
+.mnav .mgl a{padding-left:40px;background:#1d1d1f}
+.mnav .mgl a:hover{background:#2c2c30}
+.mnav .mgl a.cur{background:#3a3a40}
+.mtx small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#7d7d86}
+.mtx em{font-style:normal;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--acc);color:#111;font-size:10.5px;font-weight:900;vertical-align:1px}
+.mbtn .mn{position:absolute;top:6px;right:6px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#ff4d5e;color:#fff;font:900 11px/18px sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px rgba(40,38,52,.9);animation:mnp 1.6s ease-in-out infinite}
+@keyframes mnp{50%{transform:scale(1.18)}}
+.mbtn .mn.hide{display:none}
+
+/* 공략 포스팅 접힘 메뉴 */
+.mnav .mgh,.mnav .mgs{display:flex;align-items:center;gap:14px;width:100%;border:0;border-bottom:1px solid #333;background:none;color:#9a9aa4;font:inherit;font-weight:800;font-size:15.5px;line-height:1.35;text-align:left;cursor:pointer}
+.mnav .mgh{padding:22px 20px 22px 40px;background:#1d1d1f}
+.mnav .mgh:hover,.mnav .mgs:hover{background:#2c2c30;color:#fff}
+.mnav .mgh .mtx{flex:1}
+.mnav .mgh:hover .mth svg{stroke:var(--hi)}
+.mnav .chev{flex:none;width:9px;height:9px;border:solid #9a9aa4;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-right:4px;transition:transform .15s}
+.mnav [aria-expanded=true]>.chev{transform:rotate(-135deg)}
+.mnav .mgb{background:#161618}
+.mnav .mgb[hidden],.mnav .mgc[hidden]{display:none}
+.mnav .mgl .mgb .mga{padding:15px 20px 15px 70px;font-size:14.5px;font-weight:700}
+.mnav .mgs{padding:15px 20px 15px 70px;font-size:14.5px;position:relative}
+.mnav .mgs::after{content:"";margin-left:auto;width:7px;height:7px;border:solid #9a9aa4;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+.mnav .mgs[aria-expanded=true]::after{transform:rotate(-135deg)}
+.mnav .mgl .mgc .mga{padding-left:92px;font-weight:600}

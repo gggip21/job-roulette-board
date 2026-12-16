@@ -12,6 +12,7 @@ a{color:#ffe08a}
 h1{font-size:22px;margin:0 0 6px}
 p.back{margin:0 0 20px;font-size:14px}
 pre{white-space:pre-wrap;word-break:keep-all;background:#1d1b2a;border:1px solid #3b3652;border-radius:14px;padding:18px 20px;font:15px/1.75 'Noto Sans KR','Malgun Gothic',sans-serif;margin:0}
+
 </style>
 </head>
 <body>
@@ -25,5 +26,6 @@ pre{white-space:pre-wrap;word-break:keep-all;background:#1d1b2a;border:1px solid
 fetch("LICENSE",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{document.getElementById("t").textContent=t;})
   .catch(()=>{document.getElementById("t").textContent="이용 조건을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.";});
 </script>
+<script src="menu.js" data-only="top"></script>
 </body>
 </html>
