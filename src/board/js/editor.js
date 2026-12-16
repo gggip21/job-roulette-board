@@ -134,7 +134,15 @@ async function pinCopy(){const t=pinText(),i=$("pinTxt");i.value=t;
   if(!ok){try{await navigator.clipboard.writeText(t);ok=true}catch(e){}}
   if(ok){i.blur();pinMsg(PIN_OK);pinNote("추첨(핀볼)용 텍스트가 복사되었습니다.<br>핀볼 사이트에 붙여넣기(Ctrl+V) 해주세요.");}
   else{i.focus();i.select();pinMsg("Ctrl+C 누르기");pinNote("자동 복사가 안 됐어요. 글자가 선택된 상태에서 Ctrl+C를 눌러 주세요.",1);}}
-const pinShow=()=>{$("pinPop").classList.remove("hide");pinCopy();rrTmDraw();};
+let pt2;const pinMsg2=h=>{$("pinCopy2").innerHTML=h;clearTimeout(pt2);pt2=setTimeout(()=>$("pinCopy2").innerHTML=PIN_COPY,2400);};
+async function pinCopy2(){const t=pinMsgText(),i=$("pinTxt2");i.value=t;
+  if(!t){pinNote("후원 글로 만들 표가 없어요.",1);return;}
+  i.focus();i.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+  if(!ok){try{await navigator.clipboard.writeText(t);ok=true}catch(e){}}
+  if(ok){i.blur();pinMsg2(PIN_OK);pinNote("후원 글을 공 1개씩 담은 텍스트가 복사되었습니다.<br>핀볼 사이트에 붙여넣기(Ctrl+V) 해주세요.");}
+  else{i.focus();i.select();pinMsg2("Ctrl+C 누르기");pinNote("자동 복사가 안 됐어요. 글자가 선택된 상태에서 Ctrl+C를 눌러 주세요.",1);}}
+$("pinCopy2").innerHTML=PIN_COPY;$("pinCopy2").onclick=pinCopy2;$("pinTxt2").onfocus=e=>e.target.select();
+const pinShow=()=>{$("pinPop").classList.remove("hide");pinCopy();const a=pinMsgAny();$("pinBox2").classList.toggle("hide",!a);$("pinTxt2").value=a?pinMsgText():"";rrTmDraw();};
 const pinHide=()=>{$("pinPop").classList.add("hide");rrTmDraw();};
 $("pinCopy").onclick=pinCopy;$("pinClose").onclick=pinHide;$("pinOpen").onclick=()=>{document.body.classList.remove("edit");pinShow();};
 $("pinPop").onclick=e=>{if(e.target===$("pinPop"))pinHide();};

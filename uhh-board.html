@@ -19,7 +19,7 @@
 /* 버튼 업데이트: 업데이트 창의 "지금 업데이트"로 받아 둔 새 버전이 이 파일보다 새 버전이면 그걸로 실행.
    설정은 이 파일 것, 표는 그대로(같은 저장소). 새 버전이 다 읽혔는데 실행 신호가 없으면(또는 15초가 지나면)
    그 버전은 막고 원래 파일로 다시 띄움 */
-var BOARD_VER="3.0.1",BOARD_BUILD=82;
+var BOARD_VER="3.0.2",BOARD_BUILD=83;
 /* 바로 시작하기: 사이트 주소로 띄우면 주소의 #c= 뒤(base64url JSON)가 설정. # 뒤는 서버로 가지 않음 */
 var BOARD_WEB=null;
 (function(){try{var m=/[#&]c=([^&]+)/.exec(location.hash);if(!m)return;var b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
@@ -1245,6 +1245,8 @@ body:has(#impPop:not(.hide)) .editor{overflow:hidden}
         <h3 id="pinT"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg> 추첨(핀볼)용 텍스트</h3>
         <div class="pmsg" id="pinMsg"></div>
         <div class="line"><input id="pinTxt" readonly style="flex:2"><button class="btn g" id="pinCopy"></button></div>
+        <div id="pinBox2" class="hide"><div class="pmsg" style="margin-top:12px">후원 글을 공 1개씩 <small>(예: 남아란이요*1) 글이 공 이름이 돼요</small></div>
+        <div class="line"><input id="pinTxt2" readonly style="flex:2"><button class="btn g" id="pinCopy2"></button></div></div>
         <button class="btn s pclose" id="pinClose">닫기</button>
       </div>
     </div>
@@ -1697,6 +1699,16 @@ const sorted=real=>[...new Set([...Object.keys(S.data),...Object.keys(S.meso),..
 let frozen=null;
 const ordered=()=>{const a=sorted();if(!frozen)return a;const pos=j=>j in frozen?frozen[j]:1e9;return a.slice().sort((x,y)=>pos(x[0])-pos(y[0]));};
 const pinText=()=>sorted(true).filter(x=>x[1]>0).map(([j,v])=>`${full(j)}*${v}`).join(",");
+// 후원 글 핀볼: 자동 후원 한 건의 글(명령어 뺀 말)이 공 이름, 그 후원의 표 수가 개수. 직업별 표가 판과 같아지게 맞춤: 감소·직접 뺀 표는 가장 최근 글부터 줄이고, 글이 없는 표(직접 입력·예전 표)는 직업 이름 공으로
+const pinMsgAny=()=>Object.values(S.msg||{}).some(a=>a.some(x=>x[1]>0));
+function pinMsgText(){const m=S.msg||{},o=new Map(),nm=(t,j)=>{const r=cmdRx("vote",true),x=r&&r.exec(String(t||"")),s=(x?x[1]:String(t||"")).replace(/[,*|]/g," ").replace(/\s+/g," ").replace(/^[\s.~!?·\-\/]+|[\s.~!?·\-\/]+$/g,"").slice(0,30).trim();return s||full(j);};
+  for(const [j,v] of sorted(true)){if(v<=0)continue;
+    const b=(m[j]||[]).filter(x=>x[1]>0).slice().sort((a,c)=>(a[3]||0)-(c[3]||0)).map(x=>[nm(x[2],j),Math.floor(x[1]+1e-9)]).filter(x=>x[1]>0);
+    let d=v-b.reduce((n,x)=>n+x[1],0);
+    for(let i=b.length-1;i>=0&&d<0;i--){const t=Math.min(b[i][1],-d);b[i][1]-=t;d+=t;}
+    if(d>0)b.push([full(j),d]);
+    b.forEach(([n,c])=>{if(c>0)o.set(n,(o.get(n)||0)+c);});}
+  return [...o].map(([n,c])=>`${n}*${c}`).join(",");}
 const rankOf=(arr,i)=>{const v=arr[i][1];let r=i;while(r>0&&arr[r-1][1]===v)r--;return r+1;};
 const pages=()=>opt("only")?1:Math.max(1,Math.ceil(sorted().length/opt("top")))+(banPage()?1:0);
 function restartTimer(){clearInterval(timer);timer=setInterval(()=>{if(pages()<2||overBoard||fxBusy)return;
@@ -2482,7 +2494,15 @@ async function pinCopy(){const t=pinText(),i=$("pinTxt");i.value=t;
   if(!ok){try{await navigator.clipboard.writeText(t);ok=true}catch(e){}}
   if(ok){i.blur();pinMsg(PIN_OK);pinNote("추첨(핀볼)용 텍스트가 복사되었습니다.<br>핀볼 사이트에 붙여넣기(Ctrl+V) 해주세요.");}
   else{i.focus();i.select();pinMsg("Ctrl+C 누르기");pinNote("자동 복사가 안 됐어요. 글자가 선택된 상태에서 Ctrl+C를 눌러 주세요.",1);}}
-const pinShow=()=>{$("pinPop").classList.remove("hide");pinCopy();rrTmDraw();};
+let pt2;const pinMsg2=h=>{$("pinCopy2").innerHTML=h;clearTimeout(pt2);pt2=setTimeout(()=>$("pinCopy2").innerHTML=PIN_COPY,2400);};
+async function pinCopy2(){const t=pinMsgText(),i=$("pinTxt2");i.value=t;
+  if(!t){pinNote("후원 글로 만들 표가 없어요.",1);return;}
+  i.focus();i.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}
+  if(!ok){try{await navigator.clipboard.writeText(t);ok=true}catch(e){}}
+  if(ok){i.blur();pinMsg2(PIN_OK);pinNote("후원 글을 공 1개씩 담은 텍스트가 복사되었습니다.<br>핀볼 사이트에 붙여넣기(Ctrl+V) 해주세요.");}
+  else{i.focus();i.select();pinMsg2("Ctrl+C 누르기");pinNote("자동 복사가 안 됐어요. 글자가 선택된 상태에서 Ctrl+C를 눌러 주세요.",1);}}
+$("pinCopy2").innerHTML=PIN_COPY;$("pinCopy2").onclick=pinCopy2;$("pinTxt2").onfocus=e=>e.target.select();
+const pinShow=()=>{$("pinPop").classList.remove("hide");pinCopy();const a=pinMsgAny();$("pinBox2").classList.toggle("hide",!a);$("pinTxt2").value=a?pinMsgText():"";rrTmDraw();};
 const pinHide=()=>{$("pinPop").classList.add("hide");rrTmDraw();};
 $("pinCopy").onclick=pinCopy;$("pinClose").onclick=pinHide;$("pinOpen").onclick=()=>{document.body.classList.remove("edit");pinShow();};
 $("pinPop").onclick=e=>{if(e.target===$("pinPop"))pinHide();};

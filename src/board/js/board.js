@@ -123,6 +123,16 @@ const sorted=real=>[...new Set([...Object.keys(S.data),...Object.keys(S.meso),..
 let frozen=null;
 const ordered=()=>{const a=sorted();if(!frozen)return a;const pos=j=>j in frozen?frozen[j]:1e9;return a.slice().sort((x,y)=>pos(x[0])-pos(y[0]));};
 const pinText=()=>sorted(true).filter(x=>x[1]>0).map(([j,v])=>`${full(j)}*${v}`).join(",");
+// 후원 글 핀볼: 자동 후원 한 건의 글(명령어 뺀 말)이 공 이름, 그 후원의 표 수가 개수. 직업별 표가 판과 같아지게 맞춤: 감소·직접 뺀 표는 가장 최근 글부터 줄이고, 글이 없는 표(직접 입력·예전 표)는 직업 이름 공으로
+const pinMsgAny=()=>Object.values(S.msg||{}).some(a=>a.some(x=>x[1]>0));
+function pinMsgText(){const m=S.msg||{},o=new Map(),nm=(t,j)=>{const r=cmdRx("vote",true),x=r&&r.exec(String(t||"")),s=(x?x[1]:String(t||"")).replace(/[,*|]/g," ").replace(/\s+/g," ").replace(/^[\s.~!?·\-\/]+|[\s.~!?·\-\/]+$/g,"").slice(0,30).trim();return s||full(j);};
+  for(const [j,v] of sorted(true)){if(v<=0)continue;
+    const b=(m[j]||[]).filter(x=>x[1]>0).slice().sort((a,c)=>(a[3]||0)-(c[3]||0)).map(x=>[nm(x[2],j),Math.floor(x[1]+1e-9)]).filter(x=>x[1]>0);
+    let d=v-b.reduce((n,x)=>n+x[1],0);
+    for(let i=b.length-1;i>=0&&d<0;i--){const t=Math.min(b[i][1],-d);b[i][1]-=t;d+=t;}
+    if(d>0)b.push([full(j),d]);
+    b.forEach(([n,c])=>{if(c>0)o.set(n,(o.get(n)||0)+c);});}
+  return [...o].map(([n,c])=>`${n}*${c}`).join(",");}
 const rankOf=(arr,i)=>{const v=arr[i][1];let r=i;while(r>0&&arr[r-1][1]===v)r--;return r+1;};
 const pages=()=>opt("only")?1:Math.max(1,Math.ceil(sorted().length/opt("top")))+(banPage()?1:0);
 function restartTimer(){clearInterval(timer);timer=setInterval(()=>{if(pages()<2||overBoard||fxBusy)return;
