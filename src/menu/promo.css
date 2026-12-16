@@ -1,6 +1,6 @@
 .promo,.promo *{box-sizing:border-box}
 .promo{padding:0;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.4;color:#f3f1f8}
-.promo .in{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.promo .in{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:1120px;margin:0 auto;padding:0 20px}
 .promo .in.one{grid-template-columns:1fr}
 .pb{position:relative;display:flex;align-items:stretch;min-height:176px;overflow:hidden;border:0;text-decoration:none;color:#f3f1f8;background:#1d1a28;transition:transform .15s}
 .pb:hover{transform:translateY(-2px)}
